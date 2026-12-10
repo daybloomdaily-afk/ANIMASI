@@ -1,7 +1,7 @@
 // Untung Bersih: mode offline.
 // PENTING: setiap kali index.html diubah & di-deploy, naikkan VERSI di bawah
 // supaya HP pemakai dapat tawaran "Versi baru tersedia".
-const VERSI = 'ub-2026-12-11b';
+const VERSI = 'ub-2026-12-11c';
 const INTI = ['./', 'index.html', 'manifest.webmanifest', 'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/ikon.svg', 'ikon/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
