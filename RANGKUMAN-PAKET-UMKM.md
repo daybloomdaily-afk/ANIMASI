@@ -554,7 +554,12 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Data contoh + tombol "Hapus contoh, mulai pakai".
   - Data disimpan di IndexedDB.
   - Cek: risoles = Rp3.135 ✅. Tes 360 px lolos, tidak ada error.
-- **Berikutnya:** tahap 2, yaitu Kasir → Stok → Buku Kas.
+- **Tahap 2 SELESAI (10 Des):**
+  - Kasir: pilih tempat jualan, tap menu, bayar (Tunai / QRIS / Transfer / saldo ojol), kembalian, struk ke WA. Transaksi bisa dibatalkan, stok ikut kembali.
+  - Stok: berkurang otomatis dari resep. Ada stok masuk / keluar dan filter menipis. Stok masuk yang diisi harga otomatis tercatat di Buku Kas dan bisa memperbarui harga HPP.
+  - Buku Kas: penjualan masuk otomatis (sudah dipotong potongan ojol). Ada uang masuk / keluar manual, kategori "Ambil untuk pribadi", dan periode hari ini / 7 hari / bulan ini.
+  - Tes otomatis lolos: stok terigu berkurang 25 g untuk 2 risoles, kembalian benar, saldo kas di aplikasi = hitungan manual, batal transaksi mengembalikan stok, tidak ada error di 360 px.
+- **Berikutnya:** tahap 3 Laporan Laba → tahap 4 Prompt Promosi AI → tahap 5 PWA (ikon + offline) + kode cadangan.
 - **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
   - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
   - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
