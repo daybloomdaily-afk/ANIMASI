@@ -612,3 +612,18 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Moka, Qasir, Kasir Pintar, BukuWarung: tidak ditemukan fitur AI.
   - Produk "prompt AI" murah: template kosong.
   - Posisi kita: prompt terisi otomatis dari data usaha + batas diskon aman, gratis tanpa API key. Belum ada: AI langsung di dalam aplikasi (chat/tanya data, foto produk) → butuh API key/server = biaya per pemakai. Menunggu keputusan pemilik.
+
+#### F11. Banding ulang Cookinian (video 1:07, ditonton ulang 11 Des) + menu gerigi
+- **Fitur Cookinian yang terlihat (semua layar laptop, ada login/akun, "Paket & Billing", PRO):**
+  - AI: **Asisten AI di dalam aplikasi (kuota 200)** + Generator Prompt (label "Pemeliharaan").
+  - Beranda: omzet, order aktif, untung bersih, margin, rata-rata/transaksi, stok rendah, grafik 7/30/90 hari, produk terlaris.
+  - Kasir: kategori menu, tab Peta Meja, tunai/QRIS, tombol uang pas, struk ber-barcode → salin/WA/PDF/cetak/Bluetooth.
+  - Kalkulator HPP 5 langkah (info → bahan → biaya operasional → yield & markup → review), template resep.
+  - Bahan & stok: stok opname, pergerakan, perkiraan, pembelian, konversi satuan.
+  - Keuangan: ringkasan, laba rugi, arus kas, margin & biaya, analisis menu, per cabang, piutang; ekspor Excel; indikator kesehatan.
+  - Lain: Pesanan, Produksi, Varian, Promo, Pelanggan, Supplier, multi-cabang.
+  - Harga: **Rp99rb sekali bayar** (sama dengan rencana kita).
+- **Keunggulan kita:** HP dulu + jalan offline, potongan ojol per tempat jualan, 14 PDF otomatis, bon/utang piutang + surat tagihan, cek promo, kalender promo, modal & BEP (KUR), daftar belanja, katalog WA, prompt AI terisi data asli **tanpa kuota**, ukuran huruf/mode gelap.
+- **Kekurangan kita:** Asisten AI di dalam aplikasi, varian produk, produksi, data supplier, peta meja, multi-cabang, ekspor Excel, stok opname di dalam aplikasi, kategori menu & uang pas di kasir, sinkron antar-HP.
+- **Usulan (menunggu pemilik):** tutup yang murah dan sesuai target warung/ojol: (1) prompt "Konsultan usaha AI" (jawaban untuk Asisten AI mereka, tanpa kuota), (2) kategori menu + tombol uang pas di kasir, (3) ekspor Excel/CSV, (4) varian. Lewati multi-cabang & peta meja. Harga tetap Rp99rb, promo Rp79rb.
+- **Menu gerigi ✅ (11 Des):** tombol ⚙ di header (semua halaman) → `#/atur`: mode layar (Ikut HP/Terang/Gelap), ukuran huruf, jenis huruf (Bawaan / Mudah dibaca = Atkinson Hyperlegible / Huruf HP), warna tema, "Kembalikan ke bawaan". Disimpan di localStorage (`ub-mode`, `ub-ukuran`, `ub-huruf`); warna tetap di `D.set.tema`. Di Lainnya, "Tampilan & struk" jadi "Struk & info usaha". `sw.js` → `ub-2026-12-11b`. Tes 18 halaman mode gelap + besar: tanpa error, tanpa geser samping.
