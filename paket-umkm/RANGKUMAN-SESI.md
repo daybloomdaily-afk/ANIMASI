@@ -13,10 +13,31 @@ Terakhir diperbarui: 10 Des 2026. Branch: `claude/magical-meitner-n7wcug`.
   - "Ada biaya bulanan AI?"
   - Penjualnya nggak menjawab pertanyaan-pertanyaan itu dengan spesifik.
 - Harga pembanding: template Excel/Sheets di Lynk.id Rp 9–79 ribu. Aplikasi kasir langganan sekitar Rp 249 ribu per bulan (Majoo Starter). Ada juga kalkulator HPP web gratis.
-- Cek Meta Ads Library gagal:
-  - API-nya butuh verifikasi.
-  - Plugin hyper-marketing gagal konek.
-  - Halaman Ads Library diblokir untuk scraper.
+- Cek Meta Ads Library: awalnya gagal (API butuh verifikasi, plugin hyper-marketing gagal konek, scraper diblokir). **Sekarang bisa** lewat connector Meta Ads (Facebook MCP) tanpa verifikasi KTP. Hasilnya di bagian "Riset Ads Library" di bawah.
+
+## Riset Ads Library (10 Des 2026)
+Sumber: connector Meta Ads, negara ID. Data yang tersedia hanya judul iklan + tanggal mulai. Teks lengkap, gambar, dan biaya iklan tidak ada. Iklan yang jalan lama = tanda kuat iklannya untung.
+
+**Kompetitor langsung:**
+- **Kelas UMKM Online** (produk "KalkuLaku", kalkulator HPP). Paling serius:
+  - Ada iklan yang jalan sejak 23 Nov dan masih aktif. Ada gelombang baru 6 Des dan 9 Des.
+  - Sudutnya: satu menu spesifik per iklan, misalnya "Berapa HPP Dimsummu Sebenarnya?", "Mau Tahu HPP Ayam Geprekmu?", "Jual Donat 3 Ribu? Hitung Dulu", "Geprek 15rb di GrabFood: Untung atau Rugi?", "Bahan Naik? Ubah 1 Angka, Semua Menu Update", "Spreadsheet vs KalkuLaku", "Kelihatan Untung, Padahal Rugi".
+- **Paket Lengkap Usaha**: "Promo 7 Aplikasi UMKM Tanpa instal" dan "Jualan Gak tau untung nya ??". Hanya 2 iklan, baru mulai. Konsepnya paling mirip dengan kita.
+- **Berkah Digital Nusantara**: "KasirKu Studio 3-in-1 — Sekali Bayar Rp 59.000" dan "Stop Bayar Kasir Bulanan! Cukup Rp 59.000 Selamanya".
+- **Aplikasi UMKM Wahyu**: kasir laundry offline Rp 69 ribu sekali bayar. Satu niche (laundry), 6 sudut pandang, misalnya "Laundry Ramai, Uangnya ke Mana?" dan "Nota Rapi Langsung ke WhatsApp Pelanggan".
+- **Mini App Indonesia**: "Mini App Kasir UMKM, Sekali Bayar", "Tahu Laba Bersih Usaha Tiap Hari". Temanya campur aduk (pensiun, Meta Ads, status WA).
+- Pemain lain: Warung Digital (WaGie Kasir Pro), BJ Kasir POS Lifetime, Suhu Cuan Digital ("Sekali bayar, ga ada biaya bulanan"), Anas Digital (aplikasi showroom), Jalalaba (catat keuangan Rp 99 ribu sekali bayar), Rutin App (per profesi: tukang AC, barbershop).
+- Pembanding berlangganan: Majoo (beriklan aktif). Penjual ebook resep + HPP Rp 10 ribu (Astro Taste Recipe, Chef Elin) menyasar pembeli yang sama.
+
+**Pola yang terlihat:**
+- "Sekali bayar / tanpa langganan" sudah jadi klaim umum di kisaran Rp 59–99 ribu. Klaim ini saja nggak cukup jadi pembeda.
+- Iklan yang paling awet (Kelas UMKM Online) berbicara soal satu masalah dengan satu menu konkret, bukan soal jumlah aplikasi.
+- Pemain yang fokus satu niche (laundry, tukang AC, showroom) membuat banyak varian iklan per masalah.
+
+**Implikasi untuk kita (usulan, belum diputuskan):**
+- Iklan pembuka sebaiknya pakai HPP per menu (risol, geprek, kopi susu), bukan "15 aplikasi". Bundle ditawarkan di landing page.
+- Pembeda yang belum dipakai kompetitor: data yang nyambung antar fitur (HPP → Kasir → Stok → Kas → Laba) dan lisensi resell.
+- Harga bundle Rp 79–99 ribu masih masuk kisaran pasar. Harga satuan Rp 25 ribu di bawah kasir Rp 59–69 ribu.
 
 ## Keputusan
 - Satu niche per paket, masing-masing 15 aplikasi. Paket pertama: **UMKM**, fokus contoh F&B.
