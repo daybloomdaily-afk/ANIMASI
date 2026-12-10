@@ -51,7 +51,7 @@ Risikonya:
 Alternatif kedua: bengkel.
 
 ### D. Yang harus diputuskan pemilik berikutnya
-1. ~~Pilih niche~~ → pemilik pilih **penjual online**. Konsep v2 ada di **bagian E** di bawah, menunggu konfirmasi.
+1. ~~Pilih niche~~ → **TERBARU: UMKM kuliner + paket resell (bagian F)**. Bagian E (penjual online) jadi arsip riset.
 2. Setelah niche dipilih, Claude menyusun ulang:
    - Daftar aplikasi
    - Harga satuan / bundle / resell
@@ -60,7 +60,103 @@ Alternatif kedua: bengkel.
    Hasilnya ditulis di file ini untuk dicek **sebelum eksekusi**.
 3. Repo: sesi Claude Code berikutnya bekerja di repo ANIMASI, branch sesinya sendiri. File UMKM lama ada di branch `claude/magical-meitner-n7wcug`.
 
-### E. KONSEP v2: niche penjual online (DRAFT, belum dieksekusi) 💡❓
+### F. KONSEP v3: UMKM kuliner + resell (DRAFT, menunggu konfirmasi) 💡❓
+Menggantikan bagian E. Bagian E tetap disimpan sebagai arsip riset.
+
+#### F1. Logika pemilik (sudah diputuskan)
+Sumber: komentar di iklan Imron Ads "40 Aplikasi AI".
+- Ada pembeli yang mengeluh "udah beli tapi nggak kepake", dan ada yang tanya "aplikasinya apa aja?". Artinya **pembeli mau aplikasi yang benar-benar berguna**.
+- Banyak yang tanya "bisa dijual lagi?". Artinya **banyak orang mencari produk digital untuk dijual ulang**.
+- **Target: UMKM kuliner.**
+  - Mereka butuh aplikasinya untuk usaha sendiri.
+  - Fitur AI dipakai untuk promosi usaha mereka.
+  - Banyak dari mereka juga ingin tambahan uang dari digital, jadi mereka sekaligus calon reseller.
+- **Paket resell maksimal Rp299rb.**
+
+Bukti tren "paket aplikasi AI + jual ulang": Imron Ads, Nishima Media, R-digital (77 aplikasi, Rp59rb), Produk VIP, monetifystore. **Semua baru jalan 1–5 hari** dan kelihatannya menjual paket yang sama. Ini gelombang baru, jadi harus cepat masuk.
+
+#### F2. Masukan Claude
+- **Kenapa niche kuliner bisa jalan (walau paling padat):** kita tidak bersaing di konsultasi masak seperti Cookinian. Kita bersaing di **untung bersih setelah potongan ojol** (GoFood / GrabFood / ShopeeFood, potongan ±20%+) dan **promosi pakai AI**. Dua hal itu sesuai keahlian pemilik. App HPP yang sudah jadi juga sudah punya harga per channel ojol.
+- **Jumlah 15 aplikasi sudah pas.** Jangan ikut perang jumlah 40 / 77.
+  - Komentar "sebutkan 2 dari 40" menunjukkan angka besar justru bikin curiga.
+  - Kurang dari ±12 kelihatan kecil dibanding kompetitor. Lebih dari 15 kualitasnya turun dan waktu bikinnya lama.
+  - Angle iklan: **"15 aplikasi yang beneran kepake tiap hari, bukan 77 yang nggak kepake."**
+- **Satuan cukup 5 aplikasi**, jangan semua 15.
+  - Kalau semua 15 dijual satuan: pembeli bingung, halaman jualan ribet, dan bundle jadi kurang menarik.
+  - Pilih 5 yang paling terasa sakitnya (lihat F3).
+
+#### F3. Daftar 15 aplikasi (1 aplikasi gabungan, data saling nyambung)
+⭐ = dijual satuan juga.
+
+| # | Aplikasi | Masalah yang diselesaikan |
+|---|---|---|
+| **Harga & modal** |||
+| 1 ⭐ | Hitung HPP & Harga Jual (langsung / WA / GoFood / GrabFood / ShopeeFood) | Nggak tahu modal asli, jual di ojol malah rugi. ✅ sudah ada versi awal. |
+| 2 | Cek Promo & Diskon | "Promo ojol 20% / beli 2 gratis 1, masih untung?" |
+| 3 | Modal Usaha & Balik Modal | Butuh modal berapa, kapan balik modal |
+| **Jualan harian** |||
+| 4 ⭐ | Kasir Sederhana | Tap menu, total, kembalian, struk ke WA |
+| 5 | Nota & Invoice WA | Pesanan nasi kotak / hampers: DP & pelunasan |
+| 6 | Catatan Pesanan / PO | Pesanan numpuk di chat, lupa deadline |
+| 7 ⭐ | Stok Bahan | Bahan habis mendadak |
+| 8 | Daftar Belanja Bahan | Mau bikin 200 porsi, belanja apa saja (dari resep di HPP) |
+| **Uang** |||
+| 9 ⭐ | Buku Kas Harian | Uang usaha campur uang dapur |
+| 10 | Laporan Laba Bulanan | Untung asli per channel: langsung vs ojol |
+| 11 | Utang Piutang | Lupa tagih, ada tombol tagih via WA |
+| 12 | Pelanggan & Repeat Order | Follow-up pelanggan lama |
+| **Promosi** |||
+| 13 | Menu / Katalog WA | Menu + harga siap kirim ke status / grup |
+| 14 ⭐ | **Generator Prompt Promosi AI** | Prompt **otomatis terisi** nama menu, harga, keunggulan, batas diskon aman. Tombol Salin + Buka ChatGPT / Gemini. Tanpa API key dan langganan. |
+| 15 | Kalender Promo | Tanggal gajian, tanggal kembar, Ramadan. Langsung nyambung ke prompt #14. |
+
+Jenis prompt untuk #14:
+- Caption IG / FB / status WA
+- Deskripsi menu GoFood / GrabFood
+- Ide foto menu pakai HP
+- Script video TikTok / Reels
+- Balas chat pemesan
+- Balas ulasan bintang 1
+- Broadcast repeat order
+- Teks iklan Meta
+- Ide menu promo
+- Nama paket / bundling menu
+
+#### F4. Jawaban untuk keraguan di komentar kompetitor
+| Keraguan | Jawaban kita (dipakai di iklan & landing page) |
+|---|---|
+| "Udah beli tapi nggak kepake" | Langsung terisi contoh data kuliner. Ada video 15 detik per aplikasi. Beranda menampilkan untung hari ini. Semua dites di HP murah sebelum dijual. |
+| "Sebutkan aplikasinya apa aja" | Daftar 15 aplikasi + video demo ditampilkan di iklan dan landing page. |
+| "AI-nya bayar bulanan?" | Ditulis tegas: tanpa API key, tanpa langganan, pakai ChatGPT / Gemini gratis. |
+| "Bisa dijual lagi?" | Ya, lewat paket Resell (F5). |
+
+#### F5. Paket & harga
+| Paket | Isi | Harga usulan |
+|---|---|---|
+| Satuan (5 aplikasi ⭐) | 1 aplikasi | Rp25rb |
+| **Bundle** | 15 aplikasi + panduan + video | **Rp99rb** (tes Rp79rb) |
+| Order bump | Kumpulan prompt tambahan / template konten kuliner | +Rp29rb |
+| **Resell** | Bundle + ZIP + ganti nama / logo sendiri + panduan hosting gratis + **materi iklan siap pakai** + hak jual lagi | **Rp299rb** (opsi harga perkenalan batch pertama Rp199rb) |
+| Upgrade | Satuan → Bundle → Resell | Bayar selisih |
+
+Catatan:
+- **Iklan dibagi 2.**
+  - Iklan pemakai (UMKM kuliner) → Bundle.
+  - Iklan peluang usaha ("produk digital siap jual") → Resell.
+  - Landing page resell dipisah dari landing page pemakai.
+- Satuan Rp25rb sebaiknya jangan diiklankan sendirian, karena biaya iklan per pembelian kemungkinan lebih besar. Satuan jadi pilihan di checkout, lalu ditawari upgrade ke Bundle setelah bayar.
+- **Jangan janjikan penghasilan** ("pasti cuan Rp…") di iklan maupun di materi iklan untuk reseller. Selain nggak jujur, Meta sering menolak iklan seperti itu.
+- Materi iklan untuk reseller sekalian dibuat oleh kita supaya reseller sanggup jualan. Ini bisa jadi pembeda paket resell kita.
+
+#### F6. Yang perlu dikonfirmasi pemilik
+1. Kuliner sebagai niche final? (Atau "misalnya" = masih terbuka?)
+2. Daftar 15 aplikasi (F3) oke?
+3. Satuan cukup 5 aplikasi ⭐, harga Rp25rb?
+4. Resell Rp299rb, pakai harga perkenalan Rp199rb atau tidak?
+5. Nama brand.
+6. Urutan kerja: rekomendasi Claude adalah batch 1 dulu (beranda + HPP + Kasir + Stok + Buku Kas + Laporan + Prompt AI), lalu cepat dites ke pasar. Paket ini sedang jadi tren, jadi kecepatan masuk pasar penting.
+
+### E. (ARSIP) KONSEP v2: niche penjual online (DRAFT, belum dieksekusi) 💡❓
 
 #### E1. Riset ulang: niche dipersempit
 Hasil cari ulang di Meta Ads Library (ID, iklan aktif) menunjukkan niche ini **tidak sepi**. Yang ramai justru satu sub-niche yang spesifik:
