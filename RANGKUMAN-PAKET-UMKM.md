@@ -559,7 +559,21 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Stok: berkurang otomatis dari resep. Ada stok masuk / keluar dan filter menipis. Stok masuk yang diisi harga otomatis tercatat di Buku Kas dan bisa memperbarui harga HPP.
   - Buku Kas: penjualan masuk otomatis (sudah dipotong potongan ojol). Ada uang masuk / keluar manual, kategori "Ambil untuk pribadi", dan periode hari ini / 7 hari / bulan ini.
   - Tes otomatis lolos: stok terigu berkurang 25 g untuk 2 risoles, kembalian benar, saldo kas di aplikasi = hitungan manual, batal transaksi mengembalikan stok, tidak ada error di 360 px.
-- **Berikutnya:** tahap 3 Laporan Laba → tahap 4 Prompt Promosi AI → tahap 5 PWA (ikon + offline) + kode cadangan.
+- **Koreksi pemilik + tahap 3 SELESAI (10 Des):**
+  - Tema warna bisa dipilih pemakai: 9 pilihan + warna sendiri. Warna teks di atas tema menyesuaikan otomatis.
+  - Beranda punya 2 grafik:
+    - Donat "Ke mana uang omzet hari ini" (untung bersih / modal / potongan ojol, warna sudah divalidasi aman buta warna).
+    - Batang "Untung bersih 7 hari", bisa diketuk.
+  - Struk ala usaha besar:
+    - Isi: logo usaha (upload), nama, alamat, telp, no. nota berurutan, rincian item, total, kembalian, catatan bawah.
+    - Bisa dikirim sebagai **gambar PNG** (share ke WA), **dicetak** (kertas 58/80 mm), atau dikirim sebagai teks WA.
+    - Pengaturan ada di Lainnya → Tampilan & struk.
+    - Catatan: printer thermal Bluetooth biasanya butuh aplikasi perantara (misal RawBT).
+  - Laporan laba:
+    - Periode hari ini / 7 hari / bulan ini / bulan lalu.
+    - Rincian laba: omzet − potongan ojol − HPP = laba kotor, dikurangi biaya operasional dari Buku Kas = laba bersih.
+    - Untung per menu (batang berurutan + saran), per tempat jualan, kirim ke WA.
+- **Berikutnya:** tahap 4 Prompt Promosi AI → tahap 5 PWA (ikon + offline) + kode cadangan.
 - **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
   - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
   - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
