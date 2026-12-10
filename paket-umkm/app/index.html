@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aplikasi UMKM Kuliner</title>
+<title>Untung Bersih Kuliner</title>
 <meta name="theme-color" content="#d9432b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@ dialog h2{margin:0 0 10px;font-size:18px}
 <body>
 <header><div class="top">
   <button class="back" id="back" aria-label="Kembali" hidden>‹</button>
-  <div class="logo" id="logo">U</div>
+  <div class="logo" id="logo">UB</div>
   <div><h1 id="title">Beranda</h1><p id="sub"></p></div>
 </div></header>
 
@@ -126,11 +126,12 @@ dialog h2{margin:0 0 10px;font-size:18px}
 {
 // ===== PENGATURAN REBRAND: ubah bagian ini saja =====
 const CONFIG = {
-  appName: "Aplikasi UMKM Kuliner",   // nama final menyusul (pilihan pemilik)
-  logoText: "U",
+  appName: "Untung Bersih",
+  edisi: "Kuliner",          // niche: Kuliner, nanti bisa niche lain dari kode yang sama
+  logoText: "UB",
   logoImage: "",
   brandColor: "#d9432b",
-  footer: "Data tersimpan di HP ini saja. Dibuat untuk UMKM kuliner Indonesia.",
+  footer: "Data tersimpan di HP ini saja.",
   supportWa: "",
   dbName: "umkm_kuliner_v1"
 };
@@ -448,9 +449,9 @@ window.addEventListener('hashchange',route);
 
 // ---------- mulai ----------
 (async()=>{
-  document.title=CONFIG.appName;document.documentElement.style.setProperty('--brand',CONFIG.brandColor);
+  document.title=CONFIG.appName+' '+CONFIG.edisi;document.documentElement.style.setProperty('--brand',CONFIG.brandColor);
   if(CONFIG.logoImage){const im=new Image();im.src=CONFIG.logoImage;im.alt='';$('#logo').replaceChildren(im)}else $('#logo').textContent=CONFIG.logoText;
-  $('#foot').innerHTML=esc(CONFIG.appName)+' · '+esc(CONFIG.footer)+(CONFIG.supportWa?` · <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">Chat admin</a>`:'');
+  $('#foot').innerHTML=esc(CONFIG.appName+' '+CONFIG.edisi)+' · '+esc(CONFIG.footer)+(CONFIG.supportWa?` · <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">Chat admin</a>`:'');
   await DB.open();
   D=await DB.get('state');
   if(!D||!D.v)D=contohData();

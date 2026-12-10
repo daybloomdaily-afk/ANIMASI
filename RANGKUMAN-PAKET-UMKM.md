@@ -555,7 +555,10 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Data disimpan di IndexedDB.
   - Cek: risoles = Rp3.135 ✅. Tes 360 px lolos, tidak ada error.
 - **Berikutnya:** tahap 2, yaitu Kasir → Stok → Buku Kas.
-- **Nama aplikasi:** menunggu pemilik memilih 1 dari 7 kandidat. Sementara memakai "Aplikasi UMKM Kuliner" (ganti di blok CONFIG).
+- **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
+  - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
+  - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
+  - Riset kandidat lain (arsip):
   - Kandidat yang domain .com-nya masih kosong per 10 Des dan tidak ditemukan sebagai aplikasi: Untung Bersih, Racik Untung, Takar Untung, Porsi Untung, Juragan Dapur, Menu Untung, Bumbu Untung.
   - Dihindari: nama berawalan "Pawon", karena mirip **Pawoon** (aplikasi kasir besar).
   - Domain .com sudah terpakai: untungin, hitunguntung, larisin, kasirwarung, takarin, racikin, dapurjuragan.
