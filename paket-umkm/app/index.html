@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Untung Bersih Kuliner</title>
 <meta name="theme-color" content="#d9432b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Untung Bersih">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +102,8 @@ dialog form{padding:16px}
 dialog h2{margin:0 0 10px;font-size:18px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+.upd{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:21;width:min(92vw,420px);display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;font-size:14px;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+.upd span{flex:1}.upd button{flex:none;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:800;background:var(--brand);color:var(--onbrand);cursor:pointer}
 .empty{text-align:center;color:var(--mute);padding:24px 10px}
 .foot{text-align:center;color:var(--mute);font-size:12px;padding:6px 0 16px}
 /* tahap 2: kasir, stok, kas */
@@ -354,7 +361,7 @@ function vBeranda(){
   const topL=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const low=D.bahan.filter(b=>num(b.min)>0&&num(b.stok)<=num(b.min));
   const rugi=D.menu.map(m=>({m,c:calcMenu(m)})).filter(x=>x.c.rugi.length);
-  view.innerHTML=sampleBox()+`
+  view.innerHTML=sampleBox()+cadanganBox()+`
   <div class="hero">
     <small>Untung bersih hari ini</small>
     <div class="v ${t.laba<0?'bad':'ok'}">${rp(t.laba)}</div>
@@ -911,7 +918,43 @@ function vLainnya(){
     <div><label>Biaya lain per porsi</label><input data-kk="ong" data-money inputmode="numeric" value="${k.ong?rp(money(k.ong)):''}" placeholder="Rp0"></div></div></div>`).join('')}
    <button class="btn add" data-act="kanalAdd">+ Tempat jualan</button></div>
   <div class="card"><h2>Data contoh</h2><p class="hint">${D.sample?'Sekarang masih memakai data contoh.':'Kamu sudah memakai data sendiri.'}</p>
-   <div class="acts">${D.sample?'<button class="btn main" data-act="mulai">Hapus contoh, mulai pakai</button>':''}<button class="btn" data-act="isiContoh">Lihat contoh lagi</button></div></div>`;
+   <div class="acts">${D.sample?'<button class="btn main" data-act="mulai">Hapus contoh, mulai pakai</button>':''}<button class="btn" data-act="isiContoh">Lihat contoh lagi</button></div></div>
+  <div class="card" id="cadangan"><h2>Cadangan data</h2><p class="hint">Data hanya ada di HP ini. Kalau HP hilang, rusak, atau data browser terhapus, semua catatan ikut hilang. Simpan cadangan rutin lalu kirim ke WA / Google Drive sendiri.</p>
+   <p class="hint">${D.cadangAt?'Terakhir dicadangkan: <b>'+esc(new Date(D.cadangAt).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>':'<b>Belum pernah dicadangkan.</b>'}</p>
+   <div class="acts"><button class="btn main" data-act="cadSimpan">Simpan cadangan</button><button class="btn" data-act="cadPulih">Pulihkan dari file</button></div>
+   <input type="file" id="cadFile" accept=".json,application/json,text/plain" hidden></div>`;
+}
+
+// ---------- cadangan & pulihkan ----------
+const CAD_HARI=7;
+function perluCadang(){if(D.sample||!D.jual.length)return 0;const dari=D.cadangAt||Math.min(...D.jual.map(s=>s.t));return Math.floor((Date.now()-dari)/864e5)}
+function cadanganBox(){const h=perluCadang();if(h<CAD_HARI)return '';
+  return `<div class="sample">💾 ${D.cadangAt?`Sudah <b>${h} hari</b> belum mencadangkan data.`:'Datamu <b>belum pernah dicadangkan</b>.'} Kalau HP hilang atau rusak, catatan ikut hilang.
+   <div class="acts"><button class="btn sm main" data-act="cadSimpan">Simpan cadangan sekarang</button></div></div>`}
+async function cadSimpan(){
+  const t=Date.now();D.cadangAt=t;save();
+  const isi=JSON.stringify({app:'untung-bersih',edisi:CONFIG.edisi,db:CONFIG.dbName,t,data:D});
+  const tgl=new Date(t);const nm=`untung-bersih-cadangan-${tgl.getFullYear()}-${String(tgl.getMonth()+1).padStart(2,'0')}-${String(tgl.getDate()).padStart(2,'0')}.json`;
+  const f=new File([isi],nm,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Cadangan '+CONFIG.appName});toast('Cadangan tersimpan');route();return}catch(e){if(e.name==='AbortError'){route();return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nm;document.body.appendChild(a);a.click();a.remove();
+  toast('File cadangan tersimpan di Download. Kirim ke WA / Drive dari sana.');route();
+}
+function cadPulih(file){
+  if(!file)return;const r=new FileReader();
+  r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){o=null}
+    const d=o&&o.app==='untung-bersih'?o.data:null;
+    if(!d||!d.v||!Array.isArray(d.menu)||!Array.isArray(d.bahan)||!Array.isArray(d.jual)){toast('File ini bukan cadangan Untung Bersih');return}
+    $('#dlgForm').innerHTML=`<h2>Pulihkan data?</h2>
+     <p>Cadangan tanggal <b>${esc(new Date(o.t).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b>${d.usaha?' · '+esc(d.usaha):''}<br>
+     ${d.menu.length} menu · ${d.bahan.length} bahan · ${d.jual.length} transaksi</p>
+     <p class="bad"><b>Semua data yang ada di HP ini sekarang akan diganti</b> dengan isi cadangan.</p>
+     <div class="acts"><button class="btn main" value="ok" id="cadOk">Ganti & pulihkan</button><button class="btn" value="cancel" formnovalidate>Batal</button></div>`;
+    $('#dlgForm').onclick=e=>{if(e.target.id!=='cadOk')return;
+      D=d;D.cadangAt=o.t;D.kas=D.kas||[];D.stokLog=D.stokLog||[];D.set={tema:CONFIG.brandColor,logo:'',catatan:'',kertas:58,...(D.set||{})};
+      cart={};E=null;applyTema();DB.set('state',D);toast('Data berhasil dipulihkan');location.hash='#/beranda'};
+    dlgAfter=()=>route();$('#dlg').showModal()};
+  r.readAsText(file);
 }
 
 function route(){
@@ -946,7 +989,7 @@ document.addEventListener('input',e=>{
   o[t.dataset.k]=t.hasAttribute('data-money')?money(t.value):t.value;updEdit();
 });
 const defaultUse=bid=>{const b=bahanById(bid);if(!b)return 'g';const k=UNITS[b.sb][0];return k==='m'?'g':k==='v'?'ml':b.sb};
-document.addEventListener('change',e=>{if(e.target.id==='tLogo'){simpanLogo(e.target.files[0]);return}if(e.target.tagName==='SELECT'&&e.target.dataset.k!=='b'&&!e.target.closest('dialog'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('change',e=>{if(e.target.id==='tLogo'){simpanLogo(e.target.files[0]);return}if(e.target.id==='cadFile'){cadPulih(e.target.files[0]);e.target.value='';return}if(e.target.tagName==='SELECT'&&e.target.dataset.k!=='b'&&!e.target.closest('dialog'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-money')){const n=money(t.value);t.value=n?String(n):''}});
 document.addEventListener('focusout',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-money')){const n=money(t.value);t.value=n?rp(n):''}});
 let pendingDel=false;
@@ -980,6 +1023,8 @@ document.addEventListener('click',e=>{
   if(act==='logoHapus'){D.set.logo='';save();applyTema();vTampilan();return}
   if(act==='tesCetak'){printStruk(contohStruk());return}
   if(act==='tesGambar'){shareStruk(contohStruk());return}
+  if(act==='cadSimpan'){cadSimpan();return}
+  if(act==='cadPulih'){$('#cadFile').click();return}
   if(act==='cartClear'){cart={};renderCart();return}
   if(act==='mulai'){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Yakin? Ketuk lagi';return}
     D={...D,sample:false,bahan:[],menu:[],jual:[],kas:[],stokLog:[],usaha:''};cart={};save();toast('Contoh dihapus. Mulai isi menu & bahanmu.');location.hash='#/menu';route();return}
@@ -1018,6 +1063,16 @@ window.addEventListener('hashchange',route);
   applyTema();
   if(D.sample){segarkanContoh();const cu=Object.fromEntries(contohData().menu.map(m=>[m.id,m.unggul]));D.menu.forEach(m=>{if(!m.unggul&&cu[m.id])m.unggul=cu[m.id]})}
   save();route();
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+    let ganti=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(ganti)location.reload()});
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      const tawar=w=>{if(!w||!navigator.serviceWorker.controller||$('.upd'))return;const el=document.createElement('div');el.className='upd';el.setAttribute('role','status');
+        el.innerHTML='<span>Versi baru tersedia</span><button type="button">Perbarui</button>';el.querySelector('button').onclick=()=>{ganti=true;w.postMessage('perbarui')};document.body.appendChild(el)};
+      if(reg.waiting)tawar(reg.waiting);
+      reg.addEventListener('updatefound',()=>{const w=reg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')tawar(w)})});
+    }).catch(()=>{});
+  }
 })();
 }
 </script>

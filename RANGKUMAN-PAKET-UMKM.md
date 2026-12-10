@@ -540,7 +540,7 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
 - Ada repo terpisah `daybloomdaily-afk/animakit-studio`, berisi **AnimaKit Studio** (generator prompt animasi 25 gaya). Ini proyek lain, bukan proyek UMKM. Disimpan, tidak dipakai di sini.
 - Aturan kerja (CLAUDE.md, panduan Karpathy) sudah dipasang di environment cloud: **konsep & konfirmasi dulu, baru eksekusi**.
 
-#### F9. Status batch 1 + kandidat nama (10 Des) 🚧
+#### F9. Status batch 1 + kandidat nama (10 Des) ✅ tahap 1–5
 - **F8 disetujui** pemilik. Dibangun dulu di **Vercel** (belum jualan). Nanti pindah ke Scalev.
 - **Link hidup:** https://paket-umkm.vercel.app
   - Project Vercel `paket-umkm`, team Daybloom.
@@ -574,7 +574,16 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
     - Rincian laba: omzet − potongan ojol − HPP = laba kotor, dikurangi biaya operasional dari Buku Kas = laba bersih.
     - Untung per menu (batang berurutan + saran), per tempat jualan, kirim ke WA.
 - **Tahap 4 Prompt Promosi AI: selesai.** #/prompt — 10 jenis (caption, deskripsi ojol, ide foto, script video, balas chat, balas ulasan bintang 1, broadcast, teks iklan Meta, ide promo tetap untung, nama paket). Prompt otomatis terisi nama usaha, menu, harga per kanal, keunggulan menu, kota, target, gaya bahasa, promo; ide promo/paket ikut data modal + batas diskon sebelum rugi. Tombol Salin / Buka ChatGPT / Buka Gemini (tanpa API key). Link dari Laporan (menu paling untung) dan Lainnya.
-- **Berikutnya:** tahap 5 PWA (ikon + offline) + kode cadangan + tes HP murah.
+- **Tahap 5 PWA + cadangan: SELESAI (10 Des).**
+  - Ikon dirancang Claude: latar merah merek, 3 batang naik (untung) + kilau ✦ (bersih). File di `app/ikon/` (SVG sumber + PNG 192/512 + apple-touch 180). Pemilik boleh minta ganti.
+  - `manifest.webmanifest` + `sw.js`: bisa "Tambahkan ke layar utama", jalan **tanpa internet** setelah dibuka sekali. Font Google ikut disimpan.
+  - Ada versi baru → muncul bar "Versi baru tersedia · Perbarui". ⚠️ **Setiap ubah index.html, naikkan `VERSI` di `sw.js`**, kalau tidak HP pemakai tetap pakai versi lama.
+  - Minta browser tidak menghapus data otomatis (`navigator.storage.persist`).
+  - Cadangan (Lainnya → Cadangan data): file `untung-bersih-cadangan-TANGGAL.json` (langsung dibagikan ke WA/Drive kalau HP mendukung, kalau tidak masuk Download). Pulihkan dari file = ganti semua data, ada konfirmasi berisi tanggal & jumlah menu/bahan/transaksi. File salah ditolak.
+  - Pengingat di Beranda kalau >7 hari belum dicadangkan (hanya untuk data asli yang sudah ada transaksi).
+  - Tes otomatis (emulasi Moto G4, 360 px, CPU 4× lebih lambat, 3G lambat): muat pertama ±2,9 dtk, muat berikutnya ±0,2 dtk, offline jalan + kasir bisa transaksi, cadangan → hapus → pulihkan kembali utuh (3 menu, 15 bahan, 68 transaksi, ±21 KB), pengingat muncul, tawaran versi baru jalan, tidak ada error.
+  - Belum: tes di HP Android murah **asli** (pemilik).
+- **Berikutnya:** pemilik tes di HP asli → lanjut Batch 2 (Nota, Pesanan, Utang Piutang, Pelanggan, Belanja Bahan) — konsep dulu sebelum eksekusi.
 - **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
   - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
   - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
