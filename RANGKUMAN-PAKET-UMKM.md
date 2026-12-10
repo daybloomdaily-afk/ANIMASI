@@ -51,7 +51,7 @@ Risikonya:
 Alternatif kedua: bengkel.
 
 ### D. Yang harus diputuskan pemilik berikutnya
-1. **Pilih niche** (rekomendasi: penjual online).
+1. ~~Pilih niche~~ → pemilik pilih **penjual online**. Konsep v2 ada di **bagian E** di bawah, menunggu konfirmasi.
 2. Setelah niche dipilih, Claude menyusun ulang:
    - Daftar aplikasi
    - Harga satuan / bundle / resell
@@ -59,6 +59,129 @@ Alternatif kedua: bengkel.
 
    Hasilnya ditulis di file ini untuk dicek **sebelum eksekusi**.
 3. Repo: sesi Claude Code berikutnya bekerja di repo ANIMASI, branch sesinya sendiri. File UMKM lama ada di branch `claude/magical-meitner-n7wcug`.
+
+### E. KONSEP v2: niche penjual online (DRAFT, belum dieksekusi) 💡❓
+
+#### E1. Riset ulang: niche dipersempit
+Hasil cari ulang di Meta Ads Library (ID, iklan aktif) menunjukkan niche ini **tidak sepi**. Yang ramai justru satu sub-niche yang spesifik:
+
+> **Seller marketplace kecil (Shopee / TikTok Shop + WA) yang omzetnya jalan tapi nggak tahu untung bersihnya.**
+
+| Pengiklan | Yang dijual | Lama iklan jalan |
+|---|---|---|
+| Akun Bisnis | "Kalkulator Ajaib… hitung biaya Shopee & Tokopedia" | ±245 hari |
+| Asique.advertising | "Kalkulator Ajaib, 10 menit bisa nentuin harga jual" | ±240 hari |
+| Ceklaba.com | "Jualan laris tapi uang habis? Biaya tersembunyi marketplace" (ada coba gratis) | ±210 hari |
+| LapakGrow | "Omzet naik tapi profit tipis?", "ROAS ideal produk kamu" | ±210 hari |
+| FinKami | Analytics keuangan marketplace (platform) | ±65 hari |
+| Fast Growth | "Paket SOP & Tools Seller Online / Marketplace" | ±40 hari |
+| Thrift By Mrgstoree | "Auto hitung harga jual, anti rugi" | ±20 hari |
+| CuanMeter | Kalkulator harga & laba Shopee & TikTok Shop | ±3 hari (pemain baru) |
+| Ryan Lars | Coaching scale Shopee (bukan app, tapi masalahnya sama: ROAS, untung tipis) | baru |
+
+Kesimpulan:
+- Iklan yang jalan **200+ hari** adalah sinyal terkuat di seluruh riset kita. Itu lebih awet dari Cookinian (38 hari) dan setara produk prompt AI (149–221 hari). Jadi **masalah "untung bersih marketplace" terbukti laku**.
+- Keluhan yang diangkat semua iklan sama: **"omzet naik / jualan laris, tapi untungnya tipis atau hilang"**. Ini jadi hook utama kita.
+- Kompetitor terpecah:
+  - Ada yang cuma kalkulator satu fungsi.
+  - Ada yang platform analitik atau langganan (FinKami, Ceklaba, BigSeller).
+  - **Belum ketemu yang menjual paket lengkap, sekali bayar, untuk seller kecil.** Ini celah kita.
+- **Belum terbukti:** harga dan isi produk Akun Bisnis, Ceklaba, dan LapakGrow (snapshot iklannya belum dibuka), serta keluhan pembeli mereka.
+
+**Target pembeli (dipersempit):**
+- Jualan barang jadi di Shopee / TikTok Shop / WA. Bisa reseller, dropshipper, atau brand rumahan.
+- Dikerjakan 1–2 orang, 5–50 pesanan per hari.
+- Belum pakai BigSeller atau Jubelio karena ribet atau mahal.
+- Bukan F&B, jadi tidak butuh keahlian masak. Cocok dengan keahlian pemilik: potongan marketplace, ROAS, Meta Ads, Scalev / OrderHero.
+
+#### E2. Janji utama produk
+> **"Tahu untung bersih asli tiap pesanan, setelah potongan admin, voucher, ongkir, iklan, dan retur. Sekali bayar, jalan di HP."**
+
+#### E3. Isi 1 aplikasi (12 fitur, 5 kelompok)
+Data produk diisi sekali, lalu otomatis dipakai di semua fitur.
+
+| # | Fitur | Masalah yang diselesaikan |
+|---|---|---|
+| **Harga & untung** |||
+| 1 | Kalkulator Harga Jual per Channel | Harga beda untuk Shopee, TikTok Shop, Tokopedia, WA/COD. Potongan admin **bisa diedit sendiri** karena marketplace sering ganti tarif. |
+| 2 | Cek Promo & Voucher | "Ikut flash sale, diskon 20%, gratis ongkir, masih untung?" Ada batas diskon maksimal per produk. |
+| 3 | Kalkulator Iklan (BEP ROAS) | Batas ROAS supaya iklan nggak boncos (Shopee Ads, GMV Max, Meta Ads). |
+| **Pesanan harian** |||
+| 4 | Rekap Pesanan Semua Channel | Input cepat, status dikemas / dikirim / selesai / retur, kirim nota ke WA. |
+| 5 | Untung Bersih Harian | Otomatis dari pesanan. Beranda menampilkan "hari ini untung Rp…". |
+| 6 | Stok Barang | Peringatan stok menipis. Ada mode dropship (stok di supplier). |
+| 7 | Retur & Barang Rusak | Kerugian retur ikut terhitung, nggak cuma dilupakan. |
+| **Uang** |||
+| 8 | Buku Kas + Saldo Marketplace | Uang usaha vs pribadi, plus dana tertahan / belum cair. |
+| 9 | Laporan Laba Bulanan | Per channel dan per produk. **Produk mana yang ternyata rugi.** |
+| **Pelanggan & reseller** |||
+| 10 | Pelanggan & Repeat Order | Data pembeli WA, tombol follow-up. |
+| 11 | Harga Reseller / Dropshipper + Katalog WA | Harga bertingkat, katalog siap kirim ke status atau grup. |
+| **Promosi (AI)** |||
+| 12 | Generator Prompt Promosi | Lihat E4. |
+
+Yang dibuang dari daftar lama (karena untuk F&B / toko fisik): Kasir tap, Daftar Belanja Bahan, Modal & Balik Modal, Kalender Promo (masuk ke #12). Nota digabung ke #4.
+
+Yang bisa dipakai ulang: app HPP yang sudah jadi sudah punya harga per tempat jualan (marketplace / ojol), jadi bisa jadi dasar fitur #1.
+
+#### E4. Desain fitur AI Prompt Promosi
+- **Cara kerja:**
+  1. Pilih produk dan jenis konten.
+  2. Aplikasi menyusun prompt yang **sudah terisi data asli** dari dalam app: nama produk, harga, keunggulan, target pembeli, batas diskon aman (dari #2).
+  3. Tombol **Salin** dan **Buka ChatGPT / Gemini**.
+  4. Tanpa API key, tanpa kuota, karena memakai AI gratisan pembeli sendiri.
+- **Jenis prompt (awal ±10 kategori):**
+  - Judul produk SEO Shopee / TikTok Shop
+  - Deskripsi produk
+  - Caption IG / FB / status WA
+  - Script video TikTok 15–30 detik
+  - Balas chat calon pembeli
+  - Balas komplain / ulasan bintang 1
+  - Ide promo tanggal kembar & gajian
+  - Broadcast repeat order
+  - Teks iklan Meta
+  - Riset kata kunci produk
+- **Pembeda dari "108 prompt" kompetitor:** prompt mereka template kosong yang harus diisi sendiri. Prompt kita **terisi otomatis dan tahu angka untungnya**. Contoh: AI tidak akan menyarankan diskon yang bikin rugi, karena batasnya ikut dikirim di prompt.
+
+#### E5. Paket & harga (usulan)
+| Paket | Isi | Harga usulan |
+|---|---|---|
+| **Satuan (pintu masuk)** | Salah satu: Kalkulator Harga & Promo (#1–3) **atau** Generator Prompt (#12) | Rp 25–29rb |
+| **Bundle (produk utama)** | 12 fitur + panduan | **Rp 99rb** (tes Rp 79rb) |
+| Order bump | Video tutorial + "SOP harian seller" | +Rp 29rb |
+| Upgrade | Satuan → Bundle | Bayar selisih |
+| **Resell (dijual dari awal)** | Bundle + ZIP + panduan rebrand & hosting + materi iklan + hak jual lagi | Rp 249–349rb |
+
+Catatan tradeoff (perlu diputuskan pemilik):
+- **Satuan Rp 25rb sulit untung kalau diiklankan sendiri**, karena biaya iklan per pembelian kemungkinan di atas itu. Ada 2 pilihan:
+  - Satuan **hanya tampil di halaman checkout bundle** sebagai pilihan murah.
+  - Satuan diiklankan dengan order bump + upsell bundle langsung setelah bayar.
+- Resell sebaiknya pakai **landing page terpisah**, supaya pembeli biasa tidak melihat harga resell lalu menunggu barang murah dari reseller.
+
+#### E6. Posisi vs kompetitor
+| | BigSeller / Jubelio / FinKami | Kalkulator satuan (Akun Bisnis, CuanMeter, dll.) | **Kita** |
+|---|---|---|---|
+| Target | Seller menengah-besar | Semua | Seller kecil 1–2 orang |
+| Bayar | Langganan | Sekali (diduga) | Sekali |
+| Isi | Lengkap, sinkron API | 1 fungsi | 12 fitur saling nyambung + AI prompt |
+| Belajar | Ribet | Gampang | Gampang |
+
+Batasan yang harus jujur disampaikan:
+- **Tidak sinkron otomatis** dengan Shopee / TikTok Shop. Pesanan diinput manual atau cepat.
+- Data tersimpan di HP sendiri.
+
+#### E7. Risiko
+- Tarif potongan marketplace sering berubah. Solusi: tarif bisa diedit, dan ada preset yang diperbarui gratis.
+- Input pesanan manual bisa terasa capek kalau pesanan di atas ±50 per hari. Karena itu target pembelinya dibatasi seller kecil.
+- CuanMeter baru masuk, jadi sub-niche ini mulai dilirik pemain baru.
+
+#### E8. Yang perlu diputuskan pemilik
+1. Setuju sub-niche **seller marketplace kecil (Shopee / TikTok Shop + WA)**?
+2. Setuju daftar 12 fitur (E3)? Ada yang mau ditambah atau dibuang?
+3. Satuan: diiklankan sendiri, atau hanya jadi pilihan di checkout? Satuan yang mana?
+4. Harga resell: Rp 249rb, Rp 299rb, atau Rp 349rb?
+5. Nama brand.
+6. Riset lanjutan sebelum eksekusi: buka snapshot iklan Akun Bisnis, Ceklaba, dan LapakGrow (harga dan isi). Pemilik bisa juga cek komentar di sosmed mereka untuk cari keluhan, seperti yang dilakukan di Cookinian.
 
 > Bagian di bawah ini adalah rangkuman lama (10 Des). Daftar 15 aplikasi di bawah dibuat untuk UMKM umum/F&B dan akan disesuaikan setelah niche dipilih.
 ---
