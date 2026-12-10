@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search);
+const W=720,H=1280;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color('#E9D9C2');
+s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+s.add(new THREE.HemisphereLight('#FFF1DC','#5A4434',1.2));const k=new THREE.DirectionalLight('#FFE6C4',2.5);k.position.set(-6,10,10);s.add(k);
+const g=await new GLTFLoader().loadAsync('/assets/models/CarConcept.glb');
+const car=g.scene;s.add(car);
+const box=new THREE.Box3().setFromObject(car);const info={size:box.getSize(new THREE.Vector3()).toArray(),min:box.min.toArray()};
+const hl=car.getObjectByName('BodyHeadlights');const hb=new THREE.Box3().setFromObject(hl);
+info.hl=[hb.min.toArray(),hb.max.toArray()];
+const plate=car.getObjectByName('License Plate'); if(plate) plate.visible=false;
+const mats=await g.parser.getDependencies('material'); const byName=n=>mats.find(m=>m.name===n);
+const swap={'Interior 3 Carmine':'Interior 3 Graphite'}; mats.forEach(m=>{ if(/^Paint . Carmine/.test(m.name)){ m.color.set('#ECE8E2'); if('iridescence' in m) m.iridescence=0; if(m.sheen!==undefined) m.sheen=0; }});
+car.traverse(o=>{ if(o.isMesh){ const m=o.material; if(m&&swap[m.name]&&byName(swap[m.name])) o.material=byName(swap[m.name]); }});
+const hm=[];car.traverse(o=>{ if(o.isMesh&&o.material&&o.material.name==='Headlight') hm.push(o.material); }); info.headlightMats=hm.length; info.hlParts=[]; hl.traverse(o=>{ if(o.isMesh) info.hlParts.push(o.name+':'+o.material.name+':'+o.material.type+':t'+(o.material.transmission||0)); });
+if(q.get('yellow')){ hl.traverse(o=>{ if(o.isMesh&&/Glass/.test(o.material.name)){ o.material=o.material.clone(); o.material.color.set('#C98A2A'); o.material.transmission=.2; o.material.roughness=.55; o.material.opacity=.8; o.material.transparent=true; }}); hm.forEach(m=>{ m.color&&m.color.set('#D99A36'); m.roughness=.5; m.transmission=0; m.opacity=.85; m.transparent=true; }); }
+
+const cam=new THREE.PerspectiveCamera(30,W/H,.01,100);
+const c=hb.getCenter(new THREE.Vector3());info.c=c.toArray();
+const view=q.get('v')||'full';
+if(view==='full'){cam.position.set(box.max.x*1.6,box.max.y*1.2,box.max.z*2.6);cam.lookAt(box.getCenter(new THREE.Vector3()));}
+else {const P=JSON.parse(q.get('p'));cam.position.set(...P);cam.lookAt(...JSON.parse(q.get('l')));}
+r.render(s,cam);
+window.INFO=info;window.READY=true;
+</script></body></html>
