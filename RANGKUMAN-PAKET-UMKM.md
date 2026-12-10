@@ -540,7 +540,7 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
 - Ada repo terpisah `daybloomdaily-afk/animakit-studio`, berisi **AnimaKit Studio** (generator prompt animasi 25 gaya). Ini proyek lain, bukan proyek UMKM. Disimpan, tidak dipakai di sini.
 - Aturan kerja (CLAUDE.md, panduan Karpathy) sudah dipasang di environment cloud: **konsep & konfirmasi dulu, baru eksekusi**.
 
-#### F9. Status batch 1 + kandidat nama (10 Des) ✅ tahap 1–5
+#### F9. Status batch 1 + kandidat nama (10 Des) ✅ tahap 1–6 (semua fitur)
 - **F8 disetujui** pemilik. Dibangun dulu di **Vercel** (belum jualan). Nanti pindah ke Scalev.
 - **Link hidup:** https://paket-umkm.vercel.app
   - Project Vercel `paket-umkm`, team Daybloom.
@@ -583,7 +583,15 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Pengingat di Beranda kalau >7 hari belum dicadangkan (hanya untuk data asli yang sudah ada transaksi).
   - Tes otomatis (emulasi Moto G4, 360 px, CPU 4× lebih lambat, 3G lambat): muat pertama ±2,9 dtk, muat berikutnya ±0,2 dtk, offline jalan + kasir bisa transaksi, cadangan → hapus → pulihkan kembali utuh (3 menu, 15 bahan, 68 transaksi, ±21 KB), pengingat muncul, tawaran versi baru jalan, tidak ada error.
   - Belum: tes di HP Android murah **asli** (pemilik).
-- **Berikutnya:** pemilik tes di HP asli → lanjut Batch 2 (Nota, Pesanan, Utang Piutang, Pelanggan, Belanja Bahan) — konsep dulu sebelum eksekusi.
+- **Tahap 6 SELESAI (10 Des): semua fitur sisa + PDF otomatis.** Pemilik bilang "beresin aja pokoknya" + minta PDF otomatis untuk bagian yang biasa butuh dokumen.
+  - Fitur baru (route): Pesanan/PO `#/pesanan` (DP, invoice, selesaikan → stok & laporan, sisa → piutang), Utang piutang `#/utang` (piutang & utang supplier, tagih WA, bayar → Buku Kas), Pelanggan `#/pelanggan` (otomatis dari pesanan/bon, "Sapa lagi" untuk yang >30 hari tidak order), Daftar belanja `#/belanja` (dari rencana porsi × resep − stok, tombol "sudah dibeli" → stok + kas), Katalog WA `#/katalog`, Cek promo `#/promo` (diskon %, potongan, subsidi ongkir, beli X gratis Y → untung/porsi & porsi yang perlu dijual), Modal & BEP `#/modal`, Kalender promo `#/kalender` (90 hari: gajian, tanggal kembar, hari besar; Ramadan/Lebaran/Idul Adha/Imlek = perkiraan).
+  - Kasir: metode bayar **Bon (utang)** → otomatis jadi piutang. Beranda: kartu "Perlu perhatian" (pesanan ≤2 hari & piutang lewat jatuh tempo). Tampilan: kolom **Info pembayaran** (rekening) untuk invoice/tagihan.
+  - Aturan kas: DP pesanan langsung masuk kas ("Uang muka pesanan"); saat selesai, baris penjualan = omzet − DP − sisa belum dibayar (ongkir dianggap dibayar ke kurir). Bon tidak menambah kas sampai dibayar.
+  - **PDF otomatis** (penulis PDF mini buatan sendiri, tanpa pustaka, jalan offline, A4 + logo + nomor halaman, bisa dibagikan ke WA): Nota, Invoice pesanan (stempel LUNAS/BELUM LUNAS), Laporan laba rugi, Buku kas (saldo berjalan), Rincian HPP per menu, Daftar HPP & harga semua menu, Stok (kolom cek fisik untuk stock opname), Daftar belanja, Katalog, Surat tagihan, Rekap utang piutang, Rencana modal & balik modal (untuk pengajuan KUR), Rencana promo 90 hari, Daftar pelanggan.
+  - Tes otomatis lolos: 17 halaman tanpa error di 360 px, 15 PDF valid (dicek pdftotext/pdfinfo + dilihat visual), alur Bon → bayar sebagian, pesanan baru + DP → selesai jadi piutang, belanja → stok; saldo kas cocok hitungan manual.
+  - `sw.js` VERSI → `ub-2026-12-10b`. index.html ±185 KB.
+- **Deploy:** push ke branch hanya membuat preview; untuk link utama pakai Vercel `create_deployment` target production dengan `deploymentId` preview terbaru (project `prj_TiMc9hUByv5OWnvb7u9OJB3lXcy1`, team `team_vRvj82NZwLYw8MfIpiby505w`).
+- **Berikutnya:** pemilik tes di HP asli (pasang ke layar utama, mode pesawat, PDF ke WA). Lalu sisa "Penutup" di §9: panduan PDF untuk pembeli, struktur ZIP resell, mockup iklan, landing page final (sekarang janji 15 fitur sudah terpenuhi), versi Satuan.
 - **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
   - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
   - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
