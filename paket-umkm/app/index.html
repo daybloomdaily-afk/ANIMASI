@@ -52,6 +52,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .tbl td,.tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .tbl td:first-child,.tbl th:first-child{text-align:left;white-space:normal}
 .tbl th{font-size:12px;color:var(--mute);font-weight:600}
+/* huruf besar: tabel dirapatkan supaya tidak melebar di HP kecil */
+html[data-besar]{overflow-x:hidden}
+html[data-besar] .tbl{font-size:12px}
+html[data-besar] .tbl td,html[data-besar] .tbl th{padding:7px 2px}
+html[data-besar] .tbl th{font-size:11px;white-space:normal}
 .tbl input{min-height:38px;padding:6px;font-size:14px;text-align:right;width:88px}
 .sample{background:light-dark(#fff7e0,#2e2610);border:1px solid light-dark(#f0d98a,#5a4a1a);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px}
 .sample .acts{margin-top:8px}
@@ -73,7 +78,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .low{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .low:last-child{border-bottom:0}
 /* list menu / bahan */
-.li{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.li{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;text-decoration:none}
 .li .t{flex:1}
 .li h3{margin:0;font-size:16px}
 .li .meta{font-size:13px;color:var(--mute)}
@@ -216,6 +221,9 @@ textarea.in{width:100%;min-height:84px;font:15px inherit;font-family:inherit;col
 <style id="pageStyle"></style>
 
 <script>
+// Ukuran huruf (disimpan per HP, dipasang sebelum tampilan dibuat supaya tidak berkedip)
+const UKURAN=[['Normal',1],['Besar',1.15],['Sangat besar',1.25]];
+const applyUkuran=()=>{const z=+localStorage.getItem('ub-ukuran')||1,h=document.documentElement;h.style.zoom=z;h.toggleAttribute('data-besar',z>1)};applyUkuran();
 {
 // ===== PENGATURAN REBRAND: ubah bagian ini saja =====
 const CONFIG = {
@@ -894,7 +902,10 @@ function contohStruk(){const last=[...D.jual].reverse().find(s=>!isContohJual(s)
 function vTampilan(){
   head('Tampilan & struk','Warna, logo & isi struk','#/lainnya');
   const cur=(D.set.tema||'').toLowerCase();
+  const uk=+localStorage.getItem('ub-ukuran')||1;
   view.innerHTML=`
+  <div class="card"><h2>Ukuran huruf</h2><p class="hint">Perbesar kalau tulisan terasa kecil. Berlaku untuk semua halaman di HP ini.</p>
+   <div class="sw">${UKURAN.map(([n,v])=>`<button type="button" data-ukuran="${v}" aria-pressed="${uk===v}" style="justify-content:center;font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div></div>
   <div class="card"><h2>Warna tema</h2><p class="hint">Pilih warna yang cocok dengan usahamu.</p>
    <div class="sw">${TEMA.map(([n,c])=>`<button type="button" data-tema="${c}" aria-pressed="${cur===c}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
    <label style="display:flex;align-items:center;gap:10px;margin-top:10px">Warna sendiri <input type="color" id="tWarna" value="${esc(D.set.tema||CONFIG.brandColor)}" style="width:64px;padding:2px"></label></div>
@@ -924,7 +935,7 @@ function vLainnya(){
   ${[['📋','Pesanan / PO','Catat pesanan, DP & invoice PDF','#/pesanan'],['💸','Utang piutang','Bon pelanggan, utang supplier, surat tagihan','#/utang'],['👥','Pelanggan','Data pelanggan & sapa yang lama tidak order','#/pelanggan'],
     ['🛒','Daftar belanja','Hitung belanja dari rencana produksi','#/belanja'],['📒','Buku kas','Uang masuk & keluar, usaha vs pribadi','#/kas'],['📊','Laporan laba','Laba bersih, untung per menu & tempat jualan','#/laporan'],
     ['📇','Katalog & daftar harga','Teks WA & katalog PDF','#/katalog'],['🏷️','Cek promo & diskon','Diskon ini masih untung atau rugi?','#/promo'],['📅','Kalender promo','Gajian, tanggal kembar & hari besar','#/kalender'],
-    ['💰','Modal & balik modal','Rencana usaha & BEP, PDF untuk pengajuan KUR','#/modal'],['✨','Prompt promosi AI','Caption, iklan, balas ulasan, ide promo','#/prompt'],['🎨','Tampilan & struk','Warna, logo, isi struk & info pembayaran','#/tampilan']]
+    ['💰','Modal & balik modal','Rencana usaha & BEP, PDF untuk pengajuan KUR','#/modal'],['✨','Prompt promosi AI','Caption, iklan, balas ulasan, ide promo','#/prompt'],['🎨','Tampilan & struk','Ukuran huruf, warna, logo, isi struk','#/tampilan']]
     .map(([ic,n,d,h])=>`<a class="li" href="${h}"><div class="t"><h3>${ic} ${n}</h3><div class="meta">${d}</div></div><span class="mute">›</span></a>`).join('')}
   <div class="card"><h2>Nama usaha</h2><input id="lUsaha" value="${esc(D.usaha)}" placeholder="Misal: Dapur Bu Sari" aria-label="Nama usaha"></div>
   <div class="card"><h2>Tempat jualan & potongannya</h2><p class="hint">Potongan aplikasi sering berubah. Cek angka terbaru di aplikasi merchant-mu.</p>
@@ -1680,6 +1691,7 @@ document.addEventListener('click',e=>{
   const sl=e.target.closest('[data-sale]');if(sl){const s=D.jual.find(x=>x.id===sl.dataset.sale);if(s){dlgAfter=()=>route();strukDialog(s,null,true)}return}
   const sf=e.target.closest('[data-sf]');if(sf){stokF=sf.dataset.sf;vStok();return}
   const sk=e.target.closest('[data-stk]');if(sk){stokDialog(sk.dataset.stk,+sk.dataset.arah);return}
+  const uz=e.target.closest('[data-ukuran]');if(uz){localStorage.setItem('ub-ukuran',uz.dataset.ukuran);applyUkuran();vTampilan();return}
   const tm=e.target.closest('[data-tema]');if(tm){D.set.tema=tm.dataset.tema;applyTema();save();vTampilan();return}
   const jn=e.target.closest('[data-jenis]');if(jn){PR.jenis=jn.dataset.jenis;vPrompt();return}
   const pm=e.target.closest('[data-pmenu]');if(pm){const id=pm.dataset.pmenu;PR.menus=PR.menus.includes(id)?PR.menus.filter(x=>x!==id):[...PR.menus,id];if(!PR.menus.length)PR.menus=[id];vPrompt();window.scrollTo(0,$('[data-pmenu]').closest('.card').offsetTop-70);return}
