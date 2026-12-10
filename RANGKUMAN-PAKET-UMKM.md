@@ -174,6 +174,8 @@ Batasan yang harus jujur disampaikan:
 - Tarif potongan marketplace sering berubah. Solusi: tarif bisa diedit, dan ada preset yang diperbarui gratis.
 - Input pesanan manual bisa terasa capek kalau pesanan di atas ±50 per hari. Karena itu target pembelinya dibatasi seller kecil.
 - CuanMeter baru masuk, jadi sub-niche ini mulai dilirik pemain baru.
+- **Kalkulator biaya marketplace banyak yang gratis.** Shopee punya Kalkulator Biaya resmi di Seller Centre, dan ada juga kalkulator dari kiakrikil dan EchoTik. Jadi produk kita **tidak boleh dijual sebagai "kalkulator" saja**. Nilai jualnya harus ada di rekap untung harian, laporan per produk, dan AI prompt.
+- Harga kompetitor belum ketemu: web search tidak menemukan apa pun, dan ceklaba.com tidak bisa dibuka dari sesi cloud. Pemilik akan cek manual lewat link iklan (E9).
 
 #### E8. Yang perlu diputuskan pemilik
 1. Setuju sub-niche **seller marketplace kecil (Shopee / TikTok Shop + WA)**?
@@ -182,6 +184,18 @@ Batasan yang harus jujur disampaikan:
 4. Harga resell: Rp 249rb, Rp 299rb, atau Rp 349rb?
 5. Nama brand.
 6. Riset lanjutan sebelum eksekusi: buka snapshot iklan Akun Bisnis, Ceklaba, dan LapakGrow (harga dan isi). Pemilik bisa juga cek komentar di sosmed mereka untuk cari keluhan, seperti yang dilakukan di Cookinian.
+
+#### E9. Link iklan kompetitor (untuk cek komentar)
+| Kompetitor | Iklan (Ads Library) | Halaman FB |
+|---|---|---|
+| Akun Bisnis (±245 hari) | https://www.facebook.com/ads/library/?id=923230187351430 · https://www.facebook.com/ads/library/?id=2033676387492308 | https://www.facebook.com/410577982774964 |
+| Asique.advertising (±240 hari) | https://www.facebook.com/ads/library/?id=1612442290032323 | https://www.facebook.com/1075456762312363 |
+| Ceklaba.com (±210 hari) | https://www.facebook.com/ads/library/?id=960606640230000 | https://www.facebook.com/1082307111634996 |
+| LapakGrow (±210 hari) | https://www.facebook.com/ads/library/?id=2893255207692918 · https://www.facebook.com/ads/library/?id=2147595172448848 | https://www.facebook.com/663121660215290 |
+| FinKami (±65 hari) | https://www.facebook.com/ads/library/?id=1095686183388293 | https://www.facebook.com/507464972440904 |
+| Fast Growth (±40 hari) | https://www.facebook.com/ads/library/?id=1123744027062906 | https://www.facebook.com/639327129264655 |
+| Thrift By Mrgstoree (±20 hari) | https://www.facebook.com/ads/library/?id=2199822780889393 | https://www.facebook.com/1794210427457172 |
+| CuanMeter (baru) | https://www.facebook.com/ads/library/?id=1178354434724168 | https://www.facebook.com/1614283441758772 |
 
 > Bagian di bawah ini adalah rangkuman lama (10 Des). Daftar 15 aplikasi di bawah dibuat untuk UMKM umum/F&B dan akan disesuaikan setelah niche dipilih.
 ---
