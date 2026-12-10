@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Kerja Mesin 4 Tak</title>
+<style>
+  /* ====== GANTI WARNA & NAMA SHOWROOM DI SINI (atau lewat URL: ?name=...&accent=%23hex) ====== */
+  :root{
+    --accent:#8CF21C;      /* hijau neon Celebes Auto */
+    --accent-text:#071003; /* teks di atas hijau */
+    --bg-top:#141A14;      /* latar atas (lampu showroom) */
+    --bg-bottom:#030403;   /* latar bawah */
+    --card:#0A0D0A;        /* kartu header */
+    --card-text:#FFFFFF;
+  }
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:720px;height:1280px;overflow:hidden;transform-origin:center;
+    font-family:Inter, "Inter Display", system-ui, sans-serif;color:#fff}
+  svg#scene{position:absolute;inset:0}
+  .mono{font-family:"JetBrains Mono", monospace;letter-spacing:.12em;text-transform:uppercase}
+
+  #hdr{position:absolute;left:24px;right:24px;top:60px;height:132px;border-radius:24px;
+    background:var(--card);color:var(--card-text);box-shadow:0 0 0 2px var(--accent),0 0 28px rgba(140,242,28,.45),0 18px 40px rgba(0,0,0,.6);overflow:hidden}
+  #hdr .tl{position:absolute;left:26px;top:20px;font-size:13px;font-weight:600;color:var(--accent);opacity:.9}
+  #hdr .big{position:absolute;left:24px;bottom:16px;font-family:"Inter Display",Inter,sans-serif;
+    font-weight:800;font-size:66px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+  #hdr .tag{position:absolute;right:22px;top:18px;background:var(--accent);color:var(--accent-text);
+    font-weight:800;font-size:21px;padding:5px 12px;border-radius:10px;white-space:nowrap}
+  #hdr .tr{position:absolute;right:24px;top:62px;font-size:11px;line-height:1.5;text-align:right;opacity:.6;font-weight:600}
+
+  #badge{position:absolute;right:24px;top:202px;display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);
+    padding:6px 14px 6px 8px;border-radius:999px;font-weight:800;font-size:16px}
+  #badge i{width:20px;height:20px;border-radius:50%;background:var(--accent);display:block;
+    box-shadow:0 0 10px var(--accent), inset 0 0 0 4px #0A0D0A}
+
+  #chips{position:absolute;left:24px;right:24px;top:250px;display:flex;gap:8px}
+  .chip{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#c9ced5;
+    font-weight:800;font-size:17px;transition:none}
+  .chip b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;
+    background:rgba(255,255,255,.16);color:#fff;flex:none}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:0 0 18px rgba(140,242,28,.55)}
+  .chip.on b{background:var(--accent-text);color:var(--accent)}
+  .chip.done{color:#fff}
+
+  .pill{position:absolute;padding:7px 13px;border-radius:10px;background:var(--accent);color:var(--accent-text);
+    font-weight:800;font-size:18px;letter-spacing:.04em;white-space:nowrap;
+    box-shadow:0 0 0 3px #050605, 0 0 18px rgba(140,242,28,.5), 0 10px 24px rgba(0,0,0,.5)}
+
+  #cap{position:absolute;left:30px;right:30px;top:1092px;text-align:center}
+  #cap .box{display:inline-block;background:rgba(5,7,5,.9);border:1px solid rgba(140,242,28,.35);border-radius:16px;padding:10px 16px;
+    font-weight:800;font-size:33px;line-height:1.3;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  #cap span{transition:none;padding:0 3px;border-radius:7px}
+  #cap span.hl{background:var(--accent);color:var(--accent-text);box-shadow:0 0 14px rgba(140,242,28,.55)}
+  #info{position:absolute;left:0;right:0;top:1212px;text-align:center;font-size:16px;font-weight:700;letter-spacing:.45em;color:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<svg id="scene" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--bg-top)" style="stop-color:var(--bg-top)"/>
+      <stop offset="1" stop-color="var(--bg-bottom)" style="stop-color:var(--bg-bottom)"/>
+    </linearGradient>
+    <radialGradient id="gSpot" cx="0.5" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#D8FFB0" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B241B" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#07080a" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFlash">
+      <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FFE27A"/>
+      <stop offset=".7" stop-color="#FF8A1F" stop-opacity=".7"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-opacity=".13" stroke-width="3"/>
+    </pattern>
+    <clipPath id="clipFloor"><rect x="0" y="1000" width="720" height="280"/></clipPath>
+    <clipPath id="clipBore"><rect x="258" y="447" width="204" height="330"/></clipPath>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <!-- showroom backdrop -->
+  <rect width="720" height="1280" fill="url(#gBg)"/>
+  <ellipse cx="360" cy="380" rx="460" ry="720" fill="url(#gSpot)"/>
+  <g id="lamps" opacity=".5">
+    <rect x="120" y="0" width="80" height="6" rx="3" fill="#fff"/>
+    <rect x="320" y="0" width="80" height="6" rx="3" fill="#fff"/>
+    <rect x="520" y="0" width="80" height="6" rx="3" fill="#fff"/>
+  </g>
+  <g id="ring" fill="none" style="stroke:var(--accent)">
+    <circle cx="360" cy="660" r="318" stroke-width="16" filter="url(#neon)" opacity=".55"/>
+    <circle cx="360" cy="660" r="318" stroke-width="5" opacity=".9"/>
+    <circle cx="360" cy="660" r="296" stroke-width="2" opacity=".35"/>
+  </g>
+  <rect x="0" y="1000" width="720" height="280" fill="url(#gFloor)"/>
+  <g id="floorLines" clip-path="url(#clipFloor)" stroke="#8CF21C" stroke-opacity=".10" stroke-width="2"></g>
+  <rect x="0" y="999" width="720" height="2" fill="#fff" opacity=".12"/>
+  <rect x="0" y="996" width="720" height="10" style="fill:var(--accent)" filter="url(#neon)" opacity=".8"/>
+  <rect id="accentStrip" x="0" y="1000" width="720" height="3" style="fill:var(--accent)"/>
+  <ellipse cx="360" cy="1150" rx="320" ry="60" style="fill:var(--accent)" opacity=".06" filter="url(#neon)"/>
+  <ellipse cx="360" cy="1052" rx="250" ry="26" fill="url(#gShadow)"/>
+
+  <g id="engine" transform="translate(0,24)" stroke="#0E1013" stroke-width="3" stroke-linejoin="round">
+    <!-- intake manifold -->
+    <path d="M58 360 L82 374 L82 416 L58 430 Z" fill="#5B636D"/>
+    <rect x="80" y="376" width="132" height="38" fill="#BFC5CC"/>
+    <rect x="80" y="400" width="132" height="14" fill="#9AA1AA" stroke="none"/>
+    <rect x="80" y="376" width="132" height="38" fill="none"/>
+    <rect x="196" y="368" width="14" height="54" rx="3" fill="#8E959E"/>
+    <!-- exhaust pipe -->
+    <rect x="508" y="376" width="150" height="38" fill="#7C6F66"/>
+    <rect x="508" y="400" width="150" height="14" fill="#5E534C" stroke="none"/>
+    <rect x="508" y="376" width="150" height="38" fill="none"/>
+    <rect x="510" y="368" width="14" height="54" rx="3" fill="#8E959E"/>
+    <!-- fins -->
+    <g id="fins"></g>
+    <!-- block -->
+    <rect x="220" y="445" width="280" height="332" rx="6" fill="#C9CED5"/>
+    <rect x="222" y="447" width="14" height="328" fill="#E7EAEE" stroke="none"/>
+    <rect x="470" y="447" width="28" height="328" fill="#9EA5AE" stroke="none"/>
+    <rect x="220" y="445" width="280" height="332" rx="6" fill="url(#hatch)"/>
+    <!-- bore (cut) -->
+    <rect x="250" y="445" width="220" height="332" fill="#A8AFB8"/>
+    <rect x="258" y="445" width="204" height="332" fill="#171A1F"/>
+    <!-- crankcase -->
+    <path d="M200 775 H520 V880 C520 968 452 1014 360 1014 C268 1014 200 968 200 880 Z" fill="#3A4048"/>
+    <path d="M200 775 H520 V880 C520 968 452 1014 360 1014 C268 1014 200 968 200 880 Z" fill="url(#hatch)"/>
+    <path d="M222 777 H498 V880 C498 952 440 992 360 992 C280 992 222 952 222 880 Z" fill="#14171B"/>
+    <!-- crank (rotates) -->
+    <g id="crank">
+      <path d="M284 882 A76 76 0 0 0 436 882 Z" fill="#8E959E"/>
+      <path d="M284 882 A76 76 0 0 0 436 882 L 410 882 A50 50 0 0 1 310 882 Z" fill="#747B84" stroke="none"/>
+      <rect x="342" y="770" width="36" height="124" rx="18" fill="#9AA1AA"/>
+    </g>
+    <circle cx="360" cy="882" r="22" fill="#D5DADF"/>
+    <circle cx="360" cy="882" r="7" fill="#0E1013" stroke="none"/>
+    <!-- chamber gas -->
+    <g clip-path="url(#clipBore)" stroke="none">
+      <rect id="gas" x="258" y="447" width="204" height="10" fill="#3FA9F5" opacity=".0"/>
+      <g id="parts"></g>
+    </g>
+    <!-- rod -->
+    <line id="rodO" x1="0" y1="0" x2="0" y2="0" stroke="#0E1013" stroke-width="40" stroke-linecap="round"/>
+    <line id="rodI" x1="0" y1="0" x2="0" y2="0" stroke="#B4BBC3" stroke-width="32" stroke-linecap="round"/>
+    <circle id="bigEnd" r="27" fill="#D5DADF"/>
+    <!-- piston -->
+    <g id="piston">
+      <rect x="260" y="0" width="200" height="112" rx="5" fill="#D3D8DE"/>
+      <rect x="262" y="2" width="12" height="108" fill="#F0F2F5" stroke="none"/>
+      <rect x="432" y="2" width="26" height="108" fill="#A3AAB3" stroke="none"/>
+      <path d="M260 14 H460 M260 26 H460 M260 40 H460" stroke-width="3"/>
+      <rect x="260" y="0" width="200" height="112" rx="5" fill="none"/>
+      <circle cx="360" cy="62" r="15" fill="#8E959E"/>
+    </g>
+    <!-- head -->
+    <rect x="204" y="338" width="312" height="110" rx="10" fill="#C9CED5"/>
+    <rect x="206" y="340" width="308" height="14" fill="#E7EAEE" stroke="none"/>
+    <rect x="204" y="338" width="312" height="110" rx="10" fill="url(#hatch)"/>
+    <path id="portIn" d="M204 376 H250 C306 376 332 404 332 448 H288 C288 424 274 414 250 414 H204 Z" fill="#171A1F"/>
+    <path id="portEx" d="M516 376 H470 C414 376 388 404 388 448 H432 C432 424 446 414 470 414 H516 Z" fill="#171A1F"/>
+    <g id="streams" stroke="none"></g>
+    <!-- valves -->
+    <g id="valveIn"></g>
+    <g id="valveEx"></g>
+    <!-- spark plug -->
+    <rect x="352" y="346" width="16" height="102" fill="#B4BBC3"/>
+    <path d="M352 360 H368 M352 374 H368 M352 388 H368 M352 402 H368 M352 416 H368 M352 430 H368" stroke-width="2" opacity=".6"/>
+    <rect x="341" y="326" width="38" height="22" rx="3" fill="#5B636D"/>
+    <rect x="348" y="288" width="24" height="40" rx="6" fill="#F4F5F6"/>
+    <rect x="354" y="276" width="12" height="14" rx="3" fill="#B4BBC3"/>
+    <path d="M357 448 V460 M364 448 V462 H354" stroke-width="3" fill="none"/>
+    <g id="spark" stroke="none" opacity="0">
+      <circle id="flash" cx="360" cy="462" r="40" fill="url(#gFlash)"/>
+      <g id="rays" stroke="#FFF3B0" stroke-width="4" stroke-linecap="round"></g>
+    </g>
+  </g>
+  <g id="leaders" stroke-width="3" fill="none"></g>
+</svg>
+
+<div id="hdr">
+  <div class="tl mono" id="hTL"></div>
+  <div class="big" id="hBig"></div>
+  <div class="tag" id="hTag"></div>
+  <div class="tr mono" id="hTR"></div>
+</div>
+<div id="badge"><i></i><span id="bName"></span></div>
+<div id="chips"></div>
+<div id="pills"></div>
+<div id="cap"><div class="box" id="capBox"></div></div>
+<div id="info"></div>
+</div></div>
+
+<script>
+/* ===================== KONFIGURASI ===================== */
+const q = new URLSearchParams(location.search);
+const BRAND = {
+  name: q.get('name') || 'Celebes Auto',
+  info: q.get('info') || 'PREMIUM USED CARS',
+};
+if (q.get('accent')) document.documentElement.style.setProperty('--accent', q.get('accent'));
+if (q.get('accentText')) document.documentElement.style.setProperty('--accent-text', q.get('accentText'));
+if (q.get('bgTop')) document.documentElement.style.setProperty('--bg-top', q.get('bgTop'));
+if (q.get('bgBottom')) document.documentElement.style.setProperty('--bg-bottom', q.get('bgBottom'));
+
+const DURATION = 20;
+const OFF = 24; // engine y offset
+const SEGS = [
+  { t0:0,    t1:2.5,  tl:'Cara kerja mesin · 4 tak', big:'4 langkah', tag:'tiap 2 putaran', tr:['Mesin bensin','1 silinder'],
+    cap:'Tiap lu injek gas, mesin ngelakuin *4 *langkah ini.' },
+  { t0:2.5,  t1:5.5,  tl:'Langkah 1 · Hisap', big:'Hisap', tag:'langkah 1/4', tr:['Piston turun','Katup masuk buka'],
+    cap:'Piston turun, *katup *masuk buka, bensin + udara kesedot.' },
+  { t0:5.5,  t1:8.5,  tl:'Langkah 2 · Kompresi', big:'Kompresi', tag:'langkah 2/4', tr:['Piston naik','Semua katup nutup'],
+    cap:'Katup nutup, piston naik, campurannya *dipadatkan.' },
+  { t0:8.5,  t1:11.5, tl:'Langkah 3 · Usaha', big:'Usaha', tag:'langkah 3/4', tr:['Busi memercik','Tenaga keluar'],
+    cap:'Busi *nyala, ledakannya dorong piston ke bawah.' },
+  { t0:11.5, t1:14.5, tl:'Langkah 4 · Buang', big:'Buang', tag:'langkah 4/4', tr:['Piston naik','Katup buang buka'],
+    cap:'Piston naik lagi, gas sisa *dibuang lewat knalpot.' },
+  { t0:14.5, t1:17,   tl:'Putaran mesin', big:'rpm', tag:'diulang terus', tr:['Ribuan siklus','tiap menit'],
+    cap:'Semua ini diulang *ribuan *kali tiap menit.' },
+  { t0:17,   t1:20.01,tl:'Premium used cars', big:'@brand', tag:'test drive', tr:['Mesin dicek','sebelum dijual'],
+    cap:'Mesinnya sehat, tarikannya *mantap. Cek di Celebes Auto.' },
+];
+const CHIPS = ['Hisap','Kompresi','Usaha','Buang'];
+
+/* ===================== GEOMETRI ===================== */
+const CX = 360, CY = 882, R = 90, L = 260, PIN = 62;
+const VALVE = { in:{x:310}, ex:{x:410} };
+const SEAT = 447;
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,u)=>a+(b-a)*u;
+const easeIO = u => 0.5-0.5*Math.cos(Math.PI*clamp(u));
+const easeOutBack = u => { u=clamp(u); const c=1.70158; return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2); };
+const rnd = (i,s)=>{ const x=Math.sin(i*127.1+s*311.7)*43758.5453; return x-Math.floor(x); };
+
+/* static build */
+(function build(){
+  const fl = $('floorLines');
+  for (let i=-8;i<=8;i++) el('line',{x1:360,y1:900,x2:360+i*120,y2:1280},fl);
+  for (let k=0;k<6;k++){ const y=1000+Math.pow(k/6,1.8)*280; el('line',{x1:0,y1:y,x2:720,y2:y},fl); }
+  const fins = $('fins');
+  for (let y=468;y<760;y+=30){
+    el('rect',{x:194,y:y,width:30,height:12,rx:3,fill:'#AEB5BD'},fins);
+    el('rect',{x:496,y:y,width:30,height:12,rx:3,fill:'#9EA5AE'},fins);
+  }
+  const parts = $('parts');
+  for (let i=0;i<30;i++) el('circle',{r:4.5,cx:0,cy:0},parts);
+  const st = $('streams');
+  for (let i=0;i<14;i++) el('circle',{r:5,cx:0,cy:0,'data-s':'in'},st);
+  for (let i=0;i<14;i++) el('circle',{r:5,cx:0,cy:0,'data-s':'ex'},st);
+  const rays = $('rays');
+  for (let i=0;i<10;i++) el('line',{x1:0,y1:0,x2:0,y2:0},rays);
+  for (const k of ['in','ex']){
+    const g = $(k==='in'?'valveIn':'valveEx');
+    VALVE[k].stem = el('rect',{width:10,fill:'#B4BBC3'},g);
+    VALVE[k].spring = el('path',{fill:'none','stroke-width':4,stroke:'#0E1013'},g);
+    VALVE[k].ret = el('rect',{width:40,height:9,rx:3,fill:'#5B636D'},g);
+    VALVE[k].head = el('path',{fill:'#D3D8DE'},g);
+  }
+  const chips = $('chips');
+  CHIPS.forEach((c,i)=>{ const d=document.createElement('div'); d.className='chip'; d.innerHTML=`<b>${i+1}</b>${c}`; chips.appendChild(d); });
+  $('bName').textContent = BRAND.name;
+})();
+
+/* ===================== WAKTU → SUDUT ENGKOL ===================== */
+const W_MAX = 2400; // deg/s saat ngebut
+function crankAngle(t){
+  if (t < 2.5) return 0;
+  if (t < 14.5){ const p=(t-2.5)/3, k=Math.floor(p); return 180*(k+easeIO(p-k)); }
+  const tau = t-14.5, ramp = 1.6;
+  const integ = tau<ramp ? W_MAX*tau*tau/(2*ramp) : W_MAX*(ramp/2 + (tau-ramp));
+  return 720 + integ;
+}
+
+/* ===================== CALLOUT ===================== */
+const CALLOUTS = [
+  { t0:0.9, t1:2.45, label:'SILINDER', px:548, py:560, tgt:()=>[470,600] },
+  { t0:1.2, t1:2.45, label:'KRUK AS',  px:552, py:930, tgt:()=>[400,882+OFF] },
+  { t0:2.7, t1:5.45, label:'KATUP MASUK', px:34, py:520, tgt:()=>[300,SEAT+OFF+6+lift('in')] },
+  { t0:5.7, t1:8.45, label:'PISTON', px:34, py:640, tgt:(s)=>[300,s.top+OFF+40] },
+  { t0:8.6, t1:11.45,label:'BUSI', px:556, py:300, tgt:()=>[378,300+OFF] },
+  { t0:11.7,t1:14.45,label:'KATUP BUANG', px:518, py:520, tgt:()=>[420,SEAT+OFF+6+lift('ex')] },
+];
+let STATE = {};
+function lift(k){ return k==='in' ? STATE.liftIn : STATE.liftEx; }
+
+const pillEls = CALLOUTS.map(c=>{ const d=document.createElement('div'); d.className='pill'; d.textContent=c.label; $('pills').appendChild(d); return d; });
+const leaderEls = CALLOUTS.map(()=>({
+  o: el('path',{stroke:'#0E1013','stroke-width':6,fill:'none','stroke-linecap':'round'},$('leaders')),
+  i: el('path',{stroke:'var(--accent)',style:'stroke:var(--accent)','stroke-width':3,fill:'none','stroke-linecap':'round'},$('leaders')),
+  d: el('circle',{r:7,fill:'var(--accent)',style:'fill:var(--accent)',stroke:'#0E1013','stroke-width':3},$('leaders')),
+}));
+
+/* ===================== RENDER(t) ===================== */
+let lastSeg = -1, lastCapKey = '';
+function segIndex(t){ for (let i=0;i<SEGS.length;i++) if (t>=SEGS[i].t0 && t<SEGS[i].t1) return i; return SEGS.length-1; }
+
+function render(t){
+  const th = crankAngle(t);
+  const thr = th*Math.PI/180;
+  const ph = ((th%720)+720)%720;
+
+  // kinematics
+  const pinX = CX + R*Math.sin(thr), pinY = CY - R*Math.cos(thr);
+  const wristY = CY - R*Math.cos(thr) - Math.sqrt(L*L - Math.pow(R*Math.sin(thr),2));
+  const top = wristY - PIN;
+  STATE.top = top;
+  $('crank').setAttribute('transform',`rotate(${th} ${CX} ${CY})`);
+  $('piston').setAttribute('transform',`translate(0 ${top})`);
+  for (const id of ['rodO','rodI']){ const r=$(id); r.setAttribute('x1',pinX); r.setAttribute('y1',pinY); r.setAttribute('x2',CX); r.setAttribute('y2',wristY); }
+  $('bigEnd').setAttribute('cx',pinX); $('bigEnd').setAttribute('cy',pinY);
+
+  // valves
+  const bump = (a,b)=> (ph>=a && ph<=b) ? Math.sin(Math.PI*(ph-a)/(b-a)) : 0;
+  STATE.liftIn = 26*bump(0,180); STATE.liftEx = 26*bump(540,720);
+  for (const k of ['in','ex']){
+    const v = VALVE[k], x=v.x, lf = k==='in'?STATE.liftIn:STATE.liftEx, s = SEAT+lf;
+    const retY = 296+lf;
+    v.stem.setAttribute('x',x-5); v.stem.setAttribute('y',retY); v.stem.setAttribute('height',s-retY);
+    v.ret.setAttribute('x',x-20); v.ret.setAttribute('y',retY);
+    let d=`M${x-15} ${retY+9}`; const n=7, h=(338-(retY+9))/n;
+    for (let i=0;i<n;i++) d+=` L${i%2?x-15:x+15} ${retY+9+h*(i+1)}`;
+    v.spring.setAttribute('d',d);
+    v.head.setAttribute('d',`M${x-23} ${s+6} L${x+23} ${s+6} L${x+7} ${s-5} L${x-7} ${s-5} Z`);
+  }
+
+  // gas state
+  let col='#3FA9F5', op=0, fill=0;
+  if (t < 2.5){ op=0; fill=0; }
+  else if (ph<180){ col='#3FA9F5'; fill=ph/180; op=0.15+0.35*fill; }
+  else if (ph<360){ col='#3FA9F5'; fill=1; op=0.5+0.3*(ph-180)/180; }
+  else if (ph<540){ const u=(ph-360)/180; col = u<0.55 ? '#FF7A1F' : '#8A8F96'; fill=1; op = u<0.55 ? 0.85-0.4*u/0.55 : 0.5; }
+  else { col='#8A8F96'; const u=(ph-540)/180; fill=1-u; op=0.5-0.35*u; }
+  const gas=$('gas'); gas.setAttribute('height',Math.max(0,top-447)); gas.setAttribute('fill',col); gas.setAttribute('opacity',op);
+  const pc = $('parts').children, nShow = Math.round(pc.length*fill);
+  for (let i=0;i<pc.length;i++){
+    const ux=rnd(i,1), uy=rnd(i,2), w=Math.sin(t*6+i)*2;
+    pc[i].setAttribute('cx', 266+ux*188+w);
+    pc[i].setAttribute('cy', 452+uy*Math.max(0,top-458)+Math.cos(t*5+i)*2);
+    pc[i].setAttribute('fill', col==='#FF7A1F' ? '#FFD36B' : (col==='#8A8F96' ? '#B9BEC4' : '#9FD6FF'));
+    pc[i].setAttribute('opacity', i<nShow ? 0.95 : 0);
+  }
+  // port streams
+  const pathIn = [[60,395],[230,395],[300,410],[310,462]];
+  const pathEx = [[410,462],[420,410],[490,395],[690,395]];
+  const along = (P,u)=>{ const segs=P.length-1, f=u*segs, k=Math.min(segs-1,Math.floor(f)), w=f-k; return [lerp(P[k][0],P[k+1][0],w), lerp(P[k][1],P[k+1][1],w)]; };
+  [...$('streams').children].forEach((c,i)=>{
+    const isIn = c.getAttribute('data-s')==='in', j=i%14;
+    const lf = isIn?STATE.liftIn:STATE.liftEx;
+    const u = ((t*0.9 + j/14)%1);
+    const [x,y] = along(isIn?pathIn:pathEx, u);
+    c.setAttribute('cx',x); c.setAttribute('cy',y+Math.sin(j*3+t*8)*5);
+    c.setAttribute('fill', isIn ? '#9FD6FF' : '#B9BEC4');
+    c.setAttribute('opacity', clamp(lf/10)*0.95);
+  });
+  // spark
+  let sp = 0; if (t>=2.5 && ph>=352 && ph<=420) sp = ph<368 ? (ph-352)/16 : 1-(ph-368)/52;
+  sp = clamp(sp);
+  $('spark').setAttribute('opacity',sp);
+  $('flash').setAttribute('r', 20+70*sp);
+  [...$('rays').children].forEach((r,i)=>{ const a=i/10*Math.PI*2+0.3, r1=18+10*sp, r2=r1+30*sp;
+    r.setAttribute('x1',360+Math.cos(a)*r1); r.setAttribute('y1',462+Math.sin(a)*r1);
+    r.setAttribute('x2',360+Math.cos(a)*r2); r.setAttribute('y2',462+Math.sin(a)*r2); });
+
+  // engine intro
+  const ei = easeIO(t/1.0);
+  $('engine').setAttribute('transform',`translate(0 ${OFF + (1-ei)*40})`);
+  $('engine').setAttribute('opacity', ei);
+
+  // header
+  const si = segIndex(t), S = SEGS[si];
+  if (si!==lastSeg){
+    $('hTL').textContent = S.tl;
+    $('hTag').textContent = S.tag;
+    $('hTR').innerHTML = S.tr.join('<br>');
+    lastSeg = si;
+  }
+  let big = S.big;
+  if (big==='rpm'){ const u=clamp((t-14.5)/2.2); big = Math.round(lerp(800,6000,u*u*(3-2*u))/100)*100; big = big.toLocaleString('id-ID')+' rpm'; }
+  if (big==='@brand') big = BRAND.name;
+  const hb = $('hBig'); if (hb.textContent!==big) { hb.textContent = big; hb.style.fontSize='66px'; const max=720-48-48-200; let fs=66; while (hb.scrollWidth>max+120 && fs>30){ fs-=2; hb.style.fontSize=fs+'px'; } }
+  const sIn = clamp((t-S.t0)/0.3);
+  hb.style.transform = `translateY(${(1-easeOutBack(sIn))*26}px)`; hb.style.opacity = si===0? clamp(t/0.4) : sIn;
+  $('hdr').style.transform = `translateY(${(1-easeIO(t/0.6))*-180}px)`;
+  $('badge').style.opacity = clamp((t-0.5)/0.4);
+
+  // chips
+  const cur = (t>=2.5 && t<14.5) ? Math.floor((t-2.5)/3) : (t>=14.5 ? 4 : -1);
+  const chipsOp = clamp((t-2.2)/0.3);
+  $('chips').style.opacity = chipsOp; $('chips').style.transform=`translateY(${(1-chipsOp)*-10}px)`;
+  [...$('chips').children].forEach((c,i)=>{ c.className = 'chip' + (i===cur?' on':'') + (i<cur?' done':''); c.style.transform = i===cur? 'scale(1.04)':'none'; });
+
+  // callouts
+  CALLOUTS.forEach((c,i)=>{
+    const p = pillEls[i], L2 = leaderEls[i];
+    const on = t>=c.t0 && t<=c.t1;
+    const a = on ? Math.min(clamp((t-c.t0)/0.25), clamp((c.t1-t)/0.2)) : 0;
+    p.style.opacity = a; L2.o.style.opacity=L2.i.style.opacity=L2.d.style.opacity=a;
+    if (!on) return;
+    const sc = easeOutBack((t-c.t0)/0.3);
+    p.style.left = c.px+'px'; p.style.top = c.py+'px'; p.style.transform=`scale(${0.6+0.4*sc})`;
+    const w = p.offsetWidth, h = p.offsetHeight;
+    const [tx,ty] = c.tgt(STATE);
+    const ax = c.px < 360 ? c.px+w : c.px, ay = c.py + h/2;
+    const d = `M${ax} ${ay} L${tx} ${ty}`;
+    L2.o.setAttribute('d',d); L2.i.setAttribute('d',d);
+    L2.d.setAttribute('cx',tx); L2.d.setAttribute('cy',ty);
+  });
+
+  // caption (karaoke)
+  const key = si;
+  const words = S.cap.split(' ');
+  if (lastCapKey!==key){
+    $('capBox').innerHTML = words.map(w=>`<span data-hl="${w.startsWith('*')?1:0}">${w.replace('*','')}</span>`).join(' ');
+    lastCapKey = key;
+  }
+  const D = S.t1 - S.t0, local = t - S.t0;
+  const spoken = clamp((local - 0.15*D)/(0.6*D)) * words.length;
+  [...$('capBox').children].forEach((s,i)=>{
+    const said = i < spoken;
+    s.style.opacity = said ? 1 : 0.38;
+    s.className = (said && s.dataset.hl==='1') ? 'hl' : '';
+  });
+  const capIn = clamp(local/0.25);
+  $('capBox').style.transform = `translateY(${(1-easeOutBack(capIn))*16}px)`;
+  $('capBox').style.opacity = si===0 ? clamp((t-0.3)/0.3) : 1;
+
+  // info line (CTA)
+  $('info').textContent = BRAND.info;
+  $('info').style.opacity = clamp((t-17.4)/0.4);
+}
+window.render = render;
+window.DURATION = DURATION;
+
+/* ===================== PLAYBACK ===================== */
+const CAPTURE = q.has('capture');
+function fit(){ if (CAPTURE) return; const s=Math.min(innerWidth/720, innerHeight/1280); $('stage').style.transform=`scale(${s})`; }
+addEventListener('resize',fit); fit();
+if (!CAPTURE){
+  const t0 = performance.now();
+  const loop = now => { render(((now-t0)/1000)%DURATION); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+} else render(0);
+</script>
+</body>
+</html>
