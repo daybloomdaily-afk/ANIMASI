@@ -539,3 +539,24 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
 ## 11. Catatan lain
 - Ada repo terpisah `daybloomdaily-afk/animakit-studio`, berisi **AnimaKit Studio** (generator prompt animasi 25 gaya). Ini proyek lain, bukan proyek UMKM. Disimpan, tidak dipakai di sini.
 - Aturan kerja (CLAUDE.md, panduan Karpathy) sudah dipasang di environment cloud: **konsep & konfirmasi dulu, baru eksekusi**.
+
+#### F9. Status batch 1 + kandidat nama (10 Des) 🚧
+- **F8 disetujui** pemilik. Dibangun dulu di **Vercel** (belum jualan). Nanti pindah ke Scalev.
+- **Link hidup:** https://paket-umkm.vercel.app
+  - Project Vercel `paket-umkm`, team Daybloom.
+  - Root `paket-umkm/app`, deploy dari branch sesi.
+- **Tahap 1 SELESAI:**
+  - Kerangka aplikasi dengan menu bawah.
+  - Beranda: untung bersih hari ini, omzet, potongan ojol, per tempat jualan, paling laku, stok menipis, peringatan harga rugi.
+  - Menu & HPP dengan resep yang memakai daftar Bahan bersama.
+  - Harga per tempat jualan (langsung / WA / GoFood / GrabFood / ShopeeFood).
+  - Tempat jualan & potongannya bisa diubah.
+  - Data contoh + tombol "Hapus contoh, mulai pakai".
+  - Data disimpan di IndexedDB.
+  - Cek: risoles = Rp3.135 ✅. Tes 360 px lolos, tidak ada error.
+- **Berikutnya:** tahap 2, yaitu Kasir → Stok → Buku Kas.
+- **Nama aplikasi:** menunggu pemilik memilih 1 dari 7 kandidat. Sementara memakai "Aplikasi UMKM Kuliner" (ganti di blok CONFIG).
+  - Kandidat yang domain .com-nya masih kosong per 10 Des dan tidak ditemukan sebagai aplikasi: Untung Bersih, Racik Untung, Takar Untung, Porsi Untung, Juragan Dapur, Menu Untung, Bumbu Untung.
+  - Dihindari: nama berawalan "Pawon", karena mirip **Pawoon** (aplikasi kasir besar).
+  - Domain .com sudah terpakai: untungin, hitunguntung, larisin, kasirwarung, takarin, racikin, dapurjuragan.
+  - Belum dicek: merek terdaftar di PDKI (pdki-indonesia.dgip.go.id), Play Store, dan Instagram. Cek manual sebelum final.
