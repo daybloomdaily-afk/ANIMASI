@@ -645,3 +645,15 @@ Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan biki
   - A. Tetap 1 perangkat + cadangan/pulihkan file (sekarang, gratis).
   - B. Sinkron cloud + login (mis. Supabase/Firebase): bisa HP + laptop sekaligus, link tidak bisa disebar sembarangan. Biaya server bulanan naik sesuai jumlah pembeli; kerja ±beberapa sesi; perlu kebijakan privasi.
   - C. Sinkron sebagai upgrade berbayar/langganan kecil di atas paket Rp99rb.
+
+#### F14. ✅ Keputusan pemilik: sinkron HP + laptop (11 Des)
+- **Sinkron HP + laptop masuk ke harga Rp99rb sekali bayar** (bukan upgrade). HP untuk kasir, laptop untuk admin warung.
+- **Supabase**, login pakai email pembeli (link/kode ke email, tanpa password). **Maks 2 perangkat per email.**
+- Tetap jalan offline; sinkron otomatis saat ada sinyal + tombol "Sinkron sekarang". Cadangan file tetap ada.
+- Mulai dari Supabase gratis. Ide pemilik "buat akun baru kalau penuh": Claude menyarankan jangan (kemungkinan melanggar aturan Supabase + aplikasi jadi rumit membagi pembeli ke banyak server); kalau penuh, naik ke paket berbayar ±US$25/bln. Pemilik menilai kemungkinan penuh kecil.
+- **Aplikasi ini TIDAK dijual untuk reseller.** Ini produk inti. Paket resell (F5b) ditunda; nanti dibuat produk terpisah khusus reseller, atau dijual kalau penjualan sudah turun.
+- **Rancangan teknis (draft Claude):**
+  - Data tetap 1 blob `D` di IndexedDB. Tiap data (menu, bahan, transaksi, dll.) diberi waktu ubah; data dihapus diberi tanda hapus.
+  - Server menyimpan 1 salinan per akun. Saat sinkron: ambil salinan server → gabung per data (yang terakhir diubah menang; transaksi tidak bentrok) → kirim balik.
+  - Tabel `pembeli` (email yang boleh login) + `perangkat` (maks 2) + `data_usaha` (salinan per akun), dikunci Row Level Security.
+- **Menunggu dari pemilik:** (1) buat akun + project Supabase, kirim Project URL + anon key; (2) cara daftar email pembeli: manual dulu / webhook Scalev-OrderHero; (3) layanan kirim email login (email bawaan Supabase dibatasi beberapa email/jam → perlu SMTP mis. Resend gratis).
