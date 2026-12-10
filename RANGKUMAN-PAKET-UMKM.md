@@ -1,5 +1,68 @@
 # Rangkuman Proyek: Paket Mini Apps UMKM
 
+---
+## ⭐ UPDATE TERBARU (11 Des 2026): BACA INI DULU
+Bagian ini menggantikan isi lama di bawahnya kalau ada yang bertentangan.
+
+### A. Konsep dari pemilik (sudah diputuskan)
+1. **1 aplikasi lengkap** berisi semua kebutuhan niche + **fitur AI prompt promosi**. Pembeli pakai AI gratisan mereka sendiri, tanpa API key dan tanpa kuota.
+2. **Mini app satuan dijual murah** sebagai pintu masuk, karena sudah lebih mudah dibanding Excel. Dari satuan, pembeli diarahkan ke bundle yang jauh lebih hemat.
+3. **Paket resell (izin jual lagi) dijual dari awal** dengan harga lebih tinggi.
+   - Alasan pemilik: kebanyakan pembeli resell tidak akan sanggup jualan sampai ke Meta Ads, dan kita sudah untung dari harga yang mereka bayar.
+   - Pasar akan cepat ramai seperti pola PDF dulu, jadi lebih baik masuk duluan.
+4. **Fokus 1 niche.**
+5. Bersaing dengan mencari kekurangan dan keluhan pembeli kompetitor, lalu menjadikannya keunggulan kita.
+
+### B. Hasil validasi (Meta Ads Library ID + video iklan kompetitor)
+- **Pasar terbukti ada.**
+  - ±95 iklan aktif "aplikasi UMKM sekali bayar". Beberapa sudah jalan 20–40 hari (Cookinian 38 hari, Jualan Untung 22–26 hari).
+  - Pemilik cek sosmed Cookinian: komentar bagus dan banyak peminat.
+- **Pasar padat.** Pemain baru muncul hampir tiap hari. Harga Rp35–99rb sekali bayar. "Sekali bayar, tanpa bulanan" sudah jadi kalimat semua orang.
+- **Cookinian** (fierlab.com/cookinian), Paket Pro Rp99rb sekali bayar, niche F&B/bakery.
+  - Fitur: kasir, HPP per resep, bahan & stok, laporan, pelanggan, supplier.
+  - Sudah punya menu "Asisten AI" + "Generator Prompt" (status *Pemeliharaan*), Kuota AI 0/200.
+  - Kelihatannya login/cloud.
+  - Unggul karena memberi **konsultasi masakan**. Ini tidak bisa kita tandingi, karena pemilik paham teknis aplikasi, bukan masakan.
+- **AI prompt bukan pembeda unik.**
+  - Arkansa Store menjual "108 Prompt AI + Excel HPP" Rp79rb.
+  - Tapi produk prompt/konten AI adalah iklan paling awet: Ammar Store 221 hari ("terjual 5rb+"), AIBOOST 178 hari, Gadtra 149 hari. Artinya **permintaannya kuat**.
+- **Pembeda yang mungkin:** prompt yang **otomatis terisi data usaha pembeli** (produk, harga, untung, promo) dari dalam aplikasi, tanpa kuota dan tanpa API key. Ini masih hipotesis.
+- **Belum terbukti:** angka penjualan kompetitor dan keluhan pembeli. Ads Library tidak menampilkan komentar.
+
+### C. Peta niche (Meta Ads Library, iklan aktif)
+| Niche | Pemain | Kepadatan | Butuh keahlian non-teknis? |
+|---|---|---|---|
+| F&B / makanan | Cookinian, Hitung HPP Rp49rb, NutriBake, UntunGo, Jualan Untung, mywaktuku | 🔴 paling padat | Ya (resep, konsultasi) |
+| Warung / sembako | SimpelKasir, Juragan Kasir, Digital Preneur (±128 hari) | 🔴 pemain lama | Tidak |
+| Laundry | Aplikasi UMKM Wahyu Rp69rb, Hakharudigital | 🟡 mulai ramai | Tidak |
+| Salon / barbershop | Digital Teknologi Indonesia, Posly | 🟡 sedang | Tidak |
+| Bengkel | BengkelRapi, Mekanio, Otorize, Levelwise (mayoritas langganan) | 🟡 sedang | Sedikit |
+| **Penjual online / reseller / olshop** | Templatepengusaha.id | 🟢 paling sepi | Tidak, isinya teknis jualan online |
+
+**Rekomendasi Claude: penjual online (reseller, dropshipper, olshop rumahan).**
+- Sesuai keahlian pemilik (Scalev, OrderHero, Meta Ads, potongan marketplace).
+- AI prompt promosi paling relevan di niche ini.
+- Saingannya paling sedikit.
+
+Risikonya:
+- Sepi bisa juga berarti pasarnya kecil (belum terbukti).
+- Penjual besar sudah memakai BigSeller atau Jubelio.
+
+Alternatif kedua: bengkel.
+
+### D. Yang harus diputuskan pemilik berikutnya
+1. **Pilih niche** (rekomendasi: penjual online).
+2. Setelah niche dipilih, Claude menyusun ulang:
+   - Daftar aplikasi
+   - Harga satuan / bundle / resell
+   - Desain fitur AI prompt
+
+   Hasilnya ditulis di file ini untuk dicek **sebelum eksekusi**.
+3. Repo: sesi Claude Code berikutnya bekerja di repo ANIMASI, branch sesinya sendiri. File UMKM lama ada di branch `claude/magical-meitner-n7wcug`.
+
+> Bagian di bawah ini adalah rangkuman lama (10 Des). Daftar 15 aplikasi di bawah dibuat untuk UMKM umum/F&B dan akan disesuaikan setelah niche dipilih.
+---
+
 Dokumen ini buat dibawa ke chat Claude untuk **matangin konsep dulu** sebelum dieksekusi.
 Sumber: sesi Claude Code "Analisis link untuk mini apps" (10 Des 2026) + isi repo.
 
