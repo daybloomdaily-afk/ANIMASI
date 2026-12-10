@@ -573,7 +573,8 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
     - Periode hari ini / 7 hari / bulan ini / bulan lalu.
     - Rincian laba: omzet − potongan ojol − HPP = laba kotor, dikurangi biaya operasional dari Buku Kas = laba bersih.
     - Untung per menu (batang berurutan + saran), per tempat jualan, kirim ke WA.
-- **Berikutnya:** tahap 4 Prompt Promosi AI → tahap 5 PWA (ikon + offline) + kode cadangan.
+- **Tahap 4 Prompt Promosi AI: selesai.** #/prompt — 10 jenis (caption, deskripsi ojol, ide foto, script video, balas chat, balas ulasan bintang 1, broadcast, teks iklan Meta, ide promo tetap untung, nama paket). Prompt otomatis terisi nama usaha, menu, harga per kanal, keunggulan menu, kota, target, gaya bahasa, promo; ide promo/paket ikut data modal + batas diskon sebelum rugi. Tombol Salin / Buka ChatGPT / Buka Gemini (tanpa API key). Link dari Laporan (menu paling untung) dan Lainnya.
+- **Berikutnya:** tahap 5 PWA (ikon + offline) + kode cadangan + tes HP murah.
 - **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
   - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
   - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
