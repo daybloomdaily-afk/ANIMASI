@@ -254,7 +254,10 @@ const CONFIG = {
   brandColor: "#d9432b",
   footer: "Data tersimpan di HP ini saja.",
   supportWa: "",
-  dbName: "umkm_kuliner_v1"
+  dbName: "umkm_kuliner_v1",
+  // Sinkron HP + laptop (Supabase). Kosongkan = fitur login tidak muncul.
+  supabaseUrl: "",
+  supabaseKey: ""
 };
 // =====================================================
 
@@ -281,7 +284,7 @@ const DB={
     try{this.db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(JSON.stringify(v)),k)}catch(e){}}
 };
 let D, saveT;
-const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>DB.set('state',D),250)};
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>DB.set('state',D),250);skUbah()};
 
 // ---------- contoh data kuliner ----------
 const KANAL=()=>[
@@ -1114,7 +1117,7 @@ function simpanLogo(file){
 function vLainnya(){
   head('Lainnya','Pengaturan usaha');
   view.innerHTML=`
-  ${[['📋','Pesanan / PO','Catat pesanan, DP & invoice PDF','#/pesanan'],['💸','Utang piutang','Bon pelanggan, utang supplier, surat tagihan','#/utang'],['👥','Pelanggan','Data pelanggan & sapa yang lama tidak order','#/pelanggan'],
+  ${[...(skAktif()?[['🔄','Akun & sinkron HP–laptop',skMasuk()?esc(skStatusTeks()):'Pakai di HP & laptop dengan 1 email','#/akun']]:[]),['📋','Pesanan / PO','Catat pesanan, DP & invoice PDF','#/pesanan'],['💸','Utang piutang','Bon pelanggan, utang supplier, surat tagihan','#/utang'],['👥','Pelanggan','Data pelanggan & sapa yang lama tidak order','#/pelanggan'],
     ['🛒','Daftar belanja','Hitung belanja dari rencana produksi','#/belanja'],['📒','Buku kas','Uang masuk & keluar, usaha vs pribadi','#/kas'],['📊','Laporan laba','Laba bersih, untung per menu, ekspor Excel','#/laporan'],['🩺','Konsultan usaha AI','Skor kesehatan usaha + tanya AI pakai angka asli','#/konsultan'],
     ['📇','Katalog & daftar harga','Teks WA & katalog PDF','#/katalog'],['🏷️','Cek promo & diskon','Diskon ini masih untung atau rugi?','#/promo'],['📅','Kalender promo','Gajian, tanggal kembar & hari besar','#/kalender'],
     ['💰','Modal & balik modal','Rencana usaha & BEP, PDF untuk pengajuan KUR','#/modal'],['✨','Prompt promosi AI','Caption, iklan, balas ulasan, ide promo','#/prompt'],['🧾','Struk & info usaha','Logo, alamat, isi struk & info pembayaran','#/tampilan']]
@@ -1126,8 +1129,8 @@ function vLainnya(){
     <div><label>Biaya lain per porsi</label><input data-kk="ong" data-money inputmode="numeric" value="${k.ong?rp(money(k.ong)):''}" placeholder="Rp0"></div></div></div>`).join('')}
    <button class="btn add" data-act="kanalAdd">+ Tempat jualan</button></div>
   <div class="card"><h2>Data contoh</h2><p class="hint">${D.sample?'Sekarang masih memakai data contoh.':'Kamu sudah memakai data sendiri.'}</p>
-   <div class="acts">${D.sample?'<button class="btn main" data-act="mulai">Hapus contoh, mulai pakai</button>':''}<button class="btn" data-act="isiContoh">Lihat contoh lagi</button></div></div>
-  <div class="card" id="cadangan"><h2>Cadangan data</h2><p class="hint">Data hanya ada di HP ini. Kalau HP hilang, rusak, atau data browser terhapus, semua catatan ikut hilang. Simpan cadangan rutin lalu kirim ke WA / Google Drive sendiri.</p>
+   <div class="acts">${D.sample?'<button class="btn main" data-act="mulai">Hapus contoh, mulai pakai</button>':''}${skMasuk()?'':'<button class="btn" data-act="isiContoh">Lihat contoh lagi</button>'}</div></div>
+  <div class="card" id="cadangan"><h2>Cadangan data</h2><p class="hint">${skMasuk()?'Data juga tersimpan di akunmu dan tersinkron. Cadangan file tetap boleh disimpan untuk jaga-jaga.':'Data hanya ada di HP ini. Kalau HP hilang, rusak, atau data browser terhapus, semua catatan ikut hilang. Simpan cadangan rutin lalu kirim ke WA / Google Drive sendiri.'}</p>
    <p class="hint">${D.cadangAt?'Terakhir dicadangkan: <b>'+esc(new Date(D.cadangAt).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>':'<b>Belum pernah dicadangkan.</b>'}</p>
    <div class="acts"><button class="btn main" data-act="cadSimpan">Simpan cadangan</button><button class="btn" data-act="cadPulih">Pulihkan dari file</button></div>
    <input type="file" id="cadFile" accept=".json,application/json,text/plain" hidden></div>`;
@@ -1795,9 +1798,285 @@ PDF.pelanggan=logo=>{const d=pdfDoc('Daftar Pelanggan');const L=D.pel.map(p=>({p
   d.table([{t:'Nama',w:3},{t:'WA',w:2.4},{t:'Alamat',w:3},{t:'Order',w:1.2,a:'r'},{t:'Total belanja',w:2.4,a:'r'}],L.map(({p,s})=>[p.n+(p.cat?'\n'+p.cat:''),p.wa||'-',p.alamat||'-',s.n,rp(s.total)]),{size:8.5});
   return [d,'daftar pelanggan']};
 
+// ===== AKUN & SINKRON HP + LAPTOP (Supabase, tanpa pustaka) =====
+// Data tetap disimpan di perangkat (jalan offline). Kalau login, salinan dikirim ke server
+// dan digabung dengan perangkat lain: per data (menu, bahan, transaksi, ...) yang berubah
+// di satu sisi diambil; kalau dua sisi mengubah data yang sama, perangkat yang sinkron
+// terakhir menang. Stok bahan dijumlahkan selisihnya, nomor nota diambil yang terbesar.
+const SK={sesi:null,langkah:'email',email:'',status:'',pesan:'',err:'',kotor:false,lagi:false,perangkat:[],admin:false,
+  versi:+localStorage.getItem('ub-sinkron-versi')||0,terakhir:+localStorage.getItem('ub-sinkron-at')||0};
+const skAktif=()=>!!(CONFIG.supabaseUrl&&CONFIG.supabaseKey);
+const skMasuk=()=>skAktif()&&SK.langkah==='masuk';
+function skIdPerangkat(){let i=localStorage.getItem('ub-perangkat');if(!i){i=uid()+uid();localStorage.setItem('ub-perangkat',i)}return i}
+function skNamaPerangkat(){const u=navigator.userAgent,hp=/Mobi|Android|iPhone/i.test(u),tab=/iPad|Tablet/i.test(u);
+  const os=/Android/i.test(u)?'Android':/iPhone|iPad/i.test(u)?'iPhone':/Windows/i.test(u)?'Windows':/Mac/i.test(u)?'Mac':/Linux/i.test(u)?'Linux':'';
+  return ((hp?'HP':tab?'Tablet':'Laptop/PC')+' '+os).trim()}
+
+// ---- penggabungan 3 arah (b = terakhir sinkron, l = perangkat ini, r = server) ----
+const stab=x=>x===undefined?'~':JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,k2)=>(o[k2]=v[k2],o),{}):v);
+const skObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const skBerId=(...a)=>a.every(x=>!Array.isArray(x)||x.every(o=>skObj(o)&&o.id!=null));
+function gabung(b,l,r,k){
+  const sl=stab(l),sr=stab(r);if(sl===sr)return l;
+  const sb=stab(b);if(sl===sb)return r;if(sr===sb)return l;
+  if(l===undefined)return r;if(r===undefined)return l; // satu menghapus, satu mengubah: simpan yang diubah
+  if(k==='stok'&&typeof l==='number'&&typeof r==='number'&&typeof b==='number')return Math.round((l+r-b)*1e6)/1e6;
+  if((k==='seq'||k==='seqP')&&typeof l==='number'&&typeof r==='number')return Math.max(l,r);
+  if(Array.isArray(l)&&Array.isArray(r)&&skBerId(l,r,b))return gabungDaftar(Array.isArray(b)?b:[],l,r);
+  if(skObj(l)&&skObj(r)){const bo=skObj(b)?b:{},o={};
+    for(const x of new Set([...Object.keys(l),...Object.keys(r)])){const v=gabung(bo[x],l[x],r[x],x);if(v!==undefined)o[x]=v}return o}
+  return l;
+}
+function gabungDaftar(b,l,r){
+  const M=a=>new Map(a.map(o=>[String(o.id),o])),bm=M(b),lm=M(l),rm=M(r);
+  const urut=l.map(o=>String(o.id)),ada=new Set(urut);let pos=urut.length-1;
+  for(const o of r){const id=String(o.id);if(ada.has(id)){pos=urut.indexOf(id);continue}urut.splice(++pos,0,id);ada.add(id)}
+  const out=[];for(const id of urut){const v=gabung(bm.get(id),lm.get(id),rm.get(id),null);if(v!==undefined)out.push(v)}return out;
+}
+
+// ---- jaringan ----
+const skUrl=p=>CONFIG.supabaseUrl.replace(/\/+$/,'')+p;
+async function skPost(path,body,pakaiSesi){
+  const h={apikey:CONFIG.supabaseKey,'Content-Type':'application/json'};
+  if(pakaiSesi){await skSegarkan();h.Authorization='Bearer '+SK.sesi.access_token}
+  const res=await fetch(skUrl(path),{method:'POST',headers:h,body:JSON.stringify(body||{})});
+  const t=await res.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!res.ok){const e=new Error((j&&(j.message||j.msg||j.error_description||j.error))||('HTTP '+res.status));e.status=res.status;e.kode=j&&(j.error_code||j.code);throw e}
+  return j;
+}
+const skRpc=(fn,args)=>skPost('/rest/v1/rpc/'+fn,args,true);
+function skSimpanSesi(j){SK.sesi={access_token:j.access_token,refresh_token:j.refresh_token,
+  expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(SK.sesi&&SK.sesi.email)||SK.email};
+  localStorage.setItem('ub-sesi',JSON.stringify(SK.sesi))}
+let skRefresh=null;
+async function skSegarkan(){
+  if(!SK.sesi)throw new Error('belum_login');
+  if(SK.sesi.expires_at*1000-Date.now()>90e3)return;
+  if(!skRefresh)skRefresh=(async()=>{
+    const res=await fetch(skUrl('/auth/v1/token?grant_type=refresh_token'),{method:'POST',headers:{apikey:CONFIG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SK.sesi.refresh_token})});
+    if(!res.ok){if(res.status>=400&&res.status<500){skKeluarLokal('Sesi login sudah habis. Masuk lagi dengan email.')}throw new Error('sesi_habis')}
+    skSimpanSesi(await res.json())})().finally(()=>{skRefresh=null});
+  return skRefresh;
+}
+function skSimpanInfo(){localStorage.setItem('ub-sinkron-versi',SK.versi);localStorage.setItem('ub-sinkron-at',SK.terakhir)}
+
+// ---- login ----
+async function skKirimKode(email){
+  email=String(email||'').trim().toLowerCase();SK.err='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){SK.err='Tulis email dengan benar, misal nama@gmail.com';return vAkun()}
+  SK.email=email;SK.pesan='Memeriksa email...';vAkun();
+  try{
+    const ok=await skPost('/rest/v1/rpc/cek_pembeli',{p_email:email});
+    if(!ok){SK.pesan='';SK.err='Email ini belum terdaftar sebagai pembeli. Pakai email yang sama dengan saat membeli, atau hubungi admin.';return vAkun()}
+    await skPost('/auth/v1/otp',{email,create_user:true});
+    SK.langkah='kode';SK.pesan='';SK.kirimAt=Date.now();
+  }catch(e){SK.pesan='';SK.err=e.status===429?'Terlalu sering minta kode. Tunggu 1–2 menit lalu coba lagi.':e instanceof TypeError?'Tidak ada internet. Login perlu internet.':'Gagal mengirim kode: '+e.message}
+  vAkun();
+}
+async function skCekKode(kode){
+  kode=String(kode||'').replace(/\D/g,'');SK.err='';
+  if(kode.length<6){SK.err='Kode terdiri dari 6 angka (lihat email).';return vAkun()}
+  SK.pesan='Memeriksa kode...';vAkun();
+  try{const j=await skPost('/auth/v1/verify',{type:'email',email:SK.email,token:kode});skSimpanSesi(j);SK.pesan='';await skDaftar()}
+  catch(e){SK.pesan='';SK.err=e instanceof TypeError?'Tidak ada internet.':'Kode salah atau sudah kedaluwarsa. Coba lagi atau minta kode baru.';vAkun()}
+}
+async function skDaftar(){
+  SK.err='';
+  try{const r=await skRpc('daftar_perangkat',{p_id:skIdPerangkat(),p_nama:skNamaPerangkat()});
+    SK.perangkat=(r&&r.perangkat)||[];
+    if(r&&r.ok){SK.admin=!!r.admin;SK.langkah='masuk';localStorage.setItem('ub-langkah','masuk');skUpd();vAkunJikaTerbuka();await sinkron(true);toast(SK.status==='contoh'?'Berhasil masuk. Data contoh tidak ikut disinkron.':'Berhasil masuk. Data tersinkron.');return}
+    if(r&&r.alasan==='penuh'){SK.langkah='penuh';localStorage.setItem('ub-langkah','penuh')}
+    else{skKeluarLokal('Email ini tidak terdaftar sebagai pembeli.');return}
+  }catch(e){SK.err=e instanceof TypeError?'Tidak ada internet.':'Gagal mendaftarkan perangkat: '+e.message}
+  vAkunJikaTerbuka();
+}
+async function skKeluarkan(id){
+  try{SK.perangkat=await skRpc('keluarkan_perangkat',{p_id:id})||[];toast('Perangkat dikeluarkan')}catch(e){toast('Gagal: '+e.message);return}
+  if(SK.langkah==='penuh'||SK.langkah==='dikeluarkan')return skDaftar();
+  vAkunJikaTerbuka();
+}
+function skKeluarLokal(pesan){
+  SK.sesi=null;SK.langkah='email';SK.err=pesan||'';SK.versi=0;SK.terakhir=0;SK.status='';SK.perangkat=[];SK.admin=false;
+  ['ub-sesi','ub-langkah','ub-sinkron-versi','ub-sinkron-at'].forEach(k=>localStorage.removeItem(k));DB.set('syncBase',null);
+  skUpd();vAkunJikaTerbuka();
+}
+async function skKeluar(){
+  try{await sinkron(true)}catch(e){}
+  try{await skRpc('keluarkan_perangkat',{p_id:skIdPerangkat()})}catch(e){}
+  try{await skPost('/auth/v1/logout',{},true)}catch(e){}
+  skKeluarLokal('');toast('Sudah keluar. Data tetap ada di perangkat ini.');
+}
+
+// ---- sinkron ----
+let skJalan=null,skTunda=null;
+function skUbah(){SK.kotor=true;if(!skMasuk())return;clearTimeout(skTunda);skTunda=setTimeout(()=>sinkron(),6000)}
+function sinkron(paksa){
+  if(!skMasuk()||!SK.sesi)return Promise.resolve();
+  if(skJalan){SK.lagi=true;return skJalan}
+  skJalan=skProses(paksa).catch(skGagal).finally(()=>{skJalan=null;skUpd();
+    if(SK.lagi){SK.lagi=false;setTimeout(()=>sinkron(),800)}});
+  return skJalan;
+}
+const skSibuk=()=>$('#dlg').open;
+async function skProses(paksa){
+  if(!navigator.onLine){SK.status='offline';return}
+  if(skSibuk()){SK.lagi=false;clearTimeout(skTunda);skTunda=setTimeout(()=>sinkron(paksa),4000);return}
+  SK.status='jalan';skUpd();
+  const pid=skIdPerangkat();
+  if(!paksa&&!SK.kotor){const v=await skRpc('versi_data',{p_perangkat:pid});
+    if(v===SK.versi){SK.status='ok';SK.terakhir=Date.now();skSimpanInfo();return}}
+  for(let coba=0;coba<4;coba++){
+    const r=await skRpc('ambil_data',{p_perangkat:pid});
+    const awal=stab(D),lokal=JSON.parse(JSON.stringify(D)),base=await DB.get('syncBase');
+    let hasil;
+    if(!r.data)hasil=lokal.sample?null:lokal;          // server kosong: kirim data perangkat ini (kecuali masih data contoh)
+    else if(lokal.sample)hasil=r.data;                  // perangkat baru masih contoh: pakai data dari server
+    else hasil=gabung(base||undefined,lokal,r.data,'');
+    if(hasil===null){SK.status='contoh';SK.kotor=false;return}
+    let versi=r.versi;
+    if(!r.data||stab(hasil)!==stab(r.data)){
+      const v=await skRpc('simpan_data',{p_perangkat:pid,p_data:hasil,p_versi:r.versi});
+      if(v<0)continue;versi=v}
+    // terapkan ke perangkat ini (kalau sedang ada dialog terbuka, tunda dulu)
+    if(skSibuk()){SK.kotor=true;SK.status='ok';clearTimeout(skTunda);skTunda=setTimeout(()=>sinkron(),4000);return}
+    const akhir=stab(D)===awal?hasil:gabung(lokal,D,hasil,''); // ada ketikan selama sinkron
+    const berubah=stab(akhir)!==awal;
+    SK.kotor=stab(akhir)!==stab(hasil);SK.versi=versi;DB.set('syncBase',hasil);
+    if(berubah){D=JSON.parse(JSON.stringify(akhir));lengkapiD();D.set={tema:CONFIG.brandColor,logo:'',catatan:'',kertas:58,...(D.set||{})};
+      DB.set('state',D);applyTema();skSegarkanLayar()}
+    SK.status='ok';SK.terakhir=Date.now();skSimpanInfo();
+    if(SK.kotor)SK.lagi=true;
+    return;
+  }
+  throw new Error('bentrok');
+}
+function skGagal(e){
+  const m=String(e&&e.message||e);
+  if(/perangkat_dikeluarkan/.test(m)){SK.langkah='dikeluarkan';localStorage.setItem('ub-langkah','dikeluarkan');SK.status='';vAkunJikaTerbuka();return}
+  if(/bukan_pembeli/.test(m)){skKeluarLokal('Akses email ini sudah dicabut. Hubungi admin.');return}
+  if(/sesi_habis|belum_login/.test(m))return;
+  SK.status=e instanceof TypeError?'offline':'gagal';SK.pesanGagal=m;
+}
+function skSegarkanLayar(){
+  const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+  const y=window.scrollY;route();window.scrollTo(0,y);
+}
+function skJam(t){return t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-'}
+function skStatusTeks(){
+  if(!skAktif())return '';
+  if(SK.langkah==='dikeluarkan')return '⚠ Perangkat ini dikeluarkan dari akun';
+  if(SK.langkah!=='masuk')return '';
+  return {jalan:'🔄 Menyinkronkan...',offline:'📴 Tanpa internet, nanti disinkron otomatis',gagal:'⚠ Gagal sinkron, dicoba lagi nanti',contoh:'ℹ Masih data contoh, belum disinkron'}[SK.status]
+    ||(SK.terakhir?'✅ Tersinkron '+skJam(SK.terakhir):'🔄 Menunggu sinkron');
+}
+function skUpd(){
+  const f=$('#foot');if(f){const s=skStatusTeks();
+    f.innerHTML=esc(CONFIG.appName+' '+CONFIG.edisi)+' · '+(s?`<a href="#/akun">${esc(s)}</a>`:esc(CONFIG.footer)+(skAktif()?' · <a href="#/akun">Sinkron HP & laptop</a>':''))
+      +(CONFIG.supportWa?` · <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">Chat admin</a>`:'')}
+  const st=$('#akStatus');if(st)st.textContent=skStatusTeks();
+}
+function vAkunJikaTerbuka(){if(/^#\/akun/.test(location.hash))vAkun()}
+function skMulai(){
+  try{SK.sesi=JSON.parse(localStorage.getItem('ub-sesi')||'null')}catch(e){SK.sesi=null}
+  if(!skAktif()||!SK.sesi){SK.sesi=null;skUpd();return}
+  SK.email=SK.sesi.email||'';SK.langkah=localStorage.getItem('ub-langkah')||'masuk';skUpd();
+  if(SK.langkah==='masuk')sinkron(true);
+  setInterval(()=>{if(document.visibilityState==='visible')sinkron()},60000);
+  window.addEventListener('online',()=>sinkron());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||SK.kotor)sinkron()});
+}
+
+// ---- halaman ----
+function vAkun(){
+  head('Akun & sinkron','Pakai di HP & laptop dengan 1 email','#/lainnya');
+  const err=SK.err?`<p class="bad" role="alert">${esc(SK.err)}</p>`:'',psn=SK.pesan?`<p class="hint">${esc(SK.pesan)}</p>`:'';
+  const privasi='<p class="hint" style="margin-top:14px"><a href="#/privasi">Kebijakan privasi</a></p>';
+  if(!skAktif()){view.innerHTML=`<div class="card"><h2>Sinkron belum aktif</h2><p class="hint">Fitur login & sinkron HP–laptop belum diaktifkan. Data tetap aman di perangkat ini.</p></div>`;return}
+  const daftarPrg=(tombol)=>SK.perangkat.map(p=>{const ini=p.id===skIdPerangkat();
+    return `<div class="low"><span>${ini?'📍':'💻'} ${esc(p.nama||'Perangkat')}${ini?' <span class="pill ok">perangkat ini</span>':''}<br><span class="mute">terakhir aktif ${esc(skJam(p.terakhir))}</span></span>
+     ${tombol&&!ini?`<button class="btn sm danger" data-ak="keluarkan" data-id="${esc(p.id)}">Keluarkan</button>`:''}</div>`}).join('');
+  if(SK.langkah==='email'){
+    view.innerHTML=`<div class="card"><h2>Masuk dengan email pembeli</h2>
+     <p class="hint">Masuk supaya data usahamu tersimpan di akun dan bisa dipakai di <b>2 perangkat</b>, misalnya HP untuk kasir dan laptop untuk admin. Data otomatis tersinkron saat ada internet. Tanpa internet, aplikasi tetap jalan seperti biasa.</p>
+     <div class="f"><label for="akEmail">Email yang dipakai saat membeli</label><input id="akEmail" type="email" inputmode="email" autocomplete="email" value="${esc(SK.email)}" placeholder="nama@gmail.com"></div>
+     ${err}${psn}<div class="acts"><button class="btn main" data-ak="kirim">Kirim kode ke email</button></div>
+     <p class="hint">Tanpa password. Kami kirim kode 6 angka ke email itu.</p></div>${privasi}`;return}
+  if(SK.langkah==='kode'){
+    view.innerHTML=`<div class="card"><h2>Masukkan kode</h2>
+     <p class="hint">Kode dikirim ke <b>${esc(SK.email)}</b>. Belum masuk? Cek folder <b>Spam</b> atau <b>Promosi</b>.</p>
+     <div class="f"><label for="akKode">Kode dari email</label><input id="akKode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="font-size:22px;letter-spacing:4px"></div>
+     ${err}${psn}<div class="acts"><button class="btn main" data-ak="cekKode">Masuk</button><button class="btn" data-ak="kirimUlang">Kirim ulang</button><button class="btn" data-ak="gantiEmail">Ganti email</button></div></div>${privasi}`;
+    setTimeout(()=>{const k=$('#akKode');if(k&&!SK.err)k.focus()},50);return}
+  if(SK.langkah==='penuh'||SK.langkah==='dikeluarkan'){
+    const penuh=SK.langkah==='penuh';
+    view.innerHTML=`<div class="card"><h2>${penuh?'Akun sudah dipakai di 2 perangkat':'Perangkat ini dikeluarkan'}</h2>
+     <p class="hint">${penuh?'Satu akun bisa dipakai di 2 perangkat. Keluarkan perangkat lama (misalnya HP yang sudah tidak dipakai) supaya perangkat ini bisa masuk.'
+       :'Perangkat ini dikeluarkan dari akun oleh perangkat lain. Data di perangkat ini tetap ada, tapi tidak disinkron lagi.'}</p>
+     ${err}${penuh?daftarPrg(true):''}
+     <div class="acts">${penuh?'':'<button class="btn main" data-ak="daftar">Pakai lagi di perangkat ini</button>'}<button class="btn" data-ak="batal">Keluar dari akun</button></div></div>${privasi}`;return}
+  // sudah masuk
+  view.innerHTML=`<div class="card"><h2>Akun</h2><p><b>${esc(SK.email)}</b></p>
+    <p id="akStatus" class="hint">${esc(skStatusTeks())}</p>${SK.status==='contoh'?'<p class="hint">Di perangkat ini masih data contoh. Buka <b>Lainnya → Hapus contoh, mulai pakai</b>, lalu data yang kamu isi akan ikut tersinkron.</p>':''}${SK.status==='gagal'&&SK.pesanGagal?`<p class="hint mute">${esc(SK.pesanGagal)}</p>`:''}
+    <div class="acts"><button class="btn main" data-ak="sinkron">Sinkron sekarang</button></div>
+    <p class="hint">Sinkron otomatis tiap ada perubahan dan tiap 1 menit saat aplikasi terbuka. Kalau HP dan laptop mengubah data yang sama, yang terakhir disinkron yang dipakai.</p></div>
+   <div class="card"><h2>Perangkat (${SK.perangkat.length}/2)</h2>${daftarPrg(true)||'<p class="hint">Memuat...</p>'}</div>
+   ${SK.admin?'<a class="li" href="#/admin"><div class="t"><h3>🛠 Kelola pembeli (admin)</h3><div class="meta">Daftarkan email pembeli supaya bisa login</div></div><span class="mute">›</span></a>':''}
+   <div class="card"><h2>Keluar</h2><p class="hint">Data tetap ada di perangkat ini. Slot perangkat jadi kosong untuk perangkat lain.</p>
+    <div class="acts"><button class="btn danger" data-ak="keluar">Keluar dari akun</button></div></div>${privasi}`;
+  if(!SK.perangkat.length)skRpc('daftar_perangkat',{p_id:skIdPerangkat(),p_nama:skNamaPerangkat()}).then(r=>{if(r&&r.ok){SK.perangkat=r.perangkat;SK.admin=!!r.admin;vAkunJikaTerbuka()}}).catch(skGagal);
+}
+let ADM=null,admCari='';
+async function vAdmin(){
+  head('Kelola pembeli','Email yang boleh login','#/akun');
+  if(!skMasuk()){view.innerHTML='<div class="card"><p class="hint">Masuk dulu di halaman Akun.</p></div>';return}
+  const isi=()=>{const L=(ADM||[]).filter(p=>!admCari||p.email.includes(admCari.toLowerCase()));
+    return ADM===null?'<p class="hint">Memuat...</p>':`<p class="hint">${ADM.length} pembeli terdaftar${admCari?` · ${L.length} cocok`:''}</p>`+L.slice(0,300).map(p=>`<div class="low"><span>${esc(p.email)}${p.catatan?` <span class="mute">· ${esc(p.catatan)}</span>`:''}<br><span class="mute">${p.perangkat} perangkat · ${p.aktif?'aktif '+esc(skJam(p.aktif)):'belum login'}</span></span>
+      <button class="btn sm danger" data-ak="admHapus" data-email="${esc(p.email)}">Hapus</button></div>`).join('')};
+  view.innerHTML=`<div class="card"><h2>Tambah pembeli</h2><p class="hint">Tempel email pembeli dari Scalev / OrderHero. Boleh banyak sekaligus: satu per baris atau dipisah koma.</p>
+    <textarea id="admEmail" rows="5" placeholder="budi@gmail.com&#10;sari@yahoo.com"></textarea>
+    <div class="f" style="margin-top:8px"><label for="admCat">Catatan (opsional)</label><input id="admCat" placeholder="Misal: Scalev 12 Des, promo 79rb"></div>
+    <div class="acts"><button class="btn main" data-ak="admTambah">Tambahkan</button></div></div>
+   <div class="card"><h2>Daftar pembeli</h2><input id="admCari" placeholder="Cari email" value="${esc(admCari)}" aria-label="Cari email"><div id="admList" style="margin-top:8px">${isi()}</div></div>`;
+  vAdmin.isi=isi;
+  if(ADM===null)admMuat();
+}
+async function admMuat(){try{ADM=await skRpc('admin_daftar_pembeli',{})||[]}catch(e){ADM=[];toast('Gagal memuat: '+e.message)}const l=$('#admList');if(l&&vAdmin.isi)l.innerHTML=vAdmin.isi()}
+function vPrivasi(){
+  head('Kebijakan privasi','Untuk fitur akun & sinkron','#/akun');
+  view.innerHTML=`<div class="card"><h2>Data apa yang disimpan</h2>
+   <p>Kalau kamu <b>tidak</b> login, semua data hanya ada di perangkatmu. Kami tidak bisa melihatnya.</p>
+   <p>Kalau kamu login, kami menyimpan:</p><ul>
+    <li>Email yang kamu pakai untuk login.</li>
+    <li>Salinan data usaha di aplikasi ini (menu, bahan, transaksi, buku kas, pelanggan, pesanan, utang piutang, pengaturan & logo), supaya bisa dipakai di perangkat lain.</li>
+    <li>Nama jenis perangkat (misal "HP Android") dan waktu terakhir aktif, untuk batas 2 perangkat.</li></ul>
+   <h2>Untuk apa</h2><p>Hanya untuk menjalankan login dan sinkron antar perangkatmu. Data tidak dijual, tidak dibagikan ke pihak lain, dan tidak dipakai untuk iklan.</p>
+   <h2>Di mana disimpan</h2><p>Di layanan database Supabase. Data hanya bisa dibuka oleh akunmu lewat aplikasi ini.</p>
+   <h2>Menghapus data</h2><p>Pilih "Keluar dari akun" untuk berhenti sinkron. Untuk menghapus salinan di server, hubungi admin${CONFIG.supportWa?` lewat <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}; data dihapus paling lambat 7 hari kerja.</p></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ak]');if(!b)return;const a=b.dataset.ak;
+  if(a==='kirim'){skKirimKode($('#akEmail').value);return}
+  if(a==='kirimUlang'){if(Date.now()-(SK.kirimAt||0)<60e3){SK.err='Tunggu 1 menit sebelum minta kode lagi.';vAkun();return}skKirimKode(SK.email);return}
+  if(a==='gantiEmail'){SK.langkah='email';SK.err='';vAkun();return}
+  if(a==='cekKode'){skCekKode($('#akKode').value);return}
+  if(a==='daftar'){skDaftar();return}
+  if(a==='batal'){skKeluarLokal('');return}
+  if(a==='keluarkan'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yakin? Ketuk lagi';return}skKeluarkan(b.dataset.id);return}
+  if(a==='sinkron'){b.disabled=true;sinkron(true).then(()=>{toast(SK.status==='ok'?'Sudah tersinkron':'Belum berhasil sinkron');vAkunJikaTerbuka()});return}
+  if(a==='keluar'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yakin keluar? Ketuk lagi';return}b.disabled=true;skKeluar();return}
+  if(a==='admTambah'){const L=$('#admEmail').value.split(/[\s,;]+/).map(s=>s.trim()).filter(s=>s.includes('@'));
+    if(!L.length){toast('Tempel minimal 1 email');return}b.disabled=true;
+    skRpc('admin_tambah_pembeli',{p_emails:L,p_catatan:$('#admCat').value.trim()||null}).then(n=>{toast(`${n} email baru ditambahkan${L.length>n?` (${L.length-n} sudah ada / tidak valid)`:''}`);$('#admEmail').value='';ADM=null;vAdmin()})
+      .catch(err=>toast('Gagal: '+err.message)).finally(()=>{b.disabled=false});return}
+  if(a==='admHapus'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yakin? Ketuk lagi';return}
+    skRpc('admin_hapus_pembeli',{p_email:b.dataset.email}).then(()=>{ADM=ADM.filter(p=>p.email!==b.dataset.email);$('#admList').innerHTML=vAdmin.isi();toast('Pembeli dihapus, aksesnya dicabut')}).catch(err=>toast('Gagal: '+err.message));return}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='akEmail'){e.preventDefault();skKirimKode(e.target.value)}else if(e.target.id==='akKode'){e.preventDefault();skCekKode(e.target.value)}});
+document.addEventListener('input',e=>{if(e.target.id==='admCari'){admCari=e.target.value;$('#admList').innerHTML=vAdmin.isi()}});
+
 // ---------- cadangan & pulihkan ----------
 const CAD_HARI=7;
-function perluCadang(){if(D.sample||!D.jual.length)return 0;const dari=D.cadangAt||Math.min(...D.jual.map(s=>s.t));return Math.floor((Date.now()-dari)/864e5)}
+function perluCadang(){if(D.sample||!D.jual.length||(skMasuk()&&Date.now()-SK.terakhir<3*864e5))return 0;const dari=D.cadangAt||Math.min(...D.jual.map(s=>s.t));return Math.floor((Date.now()-dari)/864e5)}
 function cadanganBox(){const h=perluCadang();if(h<CAD_HARI)return '';
   return `<div class="sample">💾 ${D.cadangAt?`Sudah <b>${h} hari</b> belum mencadangkan data.`:'Datamu <b>belum pernah dicadangkan</b>.'} Kalau HP hilang atau rusak, catatan ikut hilang.
    <div class="acts"><button class="btn sm main" data-act="cadSimpan">Simpan cadangan sekarang</button></div></div>`}
@@ -1833,9 +2112,9 @@ function route(){
   if(r!=='menu'||!id)E=null;
   if(r!=='pesanan'||!id)PE=null;
   if(r!=='kasir'){const bar=$('#cartbar');if(bar)bar.hidden=true;document.body.classList.remove('has-cart')}
-  setTab(r==='atur'?'':['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan','prompt','pelanggan','utang','katalog','promo','modal','kalender','konsultan'].includes(r)?'lainnya':r==='pesanan'?'kasir':r==='belanja'?'stok':'beranda');
+  setTab(r==='atur'?'':['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan','prompt','pelanggan','utang','katalog','promo','modal','kalender','konsultan','akun','admin','privasi'].includes(r)?'lainnya':r==='pesanan'?'kasir':r==='belanja'?'stok':'beranda');
   if(r==='menu'&&id)vEdit(id);else if(r==='menu')vMenu();else if(r==='kasir')vKasir();else if(r==='stok')vStok();else if(r==='kas')vKas();
-  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();else if(r==='atur')vAtur();else if(r==='konsultan')vKonsultan();else if(r==='prompt')vPrompt(id);
+  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();else if(r==='atur')vAtur();else if(r==='konsultan')vKonsultan();else if(r==='akun')vAkun();else if(r==='admin')vAdmin();else if(r==='privasi')vPrivasi();else if(r==='prompt')vPrompt(id);
   else if(RUTE[r])RUTE[r](id);else if(SOON[r])vSoon(r);else if(r==='lainnya')vLainnya();else vBeranda();
   window.scrollTo(0,0);
 }
@@ -1936,7 +2215,7 @@ window.addEventListener('hashchange',route);
 // ---------- mulai ----------
 (async()=>{
   document.title=CONFIG.appName+' '+CONFIG.edisi;
-  $('#foot').innerHTML=esc(CONFIG.appName+' '+CONFIG.edisi)+' · '+esc(CONFIG.footer)+(CONFIG.supportWa?` · <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">Chat admin</a>`:'');
+  skUpd();
   await DB.open();
   D=await DB.get('state');
   if(!D||!D.v)D=contohData();
@@ -1945,7 +2224,7 @@ window.addEventListener('hashchange',route);
   D.set={rek:D.sample?'BRI 0000-01-000000-00-0 a.n. Sari (contoh)':'',tema:CONFIG.brandColor,logo:'',alamat:D.sample?'Jl. Contoh No. 12, Kota Anda':'',telp:D.sample?'0812-0000-0000':'',catatan:'Terima kasih sudah belanja 🙏',kertas:58,...(D.set||{})};
   applyTema();
   if(D.sample){segarkanContoh();const cu=Object.fromEntries(contohData().menu.map(m=>[m.id,m.unggul]));D.menu.forEach(m=>{if(!m.unggul&&cu[m.id])m.unggul=cu[m.id]})}
-  save();route();
+  save();route();skMulai();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     let ganti=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(ganti)location.reload()});

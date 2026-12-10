@@ -657,3 +657,26 @@ Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan biki
   - Server menyimpan 1 salinan per akun. Saat sinkron: ambil salinan server → gabung per data (yang terakhir diubah menang; transaksi tidak bentrok) → kirim balik.
   - Tabel `pembeli` (email yang boleh login) + `perangkat` (maks 2) + `data_usaha` (salinan per akun), dikunci Row Level Security.
 - **Menunggu dari pemilik:** (1) buat akun + project Supabase, kirim Project URL + anon key; (2) cara daftar email pembeli: manual dulu / webhook Scalev-OrderHero; (3) layanan kirim email login (email bawaan Supabase dibatasi beberapa email/jam → perlu SMTP mis. Resend gratis).
+
+#### F15. ✅ Sinkron HP + laptop SUDAH DIBUAT (kode), menunggu Supabase pemilik (12 Des)
+- **File baru:** `paket-umkm/supabase/setup.sql` (tabel + fungsi + kunci akses) dan `paket-umkm/supabase/PANDUAN-SUPABASE.md` (langkah untuk pemilik).
+- **Di aplikasi** (`index.html`, aktif hanya kalau `CONFIG.supabaseUrl` + `supabaseKey` diisi; kalau kosong, aplikasi sama persis seperti sebelumnya):
+  - Lainnya → **Akun & sinkron HP–laptop** (`#/akun`): masuk dengan email → kode 6 angka dari email → selesai. Email harus ada di daftar pembeli.
+  - Maks **2 perangkat**. Perangkat ke-3 diminta mengeluarkan salah satu perangkat lama. Perangkat yang dikeluarkan tetap menyimpan datanya, tapi berhenti sinkron.
+  - Sinkron otomatis 6 detik setelah ada perubahan, tiap 1 menit, saat aplikasi dibuka lagi, dan saat internet kembali. Ada juga tombol "Sinkron sekarang". Status tampil di footer.
+  - Penggabungan per data: perubahan yang terjadi di satu sisi langsung diambil. Kalau dua sisi mengubah data yang sama, perangkat yang sinkron terakhir yang menang. Stok bahan dijumlahkan selisihnya; nomor nota diambil yang terbesar. Data contoh tidak pernah dikirim (perangkat baru yang masih data contoh langsung memakai data server).
+  - **Kelola pembeli** (`#/admin`, hanya email admin): tempel banyak email sekaligus, cari, dan hapus (akses langsung dicabut).
+  - **Kebijakan privasi** (`#/privasi`).
+  - Kalau sudah login dan sinkron, pengingat cadangan file disembunyikan. Tombol "Lihat contoh lagi" juga disembunyikan saat login.
+  - `sw.js` → `ub-2026-12-12a`.
+- **Tes (semua lolos):**
+  - SQL di Postgres 16 lokal dengan auth tiruan: hak akses, batas 2 perangkat, versi/bentrok, admin, dan pencabutan akses.
+  - 12 tes penggabungan data.
+  - 31 cek ujung ke ujung (Playwright, HP + laptop + tablet + admin, server tiruan): login, kode salah, email asing, laptop menerima data HP, transaksi kasir HP muncul di laptop, ubahan laptop sampai di HP, HP offline + laptop sama-sama menambah data lalu digabung, perangkat ke-3, token diperbarui, admin, keluar akun.
+  - Semua halaman tanpa config: 0 error.
+- **Catatan:** dua perangkat yang offline bersamaan bisa membuat nomor nota yang sama (misalnya #00012 di HP dan laptop). Transaksinya tetap terpisah dan tidak hilang.
+- **Belum di-deploy ke production.** Menunggu Project URL + anon key dari pemilik, lalu isi CONFIG → deploy → tes dengan email asli.
+- **Langkah berikutnya:**
+  1. Pemilik mengikuti PANDUAN-SUPABASE.md.
+  2. Claude mengisi CONFIG, deploy, lalu tes login dengan email asli.
+  3. Sebelum iklan: SMTP (Resend + domain).
