@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Preview Gaya — Celebes Auto</title>
+<style>
+  :root{ --accent:#8CF21C; --accent-text:#071003; --ink:#030403; }
+  html,body{margin:0;background:#000}
+  #stage{position:relative;width:720px;height:1280px;overflow:hidden;color:#fff;
+    font-family:Inter,"Inter Display",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 30%,#18201a 0%,#050605 70%)}
+  .mono{font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  #hdr{position:absolute;left:24px;right:24px;top:60px;height:132px;border-radius:24px;background:#0A0D0A;
+    box-shadow:0 0 0 2px var(--accent),0 0 28px rgba(140,242,28,.45),0 18px 40px rgba(0,0,0,.6);z-index:5}
+  #hdr .tl{position:absolute;left:26px;top:20px;font-size:13px;font-weight:600;color:var(--accent)}
+  #hdr .big{position:absolute;left:24px;bottom:16px;font-family:"Inter Display",Inter;font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em}
+  #hdr .tag{position:absolute;right:22px;top:18px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:21px;padding:5px 12px;border-radius:10px}
+  #hdr .tr{position:absolute;right:24px;top:62px;font-size:11px;line-height:1.5;text-align:right;opacity:.6;font-weight:600}
+  #badge{position:absolute;right:24px;top:202px;display:flex;align-items:center;gap:8px;z-index:5;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 14px 6px 8px;border-radius:999px;font-weight:800;font-size:16px}
+  #badge i{width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent),inset 0 0 0 4px #0A0D0A}
+  #cap{position:absolute;left:30px;right:30px;top:1092px;text-align:center;z-index:5}
+  #cap .box{display:inline-block;background:rgba(5,7,5,.9);border:1px solid rgba(140,242,28,.35);border-radius:16px;padding:10px 16px;
+    font-weight:800;font-size:33px;line-height:1.3}
+  #cap .hl{background:var(--accent);color:var(--accent-text);border-radius:7px;padding:0 4px;box-shadow:0 0 14px rgba(140,242,28,.55)}
+  #styleName{position:absolute;left:0;right:0;top:1212px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.4em;color:#fff;opacity:.85;z-index:5}
+  svg.full{position:absolute;inset:0}
+  .pill{position:absolute;padding:7px 13px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:18px;
+    letter-spacing:.04em;white-space:nowrap;box-shadow:0 0 0 3px #050605,0 0 18px rgba(140,242,28,.5);z-index:4}
+  .pill.ghost{background:#0A0D0A;color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  canvas{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="content"></div>
+  <div id="hdr"><div class="tl mono" id="hTL"></div><div class="big" id="hBig"></div><div class="tag" id="hTag"></div><div class="tr mono" id="hTR"></div></div>
+  <div id="badge"><i></i>Celebes Auto</div>
+  <div id="cap"><div class="box" id="capBox"></div></div>
+  <div id="styleName" class="mono"></div>
+</div>
+
+<script type="module">
+const q = new URLSearchParams(location.search);
+const style = q.get('style') || 'blueprint';
+const $ = id => document.getElementById(id);
+const C = $('content');
+const A = '#8CF21C';
+
+function chrome(o){
+  $('hTL').textContent=o.tl; $('hBig').textContent=o.big; $('hTag').textContent=o.tag; $('hTR').innerHTML=o.tr.join('<br>');
+  $('capBox').innerHTML=o.cap.replace(/\*([^*]+)\*/g,'<span class="hl">$1</span>');
+  $('styleName').textContent=o.name;
+}
+function pill(text,x,y,ghost){ const d=document.createElement('div'); d.className='pill'+(ghost?' ghost':''); d.textContent=text; d.style.left=x+'px'; d.style.top=y+'px'; C.appendChild(d); return d; }
+
+/* ---------------- 1. BLUEPRINT NEON ---------------- */
+if (style==='blueprint'){
+  chrome({tl:'Gambar teknik · mesin 4 tak',big:'Ø 78 mm',tag:'bore × stroke',tr:['1.500 cc','4 silinder'],
+    cap:'Ukuran piston nentuin *karakter* mesin lu.',name:'Gaya 1 · Blueprint neon'});
+  const grid=[]; for(let x=0;x<=720;x+=30) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="1280" stroke-opacity="${x%150?0.05:0.13}"/>`);
+  for(let y=0;y<=1280;y+=30) grid.push(`<line x1="0" y1="${y}" x2="720" y2="${y}" stroke-opacity="${y%150?0.05:0.13}"/>`);
+  const dim=(x1,y1,x2,y2,label,lx,ly,rot=0)=>`
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text x="${lx}" y="${ly}" transform="rotate(${rot} ${lx} ${ly})" class="t">${label}</text>`;
+  C.innerHTML=`<svg class="full" viewBox="0 0 720 1280">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${A}"/></marker>
+   <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <style>.t{font:600 15px 'JetBrains Mono';fill:${A};letter-spacing:.08em}.s{font:600 12px 'JetBrains Mono';fill:#fff;opacity:.55;letter-spacing:.1em}</style></defs>
+   <g stroke="${A}">${grid.join('')}</g>
+   <g fill="none" stroke="${A}" stroke-width="2.5" filter="url(#gl)">
+     <!-- head -->
+     <rect x="210" y="340" width="300" height="100" rx="8"/>
+     <path d="M210 378 H252 C300 378 322 402 326 440 M210 410 H250 C276 410 290 420 292 440"/>
+     <path d="M510 378 H468 C420 378 398 402 394 440 M510 410 H470 C444 410 430 420 428 440"/>
+     <line x1="310" y1="290" x2="310" y2="452"/><path d="M288 458 L332 458 L318 448 L302 448 Z"/>
+     <line x1="410" y1="290" x2="410" y2="452"/><path d="M388 458 L432 458 L418 448 L402 448 Z"/>
+     <path d="M296 300 l28 8 l-28 8 l28 8 l-28 8 l28 8"/><path d="M396 300 l28 8 l-28 8 l28 8 l-28 8 l28 8"/>
+     <rect x="351" y="282" width="18" height="60" rx="4"/>
+     <!-- block + bore -->
+     <rect x="220" y="440" width="280" height="330"/>
+     <line x1="258" y1="440" x2="258" y2="770" stroke-dasharray="10 6"/><line x1="462" y1="440" x2="462" y2="770" stroke-dasharray="10 6"/>
+     <!-- piston -->
+     <rect x="260" y="500" width="200" height="112" rx="5"/>
+     <path d="M260 514 H460 M260 526 H460 M260 540 H460"/>
+     <circle cx="360" cy="562" r="15"/>
+     <!-- rod -->
+     <path d="M346 562 L330 800 M374 562 L390 800"/>
+     <circle cx="360" cy="812" r="30"/>
+     <!-- crank -->
+     <circle cx="360" cy="880" r="110" stroke-dasharray="4 8"/>
+     <path d="M286 880 A74 74 0 0 0 434 880 Z"/>
+     <circle cx="360" cy="880" r="20"/>
+     <line x1="200" y1="880" x2="520" y2="880" stroke-dasharray="20 6 4 6" stroke-width="1.5"/>
+     <line x1="360" y1="270" x2="360" y2="1010" stroke-dasharray="20 6 4 6" stroke-width="1.5"/>
+   </g>
+   <g stroke="${A}" stroke-width="1.5" fill="none">
+     <line x1="260" y1="612" x2="260" y2="660" stroke-opacity=".5"/><line x1="460" y1="612" x2="460" y2="660" stroke-opacity=".5"/>
+   </g>
+   <g stroke="${A}" stroke-width="2">
+     ${dim(260,650,460,650,'Ø 78.0',318,642)}
+     ${dim(560,500,560,680,'STROKE 80.0',552,640,-90)}
+     <line x1="460" y1="500" x2="580" y2="500" stroke-opacity=".5"/><line x1="460" y1="680" x2="580" y2="680" stroke-opacity=".5"/>
+     ${dim(150,440,150,770,'BLOK 330',142,660,-90)}
+     <line x1="140" y1="440" x2="220" y2="440" stroke-opacity=".5"/><line x1="140" y1="770" x2="220" y2="770" stroke-opacity=".5"/>
+   </g>
+   <text x="530" y="300" class="t">A · BUSI</text><line x1="528" y1="306" x2="372" y2="306" stroke="${A}" stroke-width="1.5"/>
+   <text x="40" y="560" class="t">B · PISTON</text><line x1="40" y1="566" x2="258" y2="566" stroke="${A}" stroke-width="1.5"/>
+   <text x="540" y="930" class="t">C · KRUK AS</text><line x1="538" y1="936" x2="434" y2="900" stroke="${A}" stroke-width="1.5"/>
+   <g transform="translate(24 1012)">
+     <rect width="672" height="56" rx="6" fill="none" stroke="${A}" stroke-opacity=".6" stroke-width="1.5"/>
+     <text x="16" y="24" class="s">PROYEK: MESIN 4 TAK</text><text x="16" y="44" class="s">SKALA 1:2 · DIGAMBAR CELEBES AUTO</text>
+     <text x="420" y="24" class="s">REV. 01</text><text x="420" y="44" class="s">LEMBAR 1/4</text>
+   </g>
+  </svg>`;
+}
+
+/* ---------------- 2. EXPLODED VIEW 3D ---------------- */
+if (style==='exploded'){
+  chrome({tl:'Bongkar · 3D exploded view',big:'5 komponen',tag:'1 piston',tr:['Diputar 360°','dirakit ulang'],
+    cap:'Ada *5 komponen* yang kerja bareng.',name:'Gaya 2 · Exploded 3D'});
+  const THREE = await import('../node_modules/three/build/three.module.js');
+  const W=720,H=1280;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  r.setPixelRatio(window.devicePixelRatio); r.setSize(W,H); C.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100); cam.position.set(14,6,31); cam.lookAt(0,-0.2,0);
+  const grad=new THREE.DataTexture(new Uint8Array([70,70,70,255,150,150,150,255,215,215,215,255,255,255,255,255]),4,1);
+  grad.minFilter=grad.magFilter=THREE.NearestFilter; grad.needsUpdate=true;
+  const mat=(c)=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});
+  const outlineMat=new THREE.MeshBasicMaterial({color:0x050605,side:THREE.BackSide});
+  const add=(geo,color,y,rot)=>{ const g=new THREE.Group(); const m=new THREE.Mesh(geo,mat(color)); const o=new THREE.Mesh(geo,outlineMat); o.scale.setScalar(1.035);
+    g.add(o,m); g.position.y=y; if(rot) g.rotation.set(...rot); scene.add(g); return g; };
+  const metal=0xD3D8DE, dark=0x8E959E, lime=0x8CF21C;
+  // piston (hollow-ish cylinder with crown)
+  add(new THREE.CylinderGeometry(1.5,1.5,1.5,48),metal,3.0);
+  // rings
+  [4.55,4.85,5.15].forEach((y,i)=>add(new THREE.TorusGeometry(1.55,0.06,10,64),i===2?lime:dark,y+0.15,[Math.PI/2,0,0]));
+  // pin
+  add(new THREE.CylinderGeometry(0.32,0.32,2.6,32),dark,1.4,[0,0,Math.PI/2]);
+  // rod
+  const rod=new THREE.Group(); scene.add(rod); rod.position.y=-1.2;
+  [[new THREE.BoxGeometry(0.55,1.7,0.45),0.12],[new THREE.TorusGeometry(0.45,0.2,16,40),1.6],[new THREE.TorusGeometry(0.75,0.25,16,48),-1.7]]
+    .forEach(([g,y])=>{ const m=new THREE.Mesh(g,mat(0xB4BBC3)), o=new THREE.Mesh(g,outlineMat); o.scale.setScalar(1.04); m.position.y=o.position.y=y; rod.add(o,m); });
+  // crank
+  const crank=new THREE.Group(); scene.add(crank); crank.position.y=-4.6;
+  [[new THREE.CylinderGeometry(1.25,1.25,0.35,48),-0.55],[new THREE.CylinderGeometry(1.25,1.25,0.35,48),0.55],[new THREE.CylinderGeometry(0.35,0.35,2.6,32),0]]
+    .forEach(([g,z],i)=>{ const m=new THREE.Mesh(g,mat(i<2?dark:metal)), o=new THREE.Mesh(g,outlineMat); o.scale.setScalar(1.04);
+      [m,o].forEach(x=>{x.rotation.x=Math.PI/2; x.position.z=z;}); crank.add(o,m); });
+  scene.add(new THREE.AmbientLight(0xffffff,0.9));
+  const d1=new THREE.DirectionalLight(0xffffff,2.2); d1.position.set(5,8,6); scene.add(d1);
+  const d2=new THREE.DirectionalLight(0x8CF21C,1.6); d2.position.set(-6,2,-4); scene.add(d2);
+  // floor ring
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,0.04,8,128),new THREE.MeshBasicMaterial({color:lime})); ring.rotation.x=Math.PI/2; ring.position.y=-6.0; scene.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.2,0.14,8,128),new THREE.MeshBasicMaterial({color:lime,transparent:true,opacity:.25})); ring2.rotation.x=Math.PI/2; ring2.position.y=-6.0; scene.add(ring2);
+  scene.rotation.y=-0.35;
+  r.render(scene,cam);
+  // labels
+  const proj=(x,y,z)=>{ const v=new THREE.Vector3(x,y,z).applyMatrix4(scene.matrixWorld).project(cam); return [(v.x+1)/2*W,(1-v.y)/2*H]; };
+  scene.updateMatrixWorld();
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','full'); svg.setAttribute('viewBox','0 0 720 1280'); C.appendChild(svg);
+  const L=(name,pt,px,py)=>{ const [x,y]=proj(...pt); const p=pill(name,px,py); const ax=px<360?px+p.offsetWidth:px, ay=py+p.offsetHeight/2;
+    svg.innerHTML+=`<path d="M${ax} ${ay} L${x} ${y}" stroke="#050605" stroke-width="6"/><path d="M${ax} ${ay} L${x} ${y}" stroke="${A}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="${A}" stroke="#050605" stroke-width="3"/>`; };
+  L('RING PISTON',[1.55,5.3,0],500,300);
+  L('PISTON',[-1.5,3.0,0],40,420);
+  L('PIN',[1.3,1.4,0],540,560);
+  L('STANG SEHER',[-0.3,-1.2,0],40,660);
+  L('KRUK AS',[1.2,-4.6,0.5],520,850);
+}
+
+/* ---------------- 3. X-RAY MOBIL ---------------- */
+if (style==='xray'){
+  chrome({tl:'X-ray · jalur tenaga',big:'Mesin → roda',tag:'FWD',tr:['Mesin depan','penggerak depan'],
+    cap:'Tenaga mesin *ngalir* lewat sini sampai ke roda.',name:'Gaya 3 · X-ray mobil'});
+  C.innerHTML=`<svg class="full" viewBox="0 0 720 1280">
+   <defs><filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     <radialGradient id="sp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${A}" stop-opacity=".18"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient>
+     <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${A}"/></marker></defs>
+   <ellipse cx="360" cy="640" rx="380" ry="260" fill="url(#sp)"/>
+   <!-- car body (side, facing left), transparent -->
+   <g fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".85" filter="url(#gl)">
+     <path d="M40 690 C40 650 60 630 110 622 L200 610 C250 560 300 528 380 520 C450 514 520 524 570 560 L640 600 C672 612 684 640 684 690 L684 712 L612 712 A58 58 0 0 0 498 712 L222 712 A58 58 0 0 0 108 712 L40 712 Z"/>
+     <path d="M226 606 C270 566 312 546 372 542 L372 606 Z" stroke-opacity=".5"/>
+     <path d="M392 542 C450 540 504 550 548 584 L548 606 L392 606 Z" stroke-opacity=".5"/>
+     <line x1="200" y1="640" x2="640" y2="640" stroke-opacity=".25"/>
+   </g>
+   <!-- wheels -->
+   ${[165,555].map(x=>`<g transform="translate(${x} 714)">
+     <circle r="52" fill="#0A0D0A" stroke="#fff" stroke-width="3"/>
+     <circle r="34" fill="none" stroke="${A}" stroke-width="3" filter="url(#gl)"/>
+     <circle r="10" fill="${A}"/>
+     ${[0,72,144,216,288].map(a=>`<line x1="0" y1="0" x2="${30*Math.cos(a*Math.PI/180)}" y2="${30*Math.sin(a*Math.PI/180)}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`).join('')}
+   </g>`).join('')}
+   <!-- engine -->
+   <g filter="url(#gl)">
+     <rect x="90" y="630" width="120" height="70" rx="8" fill="rgba(140,242,28,.18)" stroke="${A}" stroke-width="3"/>
+     ${[0,1,2,3].map(i=>`<rect x="${102+i*26}" y="640" width="18" height="30" rx="3" fill="none" stroke="${A}" stroke-width="2"/>`).join('')}
+     <rect x="212" y="648" width="50" height="46" rx="6" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2.5"/>
+   </g>
+   <!-- driveshaft to front wheel + flow -->
+   <path d="M237 696 L190 712" stroke="#fff" stroke-width="5" stroke-opacity=".7"/>
+   <path d="M120 615 C150 560 230 560 245 630" fill="none" stroke="${A}" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#ah)"/>
+   <path d="M235 705 C220 740 200 745 185 728" fill="none" stroke="${A}" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#ah)"/>
+   <!-- fuel tank, exhaust, brakes -->
+   <rect x="420" y="676" width="80" height="28" rx="6" fill="rgba(63,169,245,.25)" stroke="#3FA9F5" stroke-width="2.5"/>
+   <path d="M210 706 L640 706" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 6"/>
+   <circle cx="420" cy="590" r="0"/>
+  </svg>`;
+  pill('MESIN',70,820); pill('TRANSMISI',230,890); pill('TANGKI',410,820,true); pill('RODA PENGGERAK',60,420);
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','full'); s.setAttribute('viewBox','0 0 720 1280');
+  s.innerHTML=`<g stroke="${A}" stroke-width="2.5" fill="${A}">
+    <line x1="120" y1="820" x2="140" y2="700"/><circle cx="140" cy="700" r="5"/>
+    <line x1="300" y1="890" x2="240" y2="696"/><circle cx="240" cy="696" r="5"/>
+    <line x1="460" y1="820" x2="460" y2="704"/><circle cx="460" cy="704" r="5"/>
+    <line x1="150" y1="458" x2="165" y2="662"/><circle cx="165" cy="662" r="5"/></g>`;
+  C.appendChild(s);
+}
+
+/* ---------------- 4. CHECKLIST INSPEKSI ---------------- */
+if (style==='checklist'){
+  chrome({tl:'Sebelum dijual · inspeksi',big:'Dicek dulu',tag:'unit ready',tr:['Tiap mobil','diperiksa'],
+    cap:'Tiap unit *dicek* dulu sebelum sampai ke lu.',name:'Gaya 4 · Checklist inspeksi'});
+  const items=[['Mesin',1],['Transmisi',1],['Kaki-kaki',1],['Rangka',1],['Kelistrikan',1],['Interior',0]];
+  C.innerHTML=`<svg class="full" viewBox="0 0 720 1280">
+   <defs><filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <!-- top-view car -->
+   <g transform="translate(200 300)" filter="url(#gl)">
+     <path d="M70 0 C20 0 0 40 0 110 L0 520 C0 580 30 610 80 610 L240 610 C290 610 320 580 320 520 L320 110 C320 40 300 0 250 0 Z" fill="#0E120E" stroke="#fff" stroke-width="3"/>
+     <path d="M40 170 C90 140 230 140 280 170 L262 250 C200 236 120 236 58 250 Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+     <path d="M58 440 C120 452 200 452 262 440 L276 500 C220 516 100 516 44 500 Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+     <rect x="58" y="250" width="204" height="190" rx="18" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+     ${[[-14,100],[306,100],[-14,470],[306,470]].map(([x,y])=>`<rect x="${x}" y="${y}" width="28" height="70" rx="8" fill="#1a1f1a" stroke="#fff" stroke-width="2.5"/>`).join('')}
+   </g>
+   ${[[360,360,1],[360,330+180,2],[200+0,300+135,3],[360,300+300,4],[470,300+180,5],[360,300+400,6]].map(([x,y,n])=>`
+     <g transform="translate(${x} ${y})"><circle r="22" fill="${n===6?'#0A0D0A':A}" stroke="${n===6?A:'#050605'}" stroke-width="3" filter="url(#gl)"/>
+     <text y="7" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="${n===6?A:'#071003'}">${n}</text></g>`).join('')}
+  </svg>`;
+  const list=document.createElement('div');
+  list.style.cssText='position:absolute;left:24px;right:24px;top:950px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px';
+  list.innerHTML=items.map(([t,ok],i)=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;font-weight:800;font-size:17px;
+     ${ok?`background:rgba(140,242,28,.12);border:1px solid rgba(140,242,28,.5)`:`background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.3)`}">
+     <b style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;${ok?`background:${A};color:#071003`:`border:2px solid ${A};color:${A}`}">${ok?'✓':i+1}</b>${t}</div>`).join('');
+  C.appendChild(list);
+}
+window.READY = true;
+</script>
+</body>
+</html>
