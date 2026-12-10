@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Preview Mobil 3D — Celebes Auto</title>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<style>
+  :root{ --accent:#8CF21C; --accent-text:#071003; }
+  html,body{margin:0;background:#000;overflow:hidden}
+  #stage{position:relative;width:720px;height:1280px;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif}
+  canvas{position:absolute;inset:0}
+  .mono{font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  #hdr{position:absolute;left:24px;right:24px;top:60px;height:132px;border-radius:24px;background:#0A0D0A;z-index:5;
+    box-shadow:0 0 0 2px var(--accent),0 0 28px rgba(140,242,28,.45),0 18px 40px rgba(0,0,0,.6)}
+  #hdr .tl{position:absolute;left:26px;top:20px;font-size:13px;font-weight:600;color:var(--accent)}
+  #hdr .big{position:absolute;left:24px;bottom:16px;font-family:"Inter Display",Inter;font-weight:800;font-size:62px;line-height:1;letter-spacing:-.02em}
+  #hdr .tag{position:absolute;right:22px;top:18px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:21px;padding:5px 12px;border-radius:10px}
+  #hdr .tr{position:absolute;right:24px;top:62px;font-size:11px;line-height:1.5;text-align:right;opacity:.6;font-weight:600}
+  #badge{position:absolute;right:24px;top:202px;display:flex;align-items:center;gap:8px;z-index:5;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 14px 6px 8px;border-radius:999px;font-weight:800;font-size:16px}
+  #badge i{width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent),inset 0 0 0 4px #0A0D0A}
+  #cap{position:absolute;left:30px;right:30px;top:1092px;text-align:center;z-index:5}
+  #cap .box{display:inline-block;background:rgba(5,7,5,.9);border:1px solid rgba(140,242,28,.35);border-radius:16px;padding:10px 16px;font-weight:800;font-size:33px;line-height:1.3}
+  #cap .hl{background:var(--accent);color:var(--accent-text);border-radius:7px;padding:0 4px;box-shadow:0 0 14px rgba(140,242,28,.55)}
+  #credit{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10px;opacity:.45;z-index:5}
+  .pill{position:absolute;padding:7px 13px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:17px;
+    letter-spacing:.04em;white-space:nowrap;box-shadow:0 0 0 3px #050605,0 0 18px rgba(140,242,28,.5);z-index:4}
+  .dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--accent);color:var(--accent-text);
+    display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 0 3px #050605,0 0 22px var(--accent);z-index:4}
+  #list{position:absolute;left:24px;right:24px;top:930px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:4}
+  #list div{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;font-weight:800;font-size:16px;
+    background:rgba(140,242,28,.12);border:1px solid rgba(140,242,28,.5)}
+  #list b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--accent);color:#071003}
+  svg.full{position:absolute;inset:0;z-index:3}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="hdr"><div class="tl mono" id="hTL"></div><div class="big" id="hBig"></div><div class="tag" id="hTag"></div><div class="tr mono" id="hTR"></div></div>
+  <div id="badge"><i></i>Celebes Auto</div>
+  <div id="ov"></div>
+  <div id="cap"><div class="box" id="capBox"></div></div>
+  <div id="credit">Model 3D: "Car Concept" — Eric Chadwick / Darmstadt Graphics Group, CC-BY 4.0</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q=new URLSearchParams(location.search);
+const style=q.get('style')||'reveal';
+const W=720,H=1280,A=new THREE.Color('#8CF21C');
+const $=id=>document.getElementById(id);
+
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(devicePixelRatio);r.setSize(W,H);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+r.outputColorSpace=THREE.SRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+$('stage').prepend(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#050605');
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+
+// showroom floor + neon ring
+const floor=new THREE.Mesh(new THREE.CircleGeometry(14,96),new THREE.MeshStandardMaterial({color:'#0B0E0B',roughness:.28,metalness:.4}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-.16;floor.receiveShadow=true;scene.add(floor);
+const ringMat=new THREE.MeshBasicMaterial({color:A});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.025,8,200),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-.15;scene.add(ring);
+const halo=new THREE.Mesh(new THREE.TorusGeometry(3.4,.14,8,200),new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));
+halo.rotation.x=Math.PI/2;halo.position.y=-.15;scene.add(halo);
+// back wall neon stripes
+for(let i=0;i<3;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(14,.04,.04),new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.35-i*.1}));s.position.set(0,2.6+i*.5,-7);scene.add(s);}
+// lights
+scene.add(new THREE.HemisphereLight('#ffffff','#101510',.35));
+const key=new THREE.SpotLight('#ffffff',90,30,.6,.6,1.2);key.position.set(0,8,2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);scene.add(key.target);
+const rimL=new THREE.PointLight(A,14,12);rimL.position.set(-3.5,1.2,-2.5);scene.add(rimL);
+const rimR=new THREE.PointLight(A,14,12);rimR.position.set(3.5,1.2,-2.5);scene.add(rimR);
+const fill=new THREE.DirectionalLight('#ffffff',.9);fill.position.set(5,3,6);scene.add(fill);
+
+const g=await new GLTFLoader().loadAsync('/assets/models/CarConcept.glb');
+const car=g.scene;scene.add(car);
+const plate=car.getObjectByName('License Plate');if(plate)plate.visible=false;
+const mats=await g.parser.getDependencies('material');
+const byName=n=>mats.find(m=>m.name===n);
+mats.forEach(m=>{ if(/^Paint . Carmine/.test(m.name)){ m.color.set('#EDEAE5'); } });
+car.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; if(o.material&&o.material.name==='Interior 3 Carmine'&&byName('Interior 3 Graphite')) o.material=byName('Interior 3 Graphite'); }});
+
+const cam=new THREE.PerspectiveCamera(30,W/H,.05,100);
+function orbit(angleDeg,dist,h,look=[0,.45,0.1]){const a=angleDeg*Math.PI/180;cam.position.set(Math.sin(a)*dist,h,Math.cos(a)*dist);cam.lookAt(...look);}
+const proj=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H];};
+function chrome(o){$('hTL').textContent=o.tl;$('hBig').textContent=o.big;$('hTag').textContent=o.tag;$('hTR').innerHTML=o.tr.join('<br>');
+  $('capBox').innerHTML=o.cap.replace(/\*([^*]+)\*/g,'<span class="hl">$1</span>');}
+const ov=$('ov');
+function pill(t,x,y){const d=document.createElement('div');d.className='pill';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';ov.appendChild(d);return d;}
+function svgLayer(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','full');s.setAttribute('viewBox','0 0 720 1280');ov.appendChild(s);return s;}
+function leader(svg,el,[x,y]){const px=el.offsetLeft,py=el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;const ax=px+w/2<x?px+w:px,ay=py+h/2;
+  svg.innerHTML+=`<path d="M${ax} ${ay} L${x} ${y}" stroke="#050605" stroke-width="6"/><path d="M${ax} ${ay} L${x} ${y}" stroke="#8CF21C" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="#8CF21C" stroke="#050605" stroke-width="3"/>`;}
+const wpos=n=>{const o=car.getObjectByName(n);if(!o){console.log('missing '+n);return [1.2,.5,0];}const b=new THREE.Box3().setFromObject(o);return b.getCenter(new THREE.Vector3()).toArray();};
+
+/* ---------- STYLE: SHOWROOM REVEAL (turntable) ---------- */
+function renderReveal(t){
+  chrome({tl:'Unit ready · showroom',big:'Ready stock',tag:'360° view',tr:['Unit dicek','sebelum dijual'],cap:'Muter dulu, *lihat* dari semua sisi.'});
+  orbit(35+t*40,15.5,3.2,[0,.35,0]);
+  ring.material.color.copy(A);halo.material.opacity=.18+.08*Math.sin(t*4);
+  r.render(scene,cam);
+}
+/* ---------- STYLE: X-RAY ---------- */
+function renderXray(){
+  chrome({tl:'X-ray · bedah mobil',big:'Isi dalamnya',tag:'tembus pandang',tr:['Mesin, rem','kaki-kaki'],cap:'Bodinya *tembus*, isinya kelihatan.'});
+  const ghost=new THREE.MeshPhysicalMaterial({color:A,emissive:A,emissiveIntensity:.15,transparent:true,opacity:.09,roughness:.2,depthWrite:false,side:THREE.DoubleSide});
+  const keep=/^(Engine|Wheel|Axles)/;
+  car.traverse(o=>{ if(o.isMesh){ let p=o,keepIt=false; while(p){ if(p.name&&keep.test(p.name)) keepIt=true; p=p.parent; }
+    if(!keepIt){ o.material=ghost; o.castShadow=false; } }});
+  // wire-ish outline: edges for body panels
+  const edgeMat=new THREE.LineBasicMaterial({color:A,transparent:true,opacity:.45});
+  car.traverse(o=>{ if(o.isMesh&&o.material===ghost&&o.geometry.attributes.position.count<60000){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,35),edgeMat); o.add(e);} });
+  scene.background=new THREE.Color('#030403');key.intensity=60;
+  orbit(58,15,3.6,[0,.3,0]);
+  r.render(scene,cam);
+  const svg=svgLayer();
+  leader(svg,pill('MESIN',40,420),proj(...wpos('Engine')));
+  leader(svg,pill('REM CAKRAM',480,520),proj(...wpos('WheelFrontLBrakeDisc')));
+  leader(svg,pill('VELG & BAN',40,860),proj(...wpos('WheelRearLRim')));
+  leader(svg,pill('AS RODA',470,880),proj(...wpos('Axles')));
+}
+/* ---------- STYLE: CHECKLIST ---------- */
+function renderChecklist(){
+  chrome({tl:'Inspeksi · sebelum dijual',big:'Dicek dulu',tag:'unit ready',tr:['Tiap mobil','diperiksa'],cap:'Tiap unit *dicek* dulu sebelum sampai ke lu.'});
+  orbit(42,15,4.2,[0,.25,0]);
+  r.render(scene,cam);
+  const pts=[['Lampu',wpos('BodyHeadlights')],['Mesin',wpos('BodyHood')],['Rem',wpos('WheelFrontLBrakeDisc')],['Kaki-kaki',wpos('WheelRearLRim')],['Interior',wpos('InteriorSeatsFrame1')],['Bodi',wpos('BodyDoorLColor1')]];
+  pts.forEach(([n,p],i)=>{const [x,y]=proj(...p);const d=document.createElement('div');d.className='dot';d.textContent=i+1;d.style.left=x+'px';d.style.top=y+'px';ov.appendChild(d);});
+  const list=document.createElement('div');list.id='list';list.innerHTML=pts.map(([n],i)=>`<div><b>✓</b>${n}</div>`).join('');ov.appendChild(list);
+}
+window.render = t => renderReveal(t);
+if(style==='reveal') renderReveal(+q.get('t')||0);
+if(style==='xray') renderXray();
+if(style==='checklist') renderChecklist();
+await document.fonts.ready;
+window.READY=true;
+</script>
+</body>
+</html>
