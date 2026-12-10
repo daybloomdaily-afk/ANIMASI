@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitung HPP & Harga Jual</title>
+<meta name="claude:search" content="Kalkulator HPP dan harga jual untuk UMKM. Pengguna memasukkan bahan baku, kemasan, dan biaya produksi, lalu mendapat modal per pcs, harga jual yang disarankan per saluran jualan (langsung, marketplace, ojol), harga reseller, dan target penjualan per hari. Tampilan aplikasi HP dengan kartu langkah dan panel hasil besar. Mirip kalkulator harga pokok penjualan atau costing sheet.">
+<meta name="theme-color" content="#d9432b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugas, hangat, kayak teman yang jago hitung dagang.
+   IDEA: label harga & nota warung: hasilnya tampil seperti struk/label harga.
+   PICTURE: panel hasil besar (modal per pcs, harga jual, untung) yang hidup saat diketik.
+   COLOUR and TYPE: merah sambal dominan, tinta gelap, hijau untung / merah rugi; Plus Jakarta Sans.
+   LAYOUT: HP: hasil di atas, langkah di bawah, bar ringkas lengket. Lebar: langkah kiri, struk kanan. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f1,#141210);--card:light-dark(#fff,#1e1b18);--ink:light-dark(#1c1917,#f3efe9);--mute:light-dark(#6b635b,#a89f95);
+--line:light-dark(#e7e1da,#332e29);--brand:#d9432b;--brand2:light-dark(#fde9e4,#3a1d16);--ok:light-dark(#0b8a5a,#3fd49a);--bad:light-dark(#c62828,#ff7a70);--field:light-dark(#fbfaf8,#181512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+header{background:var(--brand);color:#fff;padding:18px max(4vw,16px) 0}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0}
+.tag{margin:2px 0 0;opacity:.9;font-size:14px}
+nav{max-width:1180px;margin:14px auto 0;display:flex;gap:4px}
+nav button{background:none;border:0;color:#fff;opacity:.8;font:600 15px inherit;font-family:inherit;padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1180px;margin:auto;padding:18px max(4vw,16px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 2px;display:flex;gap:10px;align-items:center}
+.num{width:28px;height:28px;border-radius:50%;background:var(--brand2);color:var(--brand);display:grid;place-items:center;font-size:14px;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 4px}
+input,select{width:100%;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3>.wide{grid-column:1/-1}.b3{grid-template-columns:minmax(0,1fr)}}
+.f{margin-bottom:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--field)}
+.item .head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.item .head input{font-weight:600}
+.qty{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:6px}
+.cost{font-size:14px;color:var(--mute);margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+.cost b{color:var(--ink);white-space:nowrap}
+.warn{color:var(--bad)}
+.x{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:20px;cursor:pointer}
+.btn{font:700 15px inherit;font-family:inherit;border-radius:12px;padding:11px 16px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.add{width:100%;border-style:dashed;color:var(--brand)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.res{position:sticky;top:12px}
+.slip{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.slip .hd{background:var(--ink);color:var(--bg);padding:14px 18px}
+.slip .hd small{opacity:.75;display:block;font-size:13px}
+.slip .hd b{font-size:18px}
+.big{padding:16px 18px;border-bottom:1px dashed var(--line)}
+.big .k{font-size:14px;color:var(--mute)}
+.big .v{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.1;white-space:nowrap}
+.big .v.brand{color:var(--brand)}
+.big .s{font-size:14px;margin-top:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left;white-space:normal}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.pad{padding:14px 18px}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--brand2);color:var(--brand);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));display:none;z-index:5}
+.bar div{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.bar b{font-size:18px;white-space:nowrap}
+@media(max-width:900px){.bar{display:block}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.list .p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.list .p h3{margin:0;font-size:17px}
+.list .meta{font-size:14px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.guide h3{margin:16px 0 4px;font-size:17px}.guide p,.guide li{color:var(--mute);max-width:68ch}
+textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:10px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 12px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 20px}
+.foot a{color:var(--brand)}
+[hidden]{display:none!important}
+@media print{header nav,.bar,.acts,.btn,.x,#tab-produk,#tab-cara,.toast{display:none!important}body{padding:0}.grid{grid-template-columns:1fr}.res{position:static;order:0}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo" id="logo">H</div>
+    <div><h1 id="appName">Hitung HPP & Harga Jual</h1><p class="tag" id="tagline">Tahu modal asli per pcs, jual tanpa takut rugi.</p></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-t="hitung" aria-selected="true">Hitung</button>
+    <button role="tab" data-t="produk" aria-selected="false">Produk saya <span id="nProd"></span></button>
+    <button role="tab" data-t="cara" aria-selected="false">Cara pakai</button>
+  </nav>
+</header>
+
+<main>
+<section id="tab-hitung">
+ <div class="grid">
+  <div>
+   <p class="sample" id="sampleNote" hidden>Yang terisi sekarang contoh data (risoles mayo). Ganti dengan angka usahamu, atau tekan "Produk baru".</p>
+
+   <div class="card">
+    <h2><span class="num">1</span>Produk</h2>
+    <p class="hint">Satu kali produksi (1 resep / 1 adonan) jadinya berapa pcs?</p>
+    <div class="row2">
+     <div class="f"><label for="nama">Nama produk</label><input id="nama" placeholder="Misal: Risoles mayo"></div>
+     <div class="f"><label for="hasil">Hasil per produksi (pcs)</label><input id="hasil" type="number" inputmode="decimal" min="1" placeholder="40"></div>
+    </div>
+   </div>
+
+   <div class="card">
+    <h2><span class="num">2</span>Bahan baku</h2>
+    <p class="hint">Tulis harga waktu beli, lalu berapa yang dipakai untuk satu produksi. Satuan beda (kg ke gram, liter ke ml) dihitung otomatis.</p>
+    <div id="bahan"></div>
+    <button class="btn add" data-add="bahan">+ Tambah bahan</button>
+   </div>
+
+   <div class="card">
+    <h2><span class="num">3</span>Kemasan per pcs</h2>
+    <p class="hint">Plastik, mika, stiker, box, karet: biaya untuk <b>1 pcs</b> produk.</p>
+    <div id="kemasan"></div>
+    <button class="btn add" data-add="kemasan">+ Tambah kemasan</button>
+   </div>
+
+   <div class="card">
+    <h2><span class="num">4</span>Biaya lain per produksi</h2>
+    <p class="hint">Gas, listrik, upah bantu masak, bensin belanja, untuk <b>satu kali produksi</b>.</p>
+    <div id="lain"></div>
+    <button class="btn add" data-add="lain">+ Tambah biaya</button>
+   </div>
+
+   <div class="card">
+    <h2><span class="num">5</span>Target untung & tempat jualan</h2>
+    <p class="hint">Untung bersih yang kamu mau dari setiap harga jual, setelah dipotong modal dan potongan aplikasi.</p>
+    <div class="row3">
+     <div class="f"><label for="margin">Untung bersih (%)</label><input id="margin" type="number" inputmode="decimal" min="0" max="90"></div>
+     <div class="f"><label for="bulat">Bulatkan harga ke</label><select id="bulat"><option value="100">Rp 100</option><option value="500">Rp 500</option><option value="1000">Rp 1.000</option></select></div>
+     <div class="f"><label for="diskon">Diskon reseller (%)</label><input id="diskon" type="number" inputmode="decimal" min="0" max="90"></div>
+    </div>
+    <label>Tempat jualan & potongannya</label>
+    <p class="hint" style="margin-top:0">Potongan marketplace & ojol sering berubah. Cek angka terbaru di aplikasi tokomu lalu ubah di sini.</p>
+    <div id="kanal"></div>
+    <button class="btn add" data-add="kanal">+ Tambah tempat jualan</button>
+   </div>
+
+   <div class="card">
+    <h2><span class="num">6</span>Cek harga & target omzet</h2>
+    <div class="row2">
+     <div class="f"><label for="skrg">Harga jualmu sekarang (opsional)</label><input id="skrg" inputmode="numeric" data-money placeholder="Rp 0"></div>
+     <div class="f"><label for="hari">Hari jualan per bulan</label><input id="hari" type="number" inputmode="numeric" min="1" max="31"></div>
+    </div>
+    <div class="row2">
+     <div class="f"><label for="tetap">Biaya tetap per bulan</label><input id="tetap" inputmode="numeric" data-money placeholder="Sewa, wifi, gaji tetap"></div>
+     <div class="f"><label for="target">Target untung per bulan</label><input id="target" inputmode="numeric" data-money placeholder="Rp 0"></div>
+    </div>
+   </div>
+
+   <div class="acts" style="margin-bottom:16px">
+    <button class="btn main" id="save">Simpan produk</button>
+    <button class="btn" id="baru">Produk baru</button>
+    <button class="btn" id="contoh">Isi contoh</button>
+   </div>
+  </div>
+
+  <aside class="res" id="ringkas" aria-live="polite">
+   <div class="slip">
+    <div class="hd"><small>Ringkasan</small><b id="rNama">Produk</b></div>
+    <div class="big"><div class="k">Modal (HPP) per pcs</div><div class="v" id="rHpp">Rp 0</div><div class="s" id="rBatch"></div></div>
+    <div class="big"><div class="k">Harga jual langsung yang disarankan</div><div class="v brand" id="rHarga">Rp 0</div><div class="s ok" id="rUntung"></div></div>
+    <div class="pad" id="rCek" hidden></div>
+    <div class="pad"><span class="pill">Harga per tempat jualan</span>
+     <table class="tbl" style="margin-top:8px"><thead><tr><th>Tempat</th><th>Harga</th><th>Untung/pcs</th></tr></thead><tbody id="rKanal"></tbody></table>
+    </div>
+    <div class="pad" id="rRes"></div>
+    <div class="pad" id="rBep"></div>
+    <div class="pad"><div class="acts">
+     <button class="btn" id="copy">Salin ringkasan</button>
+     <a class="btn" id="wa" target="_blank" rel="noopener">Kirim ke WA</a>
+     <button class="btn" id="print">Cetak / PDF</button>
+    </div></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="tab-produk" hidden>
+ <div class="card"><h2>Produk tersimpan</h2><p class="hint">Tersimpan di HP/laptop ini. Ketuk "Buka" untuk mengubah harga kapan saja, misalnya saat harga bahan naik.</p>
+  <div class="list" id="list"></div></div>
+ <div class="card"><h2>Cadangan data</h2><p class="hint">Salin kode cadangan lalu simpan di WA/catatan. Tempel lagi di sini kalau ganti HP.</p>
+  <div class="acts" style="margin-bottom:10px"><button class="btn" id="bkCopy">Salin kode cadangan</button><button class="btn" id="bkLoad">Pulihkan dari kode</button></div>
+  <textarea id="bkText" placeholder="Tempel kode cadangan di sini"></textarea></div>
+</section>
+
+<section id="tab-cara" hidden>
+ <div class="card guide">
+  <h2>Cara pakai (2 menit)</h2>
+  <ol>
+   <li><b>Isi hasil per produksi.</b> Contoh: 1 adonan jadi 40 risoles.</li>
+   <li><b>Masukkan bahan.</b> Tulis harga saat beli (misal tepung 1 kg Rp 14.000) dan berapa yang dipakai (500 gram). Aplikasi menghitung biayanya sendiri.</li>
+   <li><b>Kemasan per pcs</b> dan <b>biaya lain per produksi</b> (gas, upah). Jangan lupa upahmu sendiri, supaya kerja kerasmu ikut terbayar.</li>
+   <li><b>Pilih untung bersih</b>, misal 30%. Harga disarankan sudah menutup modal, potongan aplikasi, dan untungmu.</li>
+   <li><b>Simpan</b>, lalu salin atau kirim ringkasannya ke WA.</li>
+  </ol>
+  <h3>Kenapa harga marketplace lebih mahal?</h3>
+  <p>Marketplace dan ojol memotong persentase dari harga jual. Kalau harganya sama dengan jual langsung, untungmu habis dimakan potongan. Aplikasi ini menghitung harga yang tetap memberi untung yang sama.</p>
+  <h3>Untung bersih (margin) vs markup</h3>
+  <p>Untung 30% di sini artinya 30% dari harga jual adalah untung bersih. Modal Rp 7.000 dengan untung 30% jadi Rp 10.000 (bukan Rp 9.100 seperti hitungan markup).</p>
+  <h3>Target penjualan</h3>
+  <p>Isi biaya tetap bulanan dan target untung, aplikasi menghitung berapa pcs yang harus laku per hari. Itu jadi target harianmu.</p>
+ </div>
+</section>
+<p class="foot" id="foot"></p>
+</main>
+
+<div class="bar"><div><span>Modal/pcs<br><b id="bHpp">Rp 0</b></span><span>Harga jual<br><b id="bHarga" style="color:var(--brand)">Rp 0</b></span><button class="btn main" id="lihat">Lihat hasil</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ===== PENGATURAN REBRAND: ubah bagian ini saja =====
+const CONFIG = {
+  appName: "Hitung HPP & Harga Jual",
+  tagline: "Tahu modal asli per pcs, jual tanpa takut rugi.",
+  logoText: "H",          // huruf/inisial di logo
+  logoImage: "",          // atau isi URL/data gambar logo, kosongkan kalau pakai huruf
+  brandColor: "#d9432b",  // warna utama
+  footer: "Dibuat dengan ❤ untuk UMKM Indonesia",
+  supportWa: "",          // nomor WA admin, misal "6281234567890" (kosongkan kalau tidak ada)
+  storageKey: "hpp_umkm_v1"
+};
+// =====================================================
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>(n<0?'-':'')+'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID');
+const money=v=>{const n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const UNITS={kg:['m',1000],ons:['m',100],g:['m',1],L:['v',1000],ml:['v',1],pcs:['p',1],lusin:['p',12]};
+const unitOpts=sel=>Object.keys(UNITS).map(u=>`<option${u===sel?' selected':''}>${u}</option>`).join('');
+
+const blank=()=>({id:uid(),nama:'',hasil:'',bahan:[{n:'',hb:'',jb:1,sb:'kg',jp:'',sp:'g'}],kemasan:[{n:'',h:''}],lain:[{n:'',h:''}],
+  margin:30,bulat:500,diskon:20,skrg:'',hari:26,tetap:'',target:'',
+  kanal:[{n:'Jual langsung / WA',fee:0,ong:0},{n:'Marketplace',fee:10,ong:0},{n:'Ojol food',fee:20,ong:0}]});
+const contoh=()=>({...blank(),nama:'Risoles mayo',hasil:40,
+  bahan:[{n:'Tepung terigu',hb:14000,jb:1,sb:'kg',jp:500,sp:'g'},{n:'Telur',hb:20000,jb:10,sb:'pcs',jp:3,sp:'pcs'},{n:'Susu cair',hb:20000,jb:1,sb:'L',jp:400,sp:'ml'},
+   {n:'Mayones',hb:38000,jb:1,sb:'kg',jp:300,sp:'g'},{n:'Smoked beef',hb:35000,jb:20,sb:'pcs',jp:20,sp:'pcs'},{n:'Tepung roti',hb:12000,jb:500,sb:'g',jp:250,sp:'g'},{n:'Minyak goreng',hb:36000,jb:2,sb:'L',jp:500,sp:'ml'}],
+  kemasan:[{n:'Plastik + stiker',h:300}],lain:[{n:'Gas',h:6000},{n:'Upah bantu masak',h:25000}],
+  skrg:4000,tetap:500000,target:3000000,sample:true});
+
+let S, saved=[];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function bahanCost(b){
+  const ub=UNITS[b.sb],up=UNITS[b.sp];
+  if(!ub||!up)return {c:0,err:''};
+  if(ub[0]!==up[0])return {c:0,err:'Satuan beli & pakai tidak cocok'};
+  const beli=num(b.jb)*ub[1];
+  if(!beli)return {c:0,err:''};
+  return {c:money(b.hb)/beli*num(b.jp)*up[1],err:''};
+}
+const roundUp=(p,b)=>Math.ceil(p/b)*b;
+
+function calc(s){
+  const bahan=s.bahan.map(bahanCost);
+  const tBahan=bahan.reduce((a,b)=>a+b.c,0);
+  const tLain=s.lain.reduce((a,b)=>a+money(b.h),0);
+  const kem=s.kemasan.reduce((a,b)=>a+money(b.h),0);
+  const hasil=num(s.hasil);
+  const batch=tBahan+tLain;
+  const hpp=hasil>0?batch/hasil+kem:0;
+  const m=num(s.margin)/100,b=num(s.bulat)||500;
+  const kanal=s.kanal.map(k=>{
+    const f=num(k.fee)/100,o=money(k.ong),d=1-f-m;
+    if(d<=0||!hpp)return {n:k.n,price:0,laba:0,bad:d<=0};
+    const price=roundUp((hpp+o)/d,b);
+    return {n:k.n,price,laba:price*(1-f)-o-hpp,f,o};
+  });
+  const direct=kanal[0]||{price:0,laba:0};
+  const hres=direct.price?roundUp(direct.price*(1-num(s.diskon)/100),b):0;
+  const skrg=money(s.skrg);
+  const cek=skrg?s.kanal.map(k=>{const f=num(k.fee)/100,o=money(k.ong),l=skrg*(1-f)-o-hpp;return {n:k.n,l,m:l/skrg}}):null;
+  const unitLaba=skrg?(cek[0]?cek[0].l:0):direct.laba;
+  const need=money(s.tetap)+money(s.target);
+  const perBulan=unitLaba>0&&need>0?Math.ceil(need/unitLaba):0;
+  const perBulanRek=direct.laba>0&&need>0?Math.ceil(need/direct.laba):0;
+  return {perBulanRek,bahan,tBahan,tLain,kem,batch,hasil,hpp,kanal,direct,hres,cek,skrg,unitLaba,perBulan,perHari:perBulan?Math.ceil(perBulan/(num(s.hari)||26)):0};
+}
+
+// ---------- render list editors ----------
+const LISTS={
+  bahan:(b,i)=>`<div class="item" data-l="bahan" data-i="${i}">
+    <div class="head"><input data-k="n" value="${esc(b.n)}" placeholder="Nama bahan" aria-label="Nama bahan"><button class="x" data-del aria-label="Hapus">×</button></div>
+    <div class="row3 b3">
+     <div class="wide"><label>Harga beli</label><input data-k="hb" data-money inputmode="numeric" value="${b.hb?rp(money(b.hb)):''}" placeholder="Rp 0"></div>
+     <div><label>Isi yang dibeli</label><div class="qty"><input data-k="jb" type="number" inputmode="decimal" value="${esc(b.jb)}"><select data-k="sb">${unitOpts(b.sb)}</select></div></div>
+     <div><label>Dipakai</label><div class="qty"><input data-k="jp" type="number" inputmode="decimal" value="${esc(b.jp)}" placeholder="0"><select data-k="sp">${unitOpts(b.sp)}</select></div></div>
+    </div>
+    <div class="cost"><span class="c-err"></span><span>Biaya: <b class="c-val">Rp 0</b></span></div></div>`,
+  kemasan:(k,i)=>`<div class="item" data-l="kemasan" data-i="${i}"><div class="head"><input data-k="n" value="${esc(k.n)}" placeholder="Nama kemasan" aria-label="Nama kemasan">
+    <input data-k="h" data-money inputmode="numeric" value="${k.h?rp(money(k.h)):''}" placeholder="Rp per pcs" aria-label="Harga per pcs" style="max-width:150px"><button class="x" data-del aria-label="Hapus">×</button></div></div>`,
+  lain:(k,i)=>`<div class="item" data-l="lain" data-i="${i}"><div class="head"><input data-k="n" value="${esc(k.n)}" placeholder="Nama biaya" aria-label="Nama biaya">
+    <input data-k="h" data-money inputmode="numeric" value="${k.h?rp(money(k.h)):''}" placeholder="Rp per produksi" aria-label="Biaya per produksi" style="max-width:160px"><button class="x" data-del aria-label="Hapus">×</button></div></div>`,
+  kanal:(k,i)=>`<div class="item" data-l="kanal" data-i="${i}"><div class="head"><input data-k="n" value="${esc(k.n)}" placeholder="Nama tempat jualan" aria-label="Nama tempat jualan">${i?'<button class="x" data-del aria-label="Hapus">×</button>':''}</div>
+    <div class="row2"><div><label>Potongan (%)</label><input data-k="fee" type="number" inputmode="decimal" value="${esc(k.fee)}"></div>
+    <div><label>Biaya lain per pcs</label><input data-k="ong" data-money inputmode="numeric" value="${k.ong?rp(money(k.ong)):''}" placeholder="Rp 0"></div></div></div>`
+};
+function renderLists(){for(const l in LISTS)$('#'+l).innerHTML=S[l].map(LISTS[l]).join('')}
+const FIELDS=['nama','hasil','margin','bulat','diskon','skrg','hari','tetap','target'];
+function loadForm(){
+  for(const f of FIELDS){const el=$('#'+f);el.value=el.hasAttribute('data-money')?(money(S[f])?rp(money(S[f])):''):(S[f]??'')}
+  renderLists();$('#sampleNote').hidden=!S.sample;update();
+}
+
+function update(){
+  const r=calc(S);
+  document.querySelectorAll('#bahan .item').forEach((el,i)=>{const b=r.bahan[i];if(!b)return;el.querySelector('.c-val').textContent=rp(b.c);const e=el.querySelector('.c-err');e.textContent=b.err;e.className='c-err'+(b.err?' warn':'')});
+  $('#rNama').textContent=S.nama||'Produk tanpa nama';
+  $('#rHpp').textContent=rp(r.hpp);$('#bHpp').textContent=rp(r.hpp);
+  $('#rBatch').textContent=r.hasil?`Bahan ${rp(r.tBahan)} + biaya lain ${rp(r.tLain)} = ${rp(r.batch)} per produksi (${r.hasil} pcs), + kemasan ${rp(r.kem)}/pcs`:'Isi hasil per produksi dulu';
+  $('#rHarga').textContent=rp(r.direct.price);$('#bHarga').textContent=rp(r.direct.price);
+  $('#rUntung').textContent=r.direct.price?`Untung ${rp(r.direct.laba)} per pcs (${Math.round(r.direct.laba/r.direct.price*100)}%)`:(r.direct.bad?'Potongan + untung terlalu besar, kurangi %-nya':'');
+  $('#rKanal').innerHTML=r.kanal.map(k=>`<tr><td>${esc(k.n||'-')}</td><td><b>${k.price?rp(k.price):'-'}</b></td><td class="${k.laba>0?'ok':'bad'}">${k.price?rp(k.laba):'-'}</td></tr>`).join('');
+  const ck=$('#rCek');
+  if(r.cek&&r.hpp){ck.hidden=false;const rugi=r.cek.some(c=>c.l<=0);
+    ck.innerHTML=`<span class="pill">Harga sekarang ${rp(r.skrg)}</span><table class="tbl" style="margin-top:8px"><tbody>${r.cek.map(c=>`<tr><td>${esc(c.n||'-')}</td><td class="${c.l>0?'ok':'bad'}"><b>${c.l>0?'Untung':'Rugi'} ${rp(Math.abs(c.l))}</b></td><td class="${c.l>0?'ok':'bad'}">${Math.round(c.m*100)}%</td></tr>`).join('')}</tbody></table>${rugi?'<p class="bad" style="font-size:14px;margin:6px 0 0">Di tempat yang merah, harga ini <b>rugi</b>. Pakai harga yang disarankan di bawah.</p>':''}`;
+  }else ck.hidden=true;
+  $('#rRes').innerHTML=r.hres?`<span class="pill">Harga reseller</span><p style="margin:6px 0 0">Jual ke reseller <b>${rp(r.hres)}</b>, kamu tetap untung <b class="${r.hres-r.hpp>0?'ok':'bad'}">${rp(r.hres-r.hpp)}</b>/pcs. Reseller untung ${rp(r.direct.price-r.hres)}/pcs kalau jual di harga ${rp(r.direct.price)}.</p>`:'';
+  $('#rBep').innerHTML=r.perBulan?`<span class="pill">Target penjualan</span><p style="margin:6px 0 0">Supaya biaya tetap tertutup dan dapat untung ${rp(money(S.target))}/bulan, jual <b>${r.perHari.toLocaleString('id-ID')} pcs per hari</b> (${r.perBulan.toLocaleString('id-ID')} pcs per bulan)${r.skrg?' di harga sekarang':''}.${r.skrg&&r.perBulanRek&&r.perBulanRek<r.perBulan?` Pakai harga disarankan ${rp(r.direct.price)}: cukup <b>${Math.ceil(r.perBulanRek/(num(S.hari)||26)).toLocaleString('id-ID')} pcs per hari</b>.`:''}</p>`:(money(S.tetap)+money(S.target)&&r.unitLaba<=0&&r.hpp?'<p class="bad" style="font-size:14px">Harga ini belum memberi untung, target penjualan tidak bisa dihitung.</p>':'');
+  const t=summary(r);$('#wa').href='https://wa.me/'+'?text='+encodeURIComponent(t);
+  store.set(CONFIG.storageKey+'_draft',S);
+}
+function summary(r){
+  r=r||calc(S);
+  const L=[`*${S.nama||'Produk'}*`,`Modal (HPP): ${rp(r.hpp)}/pcs`,`Biaya per produksi: ${rp(r.batch)} untuk ${r.hasil||0} pcs`,'','*Harga jual disarankan*'];
+  r.kanal.forEach(k=>L.push(`- ${k.n}: ${k.price?rp(k.price):'-'} (untung ${rp(k.laba)})`));
+  if(r.hres)L.push(`- Harga reseller: ${rp(r.hres)}`);
+  if(r.perBulan)L.push('',`Target: ${r.perHari} pcs/hari (${r.perBulan} pcs/bulan)`);
+  return L.join('\n');
+}
+
+// ---------- events ----------
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(FIELDS.includes(t.id)){S[t.id]=t.hasAttribute('data-money')?money(t.value):t.value;S.sample=false;update();return}
+  const it=t.closest('.item');if(!it||!t.dataset.k)return;
+  const o=S[it.dataset.l][+it.dataset.i];o[t.dataset.k]=t.hasAttribute('data-money')?money(t.value):t.value;update();
+});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-money')){const n=money(t.value);t.value=n?String(n):''}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-money')){const n=money(t.value);t.value=n?rp(n):''}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-add]');if(!t)return;
+  if(t.dataset.add){const l=t.dataset.add;S[l].push(l==='bahan'?{n:'',hb:'',jb:1,sb:'kg',jp:'',sp:'g'}:l==='kanal'?{n:'',fee:0,ong:0}:{n:'',h:''});renderLists();update();
+    const items=$('#'+l).querySelectorAll('.item');items[items.length-1].querySelector('input').focus();return}
+  if(t.hasAttribute('data-del')){const it=t.closest('.item');S[it.dataset.l].splice(+it.dataset.i,1);renderLists();update();return}
+  if(t.dataset.t){tab(t.dataset.t);return}
+});
+function tab(n){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===n));
+  for(const x of ['hitung','produk','cara'])$('#tab-'+x).hidden=x!==n;if(n==='produk')renderSaved();window.scrollTo(0,0)}
+
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){$('#bkText').value=text;tab('produk');toast('Tidak bisa menyalin otomatis. Teksnya ada di kotak, salin manual.')}}
+
+$('#save').onclick=()=>{if(!S.nama){toast('Isi nama produk dulu');$('#nama').focus();return}
+  const r=calc(S);const rec=JSON.parse(JSON.stringify(S));rec.sample=false;rec.saved=Date.now();rec.hpp=r.hpp;rec.harga=r.direct.price;
+  const i=saved.findIndex(p=>p.id===S.id);if(i>=0)saved[i]=rec;else saved.unshift(rec);store.set(CONFIG.storageKey,saved);countSaved();toast('Produk tersimpan')};
+$('#baru').onclick=()=>{S=blank();loadForm();window.scrollTo(0,0);toast('Form baru siap diisi')};
+$('#contoh').onclick=()=>{S=contoh();loadForm();toast('Contoh risoles mayo dimuat')};
+$('#lihat').onclick=()=>$('#ringkas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('#copy').onclick=()=>copy(summary(),'Ringkasan disalin');
+$('#print').onclick=()=>{try{window.print()}catch(e){toast('Cetak tidak tersedia di sini. Buka file di browser untuk cetak.')}};
+
+function countSaved(){$('#nProd').textContent=saved.length?`(${saved.length})`:''}
+function renderSaved(){
+  $('#list').innerHTML=saved.length?saved.map((p,i)=>{const m=p.harga?Math.round((p.harga-p.hpp)/p.harga*100):0;
+    return `<div class="item p"><div><h3>${esc(p.nama)}</h3><div class="meta">Modal ${rp(p.hpp)} · Jual ${rp(p.harga)} · Untung ${m}% · ${new Date(p.saved).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+    <div class="acts"><button class="btn" data-open="${i}">Buka</button><button class="btn" data-dup="${i}">Salin</button><button class="x" data-rm="${i}" aria-label="Hapus">×</button></div></div>`}).join('')
+   :'<div class="empty">Belum ada produk. Hitung lalu tekan "Simpan produk".</div>';
+}
+let pendingRm=-1;
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open){S=JSON.parse(JSON.stringify(saved[+b.dataset.open]));loadForm();tab('hitung');return}
+  if(b.dataset.dup){const c=JSON.parse(JSON.stringify(saved[+b.dataset.dup]));c.id=uid();c.nama+=' (salinan)';S=c;loadForm();tab('hitung');toast('Salinan dibuat, ubah lalu simpan');return}
+  if(b.dataset.rm){const i=+b.dataset.rm;if(pendingRm!==i){pendingRm=i;b.textContent='?';toast('Ketuk sekali lagi untuk menghapus');return}
+    saved.splice(i,1);pendingRm=-1;store.set(CONFIG.storageKey,saved);countSaved();renderSaved();toast('Produk dihapus')}});
+$('#bkCopy').onclick=()=>copy(JSON.stringify(saved),'Kode cadangan disalin');
+$('#bkLoad').onclick=()=>{try{const d=JSON.parse($('#bkText').value);if(!Array.isArray(d))throw 0;
+  const ids=new Set(saved.map(p=>p.id));d.forEach(p=>{if(p&&p.id&&!ids.has(p.id))saved.push(p)});store.set(CONFIG.storageKey,saved);countSaved();renderSaved();toast('Data dipulihkan')}catch(e){toast('Kode cadangan tidak valid')}};
+
+// ---------- start ----------
+document.title=CONFIG.appName;$('#appName').textContent=CONFIG.appName;$('#tagline').textContent=CONFIG.tagline;
+document.documentElement.style.setProperty('--brand',CONFIG.brandColor);
+if(CONFIG.logoImage){const im=new Image();im.src=CONFIG.logoImage;im.alt='';$('#logo').replaceChildren(im)}else $('#logo').textContent=CONFIG.logoText;
+$('#foot').innerHTML=esc(CONFIG.footer)+(CONFIG.supportWa?` · <a href="https://wa.me/${esc(CONFIG.supportWa)}" target="_blank" rel="noopener">Butuh bantuan? Chat admin</a>`:'');
+saved=store.get(CONFIG.storageKey,[]);if(!Array.isArray(saved))saved=[];countSaved();
+S=store.get(CONFIG.storageKey+'_draft',null);
+if(!S||!S.bahan||!S.kanal)S=contoh();
+loadForm();
+}
+</script>
+</body>
+</html>
