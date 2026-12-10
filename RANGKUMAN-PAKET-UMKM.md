@@ -148,6 +148,33 @@ Catatan:
 - **Jangan janjikan penghasilan** ("pasti cuan Rp…") di iklan maupun di materi iklan untuk reseller. Selain nggak jujur, Meta sering menolak iklan seperti itu.
 - Materi iklan untuk reseller sekalian dibuat oleh kita supaya reseller sanggup jualan. Ini bisa jadi pembeda paket resell kita.
 
+#### F5b. REVISI tangga harga (12 Des, usulan pemilik + masukan Claude) ❓
+Menggantikan tabel F5.
+
+| Tangga | Isi | Harga |
+|---|---|---|
+| 1. Satuan (pancingan) | 15 aplikasi, dijual per aplikasi | Rp27rb (pemilik: Rp19–27rb). Yang diiklankan cukup 2–3 (HPP, Prompt AI). |
+| 2. Lengkap | 1 mini app di HP, 15 fitur, data saling nyambung | Rp99rb (pemilik: Rp99–149rb). Naik ke Rp149rb kalau tes laku. |
+| 3. Resell | Semua aplikasi (satuan + lengkap) + ganti nama & logo + panduan hosting + hak jual lagi **aplikasinya** + **bonus: panduan & tutorial iklan Meta (PDF + video YouTube) dan template iklan** | Rp499rb (usulan Claude: harga perkenalan Rp299rb untuk batch pertama) |
+
+Keputusan pemilik:
+- **Yang boleh dijual lagi hanya aplikasi + rebranding.** Panduan dan tutorial iklan adalah materi pemilik: hanya untuk dipakai pembeli, **tidak boleh dijual lagi**. Ini harus ditulis di lisensi.
+- Panduan iklan dibuat Claude:
+  - PDF.
+  - Video yang diunggah ke YouTube pemilik.
+  - Isinya berdasarkan cara setting iklan yang sudah dipakai pemilik.
+- Alasan pemilik: kursus iklan yang dia ikuti Rp2 juta. Materi ini jadi pembeda paket resell yang tidak bisa disalin reseller.
+
+Catatan Claude:
+- Video: Claude bisa membuat naskah + slide + video bergaya slide dengan teks / suara. **Rekaman layar Ads Manager harus direkam pemilik sendiri**, karena Claude tidak bisa membuka akun iklan pemilik di browser. Screenshot langkah-langkahnya juga sebaiknya dari akun pemilik.
+- Jangan pakai klaim "senilai Rp2 juta" seperti harga coret. Yang boleh dan jujur: "kursus iklan sejenis biasanya Rp1–2 juta".
+- Tutorial tidak boleh menjanjikan hasil atau penghasilan.
+
+#### F7. Cek video Cookinian (rekaman pemilik, 1:07)
+- Isinya tutorial: Beranda (omzet, untung bersih), Bahan & stok, Kalkulator HPP (modal Rp2.400 per potong), Kasir (tunai, struk, kirim WA), Laporan keuangan otomatis. Harga Paket Pro Rp98–99rb sekali bayar.
+- **Semua tampilan di video adalah layar laptop** (menu samping, tabel lebar). **Belum terbukti tidak bisa dipakai di HP.** Bisa saja webnya menyesuaikan layar HP. Claude tidak bisa membuka fierlab.com (diblokir jaringan sesi). Pemilik perlu cek sendiri di HP.
+- Kalau benar tidak nyaman di HP, ini jadi keunggulan kita: "dirancang untuk HP dulu".
+
 #### F6. Yang perlu dikonfirmasi pemilik
 1. Kuliner sebagai niche final? (Atau "misalnya" = masih terbuka?)
 2. Daftar 15 aplikasi (F3) oke?
