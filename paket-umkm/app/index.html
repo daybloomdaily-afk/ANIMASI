@@ -19,13 +19,16 @@
 --bg:light-dark(#f6f4f1,#141210);--card:light-dark(#fff,#1e1b18);--ink:light-dark(#1c1917,#f3efe9);--mute:light-dark(#6b635b,#a89f95);
 --line:light-dark(#e7e1da,#332e29);--brand:#d9432b;--onbrand:#fff;--brand2:color-mix(in srgb,var(--brand) 13%,var(--card));--ok:light-dark(#0b8a5a,#3fd49a);--bad:light-dark(#c62828,#ff7a70);--field:light-dark(#fbfaf8,#181512)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--huruf,"Plus Jakarta Sans"),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 header{background:var(--brand);color:var(--onbrand);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}
 .top{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px}
 .logo{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:contain;padding:2px;background:#fff}
 .top h1{font-size:18px;line-height:1.15;margin:0}
 .top p{margin:0;font-size:13px;opacity:.9}
+.gear{margin-left:auto;background:none;border:0;color:var(--onbrand);width:44px;height:44px;margin-right:-8px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+.gear:hover,.gear[aria-current=page]{background:rgb(255 255 255/.18)}
+.gear svg{width:24px;height:24px}
 .back{background:none;border:0;color:var(--onbrand);font:700 22px inherit;width:40px;height:40px;margin-left:-8px;cursor:pointer;flex:none}
 main{max-width:720px;margin:auto;padding:14px 14px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -203,6 +206,7 @@ textarea.in{width:100%;min-height:84px;font:15px inherit;font-family:inherit;col
   <button class="back" id="back" aria-label="Kembali" hidden>‹</button>
   <div class="logo" id="logo">UB</div>
   <div><h1 id="title">Beranda</h1><p id="sub"></p></div>
+  <button class="gear" id="gear" aria-label="Pengaturan tampilan" title="Pengaturan tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </div></header>
 
 <main id="view"></main>
@@ -221,9 +225,18 @@ textarea.in{width:100%;min-height:84px;font:15px inherit;font-family:inherit;col
 <style id="pageStyle"></style>
 
 <script>
-// Ukuran huruf (disimpan per HP, dipasang sebelum tampilan dibuat supaya tidak berkedip)
+// Pengaturan tampilan per HP (mode, ukuran & jenis huruf). Disimpan di localStorage,
+// dipasang sebelum tampilan dibuat supaya tidak berkedip. Warna tema ada di D.set.tema.
 const UKURAN=[['Normal',1],['Besar',1.15],['Sangat besar',1.25]];
-const applyUkuran=()=>{const z=+localStorage.getItem('ub-ukuran')||1,h=document.documentElement;h.style.zoom=z;h.toggleAttribute('data-besar',z>1)};applyUkuran();
+const MODE=[['Ikut HP',''],['Terang','light'],['Gelap','dark']];
+const HURUF=[['Bawaan','',''],['Mudah dibaca','"Atkinson Hyperlegible"','Atkinson+Hyperlegible:wght@400;700'],['Huruf HP','system-ui','']];
+function applyPrefs(){
+  const h=document.documentElement,z=+localStorage.getItem('ub-ukuran')||1,m=localStorage.getItem('ub-mode')||'',f=HURUF.find(x=>x[1]===localStorage.getItem('ub-huruf'))||HURUF[0];
+  h.style.zoom=z;h.toggleAttribute('data-besar',z>1);h.style.colorScheme=m||'';
+  if(f[1])h.style.setProperty('--huruf',f[1]);else h.style.removeProperty('--huruf');
+  if(f[2]&&!document.getElementById('font-'+f[2].slice(0,8))){const l=document.createElement('link');l.rel='stylesheet';l.id='font-'+f[2].slice(0,8);l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.append(l)}
+}
+applyPrefs();
 {
 // ===== PENGATURAN REBRAND: ubah bagian ini saja =====
 const CONFIG = {
@@ -899,16 +912,23 @@ function applyTema(){
 function contohStruk(){const last=[...D.jual].reverse().find(s=>!isContohJual(s))||D.jual[D.jual.length-1];
   if(last)return last;const m=D.menu.slice(0,2);
   return {id:'demo1',no:'#00001',t:Date.now(),kn:'Jual langsung',metode:'Tunai',terima:50000,fee:0,ong:0,it:m.length?m.map(x=>{const c=calcMenu(x);return {n:x.n,q:2,h:c.kanal[0]?.harga||10000,hpp:c.hpp}}):[{n:'Nasi goreng spesial',q:2,h:18000,hpp:9000}]}}
-function vTampilan(){
-  head('Tampilan & struk','Warna, logo & isi struk','#/lainnya');
-  const cur=(D.set.tema||'').toLowerCase();
-  const uk=+localStorage.getItem('ub-ukuran')||1;
+function vAtur(){
+  head('Pengaturan tampilan','Warna, huruf & mode layar',atAsal);
+  const cur=(D.set.tema||'').toLowerCase(),uk=+localStorage.getItem('ub-ukuran')||1,md=localStorage.getItem('ub-mode')||'',hf=localStorage.getItem('ub-huruf')||'';
+  const pil=(arr,key,val,css)=>`<div class="sw">${arr.map(([n,v])=>`<button type="button" data-pref="${key}" data-v="${esc(v)}" aria-pressed="${String(val)===String(v)}" style="justify-content:center;text-align:center;${css?css(v):''}">${n}</button>`).join('')}</div>`;
   view.innerHTML=`
-  <div class="card"><h2>Ukuran huruf</h2><p class="hint">Perbesar kalau tulisan terasa kecil. Berlaku untuk semua halaman di HP ini.</p>
-   <div class="sw">${UKURAN.map(([n,v])=>`<button type="button" data-ukuran="${v}" aria-pressed="${uk===v}" style="justify-content:center;font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div></div>
+  <p class="hint">Atur supaya nyaman dilihat. Berlaku di HP ini saja.</p>
+  <div class="card"><h2>Mode layar</h2><p class="hint">"Ikut HP" mengikuti pengaturan terang/gelap di HP.</p>${pil(MODE,'mode',md)}</div>
+  <div class="card"><h2>Ukuran huruf</h2><p class="hint">Perbesar kalau tulisan terasa kecil.</p>${pil(UKURAN,'ukuran',uk,v=>`font-size:${Math.round(13*v)}px`)}</div>
+  <div class="card"><h2>Jenis huruf</h2><p class="hint">"Mudah dibaca" dibuat khusus supaya huruf mirip (I, l, 1, O, 0) gampang dibedakan. Perlu internet sekali saat pertama dipilih.</p>${pil(HURUF,'huruf',hf,v=>v?`font-family:${v.replace(/"/g,"'")},system-ui`:'')}</div>
   <div class="card"><h2>Warna tema</h2><p class="hint">Pilih warna yang cocok dengan usahamu.</p>
    <div class="sw">${TEMA.map(([n,c])=>`<button type="button" data-tema="${c}" aria-pressed="${cur===c}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
    <label style="display:flex;align-items:center;gap:10px;margin-top:10px">Warna sendiri <input type="color" id="tWarna" value="${esc(D.set.tema||CONFIG.brandColor)}" style="width:64px;padding:2px"></label></div>
+  <div class="acts"><button class="btn" type="button" data-act="aturReset">Kembalikan ke bawaan</button></div>`;
+}
+function vTampilan(){
+  head('Struk & info usaha','Logo, alamat & isi struk','#/lainnya');
+  view.innerHTML=`
   <div class="card"><h2>Logo usaha</h2><p class="hint">Tampil di atas struk dan di pojok aplikasi. Pakai gambar PNG / JPG, paling bagus yang latarnya putih atau transparan.</p>
    <div class="logoup"><div class="pv">${D.set.logo?`<img src="${D.set.logo}" alt="Logo">`:'Belum ada'}</div>
     <div class="acts"><label class="btn main" for="tLogo" style="margin:0">${D.set.logo?'Ganti logo':'Pilih logo'}</label><input type="file" id="tLogo" accept="image/*" hidden>${D.set.logo?'<button class="btn danger" type="button" data-act="logoHapus">Hapus</button>':''}</div></div></div>
@@ -935,7 +955,7 @@ function vLainnya(){
   ${[['📋','Pesanan / PO','Catat pesanan, DP & invoice PDF','#/pesanan'],['💸','Utang piutang','Bon pelanggan, utang supplier, surat tagihan','#/utang'],['👥','Pelanggan','Data pelanggan & sapa yang lama tidak order','#/pelanggan'],
     ['🛒','Daftar belanja','Hitung belanja dari rencana produksi','#/belanja'],['📒','Buku kas','Uang masuk & keluar, usaha vs pribadi','#/kas'],['📊','Laporan laba','Laba bersih, untung per menu & tempat jualan','#/laporan'],
     ['📇','Katalog & daftar harga','Teks WA & katalog PDF','#/katalog'],['🏷️','Cek promo & diskon','Diskon ini masih untung atau rugi?','#/promo'],['📅','Kalender promo','Gajian, tanggal kembar & hari besar','#/kalender'],
-    ['💰','Modal & balik modal','Rencana usaha & BEP, PDF untuk pengajuan KUR','#/modal'],['✨','Prompt promosi AI','Caption, iklan, balas ulasan, ide promo','#/prompt'],['🎨','Tampilan & struk','Ukuran huruf, warna, logo, isi struk','#/tampilan']]
+    ['💰','Modal & balik modal','Rencana usaha & BEP, PDF untuk pengajuan KUR','#/modal'],['✨','Prompt promosi AI','Caption, iklan, balas ulasan, ide promo','#/prompt'],['🧾','Struk & info usaha','Logo, alamat, isi struk & info pembayaran','#/tampilan']]
     .map(([ic,n,d,h])=>`<a class="li" href="${h}"><div class="t"><h3>${ic} ${n}</h3><div class="meta">${d}</div></div><span class="mute">›</span></a>`).join('')}
   <div class="card"><h2>Nama usaha</h2><input id="lUsaha" value="${esc(D.usaha)}" placeholder="Misal: Dapur Bu Sari" aria-label="Nama usaha"></div>
   <div class="card"><h2>Tempat jualan & potongannya</h2><p class="hint">Potongan aplikasi sering berubah. Cek angka terbaru di aplikasi merchant-mu.</p>
@@ -1647,12 +1667,13 @@ function cadPulih(file){
 
 function route(){
   const h=location.hash.replace(/^#\/?/,'')||'beranda';const [r,id]=h.split('/');
+  if(r!=='atur')atAsal='#/'+h;if(r==='atur')$('#gear').setAttribute('aria-current','page');else $('#gear').removeAttribute('aria-current');
   if(r!=='menu'||!id)E=null;
   if(r!=='pesanan'||!id)PE=null;
   if(r!=='kasir'){const bar=$('#cartbar');if(bar)bar.hidden=true;document.body.classList.remove('has-cart')}
-  setTab(['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan','prompt','pelanggan','utang','katalog','promo','modal','kalender'].includes(r)?'lainnya':r==='pesanan'?'kasir':r==='belanja'?'stok':'beranda');
+  setTab(r==='atur'?'':['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan','prompt','pelanggan','utang','katalog','promo','modal','kalender'].includes(r)?'lainnya':r==='pesanan'?'kasir':r==='belanja'?'stok':'beranda');
   if(r==='menu'&&id)vEdit(id);else if(r==='menu')vMenu();else if(r==='kasir')vKasir();else if(r==='stok')vStok();else if(r==='kas')vKas();
-  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();else if(r==='prompt')vPrompt(id);
+  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();else if(r==='atur')vAtur();else if(r==='prompt')vPrompt(id);
   else if(RUTE[r])RUTE[r](id);else if(SOON[r])vSoon(r);else if(r==='lainnya')vLainnya();else vBeranda();
   window.scrollTo(0,0);
 }
@@ -1691,8 +1712,8 @@ document.addEventListener('click',e=>{
   const sl=e.target.closest('[data-sale]');if(sl){const s=D.jual.find(x=>x.id===sl.dataset.sale);if(s){dlgAfter=()=>route();strukDialog(s,null,true)}return}
   const sf=e.target.closest('[data-sf]');if(sf){stokF=sf.dataset.sf;vStok();return}
   const sk=e.target.closest('[data-stk]');if(sk){stokDialog(sk.dataset.stk,+sk.dataset.arah);return}
-  const uz=e.target.closest('[data-ukuran]');if(uz){localStorage.setItem('ub-ukuran',uz.dataset.ukuran);applyUkuran();vTampilan();return}
-  const tm=e.target.closest('[data-tema]');if(tm){D.set.tema=tm.dataset.tema;applyTema();save();vTampilan();return}
+  const pf=e.target.closest('[data-pref]');if(pf){const k='ub-'+pf.dataset.pref;if(pf.dataset.v)localStorage.setItem(k,pf.dataset.v);else localStorage.removeItem(k);applyPrefs();vAtur();return}
+  const tm=e.target.closest('[data-tema]');if(tm){D.set.tema=tm.dataset.tema;applyTema();save();vAtur();return}
   const jn=e.target.closest('[data-jenis]');if(jn){PR.jenis=jn.dataset.jenis;vPrompt();return}
   const pm=e.target.closest('[data-pmenu]');if(pm){const id=pm.dataset.pmenu;PR.menus=PR.menus.includes(id)?PR.menus.filter(x=>x!==id):[...PR.menus,id];if(!PR.menus.length)PR.menus=[id];vPrompt();window.scrollTo(0,$('[data-pmenu]').closest('.card').offsetTop-70);return}
   const lp=e.target.closest('[data-lp]');if(lp){lapP=lp.dataset.lp;vLaporan();return}
@@ -1710,6 +1731,7 @@ document.addEventListener('click',e=>{
   if(act==='pGpt'){const t=promptText();salin(t);window.open('https://chatgpt.com/?q='+encodeURIComponent(t),'_blank','noopener');return}
   if(act==='pGem'){salin(promptText()).then(ok=>toast(ok?'Prompt disalin. Tekan lama kolom chat Gemini → Tempel.':'Salin prompt dulu secara manual.'));window.open('https://gemini.google.com/app','_blank','noopener');return}
   if(act==='lapWa'){window.open('https://wa.me/?text='+encodeURIComponent(laporanText()),'_blank','noopener');return}
+  if(act==='aturReset'){['ub-ukuran','ub-mode','ub-huruf'].forEach(k=>localStorage.removeItem(k));D.set.tema=CONFIG.brandColor;save();applyPrefs();applyTema();vAtur();toast('Tampilan kembali ke bawaan');return}
   if(act==='logoHapus'){D.set.logo='';save();applyTema();vTampilan();return}
   if(act==='tesCetak'){printStruk(contohStruk());return}
   if(act==='tesGambar'){shareStruk(contohStruk());return}
@@ -1739,6 +1761,8 @@ $('#dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName===
 $('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue==='cancel'&&dlgDone)dlgDone(null);dlgDone=null;
   $('#dlgForm').oninput=null;$('#dlgForm').onclick=null;if(dlgAfter){const f=dlgAfter;dlgAfter=null;f()}});
 let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+let atAsal='#/beranda';
+$('#gear').onclick=()=>{location.hash=location.hash==='#/atur'?atAsal:'#/atur'};
 window.addEventListener('hashchange',route);
 
 // ---------- mulai ----------
