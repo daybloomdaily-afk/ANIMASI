@@ -600,3 +600,15 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
   - Dihindari: nama berawalan "Pawon", karena mirip **Pawoon** (aplikasi kasir besar).
   - Domain .com sudah terpakai: untungin, hitunguntung, larisin, kasirwarung, takarin, racikin, dapurjuragan.
   - Belum dicek: merek terdaftar di PDKI (pdki-indonesia.dgip.go.id), Play Store, dan Instagram. Cek manual sebelum final.
+
+#### F10. Revisi dari tes HP pemilik (11 Des)
+- **Garis bawah di menu Lainnya dihapus** (baris menu = link, belum diberi `text-decoration:none`; ikut membereskan daftar Menu).
+- **Pilihan ukuran huruf** di Lainnya → Tampilan & struk: Normal / Besar (115%) / Sangat besar (125%). Pakai CSS `zoom`, disimpan di `localStorage` `ub-ukuran` (per HP, tidak ikut cadangan). Mode besar: tabel dirapatkan + `overflow-x:hidden`. 130% ditolak karena tabel Beranda/Laporan melebar di 360 px.
+- Tes: 17 halaman × 3 ukuran di 360 px tanpa error & tanpa geser samping; gambar struk jalan. `sw.js` VERSI → `ub-2026-12-11a`. Sudah di production.
+- **Tes HP asli pemilik:** mode pesawat lolos. PDF tetap dibuat offline; kirim ke WA menunggu sinyal. Itu normal (WA perlu internet), bukan bug.
+- **Pertanyaan pemilik: fitur AI vs kompetitor** (riset web 11 Des, belum dicek ke situs resmi):
+  - Majoo: "AI Assistant Manager" lewat WA, add-on ±Rp 149–499rb/bulan/outlet + live chat AI.
+  - Teman AI (UMKMall): chat AI + panduan HPP, foto produk, rencana 7/30/90 hari.
+  - Moka, Qasir, Kasir Pintar, BukuWarung: tidak ditemukan fitur AI.
+  - Produk "prompt AI" murah: template kosong.
+  - Posisi kita: prompt terisi otomatis dari data usaha + batas diskon aman, gratis tanpa API key. Belum ada: AI langsung di dalam aplikasi (chat/tanya data, foto produk) → butuh API key/server = biaya per pemakai. Menunggu keputusan pemilik.
