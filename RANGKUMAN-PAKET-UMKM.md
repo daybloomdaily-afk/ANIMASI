@@ -148,14 +148,14 @@ Catatan:
 - **Jangan janjikan penghasilan** ("pasti cuan Rp…") di iklan maupun di materi iklan untuk reseller. Selain nggak jujur, Meta sering menolak iklan seperti itu.
 - Materi iklan untuk reseller sekalian dibuat oleh kita supaya reseller sanggup jualan. Ini bisa jadi pembeda paket resell kita.
 
-#### F5b. REVISI tangga harga (12 Des, usulan pemilik + masukan Claude) ❓
+#### F5b. Tangga harga ✅ DISETUJUI pemilik (12 Des)
 Menggantikan tabel F5.
 
 | Tangga | Isi | Harga |
 |---|---|---|
 | 1. Satuan (pancingan) | 15 aplikasi, dijual per aplikasi | Rp27rb (pemilik: Rp19–27rb). Yang diiklankan cukup 2–3 (HPP, Prompt AI). |
 | 2. Lengkap | 1 mini app di HP, 15 fitur, data saling nyambung | Rp99rb (pemilik: Rp99–149rb). Naik ke Rp149rb kalau tes laku. |
-| 3. Resell | Semua aplikasi (satuan + lengkap) + ganti nama & logo + panduan hosting + hak jual lagi **aplikasinya** + **bonus: panduan & tutorial iklan Meta (PDF + video YouTube) dan template iklan** | Rp499rb (usulan Claude: harga perkenalan Rp299rb untuk batch pertama) |
+| 3. Resell | Semua aplikasi (satuan + lengkap) + ganti nama & logo + panduan hosting + hak jual lagi **aplikasinya** + **bonus: panduan & tutorial iklan Meta (PDF + video YouTube) dan template iklan** | Rp499rb, harga perkenalan Rp299rb untuk batch pertama |
 
 Keputusan pemilik:
 - **Yang boleh dijual lagi hanya aplikasi + rebranding.** Panduan dan tutorial iklan adalah materi pemilik: hanya untuk dipakai pembeli, **tidak boleh dijual lagi**. Ini harus ditulis di lisensi.
@@ -169,6 +169,59 @@ Catatan Claude:
 - Video: Claude bisa membuat naskah + slide + video bergaya slide dengan teks / suara. **Rekaman layar Ads Manager harus direkam pemilik sendiri**, karena Claude tidak bisa membuka akun iklan pemilik di browser. Screenshot langkah-langkahnya juga sebaiknya dari akun pemilik.
 - Jangan pakai klaim "senilai Rp2 juta" seperti harga coret. Yang boleh dan jujur: "kursus iklan sejenis biasanya Rp1–2 juta".
 - Tutorial tidak boleh menjanjikan hasil atau penghasilan.
+
+#### F8. RENCANA KERJA BATCH 1 (draft untuk dicek, BELUM dikerjakan) ❓
+
+**Tujuan batch 1:** 1 mini app di HP yang sudah bisa didemokan dan dipakai harian, cukup untuk mulai tes iklan.
+
+**Isi batch 1 (7 bagian):**
+
+| # | Bagian | Yang bisa dilakukan pembeli | Selesai kalau… |
+|---|---|---|---|
+| 0 | Beranda | Lihat omzet, untung bersih hari ini, stok menipis | Angka di beranda sama dengan data kasir & buku kas |
+| 1 | Hitung HPP & Harga Jual | Resep → modal per porsi → harga untuk langsung / WA / GoFood / GrabFood / ShopeeFood | Contoh risoles: modal Rp3.135, sama dengan versi lama |
+| 4 | Kasir | Tap menu → total → kembalian → struk ke WA | Penjualan otomatis masuk buku kas & mengurangi stok bahan |
+| 7 | Stok Bahan | Stok masuk / keluar, peringatan menipis | Stok berkurang otomatis dari penjualan (pakai resep HPP) |
+| 9 | Buku Kas | Uang masuk / keluar, usaha vs pribadi | Saldo cocok dengan hitungan manual |
+| 10 | Laporan Laba | Untung per hari / bulan, per channel, menu paling untung / rugi | Untung = omzet − modal − potongan ojol − biaya |
+| 14 | Prompt Promosi AI | Pilih menu + jenis konten → prompt terisi otomatis → Salin / Buka ChatGPT / Gemini | 10 jenis prompt, semua terisi data asli |
+
+**Teknis (sesuai konsep yang sudah disetujui):**
+- **Satu file aplikasi web untuk HP.**
+  - Bisa diinstal ke layar utama dan jalan offline (PWA).
+  - Data tersimpan di HP (IndexedDB).
+  - Ada kode cadangan untuk pindah HP.
+- **Dasar kode:** app HPP lama di branch `claude/magical-meitner-n7wcug` (`paket-umkm/01-hitung-hpp/index.html`, 31 KB), dikembangkan jadi aplikasi gabungan.
+- **Sistem modul:** satu kode sumber menghasilkan:
+  - Versi Lengkap.
+  - Versi Satuan (1 modul saja).
+  - Versi Resell (nama & logo diganti lewat satu blok pengaturan).
+- **Contoh data kuliner** sudah terisi saat pertama dibuka, supaya tidak "beli tapi nggak kepake". Ada tombol "hapus contoh, mulai pakai".
+- **Lokasi kerja:** folder `paket-umkm/` di repo ANIMASI, branch sesi Claude.
+
+**Cara cek tiap tahap (pemilik bisa langsung buka):**
+1. Setiap bagian selesai → Claude kirim **link pratinjau** + screenshot tampilan HP.
+2. Dites di layar HP kecil (360 px), dan alur kasir → stok → buku kas → laporan dites otomatis.
+3. Pemilik coba di HP sendiri sebelum lanjut ke bagian berikutnya.
+
+**Urutan pengerjaan:**
+1. Kerangka aplikasi + Beranda + data produk / resep bersama (dari HPP lama).
+2. Kasir → Stok → Buku Kas (alur data nyambung).
+3. Laporan Laba.
+4. Prompt Promosi AI.
+5. PWA (ikon + offline) + kode cadangan + tes HP murah.
+
+**Setelah batch 1 (belum dikerjakan):**
+- Batch 2–3: 8 aplikasi sisanya.
+- Versi satuan.
+- Landing page baru (kuliner, 3 tangga harga).
+- PDF & naskah video panduan iklan.
+- Lisensi resell.
+
+**Perlu jawaban pemilik sebelum mulai:**
+1. Rencana batch 1 ini oke?
+2. Nama brand (dipakai di aplikasi & landing page). Kalau belum ada, Claude pakai nama sementara.
+3. Contoh data: usaha kuliner apa? Misalnya risoles / kue basah, sesuai versi lama.
 
 #### F7. Cek video Cookinian (rekaman pemilik, 1:07)
 - Isinya tutorial: Beranda (omzet, untung bersih), Bahan & stok, Kalkulator HPP (modal Rp2.400 per potong), Kasir (tunai, struk, kirim WA), Laporan keuangan otomatis. Harga Paket Pro Rp98–99rb sekali bayar.
