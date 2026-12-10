@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft landing page Paket UMKM</title>
+<meta name="claude:search" content="Draft landing page penjualan paket 15 aplikasi UMKM: kalkulator HPP, kasir, stok, buku kas, laporan laba, nota WA dan lainnya. Berisi hero dengan mockup HP, daftar aplikasi per kelompok, perbandingan harga, pilihan paket bundle, satuan dan resell dengan order bump, cara pakai dan FAQ. Gaya sales page produk digital Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: jujur, langsung ke masalah pedagang, nada teman yang ngerti dagang.
+   IDEA: etalase warung: label harga & struk jadi bahasa visual (garis putus, angka besar).
+   PICTURE: HP berisi aplikasi HPP yang sedang menunjukkan "RUGI di ojol" lalu harga yang benar.
+   COLOUR and TYPE: merah sambal penuh di hero & penutup, putih, tinta gelap, hijau untung/merah rugi; Plus Jakarta Sans.
+   LAYOUT: mobile-first (traffic iklan IG), satu kolom; di layar lebar hero 2 kolom & grid aplikasi 2 kolom. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121010);--soft:light-dark(#f6f3ef,#1c1917);--ink:light-dark(#1c1917,#f3efe9);--mute:light-dark(#625a52,#aaa199);--line:light-dark(#e8e1d9,#322c27);--red:#d9432b;--red2:light-dark(#fdebe6,#3a1d16);--ok:light-dark(#0b8a5a,#3fd49a);--bad:light-dark(#c62828,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:76px}
+.wrap{max-width:1080px;margin:auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.draft{background:#1c1917;color:#f3efe9;font-size:13px;text-align:center;padding:8px 14px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:58ch}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+.kicker{display:inline-block;background:#fff;color:var(--red);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.hero .lead{opacity:.95;margin-top:16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 18px inherit;font-family:inherit;background:#ffd23f;color:#1c1917;border:0;border-radius:14px;padding:16px 26px;min-height:52px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #b88e00}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #b88e00}
+.cta:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.ticks li::before{content:"✓ ";font-weight:800}
+/* phone */
+.phone{width:min(300px,82vw);margin:auto;background:#1c1917;border-radius:38px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5),inset 0 0 0 2px #3a3430}
+.screen{background:#f6f4f1;color:#1c1917;border-radius:28px;overflow:hidden;font-size:13px;height:540px;display:flex;flex-direction:column}
+.s-hd{background:var(--red);color:#fff;padding:18px 14px 10px;font-weight:800;font-size:15px}
+.s-hd small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.s-body{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.s-card{background:#fff;border:1px solid #e7e1da;border-radius:12px;padding:10px}
+.s-k{color:#6b635b;font-size:11px}
+.s-v{font-size:26px;font-weight:800;line-height:1.1}
+.s-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e7e1da;gap:8px}
+.s-row:last-child{border:0}
+.s-row b{white-space:nowrap}
+.okc{color:#0b8a5a}.badc{color:#c62828}
+.alert{background:#fdecea;border:1px solid #f5c2bd;color:#b3261e;border-radius:10px;padding:8px 10px;font-weight:700;font-size:12px}
+.typing::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:620px){.probs{grid-template-columns:minmax(0,1fr)}}
+.prob{background:var(--soft);border-radius:16px;padding:18px 18px 18px 52px;position:relative}
+.prob::before{content:"✕";position:absolute;left:18px;top:17px;width:24px;height:24px;border-radius:50%;background:var(--red2);color:var(--red);font-weight:800;font-size:13px;display:grid;place-items:center}
+.prob p{margin:0}
+/* apps */
+.soft{background:var(--soft)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}}
+.grp{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grp h3{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.grp h3 span{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+.app{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.ico{width:40px;height:40px;border-radius:11px;background:var(--red2);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:15px}
+.app b{display:block}
+.app small{color:var(--mute);font-size:15px;line-height:1.45;display:block}
+.done{font-size:12px;font-weight:700;color:var(--ok);margin-left:6px}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0 10px}
+.node{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700}
+.node.main{background:var(--red);border-color:var(--red);color:#fff}
+.arr{color:var(--red);font-weight:800;font-size:22px}
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:820px){.bens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bens{grid-template-columns:minmax(0,1fr)}}
+.ben{border-top:3px solid var(--red);padding-top:12px}
+.ben p{color:var(--mute);margin:6px 0 0;font-size:16px}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+.cmp td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.cmp tr.us td{background:var(--red2);color:var(--red);font-size:18px}
+.cmp tr.us td:first-child{border-radius:12px 0 0 12px}.cmp tr.us td:last-child{border-radius:0 12px 12px 0}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+/* packages */
+.pkgs{display:grid;gap:12px;margin-top:22px;max-width:640px}
+.pkg{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:var(--bg)}
+.pkg:has(input:checked){border-color:var(--red);background:var(--red2)}
+.pkg input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--red)}
+.pkg .pr{font-weight:800;font-size:20px;white-space:nowrap}
+.pkg small{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+select{font:16px inherit;font-family:inherit;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.bump{border:2px dashed var(--red);border-radius:16px;padding:16px;margin-top:14px;max-width:640px;background:light-dark(#fffaf0,#221a12)}
+.bump label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:700}
+.bump input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+.bump small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:640px;margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
+.total b{font-size:30px;white-space:nowrap}
+.ck-note{max-width:640px;font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}
+/* steps & faq */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;counter-reset:s}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--soft);border-radius:16px;padding:18px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:10px}
+.step p{margin:4px 0 0;color:var(--mute);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:6px 0;max-width:760px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute)}
+.closing{background:var(--red);color:#fff;text-align:center}
+.closing .lead{margin:14px auto 24px}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:26px 18px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5;transform:translateY(100%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .cta{padding:12px 18px;font-size:16px;min-height:46px}
+.sticky span{font-size:14px;line-height:1.3}.sticky b{font-size:18px}
+@media(prefers-reduced-motion:reduce){.typing::after{animation:none}.sticky{transition:none}}
+</style>
+</head>
+<body>
+<div class="draft">DRAFT untuk review. Nama brand, harga, dan form checkout final diganti di Scalev.</div>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <span class="kicker">Untuk pedagang makanan, toko online & usaha rumahan</span>
+   <h1>Jualan laris tapi uangnya nggak kelihatan? Mungkin harganya yang salah.</h1>
+   <p class="lead">15 aplikasi di HP untuk hitung modal asli, kasir, stok, catat kas, sampai laporan untung bulanan. Sekali bayar, tanpa langganan, jalan tanpa internet.</p>
+   <a class="cta" href="#paket">Lihat paket mulai Rp 25 ribu</a>
+   <ul class="ticks"><li>Bisa dipasang di Android & iPhone</li><li>Tanpa API key / login</li><li>Panduan langkah demi langkah</li></ul>
+  </div>
+  <div class="phone" aria-label="Contoh tampilan aplikasi Hitung HPP">
+   <div class="screen">
+    <div class="s-hd">Hitung HPP & Harga Jual<small>Risoles mayo · 40 pcs per adonan</small></div>
+    <div class="s-body">
+     <div class="s-card"><div class="s-k">Modal (HPP) per pcs</div><div class="s-v" id="dHpp">Rp 3.135</div></div>
+     <div class="s-card"><div class="s-k" id="dLbl">Harga jualmu sekarang (semua tempat)</div><div class="s-v"><span id="dNow" class="typing">Rp 4.000</span></div>
+      <div class="s-row"><span>Jual langsung</span><b class="okc" id="dL">Untung Rp 865</b></div>
+      <div class="s-row"><span>Marketplace</span><b class="okc" id="dM">Untung Rp 465</b></div>
+      <div class="s-row"><span>Ojol food</span><b class="badc" id="dOjol">Untung Rp 65</b></div>
+     </div>
+     <div class="alert" id="dAlert">Di ojol cuma untung Rp 65 per pcs. Capeknya nggak kebayar.</div>
+     <div class="s-card"><div class="s-k">Harga yang disarankan (untung 30%)</div>
+      <div class="s-row"><span>Jual langsung</span><b>Rp 4.500</b></div>
+      <div class="s-row"><span>Marketplace</span><b>Rp 5.500</b></div>
+      <div class="s-row"><span>Ojol food</span><b>Rp 6.500</b></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Kedengarannya familiar?</h2>
+  <p class="lead">Omzet ada, tapi pas dihitung akhir bulan kok uangnya tipis. Biasanya karena hal-hal ini:</p>
+  <div class="probs">
+   <div class="prob"><p><b>Harga ditentukan pakai feeling</b> atau ikut tetangga, bukan dari modal asli per pcs.</p></div>
+   <div class="prob"><p><b>Potongan marketplace & ojol</b> diam-diam memakan untung karena harganya disamakan dengan jual langsung.</p></div>
+   <div class="prob"><p><b>Uang usaha dan uang pribadi campur</b>, jadi nggak tahu sebenarnya untung atau nombok.</p></div>
+   <div class="prob"><p><b>Pesanan, stok, dan utang pelanggan</b> tercecer di chat dan kertas, sering lupa.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="wrap">
+  <h2>15 aplikasi, satu urusan: usahamu rapi & untungnya jelas</h2>
+  <p class="lead">Semua dibuat khusus untuk usaha kecil. Tombolnya besar, bahasanya sehari-hari, langsung dipakai dari HP.</p>
+  <div class="groups" id="groups"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Isi data sekali, dipakai di semua aplikasi</h2>
+  <p class="lead">Produk dan modal yang kamu hitung di HPP langsung muncul di Kasir. Penjualan di Kasir mengurangi Stok dan masuk ke Laporan Laba. Nggak perlu ketik ulang.</p>
+  <div class="flow" aria-label="Alur data antar aplikasi">
+   <span class="node main">Hitung HPP</span><span class="arr">→</span><span class="node">Kasir</span><span class="arr">→</span><span class="node">Stok</span><span class="arr">→</span><span class="node">Buku Kas</span><span class="arr">→</span><span class="node main">Laporan Laba</span>
+  </div>
+  <div class="bens">
+   <div class="ben"><h3>Sekali bayar</h3><p>Tanpa biaya bulanan. Beli sekali, pakai terus.</p></div>
+   <div class="ben"><h3>Jalan tanpa internet</h3><p>Setelah dipasang di HP, tetap jalan walau sinyal hilang.</p></div>
+   <div class="ben"><h3>Tanpa API key</h3><p>Nggak perlu daftar apa-apa, nggak ada kuota yang habis.</p></div>
+   <div class="ben"><h3>Kirim ke WA</h3><p>Nota, struk, katalog, dan tagihan tinggal kirim ke pelanggan.</p></div>
+   <div class="ben"><h3>Data di HP-mu</h3><p>Tersimpan di perangkatmu sendiri, plus kode cadangan untuk pindah HP.</p></div>
+   <div class="ben"><h3>Ada panduannya</h3><p>Panduan pasang di HP dan cara pakai tiap aplikasi.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="wrap">
+  <h2>Kenapa bundle lebih masuk akal</h2>
+  <table class="cmp">
+   <tbody>
+    <tr><td>Aplikasi kasir langganan (umumnya)</td><td>± Rp 249.000/bulan</td></tr>
+    <tr><td>Beli satuan 15 aplikasi × Rp 25.000</td><td>Rp 375.000</td></tr>
+    <tr class="us"><td><b>Bundle 15 aplikasi, sekali bayar</b></td><td>Rp 99.000</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Aplikasi ini untuk usaha kecil 1 orang / 1 HP. Untuk banyak cabang & karyawan, aplikasi kasir berlangganan memang lebih cocok.</p>
+ </div>
+</section>
+
+<section class="band" id="paket">
+ <div class="wrap">
+  <h2>Pilih paketmu</h2>
+  <p class="lead">Mulai dari satu aplikasi, atau ambil semuanya sekaligus.</p>
+  <div class="pkgs" role="radiogroup">
+   <label class="pkg"><input type="radio" name="pkg" value="bundle" checked><span><b>Bundle 15 Aplikasi UMKM</b><span class="badge">Paling hemat</span><small>Semua 15 aplikasi + data saling nyambung + panduan pasang di HP.</small></span><span class="pr">Rp 99.000</span></label>
+   <label class="pkg"><input type="radio" name="pkg" value="satuan"><span><b>Satuan</b><small>Pilih satu aplikasi andalan. Bisa upgrade ke bundle, cukup bayar selisihnya.</small>
+     <select id="satuan" aria-label="Pilih aplikasi satuan"><option>Hitung HPP & Harga Jual</option><option>Kasir Sederhana</option><option>Stok Barang & Bahan</option><option>Buku Kas Harian</option></select></span><span class="pr">Rp 25.000</span></label>
+   <label class="pkg"><input type="radio" name="pkg" value="resell"><span><b>Bundle + Hak Jual Lagi</b><small>File aplikasi untuk di-rebrand jadi merekmu sendiri + panduan hosting + marketing kit (mockup & caption).</small></span><span class="pr">Rp 249.000</span></label>
+  </div>
+  <div class="bump"><label><input type="checkbox" id="bump"><span>Ya, tambahkan Video Tutorial + 30 Template Caption Jualan (+Rp 29.000)<small>Video singkat tiap aplikasi dari nol sampai jalan, plus caption siap pakai untuk status & IG.</small></span></label></div>
+  <div class="total"><span>Total</span><b id="total">Rp 99.000</b></div>
+  <p style="margin-top:16px"><a class="cta" href="#paket" id="buy">Beli sekarang</a></p>
+  <p class="ck-note">Di versi final, bagian ini diganti form checkout Scalev (nama, WA, email, metode bayar). Link aplikasi dikirim otomatis ke WA & email setelah bayar.</p>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="wrap">
+  <h2>Mulai pakai dalam 3 menit</h2>
+  <div class="steps">
+   <div class="step"><h3>Bayar & terima link</h3><p>Link aplikasi dan panduan langsung masuk ke WA dan email.</p></div>
+   <div class="step"><h3>Pasang di HP</h3><p>Buka link di Chrome atau Safari, pilih "Tambahkan ke layar utama". Ikon muncul seperti aplikasi biasa.</p></div>
+   <div class="step"><h3>Isi produkmu</h3><p>Mulai dari Hitung HPP. Data produknya langsung bisa dipakai di Kasir & Stok.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Pertanyaan yang sering ditanya</h2>
+  <details><summary>Ini aplikasi dari Play Store?</summary><p>Bukan. Ini aplikasi web yang dibuka lewat browser lalu dipasang ke layar utama HP. Hasilnya tampil seperti aplikasi biasa, tanpa perlu download dari Play Store.</p></details>
+  <details><summary>Perlu internet terus?</summary><p>Hanya saat pertama kali membuka dan memasang. Setelah itu aplikasi tetap bisa dipakai tanpa sinyal.</p></details>
+  <details><summary>Datanya tersimpan di mana? Aman?</summary><p>Di HP kamu sendiri, tidak dikirim ke server kami. Karena itu, simpan kode cadangan (ada tombolnya) supaya data bisa dipindah kalau ganti HP.</p></details>
+  <details><summary>Bisa dipakai di 2 HP sekaligus?</summary><p>Bisa dibuka di beberapa HP, tapi datanya tidak tersinkron otomatis. Cocoknya untuk usaha yang dikelola dari satu HP.</p></details>
+  <details><summary>Kalau bingung cara pakainya?</summary><p>Ada panduan tertulis di tiap aplikasi, dan kamu bisa chat admin lewat WA.</p></details>
+  <details><summary>Apa bedanya paket Hak Jual Lagi?</summary><p>Kamu dapat file aplikasinya, boleh ganti nama, logo, dan warna jadi merekmu sendiri, lalu dijual lagi. Termasuk panduan hosting gratis dan bahan promosi.</p></details>
+ </div>
+</section>
+
+<section class="closing band">
+ <div class="wrap">
+  <h2>Mulai tahu untung aslimu hari ini</h2>
+  <p class="lead">Satu kesalahan harga bisa bikin rugi tiap hari tanpa sadar. Hitung sekali, beres.</p>
+  <a class="cta" href="#paket">Ambil bundle Rp 99.000</a>
+ </div>
+</section>
+<footer>Nama brand & kontak admin diisi di sini · Draft</footer>
+
+<div class="sticky" id="sticky"><span>Bundle 15 aplikasi<br><b>Rp 99.000</b></span><a class="cta" href="#paket">Lihat paket</a></div>
+
+<script>
+{
+const GROUPS=[
+ ['Harga & modal',[
+  ['Hitung HPP & Harga Jual','Modal asli per pcs, harga per tempat jualan, harga reseller, target harian.',true],
+  ['Cek Promo & Diskon','Diskon 20% plus gratis ongkir masih untung atau malah nombok?'],
+  ['Modal Usaha & Balik Modal','Butuh modal berapa untuk mulai atau tambah alat, dan kapan balik modal.']]],
+ ['Jualan harian',[
+  ['Kasir Sederhana','Ketuk produk, hitung kembalian, kirim struk ke WA pelanggan.'],
+  ['Nota & Invoice WA','Nota rapi untuk pesanan, DP, dan pelunasan.'],
+  ['Catatan Pesanan / PO','Semua pesanan, tanggal ambil, dan status di satu layar.'],
+  ['Stok Barang & Bahan','Sisa stok selalu kelihatan, ada tanda kalau mau habis.'],
+  ['Daftar Belanja Bahan','Mau produksi 200 pcs? Langsung tahu belanja apa dan habis berapa.']]],
+ ['Uang',[
+  ['Buku Kas Harian','Catat uang masuk & keluar, pisahkan uang usaha dan pribadi.'],
+  ['Laporan Laba Bulanan','Untung bersih bulan ini, produk terlaris, pengeluaran terbesar.'],
+  ['Utang Piutang Pelanggan','Siapa yang belum bayar, plus pesan tagih WA yang sopan.'],
+  ['Data Pelanggan & Repeat Order','Ingat pelanggan setia dan ajak beli lagi.']]],
+ ['Promosi',[
+  ['Katalog WA','Daftar produk & harga rapi untuk status dan broadcast.'],
+  ['Caption & Balas Chat','Template caption jualan dan jawaban pertanyaan pelanggan.'],
+  ['Kalender Promo','Tanggal gajian, tanggal kembar, momen jualan, dan ide promonya.']]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+document.getElementById('groups').innerHTML=GROUPS.map(([g,apps])=>`<div class="grp"><h3>${esc(g)}<span>${apps.length} aplikasi</span></h3>${apps.map(([t,d,done])=>`<div class="app"><span class="ico">${++n}</span><span><b>${esc(t)}${done?'<span class="done">sudah jadi</span>':''}</b><small>${esc(d)}</small></span></div>`).join('')}</div>`).join('');
+
+const PRICE={bundle:99000,satuan:25000,resell:249000};
+const rp=v=>'Rp '+v.toLocaleString('id-ID');
+function total(){const p=document.querySelector('input[name=pkg]:checked').value;const t=PRICE[p]+(document.getElementById('bump').checked?29000:0);document.getElementById('total').textContent=rp(t)}
+document.addEventListener('change',e=>{if(e.target.name==='pkg'||e.target.id==='bump')total()});
+document.getElementById('satuan').addEventListener('focus',()=>{document.querySelector('input[value=satuan]').checked=true;total()});
+document.getElementById('buy').addEventListener('click',e=>{e.preventDefault();e.currentTarget.textContent='Di versi final: lanjut ke checkout'});
+
+const st=document.getElementById('sticky'),pk=document.getElementById('paket'),hero=document.querySelector('.hero');
+const io=new IntersectionObserver(()=>{const hr=hero.getBoundingClientRect(),pr=pk.getBoundingClientRect();st.classList.toggle('on',hr.bottom<0&&!(pr.top<innerHeight&&pr.bottom>0))},{threshold:[0,.01,1]});
+io.observe(hero);io.observe(pk);
+addEventListener('scroll',()=>{const hr=hero.getBoundingClientRect(),pr=pk.getBoundingClientRect();st.classList.toggle('on',hr.bottom<0&&!(pr.top<innerHeight&&pr.bottom>0))},{passive:true});
+
+// demo: harga naik ke harga disarankan
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const now=document.getElementById('dNow'),oj=document.getElementById('dOjol'),al=document.getElementById('dAlert');
+ let fixed=false;
+ setInterval(()=>{fixed=!fixed;
+  now.textContent=fixed?'Rp 4.500–6.500':'Rp 4.000';
+  document.getElementById('dLbl').textContent=fixed?'Pakai harga disarankan':'Harga jualmu sekarang (semua tempat)';
+  document.getElementById('dL').textContent=fixed?'Untung Rp 1.365':'Untung Rp 865';
+  document.getElementById('dM').textContent=fixed?'Untung Rp 1.815':'Untung Rp 465';
+  oj.textContent=fixed?'Untung Rp 2.065':'Untung Rp 65';oj.className=fixed?'okc':'badc';
+  al.textContent=fixed?'Pakai harga disarankan: untung tetap 30% walau dipotong ojol.':'Di ojol cuma untung Rp 65 per pcs. Capeknya nggak kebayar.';
+  al.style.background=fixed?'#e6f5ee':'';al.style.borderColor=fixed?'#b5e2cc':'';al.style.color=fixed?'#0b6b46':'';
+ },3200);
+}
+}
+</script>
+</body>
+</html>
