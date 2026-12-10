@@ -175,6 +175,13 @@ button.krow{cursor:pointer}
   #printArea{display:block!important}
   #printArea .rcpt{box-shadow:none;max-width:none;width:100%;margin:0;padding:2mm 3mm;border-radius:0}
 }
+.jenis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jenis button{display:flex;gap:8px;align-items:center;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 13px/1.25 inherit;font-family:inherit;cursor:pointer;min-height:52px}
+.jenis button span{font-size:20px;flex:none}
+.jenis button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.prm{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:340px;overflow:auto;margin:0 0 10px}
+textarea.in{width:100%;min-height:84px;font:15px inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.aman{font-size:13px;margin:4px 0 0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -260,13 +267,13 @@ function contohData(){
   const menu=[
     {id:'risol',n:'Risoles mayo',hasil:40,margin:30,bulat:500,harga:{langsung:4000,wa:4000,gofood:5000,grabfood:5000,shopeefood:4500},
      resep:[R('terigu',500,'g'),R('telur',3,'pcs'),R('susu',400,'ml'),R('mayo',300,'g'),R('beef',20,'pcs'),R('troti',250,'g'),R('minyak',500,'ml')],
-     kem:[{n:'Plastik + stiker',h:300}],lain:[{n:'Gas',h:6000},{n:'Upah bantu masak',h:25000}]},
+     kem:[{n:'Plastik + stiker',h:300}],lain:[{n:'Gas',h:6000},{n:'Upah bantu masak',h:25000}],unggul:'kulit renyah, isi mayo lumer, smoked beef tebal, digoreng dadakan'},
     {id:'geprek',n:'Ayam geprek + nasi',hasil:10,margin:30,bulat:500,harga:{langsung:15000,wa:15000,gofood:18000,grabfood:18000,shopeefood:17000},
      resep:[R('ayam',10,'pcs'),R('tbumbu',250,'g'),R('rawit',300,'g'),R('bawang',50,'g'),R('beras',1,'kg'),R('minyak',700,'ml')],
-     kem:[{n:'Box + sendok',h:1500}],lain:[{n:'Gas',h:6000}]},
+     kem:[{n:'Box + sendok',h:1500}],lain:[{n:'Gas',h:6000}],unggul:'sambal bawang diulek dadakan, level pedas bisa pilih, porsi kenyang'},
     {id:'esteh',n:'Es teh manis',hasil:20,margin:40,bulat:500,harga:{langsung:4000,wa:4000,gofood:5000,grabfood:5000,shopeefood:5000},
      resep:[R('teh',5,'pcs'),R('gula',500,'g'),R('es',2,'pcs')],
-     kem:[{n:'Cup + sedotan',h:700}],lain:[]}];
+     kem:[{n:'Cup + sedotan',h:700}],lain:[],unggul:'teh melati wangi, manisnya pas, es batu kristal'}];
   return {v:1,usaha:'Warung Bu Sari',sample:true,kanal:KANAL(),bahan,menu,jual:[],kas:[],stokLog:[]};
 }
 // penjualan contoh dibuat ulang tiap dibuka (selama masih data contoh), supaya Beranda selalu hidup
@@ -336,7 +343,7 @@ const sampleBox=()=>D.sample?`<div class="sample"><b>Ini contoh data</b> (warung
 
 const FITUR=[
   ['🧮','Hitung HPP','#/menu',1],['🧾','Kasir','#/kasir',1],['📦','Stok bahan','#/stok',1],['📒','Buku kas','#/kas',1],
-  ['📊','Laporan laba','#/laporan',1],['✨','Prompt promosi AI','#/prompt',0],['🛒','Daftar belanja','',0],['📋','Pesanan / PO','',0]];
+  ['📊','Laporan laba','#/laporan',1],['✨','Prompt promosi AI','#/prompt',1],['🛒','Daftar belanja','',0],['📋','Pesanan / PO','',0]];
 
 function vBeranda(){
   head(D.usaha||CONFIG.appName,new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'}));
@@ -503,7 +510,7 @@ function bahanDialog(id,after){
 }
 
 // ----- halaman yang belum dibuat -----
-const SOON={prompt:['Prompt promosi AI','Pilih menu + jenis konten, prompt terisi otomatis, salin ke ChatGPT / Gemini.']};
+const SOON={};
 function vSoon(r){const [t,d]=SOON[r];head(t,'Sedang dibuat');view.innerHTML=`<div class="card"><h2>${t}: segera hadir</h2><p class="hint">${d}</p><a class="btn" href="#/beranda">Kembali ke Beranda</a></div>`}
 
 // ===== TAHAP 2: KASIR =====
@@ -739,6 +746,69 @@ function kasDialog(jenis,id){
   dlgAfter=()=>route();$('#dlg').showModal();
 }
 
+// ===== TAHAP 4: PROMPT PROMOSI AI =====
+const JENIS=[
+ ['caption','📱','Caption IG / FB / status WA'],['ojol','🛵','Deskripsi menu GoFood / GrabFood'],['foto','📸','Ide foto menu pakai HP'],['video','🎬','Script video TikTok / Reels'],
+ ['chat','💬','Balas chat pemesan'],['ulasan','⭐','Balas ulasan bintang 1'],['broadcast','📣','Broadcast repeat order'],['iklan','🎯','Teks iklan Meta (FB/IG)'],
+ ['promo','🏷️','Ide promo yang tetap untung'],['paket','🍱','Nama paket / bundling menu']];
+const GAYA=['santai & akrab','lucu & kekinian','hangat kekeluargaan','elegan & profesional'];
+let PR={jenis:'caption',menus:[],promo:'',teks:''};
+const kanalLangsung=()=>D.kanal.find(k=>!num(k.fee))||D.kanal[0];
+const kanalOjol=()=>D.kanal.filter(k=>num(k.fee)>0);
+function batasDiskon(m){const c=calcMenu(m);
+  return c.kanal.map(k=>{const kn=kanalById(k.id),f=num(kn?.fee)/100,o=money(kn?.ong);if(!k.harga||!c.hpp)return null;
+    const mx=Math.floor((1-(c.hpp+o)/(k.harga*(1-f)))*100);return {n:k.n,harga:k.harga,mx}}).filter(Boolean)}
+function promptText(){
+  const ms=PR.menus.map(id=>D.menu.find(m=>m.id===id)).filter(Boolean),st=D.set,usaha=D.usaha||'usaha kuliner saya';
+  const kl=kanalLangsung(),oj=kanalOjol();
+  const baris=ms.map(m=>{const c=calcMenu(m),hl=priceOf(m,c,kl?.id),ho=oj.map(k=>`${k.n} ${rp(priceOf(m,c,k.id))}`).join(', ');
+    return `- ${m.n}: ${rp(hl)}${ho?` (di ${ho})`:''}${m.unggul?`. Keunggulan: ${m.unggul}`:''}`});
+  const modal=ms.map(m=>{const b=batasDiskon(m),c=calcMenu(m);return `- ${m.n}: modal ${rp(c.hpp)}/porsi; diskon maksimal sebelum rugi: ${b.map(x=>`${x.n} ${Math.max(0,x.mx)}%`).join(', ')}`});
+  const order=[st.telp?`WA ${st.telp}`:'',...oj.map(k=>k.n)].filter(Boolean).join(', ');
+  const ctx=[`Saya pemilik usaha kuliner "${usaha}"${st.kota?` di ${st.kota}`:''}.`,'',ms.length>1?'Menu yang mau dipromosikan:':'Menu yang mau dipromosikan:',...(baris.length?baris:['- (belum pilih menu)']),'',
+    `Target pembeli: ${st.target||'warga & pekerja di sekitar lokasi'}.`,`Gaya bahasa: ${st.gaya||GAYA[0]}.`,
+    ...(PR.promo?[`Promo yang sedang berjalan: ${PR.promo}.`]:[]),...(order?[`Cara pesan: ${order}.`]:[])];
+  const aturan=['Aturan:','- Pakai Bahasa Indonesia sehari-hari yang mudah dibaca di HP.','- Jangan melebih-lebihkan atau membuat klaim yang tidak bisa dibuktikan (misalnya "paling enak se-Indonesia", "100% sehat", atau "halal" kalau belum bersertifikat).',
+    '- Jangan mengarang harga, promo, alamat, atau fakta di luar data di atas.','- Tulis hasilnya langsung, rapi, siap disalin.'];
+  const T={
+   caption:['Tugas: buatkan 3 pilihan caption promosi.','Untuk tiap pilihan tulis versi Instagram/Facebook dan versi status WA.','- Versi IG/FB: kalimat pembuka yang bikin orang berhenti scroll, 2–4 kalimat isi yang bikin lapar, ajakan pesan yang jelas, lalu 5–8 hashtag lokal yang relevan.','- Versi status WA: maksimal 2 kalimat + ajakan pesan.'],
+   ojol:['Tugas: buatkan deskripsi menu untuk aplikasi GoFood / GrabFood / ShopeeFood.','- Untuk tiap menu: maksimal 150 karakter, sebut isi/porsi dan rasa, tanpa huruf kapital semua, emoji paling banyak 1.','- Tambahkan 3 saran nama menu yang lebih menggugah selera tapi tetap jujur.','- Tambahkan 1 saran kategori menu di aplikasi.'],
+   foto:['Tugas: beri 5 ide foto menu yang bisa diambil pakai HP biasa di dapur atau warung.','Untuk tiap ide jelaskan: sudut kamera, pencahayaan (contoh: cahaya dari jendela), latar dan properti murah, cara menata piring, dan 1 kesalahan yang harus dihindari.','Tutup dengan 3 tips edit foto pakai aplikasi gratis di HP.'],
+   video:['Tugas: buat 2 script video TikTok / Instagram Reels berdurasi 15–30 detik.','Untuk tiap script tulis: hook 3 detik pertama, urutan shot per detik, teks yang muncul di layar, narasi/voice-over, dan ajakan pesan di akhir.','Semua shot harus bisa direkam sendiri pakai HP tanpa alat mahal.'],
+   chat:[`Pelanggan mengirim chat ini: "${PR.teks||'(tempel chat pelanggan di sini)'}"`,'Tugas: buatkan 2 pilihan balasan WhatsApp yang ramah dan cepat.','- Jawab pertanyaannya dengan jelas, tawarkan menu yang cocok beserta harganya, lalu arahkan ke cara pesan.','- Maksimal 4 kalimat per balasan.'],
+   ulasan:[`Pelanggan memberi ulasan bintang 1: "${PR.teks||'(tempel ulasan pelanggan di sini)'}"`,'Tugas: buatkan 2 pilihan balasan publik untuk ulasan itu.','- Sopan, tidak membela diri, tidak menyalahkan pelanggan atau kurir.','- Minta maaf secara spesifik, sebut perbaikan yang akan dilakukan, ajak pelanggan menghubungi WA untuk penyelesaian.','- Maksimal 3 kalimat.'],
+   broadcast:['Tugas: buat 3 pesan broadcast WhatsApp untuk pelanggan lama supaya pesan lagi.','- Personal: sapa dengan [Nama].','- Singkat: maksimal 5 baris.','- Beri alasan untuk pesan hari ini, sebut menu dan harganya, tutup dengan ajakan balas chat.','- Variasikan temanya: 1) kangen, 2) promo, 3) rekomendasi menu.'],
+   iklan:[`Tugas: buat 3 variasi teks iklan Facebook / Instagram (Meta Ads) untuk orang di sekitar ${st.kota||'lokasi usaha'}.`,'Untuk tiap variasi tulis:','- Teks utama (maksimal 125 karakter supaya tidak terpotong)','- Judul (maksimal 40 karakter)','- Deskripsi (maksimal 30 karakter)','- Saran tombol: "Kirim Pesan WhatsApp" atau "Pesan Sekarang"','Ikuti kebijakan iklan Meta: jangan menyinggung ciri pribadi audiens dan jangan membuat janji berlebihan.'],
+   promo:['Data modal (rahasia, hanya untuk menghitung):',...modal,'','Tugas: beri 5 ide promo yang TETAP UNTUNG.','Untuk tiap ide tulis: nama promo, mekanismenya (contoh: beli 2 gratis es teh), hitungan untung per transaksi berdasarkan data modal di atas, waktu yang cocok (jam/hari), dan cara mengumumkannya.','Jangan sarankan diskon yang melebihi batas diskon sebelum rugi.'],
+   paket:['Data modal (rahasia, hanya untuk menghitung):',...modal,'','Tugas: buat 6 ide paket / bundling dari menu di atas.','Untuk tiap paket tulis: nama paket yang catchy dan gampang diingat, isi paket, saran harga paket yang tetap untung (tunjukkan hitungannya dari data modal), dan cocok untuk siapa (sendiri, berdua, keluarga, kantor).']};
+  return [...ctx,'',...T[PR.jenis],'',...aturan].join('\n');
+}
+function vPrompt(pre){
+  head('Prompt promosi AI','Salin ke ChatGPT / Gemini, gratis','#/beranda');
+  if(pre&&D.menu.some(m=>m.id===pre))PR.menus=[pre];
+  PR.menus=PR.menus.filter(id=>D.menu.some(m=>m.id===id));if(!PR.menus.length&&D.menu[0])PR.menus=[D.menu[0].id];
+  const butuhTeks=PR.jenis==='chat'||PR.jenis==='ulasan';
+  const ms=PR.menus.map(id=>D.menu.find(m=>m.id===id));
+  view.innerHTML=sampleBox()+`
+  <div class="card"><h2>1. Mau bikin apa?</h2><div class="jenis">${JENIS.map(([v,ic,n])=>`<button type="button" data-jenis="${v}" aria-pressed="${PR.jenis===v}"><span>${ic}</span>${n}</button>`).join('')}</div></div>
+  <div class="card"><h2>2. Menu yang dipromosikan</h2><p class="hint">Boleh pilih lebih dari satu.</p>
+   ${D.menu.length?`<div class="chips" style="flex-wrap:wrap">${D.menu.map(m=>`<button type="button" class="chip" data-pmenu="${m.id}" aria-pressed="${PR.menus.includes(m.id)}">${esc(m.n)}</button>`).join('')}</div>`:'<p class="hint">Belum ada menu. <a href="#/menu">Tambah menu dulu</a>.</p>'}
+   ${ms.map(m=>{const b=batasDiskon(m);return `<div class="f" style="margin-top:8px"><label for="ung_${m.id}">Keunggulan ${esc(m.n)}</label><input id="ung_${m.id}" data-unggul="${m.id}" value="${esc(m.unggul||'')}" placeholder="Misal: sambal diulek dadakan, porsi besar">
+     <p class="aman mute">Batas diskon sebelum rugi: ${b.map(x=>`${esc(x.n)} <b class="${x.mx<=5?'bad':''}">${Math.max(0,x.mx)}%</b>`).join(' · ')||'-'}</p></div>`}).join('')}</div>
+  <div class="card"><h2>3. Detail</h2>
+   ${butuhTeks?`<div class="f"><label for="pTeks">${PR.jenis==='chat'?'Tempel chat pelanggan':'Tempel ulasan pelanggan'}</label><textarea class="in" id="pTeks" placeholder="${PR.jenis==='chat'?'Misal: Kak, masih buka? Bisa pesan 20 kotak buat arisan besok?':'Misal: Ayamnya keras dan datangnya lama.'}">${esc(PR.teks)}</textarea></div>`:''}
+   <div class="row2"><div class="f"><label for="pKota">Kota / area</label><input id="pKota" data-pset="kota" value="${esc(D.set.kota||'')}" placeholder="Misal: Palu Barat"></div>
+   <div class="f"><label for="pGaya">Gaya bahasa</label><select id="pGaya" data-pset="gaya">${GAYA.map(g=>`<option${(D.set.gaya||GAYA[0])===g?' selected':''}>${g}</option>`).join('')}</select></div></div>
+   <div class="f"><label for="pTarget">Target pembeli</label><input id="pTarget" data-pset="target" value="${esc(D.set.target||'')}" placeholder="Misal: mahasiswa & karyawan kantor sekitar"></div>
+   <div class="f"><label for="pPromo">Promo yang sedang jalan (boleh kosong)</label><input id="pPromo" value="${esc(PR.promo)}" placeholder="Misal: diskon 10% khusus pesan via WA"></div></div>
+  <div class="card"><h2>4. Prompt siap pakai</h2><p class="hint">Sudah terisi data usahamu. Salin, lalu tempel di ChatGPT atau Gemini.</p>
+   <pre class="prm" id="pOut"></pre>
+   <div class="sacts"><button class="btn main wide" type="button" data-act="pSalin">Salin prompt</button><button class="btn" type="button" data-act="pGpt">Buka ChatGPT</button><button class="btn" type="button" data-act="pGem">Buka Gemini</button></div>
+   <p class="hint" style="margin:10px 0 0">Hasil AI tetap dibaca dulu sebelum diposting. Pastikan harga dan klaimnya sesuai kenyataan.</p></div>`;
+  $('#pOut').textContent=promptText();
+}
+async function salin(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+
 // ===== TAHAP 3: LAPORAN LABA =====
 let lapP='bulan';
 const BIAYA_OP=['Gaji / upah','Sewa tempat','Listrik, air, gas','Iklan / promosi','Lain-lain usaha'];
@@ -751,7 +821,7 @@ function hitungLaporan(p){
   const op={};D.kas.filter(k=>k.t>=a&&k.t<b&&k.jenis==='keluar'&&BIAYA_OP.includes(k.kat)).forEach(k=>op[k.kat]=(op[k.kat]||0)+money(k.jml));
   const tOp=Object.values(op).reduce((x,y)=>x+y,0);
   const kanal={};J.forEach(s=>{const x=saleSum(s),id=s.k;const o=kanal[id]=kanal[id]||{n:kanalById(id)?.n||s.kn||id,omzet:0,laba:0,trx:0};o.omzet+=x.omzet;o.laba+=x.laba;o.trx++});
-  const menu={};J.forEach(s=>s.it.forEach(i=>{const o=menu[i.m]=menu[i.m]||{n:i.n,q:0,omzet:0,laba:0};const f=num(s.fee)/100,og=money(s.ong);
+  const menu={};J.forEach(s=>s.it.forEach(i=>{const o=menu[i.m]=menu[i.m]||{id:i.m,n:i.n,q:0,omzet:0,laba:0};const f=num(s.fee)/100,og=money(s.ong);
     o.q+=i.q;o.omzet+=i.q*i.h;o.laba+=i.q*(i.h*(1-f)-og-i.hpp)}));
   return {J,T,op,tOp,bersih:T.laba-tOp,kanal:Object.values(kanal).sort((x,y)=>y.laba-x.laba),menu:Object.values(menu).sort((x,y)=>y.laba-x.laba)};
 }
@@ -779,7 +849,7 @@ function vLaporan(){
    ${L.menu.map(m=>`<div class="hrow"><span>${esc(m.n)}${m.laba<0?' <span class="pill bad">rugi</span>':''}</span><b class="${m.laba<0?'bad':''}">${rp(m.laba)}</b>
     <div class="tr"><i style="width:${Math.max(2,Math.abs(m.laba)/mx*100)}%;${m.laba<0?'background:var(--bad)':''}"></i></div>
     <small>${m.q} porsi · omzet ${rp(m.omzet)} · untung ${rp(m.laba/m.q)}/porsi</small></div>`).join('')}
-   ${best?`<p class="hint" style="margin:10px 0 0">💡 <b>${esc(best.n)}</b> paling menguntungkan. Cocok jadi menu andalan di promosi.${worst&&worst.laba<best.laba/4?` <b>${esc(worst.n)}</b> untungnya paling kecil. Cek harganya di Menu & HPP.`:''}</p>`:''}</div>`:''}
+   ${best?`<p class="hint" style="margin:10px 0 0">💡 <b>${esc(best.n)}</b> paling menguntungkan. Cocok jadi menu andalan di promosi. <a href="#/prompt/${esc(best.id)}" style="color:var(--ink);font-weight:700">Buat promosinya ›</a>${worst&&worst.laba<best.laba/4?` <b>${esc(worst.n)}</b> untungnya paling kecil. Cek harganya di Menu & HPP.`:''}</p>`:''}</div>`:''}
   ${L.kanal.length?`<div class="card"><h2>Per tempat jualan</h2>
    <table class="tbl"><thead><tr><th>Tempat</th><th>Omzet</th><th>Untung</th><th>%</th></tr></thead>
    <tbody>${L.kanal.map(k=>`<tr><td>${esc(k.n)}<br><span class="mute" style="font-size:12px">${k.trx} transaksi</span></td><td>${rp(k.omzet)}</td><td class="${k.laba>0?'ok':'bad'}"><b>${rp(k.laba)}</b></td><td>${k.omzet?Math.round(k.laba/k.omzet*100):0}%</td></tr>`).join('')}</tbody></table>
@@ -832,6 +902,7 @@ function vLainnya(){
   view.innerHTML=`
   <a class="li" href="#/tampilan"><div class="t"><h3>🎨 Tampilan & struk</h3><div class="meta">Warna tema, logo usaha, isi struk, printer</div></div><span class="mute">›</span></a>
   <a class="li" href="#/laporan"><div class="t"><h3>📊 Laporan laba</h3><div class="meta">Laba bersih, untung per menu & tempat jualan</div></div><span class="mute">›</span></a>
+  <a class="li" href="#/prompt"><div class="t"><h3>✨ Prompt promosi AI</h3><div class="meta">Caption, iklan, balas ulasan, ide promo yang tetap untung</div></div><span class="mute">›</span></a>
   <a class="li" href="#/kas"><div class="t"><h3>📒 Buku kas</h3><div class="meta">Uang masuk & keluar, usaha vs pribadi</div></div><span class="mute">›</span></a>
   <div class="card"><h2>Nama usaha</h2><input id="lUsaha" value="${esc(D.usaha)}" placeholder="Misal: Dapur Bu Sari" aria-label="Nama usaha"></div>
   <div class="card"><h2>Tempat jualan & potongannya</h2><p class="hint">Potongan aplikasi sering berubah. Cek angka terbaru di aplikasi merchant-mu.</p>
@@ -847,9 +918,9 @@ function route(){
   const h=location.hash.replace(/^#\/?/,'')||'beranda';const [r,id]=h.split('/');
   if(r!=='menu'||!id)E=null;
   if(r!=='kasir'){const bar=$('#cartbar');if(bar)bar.hidden=true;document.body.classList.remove('has-cart')}
-  setTab(['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan'].includes(r)?'lainnya':'beranda');
+  setTab(['beranda','menu','kasir','stok','lainnya'].includes(r)?r:['kas','laporan','tampilan','prompt'].includes(r)?'lainnya':'beranda');
   if(r==='menu'&&id)vEdit(id);else if(r==='menu')vMenu();else if(r==='kasir')vKasir();else if(r==='stok')vStok();else if(r==='kas')vKas();
-  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();
+  else if(r==='laporan')vLaporan();else if(r==='tampilan')vTampilan();else if(r==='prompt')vPrompt(id);
   else if(SOON[r])vSoon(r);else if(r==='lainnya')vLainnya();else vBeranda();
   window.scrollTo(0,0);
 }
@@ -859,6 +930,9 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='lUsaha'){D.usaha=t.value;save();return}
   if(t.dataset.set){if(t.dataset.set==='usaha')D.usaha=t.value;else D.set[t.dataset.set]=t.dataset.set==='kertas'?+t.value:t.value;save();const pv=$('#tPrev');if(pv)pv.innerHTML=rcptHTML(contohStruk());return}
+  if(t.dataset.unggul){const m=D.menu.find(x=>x.id===t.dataset.unggul);if(m){m.unggul=t.value;save()}$('#pOut').textContent=promptText();return}
+  if(t.dataset.pset){D.set[t.dataset.pset]=t.value;save();$('#pOut').textContent=promptText();return}
+  if(t.id==='pPromo'||t.id==='pTeks'){PR[t.id==='pPromo'?'promo':'teks']=t.value;$('#pOut').textContent=promptText();return}
   if(t.id==='tWarna'){D.set.tema=t.value;applyTema();save();document.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===t.value));return}
   const kd=t.closest('[data-kanal]');if(kd&&t.dataset.kk){const k=D.kanal[+kd.dataset.kanal];k[t.dataset.kk]=t.dataset.kk==='n'?t.value:t.hasAttribute('data-money')?money(t.value):num(t.value);save();return}
   if(!E)return;
@@ -886,6 +960,8 @@ document.addEventListener('click',e=>{
   const sf=e.target.closest('[data-sf]');if(sf){stokF=sf.dataset.sf;vStok();return}
   const sk=e.target.closest('[data-stk]');if(sk){stokDialog(sk.dataset.stk,+sk.dataset.arah);return}
   const tm=e.target.closest('[data-tema]');if(tm){D.set.tema=tm.dataset.tema;applyTema();save();vTampilan();return}
+  const jn=e.target.closest('[data-jenis]');if(jn){PR.jenis=jn.dataset.jenis;vPrompt();return}
+  const pm=e.target.closest('[data-pmenu]');if(pm){const id=pm.dataset.pmenu;PR.menus=PR.menus.includes(id)?PR.menus.filter(x=>x!==id):[...PR.menus,id];if(!PR.menus.length)PR.menus=[id];vPrompt();window.scrollTo(0,$('[data-pmenu]').closest('.card').offsetTop-70);return}
   const lp=e.target.closest('[data-lp]');if(lp){lapP=lp.dataset.lp;vLaporan();return}
   const bg=e.target.closest('.bars g[data-i]');if(bg){$('#barCap').textContent=bg.dataset.cap;return}
   const kp=e.target.closest('[data-kp]');if(kp){kasP=kp.dataset.kp;vKas();return}
@@ -897,6 +973,9 @@ document.addEventListener('click',e=>{
   const act=a.dataset.act;
   if(act==='soon')return toast('Fitur ini sedang dibuat');
   if(act==='bayar'){bayarDialog();return}
+  if(act==='pSalin'){salin(promptText()).then(ok=>toast(ok?'Prompt disalin. Tempel di ChatGPT / Gemini.':'Tidak bisa menyalin otomatis. Tekan lama teks prompt lalu Salin.'));return}
+  if(act==='pGpt'){const t=promptText();salin(t);window.open('https://chatgpt.com/?q='+encodeURIComponent(t),'_blank','noopener');return}
+  if(act==='pGem'){salin(promptText()).then(ok=>toast(ok?'Prompt disalin. Tekan lama kolom chat Gemini → Tempel.':'Salin prompt dulu secara manual.'));window.open('https://gemini.google.com/app','_blank','noopener');return}
   if(act==='lapWa'){window.open('https://wa.me/?text='+encodeURIComponent(laporanText()),'_blank','noopener');return}
   if(act==='logoHapus'){D.set.logo='';save();applyTema();vTampilan();return}
   if(act==='tesCetak'){printStruk(contohStruk());return}
@@ -937,7 +1016,7 @@ window.addEventListener('hashchange',route);
   D.kas=D.kas||[];D.stokLog=D.stokLog||[];
   D.set={tema:CONFIG.brandColor,logo:'',alamat:D.sample?'Jl. Contoh No. 12, Kota Anda':'',telp:D.sample?'0812-0000-0000':'',catatan:'Terima kasih sudah belanja 🙏',kertas:58,...(D.set||{})};
   applyTema();
-  if(D.sample)segarkanContoh();
+  if(D.sample){segarkanContoh();const cu=Object.fromEntries(contohData().menu.map(m=>[m.id,m.unggul]));D.menu.forEach(m=>{if(!m.unggul&&cu[m.id])m.unggul=cu[m.id]})}
   save();route();
 })();
 }
