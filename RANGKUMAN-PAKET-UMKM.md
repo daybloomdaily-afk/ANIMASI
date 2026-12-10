@@ -627,3 +627,21 @@ Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7
 - **Kekurangan kita:** Asisten AI di dalam aplikasi, varian produk, produksi, data supplier, peta meja, multi-cabang, ekspor Excel, stok opname di dalam aplikasi, kategori menu & uang pas di kasir, sinkron antar-HP.
 - **Usulan (menunggu pemilik):** tutup yang murah dan sesuai target warung/ojol: (1) prompt "Konsultan usaha AI" (jawaban untuk Asisten AI mereka, tanpa kuota), (2) kategori menu + tombol uang pas di kasir, (3) ekspor Excel/CSV, (4) varian. Lewati multi-cabang & peta meja. Harga tetap Rp99rb, promo Rp79rb.
 - **Menu gerigi ✅ (11 Des):** tombol ⚙ di header (semua halaman) → `#/atur`: mode layar (Ikut HP/Terang/Gelap), ukuran huruf, jenis huruf (Bawaan / Mudah dibaca = Atkinson Hyperlegible / Huruf HP), warna tema, "Kembalikan ke bawaan". Disimpan di localStorage (`ub-mode`, `ub-ukuran`, `ub-huruf`); warna tetap di `D.set.tema`. Di Lainnya, "Tampilan & struk" jadi "Struk & info usaha". `sw.js` → `ub-2026-12-11b`. Tes 18 halaman mode gelap + besar: tanpa error, tanpa geser samping.
+
+#### F12. Menutup kekurangan vs Cookinian (11 Des) ✅
+Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan bikin berat").
+- **Konsultan usaha AI** `#/konsultan` (Lainnya, Beranda, link dari Laporan):
+  - Skor kesehatan 0–100 + daftar cek, dihitung offline dari data bulan ini: untung bersih %, tren omzet/hari vs bulan lalu, harga rugi/tipis, porsi ojol & selisih untung ojol vs langsung, biaya operasional vs laba kotor, ambil pribadi vs untung, piutang lewat tempo, stok menipis, cadangan. Tiap poin ada saran + link.
+  - 8 pertanyaan siap pakai (analisis + rencana 30 hari, kebocoran uang, harga per menu, omzet +20%, ojol vs WA, gaji aman, hemat bahan, tulis sendiri). Prompt berisi data asli (laporan bulan ini & lalu, tiap menu + varian + terjual, per kanal, hasil cek). Tanpa kuota (beda dengan Asisten AI Cookinian kuota 200).
+- **Kasir:** chip kategori (muncul kalau ada kategori), kolom cari (kalau >8 menu), pilih varian lewat dialog. Kunci keranjang `idMenu~idVarian`. Item jual menyimpan `v` + nama "Menu · Varian". Laporan per menu tetap digabung per menu. "Uang pas" ternyata sudah ada.
+- **Menu & HPP:** kolom Kategori (datalist) + kartu "6. Varian": nama, + harga jual, + modal. Data contoh: geprek (Level 5, Jumbo), es teh (Jumbo), kategori Makanan/Minuman/Camilan.
+- **Ekspor Excel** (tombol di Laporan, ikut periode yang dipilih): .xlsx asli buatan sendiri (zip tanpa kompresi + CRC32, tanpa pustaka, offline). 8 sheet: Ringkasan, Penjualan per item, Untung per menu, Per tempat jualan, Buku kas, Menu & HPP (+varian), Stok bahan, Utang piutang. Dicek openpyxl + LibreOffice.
+- Ukuran index.html 190 → 214 KB (±70 KB setelah dikompres). `sw.js` → `ub-2026-12-11c`. Tes: alur kasir varian → bayar → nota PDF, konsultan, Excel, editor varian; semua halaman × 3 ukuran huruf tanpa error.
+
+#### F13. ❓ Pertanyaan pemilik: login di 2 HP / HP + laptop
+- Sekarang: data di 1 perangkat (IndexedDB). Aplikasi **sudah bisa dibuka di laptop** (browser), tapi datanya terpisah dari HP.
+- Scalev / OrderHero hanya menjual & mengirim link/akses. **Mereka tidak menyediakan login atau database untuk aplikasi.** Sinkron butuh server + database milik kita.
+- Pilihan (menunggu keputusan pemilik), lihat jawaban chat 11 Des:
+  - A. Tetap 1 perangkat + cadangan/pulihkan file (sekarang, gratis).
+  - B. Sinkron cloud + login (mis. Supabase/Firebase): bisa HP + laptop sekaligus, link tidak bisa disebar sembarangan. Biaya server bulanan naik sesuai jumlah pembeli; kerja ±beberapa sesi; perlu kebijakan privasi.
+  - C. Sinkron sebagai upgrade berbayar/langganan kecil di atas paket Rp99rb.
