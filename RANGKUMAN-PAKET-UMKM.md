@@ -971,3 +971,16 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - Bos kirim skill lengkapnya (ide → validasi → offer → copy → HTML → pixel → iklan). Ringkasan yang dipakai: `paket-umkm/PANDUAN-DARI-SKILL-BOS.md`.
 - Draf landing F33 melewati tahap **bikin-offer + copy 13 blok** → usul diulang mengikuti pipeline (lihat bagian 7 file panduan untuk hal yang perlu dikonfirmasi: garansi, 1 offer utama, harga benar-benar naik 1 Jan).
 - Masih menunggu izin bos: kirim landing ke Scalev lewat curl, hapus deploy lama Vercel.
+
+## F35 — Landing page versi 2 (11 Des 2026)
+Keputusan bos: garansi tetap Garansi Berfungsi (tanpa uang kembali) · Pakai Sendiri Rp79rb = offer utama · harga coret promo akhir tahun, dijanjikan naik 1 Januari · coret Resell Rp299rb (Rp499rb hanya kalau ada tutorial lengkap sampai ngiklan) · ikuti persis model kreasipintar.com/am/1.
+- Offer: `paket-umkm/landing/offer.md` (janji utama, 3 bonus, value stack Rp347rb → Rp79rb, hitungan rugi).
+- Halaman: `paket-umkm/landing/src.html` → `python3 build.py` → `dist/landing.html`. Gaya gelap + lime (#090a08 / #c9ed3a). Urutan: nav, hero sebelum/sesudah (buku tulis vs app kasir), demo kasir 4 langkah, kartu fitur, galeri tampilan asli, marquee, angka, masalah + perbandingan + hitungan rugi, cocok buat siapa + BUKAN untuk, isi 45 app, kenapa murah, 3 bonus, kartu harga + hitung mundur 31 Des 23:59 WIB, Satuan/Resell, garansi, form checkout Scalev, FAQ, "Stop Sebentar", footer + disclaimer Meta, bar bawah.
+- Pratinjau: https://claude.ai/artifact/4pQQnx1sEQefWdhD5adtR8
+- Dites: Playwright 390px, tanpa error JS, tanpa geser samping.
+
+Langkah berikutnya:
+1. Bos setujui copy dan bonus. Bonus #1 "Peta Mulai 7 Hari" BELUM ADA, harus dibuat sebelum jualan.
+2. Izin kirim ke Scalev lewat curl (slug promo). Produk perlu dimasukkan ke toko 107725 di dashboard.
+3. Tes 1 transaksi nyata + aktivasi.
+4. Hapus situs Vercel lama (masih menunggu izin).
