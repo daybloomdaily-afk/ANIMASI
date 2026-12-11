@@ -55,14 +55,15 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
      <li class="plus">Situs sangat cepat di seluruh Indonesia.</li>
      <li class="min">Wajib <b>diklaim dalam 60 menit</b> (daftar akun gratis + cek email). Kalau lewat, situs hilang, tinggal ulangi.</li>
      <li class="min">Tampilan situs Cloudflare berbahasa Inggris.</li>
-     <li class="min">Nama link dibuat otomatis, tidak bisa dipilih bebas di awal.</li>
+     <li class="min">Nama link dibuat otomatis (contoh <code>drop-1d4d2c8e.workers.dev</code>).</li>
+     <li class="min">Pasang versi baru = link baru (lihat bagian 5).</li>
     </ul></div>
    <div class="opsi"><h3>Netlify Drop <span class="tag">Cadangan</span></h3>
     <ul>
      <li class="plus">Gratis dan sama mudahnya: pilih atau seret file ZIP.</li>
      <li class="plus">Memperbarui gampang: cukup seret ZIP baru di halaman proyek.</li>
      <li class="min"><b>Kuota gratis terbatas</b> (300 kredit/bulan). Kira-kira cukup untuk ±3.000 kunjungan pertama per bulan. Kalau habis, <b>situs berhenti</b> sampai bulan berikutnya.</li>
-     <li class="min">Sebelum diklaim, link dikunci kata sandi sementara. Pembeli belum bisa membuka sebelum kamu klaim (daftar akun gratis).</li>
+     <li class="min">Sebelum diklaim, link dikunci kata sandi. Pembeli belum bisa membuka sebelum kamu klaim (daftar akun gratis, 60 menit).</li>
      <li class="min">Tampilan berbahasa Inggris.</li>
     </ul></div>
    <div class="opsi"><h3>Tidak disarankan</h3>
@@ -82,7 +83,12 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
    <li><b>Di HP:</b> ketuk <b>Browse files</b>, pilih file ZIP dari folder Download.<br><b>Di laptop:</b> seret file ZIP ke kotak oranye, atau klik <b>Browse files</b>.<br>Jangan pilih <i>Browse folders</i>.</li>
    <li>Muncul kotak <b>Terms of Service</b>. Ketuk <b>Accept</b>.
     <img class="gbr hp" src="panduan/cf-hp-2.jpg" alt="Kotak persetujuan Terms of Service" loading="lazy"></li>
-   <!--CF-LANJUT-->
+   <li>Tunggu sebentar, file sedang diunggah (sekitar 92 file).
+    <img class="gbr hp" src="panduan/cf-hp-3.jpg" alt="Proses upload file" loading="lazy"></li>
+   <li>Muncul <b>Your site is ready</b>. Link situsmu ada di kotak bawah, bentuknya <code>https://drop-xxxx.workers.dev</code>. Ketuk ikon salin di sebelahnya untuk menyalin link.
+    <img class="gbr hp" src="panduan/cf-hp-4.jpg" alt="Situs siap, ada tombol Claim" loading="lazy"></li>
+   <li><b>Langsung ketuk Claim.</b> Angka di tombol itu sisa waktunya (60 menit). Daftar akun Cloudflare gratis (email + kata sandi), lalu buka email dan ketuk link verifikasi. Setelah itu situs jadi milikmu selamanya.
+    <div class="catat">Di HP repot? Ketuk <b>Copy claim link</b>, kirim ke diri sendiri, buka di laptop. <b>Jangan bagikan claim link ke orang lain</b>: siapa pun yang membukanya bisa mengambil situsmu.</div></li>
   </ol>
  </div>
 
@@ -92,7 +98,10 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
     <img class="gbr hp" src="panduan/nf-hp-1.jpg" alt="Halaman Netlify Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
     <img class="gbr" src="panduan/nf-pc-1.jpg" alt="Halaman Netlify Drop di laptop" loading="lazy"><p class="ket">Tampilan di laptop</p></li>
    <li><b>Di HP:</b> ketuk tulisan <b>file</b> (di kalimat "or choose a file"), pilih file ZIP.<br><b>Di laptop:</b> seret file ZIP ke kotak, atau klik <b>file</b>.</li>
-   <!--NF-LANJUT-->
+   <li>Tunggu sampai muncul <b>Voilà, your project is live</b>.
+    <img class="gbr hp" src="panduan/nf-hp-2.jpg" alt="Situs Netlify siap, ada tombol Claim" loading="lazy"></li>
+   <li><b>Langsung ketuk Claim this site</b> (waktunya 60 menit), daftar akun Netlify gratis. Sebelum diklaim, situs dikunci kata sandi <code>My-Drop-Site</code>, jadi pembeli belum bisa membukanya.</li>
+   <li>Setelah diklaim, link situsmu berbentuk <code>nama-acak.netlify.app</code>. Salin link itu dari halaman proyek.</li>
   </ol>
  </div>
 
@@ -106,7 +115,10 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
 
  <div class="card"><h2 id="update">5. Ganti merek / pasang versi baru</h2>
   <p class="hint">Kalau mengubah nama, logo, atau WA, atau ada pembaruan aplikasi dari kami: unduh ZIP baru dari <a href="ganti-merek.html">Ganti Merek</a>, lalu unggah ulang.</p>
-  <!--UPDATE-->
+  <ul style="margin:0;padding-left:20px">
+   <li><b>Netlify:</b> masuk ke akun Netlify → buka proyekmu → bagian <b>Deploys</b> → seret / pilih ZIP baru. Link tetap sama.</li>
+   <li><b>Cloudflare:</b> cara yang pasti berhasil: ulangi langkah 3a dengan ZIP baru lalu klaim lagi. Hasilnya <b>link baru</b>, jadi bagikan link baru itu ke pembeli.</li>
+  </ul>
  </div>
 
  <div class="card"><h2 id="gagal">6. Kalau gagal</h2>
