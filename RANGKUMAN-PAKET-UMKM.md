@@ -871,3 +871,8 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - Bahan rekaman (`public/tutorial/`) dan video (`out/`) TIDAK di-git (besar, bisa dibuat ulang).
 - ✅ 48 video selesai (21 menit, 151 MB) dan diterbitkan di galeri artifact: https://claude.ai/artifact/Gb9oH7B6tcV4m31GctSm92 (putar + tombol Unduh). Unggah per tahap karena batas 64 MB per publish.
 - Berikutnya: bos cek video → revisi → (nanti) video iklan dari contoh iklan kompetitor + suara AI.
+
+## F28 — Langkah berikutnya: member → landing → promosi (11 Des)
+- ✅ Galeri video lengkap dicek: 48 video + 48 poster + index (97 file).
+- ✅ Keputusan bos: akses member = **link rahasia dulu, login email nanti** · landing page = **3 paket mini apps** (Satuan 25rb / Pakai Sendiri 79rb / Resell 199rb), Untung Bersih tetap halaman sendiri · urutan **Member → Landing → Promosi**. Video iklan paling akhir.
+- Draf konsep member + lisensi: `paket-umkm/KONSEP-MEMBER.md`. Menunggu bos ❓: setuju isi/lisensi, cara jual Satuan di Scalev, hosting (saran pindah Cloudflare Pages karena Vercel Hobby non-komersial), video di hosting atau YouTube.
