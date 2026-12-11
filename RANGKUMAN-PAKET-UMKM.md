@@ -1062,3 +1062,16 @@ Berikutnya:
   - `kirim.py <page_id>` sekarang mengambil tracking_config + revisi terbaru, lalu memasang pixel otomatis. Kolom pixel legacy tidak lagi dikirim, karena memicu 409.
 - Purchase: diatur Scalev di level toko (non_cod_purchase_triggers: confirmed / upload bukti). Event dikirim ke pixel yang tersimpan di pesanan. Dicek lagi saat penjualan pertama (Events Manager).
 - Berikutnya: bos buka halaman sekali → cek pixel menyala (last_fired_time) → bos tambah metode pembayaran di akun iklan → tentukan budget → buat kampanye.
+
+## F43 — Persiapan iklan Meta (11 Des 2026) ⭐ BACA INI UNTUK SESI BARU
+- Pixel 1486442350310288 sudah menyala (last_fired 06:51 PST, dari halaman promo).
+- Akun iklan 2602070450000698: saldo prabayar Rp300rb sudah diisi bos. Budget yang diputuskan: **Rp50rb/hari** (±6 hari).
+- Halaman FB yang ada hanya "Radja Farm Digital" (1472222419305561, IG radjafarm517) → kurang cocok. Bos memilih **buat halaman baru dengan nama umum** (supaya bisa dipakai untuk produk lain nanti). Claude sudah mengusulkan 5 nama, menunggu pilihan bos.
+- Konsep iklan (menunggu persetujuan bos):
+  - 3 gambar 4:5 dari tampilan app asli: "45 Aplikasi Siap Jual Atas Namamu" / sebelum-sesudah Ganti Merek / harga Rp99rb coret Rp199rb s.d. 31 Des
+  - 3 variasi teks
+  - kampanye Sales, CBO Rp50rb/hari, Indonesia 21+, Advantage+ audience & placement
+  - optimasi InitiateCheckout dulu (event Purchase belum pernah menyala)
+  - dibuat dalam keadaan PAUSED/draft, bos cek dulu sebelum tayang
+- Aturan bos: pakai gaya /caveman + CLAUDE.md (konsep dulu, konfirmasi, hasil berupa link/file, rangkuman sebelum /clear).
+- Langkah berikut: bos pilih nama → pandu buat halaman FB + sambungkan ke akun iklan → buat 3 gambar → buat kampanye draft → bos cek → aktifkan.
