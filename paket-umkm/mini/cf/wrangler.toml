@@ -1,0 +1,9 @@
+# Deploy: dari folder ini, CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=... npx wrangler@4 deploy
+# File dari ../dist disimpan di KV (Workers Sites), karena upload Pages/Assets butuh JWT yang tertimpa proxy sandbox.
+name = "mini-apps"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[site]
+bucket = "../dist"
