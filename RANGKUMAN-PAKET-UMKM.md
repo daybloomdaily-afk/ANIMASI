@@ -966,3 +966,8 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - ❗ Belum terkirim ke Scalev: pertama ditolak Cloudflare Scalev (403 kode 1010 untuk User-Agent Python), percobaan berikut menunggu izin bos.
 - Catatan: produk belum terpasang di toko (`GET /v3/stores/107725/products` kosong) dan tidak ada API untuk memasangnya → kalau halaman checkout menolak varian, bos pasang 3 produk ke toko "Apps's Store" lewat dashboard.
 - Berikutnya: terbitkan di Scalev → tes 1 pesanan asli (sekalian tes aktivasi) → sesuaikan gaya dengan situs contoh (butuh screenshot dari bos atau host diizinkan).
+
+## F34 — Skill bos dipelajari (11 Des)
+- Bos kirim skill lengkapnya (ide → validasi → offer → copy → HTML → pixel → iklan). Ringkasan yang dipakai: `paket-umkm/PANDUAN-DARI-SKILL-BOS.md`.
+- Draf landing F33 melewati tahap **bikin-offer + copy 13 blok** → usul diulang mengikuti pipeline (lihat bagian 7 file panduan untuk hal yang perlu dikonfirmasi: garansi, 1 offer utama, harga benar-benar naik 1 Jan).
+- Masih menunggu izin bos: kirim landing ke Scalev lewat curl, hapus deploy lama Vercel.
