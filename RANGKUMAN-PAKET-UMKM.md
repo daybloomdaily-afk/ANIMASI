@@ -1208,3 +1208,7 @@ Bos: tombol WA Scalev tidak usah dicek lagi (sudah dimatikan lewat API). Minta c
 2. Halaman member Satuan hanya tampilkan 1 app miliknya (ambil dari token, mis. endpoint `/saya` di worker) + PDF, Asisten AI, Lapor.
 3. Pilihan Lapor Gangguan: hanya app itu.
 Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
+
+**✅ Keputusan bos (12 Des):** halaman Satuan **dibiarkan apa adanya** (45 app tampil, 1 yang terbuka) sebagai pembanding untuk pembeli + uji pasar murah vs mahal. Rencana 1–3 di atas batal kecuali bos minta lagi.
+
+**Berikutnya:** besok bos cek hasil iklan Meta (kampanye 120251216550400069, lihat F46–F47).
