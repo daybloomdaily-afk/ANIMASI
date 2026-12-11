@@ -955,3 +955,14 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 2. Setelah itu: tes dengan 1 pesanan asli/percobaan → cek format nomor pesanan & data email/varian di respon asli.
 3. ⚠️ Deploy lama Vercel (mini-apps-umkm-daybloom1.vercel.app) masih membuka semua app tanpa kunci → perlu izin bos untuk dihapus.
 4. Rekam ulang video kasir (fitur cetak) & cuplikan demo ±15 detik (masih rencana F31).
+
+## F33 — Landing page promo akhir tahun (11 Des)
+- ✅ API key Scalev sudah dipasang bos di Cloudflare (`SCALEV_KEY`). Tes live: aktivasi menjawab "nomor pesanan tidak ditemukan" (Scalev tersambung).
+- Permintaan bos: landing page mengikuti gaya https://kreasipintar.com/am/1, copywriting yang menjual (FOMO), harga coret, promo akhir tahun. ⚠️ Situs contoh diblokir jaringan sandbox → belum bisa dilihat; draf dibuat dengan gaya landing produk digital umum (hero biru gelap, stabilo kuning, harga merah, tombol hijau besar).
+- Harga coret (usulan Claude, bisa diubah): Satuan ~~Rp49rb~~ Rp25rb · Pakai Sendiri ~~Rp149rb~~ Rp79rb · Resell ~~Rp499rb~~ Rp199rb. Hitung mundur sampai **31 Des 2026 23.59 WIB** → setelah itu harga harus benar-benar naik (atau tanggal diubah), supaya promo tetap jujur.
+- Isi: bar promo + hitung mundur · hero · 6 masalah (pain) · galeri 8 screenshot app · daftar 45 app per kategori · tabel banding · 3 paket · 4 langkah setelah bayar + Garansi Berfungsi · 9 FAQ · form checkout Scalev (pilih paket, nama, WA, email, cara bayar → `Scalev.checkout.createOrder`). Tanpa testimoni palsu & tanpa janji penghasilan.
+- Kode: `paket-umkm/landing/src.html` → `python3 build.py` (gambar webp inline, daftar app, ID varian) → `dist/landing.html` → `python3 kirim.py` (buat HTML Checkout Page di Scalev, toko 107725, slug `promo`; `python3 kirim.py <page_id>` untuk versi baru).
+- Pratinjau (tanpa checkout): https://claude.ai/artifact/4pQQnx1sEQefWdhD5adtR8
+- ❗ Belum terkirim ke Scalev: pertama ditolak Cloudflare Scalev (403 kode 1010 untuk User-Agent Python), percobaan berikut menunggu izin bos.
+- Catatan: produk belum terpasang di toko (`GET /v3/stores/107725/products` kosong) dan tidak ada API untuk memasangnya → kalau halaman checkout menolak varian, bos pasang 3 produk ke toko "Apps's Store" lewat dashboard.
+- Berikutnya: terbitkan di Scalev → tes 1 pesanan asli (sekalian tes aktivasi) → sesuaikan gaya dengan situs contoh (butuh screenshot dari bos atau host diizinkan).

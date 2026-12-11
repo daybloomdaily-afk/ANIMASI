@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Landing page Scalev: src.html + gambar app (webp inline) + daftar 45 app -> dist/landing.html
+
+Pakai: python3 build.py   (lalu kirim ke Scalev: python3 kirim.py)
+"""
+import base64, io, json, pathlib, re
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).parent
+MINI = ROOT.parent / 'mini'
+VARIAN = {'satuan': 'variant_rzJ89tRWfQOQW1cBZdGll_Pv', 'pakai': 'variant_j9p4HIkG-YwicWZCHWywA5r4',
+          'resell': 'variant_wvTx2Ik_UVChw8snXxut1MY9'}
+
+def meta(js, k):
+    m = re.search(k + r"\s*:\s*'([^']*)'", js)
+    return m.group(1) if m else ''
+
+apps = []
+for s in json.loads((MINI / 'src/urutan.json').read_text()):
+    js = (MINI / 'src/apps' / f'{s}.js').read_text()
+    apps.append({k: meta(js, k).replace("\\'", "'") for k in ('judul', 'ringkas', 'kategori')})
+
+def gambar(slug):
+    im = Image.open(MINI / 'dist/img' / f'{slug}.jpg').convert('RGB')
+    im = im.resize((280, round(im.height * 280 / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=72)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+
+html = (ROOT / 'src.html').read_text()
+html = html.replace('/*APPS*/[]', json.dumps(apps, ensure_ascii=False).replace('</', '<\\/'))
+html = re.sub(r'/\*IMG:([\w-]+)\*/', lambda m: gambar(m.group(1)), html)
+html = re.sub(r'/\*V:(\w+)\*/', lambda m: VARIAN[m.group(1)], html)
+(ROOT / 'dist').mkdir(exist_ok=True)
+(ROOT / 'dist/landing.html').write_text(html)
+print('dist/landing.html', len(html) // 1024, 'KB')
