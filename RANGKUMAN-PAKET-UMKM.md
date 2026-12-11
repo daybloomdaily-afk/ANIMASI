@@ -1083,3 +1083,8 @@ Berikutnya:
   5. Bersihkan record tes KV `o:261211kvktnww` kalau sudah tidak dipakai.
 - Update sesi baru (11 Des 2026): halaman **"Usaha Digital Id" page_id 1477575028774205** sudah muncul di `ads_get_user_pages` (bisa dipakai iklan dari akun 2602070450000698). IG @usahadigital.id belum ada (IG yang tersambung ke akun iklan baru radjafarm517). Menunggu bos: setuju konsep iklan + keputusan IG.
 - Cek berikutnya: IG **usahadigitalid517** (id 17841469931832516) sudah tersambung ke halaman 1477575028774205 dan akun iklan. Akun iklan ACTIVE, ada metode bayar, min budget harian Rp18.454. Pixel 7 hari terakhir: hanya PageView 1 + ViewContent 1; InitiateCheckout & Purchase belum menyala. Konsep iklan ikut skill bos (2 teks Counterintuitive Claim/Discovery Story + 2 gambar Contrast gelap/Problem Callout terang). Menunggu bos kirim referensi iklan. Claude sudah kasih prompt foto profil (logo) untuk digenerate bos di GPT.
+
+- Lanjutan F43 (11 Des): logo bos dipasang di FB + IG (@usahadigitalid517, username .id sudah dipakai orang). Bos kirim 2 iklan kompetitor (imronads "#JualAjaDeh": poster padat, sebelum/sesudah, 3 langkah, CTA besar).
+- Keputusan bos: total iklan = 2 video Flow (Claude kasih prompt) + 2 video Remotion (Claude edit, maks 45 detik, hook→CTA singkat) + 2 gambar. Gambar dulu, video sesudahnya. Belum ada referensi video → pakai pola terbukti + skill.
+- ✅ Draf 2 gambar + 2 teks: `paket-umkm/iklan/` (gambar-1/2.html → `node render.js` → PNG 1080×1350, aset di `iklan/aset/`, teks di `TEKS-IKLAN.md`). Pratinjau: https://claude.ai/artifact/KqdB2cMYWQgiwGVH5tvS67 . Menunggu bos cek.
+- Berikutnya: konsep 4 video (2 Remotion: Secret Discovery + Tale of Two; 2 Flow: Trend Report + Shock Analogy) → bos setuju → render/prompt → kampanye PAUSED.
