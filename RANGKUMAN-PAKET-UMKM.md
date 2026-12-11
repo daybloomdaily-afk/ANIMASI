@@ -879,3 +879,10 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - ✅ Bos setuju (11 Des): isi + lisensi sesuai draf · Satuan = 1 produk Scalev, pembeli pilih app di form · hosting pindah **Cloudflare Pages** · video di hosting sendiri.
 - ✅ Halaman member jadi (build.py → `dist/m/<kode>/`, kode di `src/member.json`): Satuan, Pakai Sendiri, Resell (+ Ganti Merek & panduan online-kan, sudah dipindah dari akar). Video di `dist/m/<kode-video>/` (mp4 tidak di-commit; build menyalin dari `video-iklan/out/tutorial`). robots.txt melarang /m/. Tes: 3 halaman tanpa error, video putar, preview + ZIP Ganti Merek jalan.
 - Berikutnya: deploy ke Cloudflare Pages (butuh token API Cloudflare dari bos) → isi link member di Scalev → landing page 3 paket.
+- ✅ **ONLINE di Cloudflare Workers** (11 Des): https://mini-apps.untungbersih.workers.dev (akun Cloudflare bos, subdomain workers.dev `untungbersih`).
+  - Kenapa bukan Pages: upload Pages/Assets pakai JWT yang ditimpa proxy sandbox (token disuntik ke header Authorization). Solusi: Worker + Workers Sites (KV) di `paket-umkm/mini/cf/` (worker.js dukung Range → video jalan di iPhone). Project Pages `mini-apps-umkm` dibuat tapi kosong.
+  - Deploy ulang: `cd paket-umkm/mini && python3 build.py && cd cf && CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=bd7048aeab1ded4355d47b75596e3488 npx wrangler@4 deploy` (butuh video di `video-iklan/out/tutorial`).
+  - Link member: Satuan `/m/s-qkt45srr7rmq/` · Pakai Sendiri `/m/p-p2treze33838/` · Resell `/m/r-avrpxdzxw52s/`.
+  - Tes live lolos: 3 halaman member tanpa error, video putar (206 Range), Ganti Merek preview + ZIP, panduan online-kan, `/ganti-merek.html` di akar = 404.
+  - ⚠️ Deploy lama di Vercel (mini-apps-umkm-daybloom1.vercel.app) masih membuka /ganti-merek.html → perlu dihapus/diredeploy setelah bos pindah total.
+- Berikutnya: bos pasang 3 produk di Scalev (link member di atas sebagai produk digital) → landing page 3 paket.
