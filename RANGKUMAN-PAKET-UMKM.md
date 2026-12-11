@@ -712,4 +712,19 @@ Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" 
 - A. Halaman jualan + FAQ yang menjawab pain 1–8 (+ tombol "Coba demo gratis").
 - B. Panduan di dalam aplikasi (langkah pertama + "Cara pakai" per menu) dan tombol WA bantuan.
 - C. Naskah video tutorial pendek (3–5 video) + naskah iklan berdasarkan pain ini.
-- ❓ Keputusan pemilik: no. WA dukungan, ada/tidak grup WA pembeli, kalimat jaminan (mis. garansi uang kembali 7 hari?).
+- ✅ Keputusan pemilik: **WA dukungan = 085166662517** (WA Bisnis, wa.me/6285166662517), chat pribadi dulu, **belum pakai grup** (diatur nanti).
+- ❓ Masih terbuka: kalimat jaminan (mis. garansi uang kembali 7 hari?).
+
+#### F18. Status keseluruhan & yang masih kurang (11 Des)
+**Sudah jadi ✅:** aplikasi Untung Bersih Kuliner (paket-umkm.vercel.app) dengan 15 fitur, offline/PWA, PDF + Excel, konsultan AI (prompt), tema & ukuran huruf, sinkron HP + laptop (Supabase), kelola pembeli (admin), kebijakan privasi.
+
+**Masih kurang sebelum jualan (urutan usulan):**
+1. Panduan di dalam aplikasi + tombol WA bantuan (B). WA sudah ada.
+2. Halaman jualan + FAQ dari pain F17 (A), dengan tombol demo.
+3. Checkout (Scalev/OrderHero) + cara email pembeli masuk ke daftar Supabase (manual dulu / webhook otomatis). ❓
+4. Login asli: template email Supabase `{{ .Token }}` + tes HP/laptop (pemilik, ditunda sampai mau jualan).
+5. SMTP Resend + domain (untungbersih.com belum dibeli). ❓
+6. Video tutorial + naskah iklan (C), panduan PDF untuk pembeli.
+7. Kalimat jaminan/garansi. ❓
+8. Cek merek "Untung Bersih" (PDKI, Play Store, IG), manual oleh pemilik.
+9. Versi Satuan Rp27rb (F5b): masih dipakai atau dibatalkan? ❓ Paket Resell ditunda (F14).
