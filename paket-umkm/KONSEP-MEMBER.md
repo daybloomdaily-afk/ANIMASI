@@ -16,7 +16,7 @@
 | Panduan online-kan (Cloudflare/Netlify) | – | – | ✓ |
 | Materi promosi (caption, gambar, halaman jualan siap pakai) | – | – | ✓ (langkah 3) |
 | Lisensi tertulis | pakai sendiri | pakai sendiri | hak jual ulang |
-| Garansi Berfungsi + WA admin 085166662517 | ✓ | ✓ | ✓ |
+| Garansi Berfungsi + WA admin 082292033555 | ✓ | ✓ | ✓ |
 
 Paket Satuan: pembeli pilih app di Scalev (1 produk per app, 45 produk), atau 1 produk "Satuan" lalu pilih app lewat WA ❓
 

@@ -886,3 +886,4 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
   - Tes live lolos: 3 halaman member tanpa error, video putar (206 Range), Ganti Merek preview + ZIP, panduan online-kan, `/ganti-merek.html` di akar = 404.
   - ⚠️ Deploy lama di Vercel (mini-apps-umkm-daybloom1.vercel.app) masih membuka /ganti-merek.html → perlu dihapus/diredeploy setelah bos pindah total.
 - Berikutnya: bos pasang 3 produk di Scalev (link member di atas sebagai produk digital) → landing page 3 paket.
+- ✅ **WA admin diganti → 082292033555** (wa.me/6282292033555), keputusan bos 11 Des: nomor 085166662517 sudah dipakai di akun lain. Sudah diganti di merek.js (semua 45 app + demo) dan halaman member, sudah di-deploy. Bos sedang isi Profil Bisnis Scalev (verifikasi).
