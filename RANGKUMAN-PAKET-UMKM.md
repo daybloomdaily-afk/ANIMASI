@@ -854,3 +854,8 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - Host Cloudflare & Netlify sudah ditambahkan ke jaringan environment.
 - **Remotion terpasang** di `paket-umkm/video-iklan/` (render 9:16 jalan, pakai Chromium bawaan: `npx remotion render src/index.ts <id> out/x.mp4`). Untuk video iklan "model viral" → konsep menunggu bos.
 - Video iklan: bos mau **suara AI energik, meyakinkan, tapi ramah/bersahabat**. Masih ditanya: iklan untuk paket mana (Resell 199rb / Pakai Sendiri 79rb / keduanya).
+
+## F26 — Video iklan #1 (11 Des)
+- ✅ Keputusan bos: iklan pertama untuk **paket Resell Rp199rb**.
+- Draf konsep 30 detik: `paket-umkm/video-iklan/KONSEP-IKLAN-RESELL.md`. Menunggu bos ❓: harga coret, nama merek, pilihan suara AI (Edge TTS gratis / ElevenLabs), musik.
+- TTS belum terpasang di sandbox (cuma ffmpeg).
