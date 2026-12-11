@@ -1043,7 +1043,7 @@ Berikutnya:
 
 ## F40 — Hasil "coba semua" (11 Des 2026)
 - Transfer manual: TIDAK bisa diaktifkan lewat API. PATCH store diam saja, dan toko belum punya `payment_accounts` (rekening belum terhubung ke toko "Apps's Store"). Bos harus mengaktifkannya di dashboard.
-- ❗ **Aktivasi RUSAK**: Worker mendapat **401 dari Scalev**, jadi `SCALEV_KEY` di Cloudflare sudah tidak berlaku (dicabut/diganti). Semua pembeli tidak bisa aktivasi. Respon 502 sekarang menyertakan `kode` (mis. "scalev 401") untuk diagnosa, dan Worker mengirim User-Agent. Sudah di-deploy.
+- ✅ (DIPERBAIKI: bos menambahkan SCALEV_KEY, tes live: pesanan tes → "belum lunas", nomor palsu → "tidak ditemukan") ~~Aktivasi rusak~~: Worker mendapat **401 dari Scalev**, jadi `SCALEV_KEY` di Cloudflare sudah tidak berlaku (dicabut/diganti). Semua pembeli tidak bisa aktivasi. Respon 502 sekarang menyertakan `kode` (mis. "scalev 401") untuk diagnosa, dan Worker mengirim User-Agent. Sudah di-deploy.
   → Bos: buat API key Scalev baru (scope order:list + order:read), lalu ganti secret `SCALEV_KEY` di Cloudflare (Workers → mini-apps → Settings → Variables).
 - Meta: akun iklan 2602070450000698 (IDR, aktif) **belum ada metode pembayaran** dan **belum ada pixel**. Membuat pixel ditolak: Pixel Terms of Service belum disetujui → bos setujui di Events Manager.
 - Pesanan tes 261211KVKTNWW masih belum lunas (QRIS).
