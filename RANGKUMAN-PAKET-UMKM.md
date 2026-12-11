@@ -1162,4 +1162,4 @@ Bos: "jangan dulu terbitkan, nanti gua aja" → semua masih **DRAFT** di Ads Man
 
 **F47 lanjutan — Satuan di landing (bos minta, buat tes beli murah):**
 - `landing/src.html`: pilihan kedua di form "1 Aplikasi Saja (Satuan)" Rp25rb (coret 49rb), catatan di bawah tombol harga, FAQ "Bisa beli 1 aplikasi saja?", garansi tanpa "admin kami bantu". `kirim.py` VARIAN = [682375, 682373]. Tes lokal: 2 pilihan muncul, total ikut berubah, tanpa error.
-- ⛔ Kirim ke Scalev ditolak: produk Satuan belum masuk toko "Apps's Store" (tidak bisa lewat API). Bos: dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Mini Apps UMKM - Satuan". Lalu jalankan `python3 paket-umkm/landing/kirim.py 418914`. Landing live masih versi lama (Resell saja).
+- ⛔ Kirim ke Scalev ditolak: produk Satuan belum masuk toko "Apps's Store" (tidak bisa lewat API). Bos: dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Mini Apps UMKM - Satuan". ✅ Bos sudah menambahkan, landing terkirim ulang (page 418914 terbit, ada pilihan Satuan, pixel tetap). Berikutnya: bos tes beli Satuan Rp25rb → cek email (nomor pesanan + link) → aktivasi + pilih app → halaman member.
