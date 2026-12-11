@@ -1143,3 +1143,19 @@ Bos: "jangan dulu terbitkan, nanti gua aja" → semua masih **DRAFT** di Ads Man
 - **Revisi teks (bos: jangan singgung komentar/iklan lain, gaya poster kompetitor tapi versi kita):** Copy A baru = "Jualan produk digital? Jual yang dipakai UMKM tiap hari." + checklist ✅; Copy B baru = cerita "UMKM masih nyatet di buku tulis → kami bikin 45 app → jual atas namamu". Tanpa janji penghasilan, tanpa WA admin. Creative baru (v2) dipasang ke 6 iklan draft, 0 error: Gambar 1 4715838691986957 · Gambar 2 1034642929716713 · V1 1153095237648458 · V2 1710457184042230 · V3 1157804676739536 · V4 1142636602021708. File `iklan/ads-pack-usaha-digital.md` + pratinjau (versi 11) ikut diganti. Creative lama (v1) tidak dipakai lagi.
 - Link cek setelan (Ads Manager, filter draf): https://www.facebook.com/adsmanager/manage/campaigns?act=2602070450000698&selected_campaign_ids=120251216550400069
 **Masih terbuka:** kirim PDF lewat email Scalev (belum dicek); galeri video lama belum ditambah R0/R4; tes 1 pembelian asli setelah tayang.
+
+## F47 — Iklan Meta TERBIT (11 Des 2026)
+
+**Status:** kampanye `120251216550400069` sudah diterbitkan (ACTIVE). Saat dicek, set iklan dan 6 iklan masih IN_PROCESS (direview Meta). Anggaran Rp50.000/hari, seluruh Indonesia, **umur 18+** (permintaan bos), Advantage+ audience & penempatan, optimasi InitiateCheckout.
+- Ads Manager: https://www.facebook.com/adsmanager/manage/campaigns?act=2602070450000698&selected_campaign_ids=120251216550400069
+
+**Perbaikan sebelum terbit:**
+- Deskripsi produk Scalev 526583 (produk + varian): "bantuan WA admin" dihapus, sekarang ada cara akses (buka link produk, isi nomor pesanan + email).
+- `mini/src/panduan-online.html`: "chat admin" diganti Asisten AI + Lapor Gangguan. Worker dideploy (versi 34102556). tes-worker 30/30 lulus.
+- Dicek: semua link video/PDF di 3 halaman member ada filenya (50 video termasuk R0-mulai & R4-nawarin, panduan.pdf, panduan-lengkap.pdf).
+
+**Belum / cek berikutnya:**
+- Landing miniapps.myscalev.com tidak bisa dibuka dari sesi cloud (diblokir jaringan). Dicek lewat API Scalev: tidak ada "WA admin".
+- Belum ada pembelian asli: cek pesanan pertama (lunas → aktivasi → member), dan event Purchase/InitiateCheckout di Pixel.
+- Galeri video lama belum ditambah R0/R4. Pembeli tidak terdampak karena kedua video sudah ada di halaman member.
+- Setelah 2–3 hari: lihat hasil per iklan, matikan yang boros.
