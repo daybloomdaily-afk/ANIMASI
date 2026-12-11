@@ -887,3 +887,23 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
   - ⚠️ Deploy lama di Vercel (mini-apps-umkm-daybloom1.vercel.app) masih membuka /ganti-merek.html → perlu dihapus/diredeploy setelah bos pindah total.
 - Berikutnya: bos pasang 3 produk di Scalev (link member di atas sebagai produk digital) → landing page 3 paket.
 - ✅ **WA admin diganti → 082292033555** (wa.me/6282292033555), keputusan bos 11 Des: nomor 085166662517 sudah dipakai di akun lain. Sudah diganti di merek.js (semua 45 app + demo) dan halaman member, sudah di-deploy. Bos sedang isi Profil Bisnis Scalev (verifikasi).
+
+## F29 — Ringkasan untuk sesi baru (11 Des) ⭐ BACA INI DULU
+**Status selesai:**
+- 48 video tutorial (galeri: https://claude.ai/artifact/Gb9oH7B6tcV4m31GctSm92). Video iklan DITUNDA sampai semua beres; bos akan kirim iklan kompetitor sebagai contoh, pakai suara AI.
+- Halaman member 3 paket + lisensi ONLINE di Cloudflare Workers: https://mini-apps.untungbersih.workers.dev
+  - Satuan `/m/s-qkt45srr7rmq/` · Pakai Sendiri `/m/p-p2treze33838/` · Resell `/m/r-avrpxdzxw52s/` (Ganti Merek + panduan online-kan hanya di Resell).
+  - Cara deploy ulang & alasan bukan Pages: lihat F28. Token Cloudflare tersimpan di environment (network secret api.cloudflare.com).
+- WA admin = **082292033555** (sudah di semua app & member).
+
+**Sedang dikerjakan bos:** isi Profil Bisnis Scalev (verifikasi). Teks sudah kuberikan: kategori Produk Digital, deskripsi, produk 3 paket, Produksi sendiri, dikirim oleh Scalev, langsung setelah bayar, kebijakan refund = tidak ada refund + Garansi Berfungsi.
+
+**Belum jelas:** bos sempat tidak bisa buka link workers.dev (dari sandbox jalan normal). Sudah minta coba incognito / ganti jaringan / tunggu 30 menit, lalu kirim screenshot error + nama provider. Kalau diblokir ISP → usul beli domain (untungbersih.com) & sambungkan ke Cloudflare. ❓ tunggu kabar bos.
+
+**Langkah berikutnya (urutan disetujui bos: Member → Landing → Promosi):**
+1. Pastikan link bisa dibuka bos (lihat di atas).
+2. Bantu bos buat 3 produk digital di Scalev; isi produk = link member; Satuan pakai kolom pilihan nama app.
+3. Landing page 3 paket (Satuan 25rb / Pakai Sendiri 79rb / Resell 199rb, Untung Bersih Lengkap tetap halaman sendiri). FAQ dari pain F17, tanpa janji penghasilan. **Buat konsep dulu → konfirmasi bos → baru bangun.**
+4. Materi promosi reseller (caption, gambar, halaman jualan siap pakai) → taruh di halaman member Resell.
+5. Matikan deploy lama Vercel (mini-apps-umkm-daybloom1.vercel.app, masih membuka /ganti-merek.html) — minta izin bos dulu.
+6. Terakhir: video iklan.
