@@ -145,38 +145,34 @@ const CTA: React.FC<P> = ({f, terang}) => {
 
 // ---------- adegan per video (urutan = baris naskah) ----------
 const ADEGAN: Record<string, React.FC<P>[]> = {
-  'V1-AturanPakaiHarian': [
-    ({f}) => <Area style={{padding: '0 60px', gap: 30, alignItems: 'stretch'}}>
-      <Muncul f={f} style={{fontSize: 36, fontWeight: 800, color: '#94a3b8', textAlign: 'center'}}>💬 Komentar di iklan paket aplikasi</Muncul>
-      <Gelembung f={f} delay={6} t="Isinya apa aja kak?" />
-      <Gelembung f={f} delay={16} t="Ada biaya bulanan nggak?" kanan />
-      <Gelembung f={f} delay={26} t="Cara pakainya gimana? 🤔" />
-      <Gelembung f={f} delay={36} t="Udah beli, nggak kepake 😩" kanan />
-    </Area>,
-    ({f}) => {const cap = sp(f, 16, 9); return <Area>
-      <div style={{position: 'relative'}}><Grid f={f} n={18} kolom={6} size={110} />
-        <div style={{position: 'absolute', inset: 0, background: 'rgba(5,11,22,.55)', opacity: interpolate(f, [12, 20], [0, 1], cl)}} />
-        <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) rotate(-10deg) scale(${2.2 - 1.2 * cap})`, opacity: cap, border: `12px solid ${MERAH}`, color: MERAH, borderRadius: 24, padding: '14px 40px', fontFamily: fontD, fontWeight: 900, fontSize: 110, whiteSpace: 'nowrap', background: 'rgba(5,11,22,.6)'}}>NGGAK KEPAKE</div>
-      </div></Area>;},
+  'V1-KaryaUntukUMKM': [
     ({f}) => <Area>
-      <Muncul f={f} style={{fontSize: 44, fontWeight: 800, color: '#94a3b8'}}>Masalahnya BUKAN…</Muncul>
-      <Muncul f={f} delay={6}><Silang f={f} delay={22}><div style={{fontFamily: fontD, fontWeight: 900, fontSize: 200, letterSpacing: -6}}>100+</div></Silang></Muncul>
-      <Muncul f={f} delay={10} style={{fontSize: 70, fontWeight: 900}}>aplikasi di 1 paket</Muncul>
+      <Muncul f={f} style={{fontSize: 260}}>👛</Muncul>
+      <Judul f={f} delay={8} size={100} t="Cari **tambahan** penghasilan?" style={{maxWidth: 900}} />
     </Area>,
-    ({f, d}) => {const geser = interpolate(f, [14, d * .7], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)}); const hilang = interpolate(f, [d * .65, d * .75], [1, 0], cl);
-      return <Area style={{gap: 30}}>
-        <Muncul f={f} style={{fontSize: 52, fontWeight: 800, background: '#1e293b', padding: '14px 34px', borderRadius: 99}}>Dibuka: <span style={{color: OR}}>1x</span></Muncul>
-        <div style={{position: 'relative', width: 800, height: 600}}>
-          <div style={{position: 'absolute', left: 60 + geser * 470, top: 40 + geser * 300 - Math.sin(geser * Math.PI) * 200, transform: `scale(${1 - geser * .5}) rotate(${geser * 40}deg)`, opacity: hilang}}><Ikon slug="prompt-ai" size={200} /></div>
-          <div style={{position: 'absolute', right: 40, bottom: 10, fontSize: 220, transform: `scale(${1 + .15 * Math.max(0, 1 - Math.abs(f - d * .72) / 6)})`}}>🗑️</div>
-        </div></Area>;},
+    ({f}) => <Area>
+      <Muncul f={f} style={{width: 720, height: 820, borderRadius: 20, background: 'repeating-linear-gradient(#fffdf5 0 78px, #93c5fd 78px 81px)', boxShadow: '0 30px 70px rgba(0,0,0,.45)', borderLeft: `6px solid ${MERAH}`, padding: '90px 50px 0 70px', transform: 'rotate(-3deg)', fontFamily: '"DejaVu Serif", serif', fontStyle: 'italic', color: '#1e3a8a', fontSize: 50, lineHeight: '81px'}}>
+        {['Utang Bu Ani — 300rb', 'Jualan hari ini: ??', 'Gas 3kg sisa 2 tbg', 'Kas: 455rb (cek lagi)', 'Beras… lupa catat'].map((t, i) =>
+          <div key={i} style={{opacity: interpolate(f, [6 + i * 7, 12 + i * 7], [0, 1], cl)}}>{t}</div>)}
+      </Muncul></Area>,
+    ({f}) => <Area style={{gap: 44}}>
+      <Muncul f={f} style={{background: OR, color: '#1a0d05', fontFamily: fontD, fontWeight: 900, fontSize: 60, padding: '14px 40px', borderRadius: 20, textTransform: 'uppercase'}}>Karya kami untuk UMKM</Muncul>
+      <Grid f={f} n={30} kolom={6} size={110} delay={6} />
+      <Muncul f={f} delay={18} style={{fontFamily: fontD, fontSize: 90, fontWeight: 900}}><span style={{color: OR}}><Hitung f={f} ke={45} delay={8} /></span> aplikasi mini</Muncul>
+    </Area>,
     ({f, d}) => <Area><SehariHP f={f} d={d} /></Area>,
-    ({f}) => <Area style={{gap: 50}}>
-      <Muncul f={f} style={{background: OR, color: '#1a0d05', fontFamily: fontD, fontWeight: 900, fontSize: 76, padding: '18px 44px', borderRadius: 24, textTransform: 'uppercase'}}>Aturan Pakai Harian</Muncul>
-      <Grid f={f} n={30} kolom={6} size={110} delay={8} />
-      <Muncul f={f} delay={20} style={{fontFamily: fontD, fontSize: 90, fontWeight: 900}}><span style={{color: OR}}><Hitung f={f} ke={45} delay={10} /></span> aplikasi harian</Muncul>
-    </Area>,
     ({f}) => <Area><SebelumSesudah f={f} /></Area>,
+    ({f}) => <Area style={{alignItems: 'stretch', padding: '0 70px', gap: 40}}>
+      {[['🏪', 'UMKM sekitarmu', 'lebih rapi nyatet usahanya'], ['🙌', 'Kamu', 'dapat peluang cuan tambahan']].map(([e, j, t], i) =>
+        <Muncul key={j} f={f} delay={i * 14} style={{display: 'flex', alignItems: 'center', gap: 34, background: i ? `${OR}22` : '#1e293b', border: `4px solid ${i ? OR : '#475569'}`, borderRadius: 36, padding: '40px 44px'}}>
+          <div style={{fontSize: 150}}>{e}</div><div><div style={{fontFamily: fontD, fontSize: 64, fontWeight: 900}}>{j}</div><div style={{fontSize: 46, fontWeight: 700, opacity: .9}}>{t}</div></div>
+        </Muncul>)}
+    </Area>,
+    ({f}) => {const coret = interpolate(f, [14, 24], [0, 1], cl); return <Area>
+      <Muncul f={f} style={{fontSize: 220}}>🧡</Muncul>
+      <Muncul f={f} delay={6} style={{position: 'relative', fontFamily: fontD, fontSize: 130, fontWeight: 900, opacity: .7}}>Rp199rb<span style={{position: 'absolute', left: -10, top: '50%', height: 16, width: `${coret * 110}%`, background: MERAH, borderRadius: 8}} /></Muncul>
+      <Muncul f={f} delay={24} style={{fontSize: 56, fontWeight: 800, background: '#1e293b', padding: '16px 40px', borderRadius: 99}}>Sengaja dibikin murah</Muncul>
+    </Area>;},
     CTA,
   ],
   'V2-DuaPembeli': [
@@ -287,8 +283,8 @@ const ADEGAN: Record<string, React.FC<P>[]> = {
     ({f}) => <Area style={{alignItems: 'flex-start', padding: '0 120px', gap: 50}}>
       <Centang f={f} delay={0} t="Jalan tanpa internet" />
       <Centang f={f} delay={12} t="Tanpa biaya bulanan" />
-      <Centang f={f} delay={24} t="Ada admin WA" />
-      <Centang f={f} delay={36} t="48 video tutorial" />
+      <Centang f={f} delay={24} t="48 video tutorial" />
+      <Centang f={f} delay={36} t="Langkah demi langkah" />
     </Area>,
     CTA,
   ],

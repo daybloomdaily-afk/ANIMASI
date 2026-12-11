@@ -6,15 +6,15 @@ export type Naskah = {id: string; judul: string; konsep: string; tema: 'gelap' |
 const CTA_KATA = 'Tap Pesan Sekarang';
 
 export const NASKAH: Naskah[] = [
-  {id: 'V1-AturanPakaiHarian', judul: 'Aturan Pakai Harian', konsep: 'Secret Discovery', tema: 'gelap', baris: [
-    {vo: 'Coba baca kolom komentar di iklan paket aplikasi siap jual.'},
-    {vo: 'Keluhannya hampir selalu sama: udah beli… tapi nggak kepake.', cap: 'Keluhannya hampir selalu sama: udah beli… tapi **nggak kepake.**'},
-    {vo: 'Ternyata masalahnya bukan jumlah aplikasinya kurang.', cap: 'Ternyata masalahnya **bukan** jumlah aplikasinya kurang.'},
-    {vo: 'Masalahnya, aplikasinya cuma dicoba sekali, lalu dihapus.', cap: 'Masalahnya, aplikasinya cuma dicoba **sekali**, lalu dihapus.'},
-    {vo: 'Yang gampang ditawarkan itu aplikasi yang dibuka UMKM tiap hari. Kasir, stok, catatan utang, buku kas.', cap: 'Yang gampang ditawarkan itu aplikasi yang dibuka UMKM **tiap hari.**'},
-    {vo: 'Namanya Aturan Pakai Harian. Dan paket ini isinya empat puluh lima aplikasi seperti itu.', cap: 'Namanya **Aturan Pakai Harian.** Paket ini isinya **45 aplikasi** seperti itu.'},
-    {vo: 'Ganti nama dan logo sekali, semuanya jadi merekmu. Tanpa coding.', cap: 'Ganti nama dan logo sekali, semuanya jadi **merekmu.** Tanpa coding.'},
-    {vo: `Sekali bayar sembilan puluh sembilan ribu, tanpa biaya bulanan. ${CTA_KATA}, lihat daftar lengkapnya.`, cap: ''},
+  {id: 'V1-KaryaUntukUMKM', judul: 'Karya untuk UMKM', konsep: 'Origin Story (brand)', tema: 'gelap', baris: [
+    {vo: 'Ekonomi lagi nggak gampang. Banyak orang cari tambahan penghasilan.', cap: 'Ekonomi lagi nggak gampang. Banyak orang cari **tambahan penghasilan.**'},
+    {vo: 'Di sisi lain, banyak UMKM masih nyatet jualan dan utang secara manual.', cap: 'Di sisi lain, banyak UMKM masih nyatet jualan dan utang **secara manual.**'},
+    {vo: 'Dari situ kami bikin empat puluh lima aplikasi mini, khusus buat kebutuhan harian UMKM.', cap: 'Dari situ kami bikin **45 aplikasi mini**, khusus buat kebutuhan harian UMKM.'},
+    {vo: 'Kasir, stok, nota, catatan utang, buku kas. Yang dibuka tiap hari.', cap: 'Kasir, stok, nota, catatan utang, buku kas. Yang dibuka **tiap hari.**'},
+    {vo: 'Semuanya bisa kamu jual lagi atas nama merekmu. Ganti nama dan logo sekali, tanpa coding.', cap: 'Semuanya bisa kamu jual lagi atas nama **merekmu.** Ganti nama & logo sekali, tanpa coding.'},
+    {vo: 'Kamu bantu UMKM di sekitarmu lebih rapi, sekaligus dapat peluang cuan tambahan.', cap: 'Kamu bantu UMKM di sekitarmu **lebih rapi**, sekaligus dapat **peluang cuan tambahan.**'},
+    {vo: 'Sengaja kami bikin murah, supaya lebih banyak orang bisa mulai.', cap: 'Sengaja kami bikin **murah**, supaya lebih banyak orang bisa mulai.'},
+    {vo: `Sembilan puluh sembilan ribu, sekali bayar, tanpa biaya bulanan. ${CTA_KATA}, lihat daftar lengkapnya.`, cap: ''},
   ]},
   {id: 'V2-DuaPembeli', judul: 'Dua Pembeli', konsep: 'Tale of Two', tema: 'gelap', baris: [
     {vo: 'Dua orang sama-sama beli paket aplikasi siap jual.'},
@@ -43,7 +43,7 @@ export const NASKAH: Naskah[] = [
     {vo: 'Aplikasi juga begitu. Kasir, stok, nota, catatan utang, dibuka UMKM setiap hari.', cap: 'Aplikasi juga begitu. Kasir, stok, nota, utang, dibuka UMKM **setiap hari.**'},
     {vo: 'Itu yang gampang ditawarkan.', cap: 'Itu yang **gampang ditawarkan.**'},
     {vo: 'Paket ini isinya empat puluh lima aplikasi harian. Isi nama dan logo sekali, semua jadi merekmu.', cap: 'Paket ini isinya **45 aplikasi harian.** Isi nama & logo sekali, semua jadi **merekmu.**'},
-    {vo: 'Jalan tanpa internet, tanpa biaya bulanan, dan ada admin WA kalau bingung.', cap: 'Jalan **tanpa internet**, tanpa biaya bulanan, ada **admin WA** kalau bingung.'},
+    {vo: 'Jalan tanpa internet, tanpa biaya bulanan, dan ada empat puluh delapan video tutorial, langkah demi langkah.', cap: 'Jalan **tanpa internet**, tanpa biaya bulanan, plus **48 video tutorial** langkah demi langkah.'},
     {vo: `Sembilan puluh sembilan ribu sekali bayar. ${CTA_KATA}.`, cap: ''},
   ]},
 ];

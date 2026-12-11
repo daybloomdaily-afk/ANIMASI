@@ -5,16 +5,16 @@ Saran setting: suara Indonesia santai (pria/wanita bebas, konsisten 4 video), St
 
 Kirim balik: `V1.mp3`, `V2.mp3`, `V3.mp3`, `V4.mp3`. Video otomatis disesuaikan ke panjang suara (target ≤45 detik).
 
-## V1-AturanPakaiHarian — Aturan Pakai Harian (Secret Discovery, ±40 detik)
+## V1-KaryaUntukUMKM — Karya untuk UMKM (Origin Story (brand), ±44 detik)
 ```
-Coba baca kolom komentar di iklan paket aplikasi siap jual.
-Keluhannya hampir selalu sama: udah beli… tapi nggak kepake.
-Ternyata masalahnya bukan jumlah aplikasinya kurang.
-Masalahnya, aplikasinya cuma dicoba sekali, lalu dihapus.
-Yang gampang ditawarkan itu aplikasi yang dibuka UMKM tiap hari. Kasir, stok, catatan utang, buku kas.
-Namanya Aturan Pakai Harian. Dan paket ini isinya empat puluh lima aplikasi seperti itu.
-Ganti nama dan logo sekali, semuanya jadi merekmu. Tanpa coding.
-Sekali bayar sembilan puluh sembilan ribu, tanpa biaya bulanan. Tap Pesan Sekarang, lihat daftar lengkapnya.
+Ekonomi lagi nggak gampang. Banyak orang cari tambahan penghasilan.
+Di sisi lain, banyak UMKM masih nyatet jualan dan utang secara manual.
+Dari situ kami bikin empat puluh lima aplikasi mini, khusus buat kebutuhan harian UMKM.
+Kasir, stok, nota, catatan utang, buku kas. Yang dibuka tiap hari.
+Semuanya bisa kamu jual lagi atas nama merekmu. Ganti nama dan logo sekali, tanpa coding.
+Kamu bantu UMKM di sekitarmu lebih rapi, sekaligus dapat peluang cuan tambahan.
+Sengaja kami bikin murah, supaya lebih banyak orang bisa mulai.
+Sembilan puluh sembilan ribu, sekali bayar, tanpa biaya bulanan. Tap Pesan Sekarang, lihat daftar lengkapnya.
 ```
 
 ## V2-DuaPembeli — Dua Pembeli (Tale of Two, ±41 detik)
@@ -41,7 +41,7 @@ Laundry, kos, servis, kasir, utang, buku kas. Semua sudah jadi, plus empat puluh
 Sembilan puluh sembilan ribu sekali bayar, harga naik lagi satu Januari. Tap Pesan Sekarang.
 ```
 
-## V4-PayungKemarau — Payung di Musim Kemarau (Shock Analogy, ±37 detik)
+## V4-PayungKemarau — Payung di Musim Kemarau (Shock Analogy, ±38 detik)
 ```
 Jual aplikasi yang jarang dipakai itu kayak jualan payung pas kemarau.
 Barangnya bagus. Tapi orang nggak butuh sekarang.
@@ -49,6 +49,7 @@ Sekarang bayangin jualan air minum. Dibutuhkan tiap hari.
 Aplikasi juga begitu. Kasir, stok, nota, catatan utang, dibuka UMKM setiap hari.
 Itu yang gampang ditawarkan.
 Paket ini isinya empat puluh lima aplikasi harian. Isi nama dan logo sekali, semua jadi merekmu.
-Jalan tanpa internet, tanpa biaya bulanan, dan ada admin WA kalau bingung.
+Jalan tanpa internet, tanpa biaya bulanan, dan ada empat puluh delapan video tutorial, langkah demi langkah.
 Sembilan puluh sembilan ribu sekali bayar. Tap Pesan Sekarang.
 ```
+
