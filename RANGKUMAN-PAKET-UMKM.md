@@ -1023,3 +1023,12 @@ TERTAHAN:
 
 Berikutnya:
 - Terbitkan ke Scalev → tes 1 transaksi + aktivasi → pasang pixel Meta → iklan.
+
+## F38 — Landing terbit di Scalev (11 Des 2026)
+- Bos sudah memasukkan produk Resell ke toko "Apps's Store". `kirim.py` berhasil membuat page **418914** (`page_41c0fecf56aec0e3`), slug `promo`, status terbit.
+- Kemungkinan URL-nya: https://miniapps.myscalev.com/promo (domain toko `miniapps.myscalev.com`). Belum bisa dicek dari sesi karena host diblokir proxy.
+- Untuk update berikutnya: `python3 kirim.py 418914`, supaya tidak membuat page baru.
+
+Berikutnya:
+- Tes 1 transaksi + aktivasi (dilakukan Bos dari HP, karena butuh pembayaran nyata).
+- Pasang pixel Meta, lalu iklan. Budget dan target harus dikonfirmasi Bos dulu.
