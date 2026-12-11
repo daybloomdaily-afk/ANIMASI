@@ -20,7 +20,7 @@ const scalev = http.createServer((q, s) => {
 
 const PORT = 8799, BASE = `http://127.0.0.1:${PORT}`;
 const persist = fs.mkdtempSync(path.join(os.tmpdir(), 'kv-'));
-const dev = spawn('npx', ['wrangler@4', 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', persist], { cwd: path.join(__dirname, 'cf'), env: { ...process.env, CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected', CLOUDFLARE_ACCOUNT_ID: 'bd7048aeab1ded4355d47b75596e3488' } });
+const dev = spawn('npx', ['wrangler@4', 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', persist], { cwd: path.join(__dirname, 'cf'), detached: true, env: { ...process.env, CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected', CLOUDFLARE_ACCOUNT_ID: 'bd7048aeab1ded4355d47b75596e3488' } });
 let log = ''; dev.stdout.on('data', d => log += d); dev.stderr.on('data', d => log += d);
 
 const post = async (p, body, cookie) => {
@@ -95,6 +95,6 @@ const cek = (nama, ok, info = '') => { ok ? lulus++ : gagal++; console.log((ok ?
     cek('setelah admin reset: 2 slot baru + reset mandiri tersedia lagi', a5.s === 200 && a6.s === 200 && k7.d.konfirmasiReset === true, JSON.stringify(k7.d));
   } catch (err) { gagal++; console.log('❌ error', err, '\n', log.slice(-2000)); }
   console.log(`\n${lulus} lulus, ${gagal} gagal`);
-  if (gagal) console.log(log.slice(-1500));
-  dev.kill(); scalev.close(); fs.rmSync(persist, { recursive: true, force: true }); process.exit(gagal ? 1 : 0);
+  if (gagal) console.log(log.slice(-4000));
+  try { process.kill(-dev.pid, 'SIGTERM'); } catch {} scalev.close(); fs.rmSync(persist, { recursive: true, force: true }); process.exit(gagal ? 1 : 0);
 })();
