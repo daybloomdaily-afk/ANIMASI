@@ -680,3 +680,14 @@ Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan biki
   1. Pemilik mengikuti PANDUAN-SUPABASE.md.
   2. Claude mengisi CONFIG, deploy, lalu tes login dengan email asli.
   3. Sebelum iklan: SMTP (Resend + domain).
+
+#### F16. ✅ Supabase tersambung & sudah di production (11 Des)
+- Project Supabase **"Mini APPS"** (org daybloom-afk, Free, Singapore): `https://ihsgaujltgrwyduzikks.supabase.co`. Publishable key sudah dipasang di CONFIG (aman di browser).
+- Pemilik menjalankan setup.sql di SQL Editor. **Admin = radjafarm517@gmail.com** (juga terdaftar sebagai pembeli).
+- Dicek dari sesi: email admin dikenali, email asing ditolak, tabel tidak bisa dibaca dari luar, fungsi data menolak yang belum login. Tes aplikasi ke Supabase asli: email asing ditolak, 0 error.
+- Host `ihsgaujltgrwyduzikks.supabase.co` ditambahkan ke network environment Default (untuk tes).
+- **Production:** paket-umkm.vercel.app = commit 002859f (deployment `dpl_2kZ1yFfxtfPRKQfWSxDvq9sGv8G5`).
+- **Belum dicek:** template email "Magic link" + "Confirm signup" harus berisi `{{ .Token }}`. Kalau belum diubah, email berisi link, bukan kode, dan login di aplikasi tidak bisa.
+- **Langkah berikutnya:**
+  1. Pemilik tes login di HP + laptop dengan radjafarm517@gmail.com.
+  2. Sebelum jualan: SMTP (Resend + domain), karena email bawaan Supabase hanya bisa beberapa email per jam.
