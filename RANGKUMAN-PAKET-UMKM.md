@@ -691,3 +691,25 @@ Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan biki
 - **Langkah berikutnya:**
   1. Pemilik tes login di HP + laptop dengan radjafarm517@gmail.com.
   2. Sebelum jualan: SMTP (Resend + domain), karena email bawaan Supabase hanya bisa beberapa email per jam.
+
+#### F17. 💡 Fakta baru: pain dari komentar iklan kompetitor (11 Des)
+Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" (Imron Ads, 636 suka, 52 kali dibagikan) dan sejenisnya. Tes login/SMTP **ditunda** sampai mau jualan.
+
+| # | Pain (contoh komentar asli) | Jawaban Untung Bersih |
+|---|---|---|
+| 1 | **Takut ditipu**: "Beneran dikirim? Saya pernah beli course nggak dikirim", "Udah bayar tapi gak direspon", "Dusta dusta", "Sama aja bo ong" | Akses langsung lewat email + bukti/testimoni. Demo gratis sebelum beli. ❓ Perlu no. WA admin yang aktif membalas. |
+| 2 | **Ditinggal setelah beli**: "Ada mentornya? Mau tanya cara gunakan gak ada respon", "Ada no hp admin?", "Ada WA group edukasi?", "Ada tutorial video?", "Cara pakainya bagaimana" (paling banyak muncul) | ❓ Belum ada: panduan di dalam aplikasi, video tutorial singkat, dan WA dukungan. |
+| 3 | **Isinya tidak jelas**: "Aplikasi apa?", "Tools nya apa aja", "Ini AI buat bikin apa?", "Sebutkan 2 dari 40 aplikasi yang UMKM bisa manfaatkan", "Demo aplikasi donk", "Format aplikasinya apa", "Size filenya berapa" | 1 aplikasi, fokus warung/F&B. Ada demo dengan data contoh. Bentuknya web app, dipasang dari browser (tidak perlu Play Store). |
+| 4 | **Biaya tersembunyi**: "Berbayar lagi nggak?", "Paket bulanan AI-nya gratis?", "AI pakai key siapa, biaya per pemakaian?", "Mana yang jalan tanpa AI?" | Sekali bayar Rp99rb. AI cukup salin prompt ke ChatGPT/Gemini gratis, tanpa API key dan tanpa biaya. Semua fitur lain jalan tanpa AI. |
+| 5 | **Takut aksesnya hilang**: "Beneran lifetime?", "Akses permanen?" (kompetitor menjawab "mengikuti kebijakan google", jawaban yang lemah), "Takutnya sudah dibeli tapi tak bisa digunakan" | Aplikasi tetap jalan offline di HP. Ada cadangan file. ❓ Perlu kalimat jaminan yang jujur. |
+| 6 | **Banyak tapi dangkal**: "40 AI, jangan-jangan kalah sama 1 AI di luar", "Fitur yang cukup untuk membuat pengusaha F&B beralih dari yang gratisan?" | Ini peluang utama: 1 aplikasi yang dalam untuk F&B (kasir, HPP, untung bersih per menu, ojol). |
+| 7 | **Ingin menjual ulang/ganti merek**: "Bisa dijual kembali?", "Lisensinya resmi?", "Cara ganti namanya/brand?", "Bisa jualan hanya dari HP?" | Permintaannya ada. Sesuai F14: **tidak** untuk produk inti, nanti dibuat produk terpisah. |
+| 8 | Harga: "Hrg brp", "Brapa duitan" | Tulis harga jelas di iklan (Rp99rb sekali bayar). |
+
+**Kesimpulan:** Pembeli tidak ragu soal ide aplikasinya. Mereka ragu soal **kepercayaan + bantuan setelah beli + kejelasan isi + biaya**. Penjualnya kompetitor tidak menjawab hal-hal ini. Iklan dan halaman jualan kita harus menjawab 8 pain di atas.
+
+**Usulan langkah (menunggu konfirmasi pemilik):**
+- A. Halaman jualan + FAQ yang menjawab pain 1–8 (+ tombol "Coba demo gratis").
+- B. Panduan di dalam aplikasi (langkah pertama + "Cara pakai" per menu) dan tombol WA bantuan.
+- C. Naskah video tutorial pendek (3–5 video) + naskah iklan berdasarkan pain ini.
+- ❓ Keputusan pemilik: no. WA dukungan, ada/tidak grup WA pembeli, kalimat jaminan (mis. garansi uang kembali 7 hari?).
