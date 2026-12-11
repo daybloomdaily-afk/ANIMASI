@@ -1003,3 +1003,23 @@ Langkah berikutnya:
 2. Ubah harga varian Resell di Scalev dari 199000 ke 99000 (perlu izin). Halaman membaca harga dari Scalev.
 3. Kirim halaman ke Scalev lewat curl (perlu izin), lalu tes 1 transaksi + aktivasi.
 4. Hapus situs Vercel lama (perlu izin).
+
+## F37 — Eksekusi "kerjain semua" (11 Des 2026)
+Sudah selesai:
+- Harga varian Resell (682375) di Scalev: **Rp99.000**. Caranya: `PATCH /v3/products/526583/variants/bulk {"field":"price","value":99000}`.
+- Situs Vercel lama (project mini-apps-umkm) **di-pause**. Sekarang menjawab 503 DEPLOYMENT_PAUSED. Kalau mau dihapus permanen, lewat dashboard Vercel.
+- **Materi Promosi** (`mini/src/promosi.html` → `/m/<resell>/promosi.html`, terkunci untuk Resell, 401 tanpa aktivasi). Isinya:
+  - 4 caption paket, poster 1080×1350, dan caption + gambar untuk 45 app
+  - otomatis memakai nama/WA/logo dari Ganti Merek, plus link toko & harga isian pembeli
+  - tombol unduh PNG
+- Tulisan "menyusul" di halaman member sudah dihapus. Worker sudah di-deploy. tes.js dan tes-merek lulus.
+- Landing: ditambah bagian "Cek 6 Hal Ini Dulu" (keunggulan vs paket siap jual lain, tanpa menyebut kompetitor). Teks bonus #1 disesuaikan dengan isi nyata.
+- `landing/kirim.py` sekarang mengirim lewat curl, hanya untuk varian Resell.
+
+TERTAHAN:
+- Kirim ke Scalev ditolak: `"Products contain items not available in Store Context"`. Produk Resell belum dimasukkan ke toko "Apps's Store" (107725), dan API Scalev tidak punya endpoint untuk itu.
+  → Bos: dashboard Scalev → Toko "Apps's Store" → Produk → tambahkan "Mini Apps UMKM - Resell".
+  → Setelah itu jalankan `cd paket-umkm/landing && python3 kirim.py`.
+
+Berikutnya:
+- Terbitkan ke Scalev → tes 1 transaksi + aktivasi → pasang pixel Meta → iklan.

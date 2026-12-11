@@ -44,9 +44,9 @@ dialog .bar .btn{flex:1}
   <div style="display:grid;gap:8px;margin-bottom:14px">
    <a class="btn main wide" href="ganti-merek.html">Buka Ganti Merek</a>
    <a class="btn wide" href="panduan-online.html">Panduan online-kan aplikasi</a>
+   <a class="btn wide" href="promosi.html">Materi promosi (caption & gambar)</a>
   </div>
   <div id="vidRes"></div>
-  <div class="simpan" style="margin:4px 0 0">Materi promosi (caption, gambar, halaman jualan siap pakai) menyusul di halaman ini. Kamu akan dikabari lewat WA/email.</div>
  </div>
 
  <div class="card"><h2 id="pasang">Pasang di layar HP</h2>
@@ -87,7 +87,7 @@ $('#mulai').innerHTML=mulai.map(s=>`<li>${s}</li>`).join('');
 const isi=[[ 'grid',PAKET.satuan?'1 aplikasi pilihanmu (semua tampil di bawah)':APPS.length+' aplikasi siap pakai','#aplikasi'],
  ['eye',PAKET.satuan?'Video & panduan cara pakai':'Video & panduan cara pakai '+APPS.length+' aplikasi','#aplikasi'],
  ['phone','Cara pasang di layar HP','#pasang']];
-if(PAKET.resell)isi.push(['sliders','Alat Ganti Merek + ZIP','#reseller'],['share','Panduan online-kan + video reseller','#reseller']);
+if(PAKET.resell)isi.push(['sliders','Alat Ganti Merek + ZIP','#reseller'],['share','Panduan online-kan + video reseller','#reseller'],['share','Materi promosi: caption + gambar 45 app','#reseller']);
 isi.push(['clipboard','Lisensi tertulis','#lisensi'],['shield','Garansi Berfungsi + bantuan WA','#wa']);
 $('#isi').innerHTML=isi.map(([i,t,h])=>`<a href="${h}">${ubin(i,'Keuangan')}<span>${t}</span></a>`).join('');
 

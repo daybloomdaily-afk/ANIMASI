@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<title>Materi Promosi · Paket Resell</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>/*CSS*/
+.top .ubin{width:40px;height:40px}
+.cap{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card2);margin:0 0 10px}
+.cap pre{white-space:pre-wrap;font:inherit;font-size:14.5px;margin:0 0 10px;line-height:1.5}
+.cap h3{margin:0 0 6px;font-size:15px}
+.app{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card2)}
+.app summary{cursor:pointer;padding:12px 14px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.app summary::-webkit-details-marker{display:none}
+.app summary small{color:var(--mute);font-weight:400}
+.app .in{padding:0 14px 14px}
+.app canvas{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:12px;border:1px solid var(--line)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.catat{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));border-radius:14px;padding:12px 14px;font-size:14.5px;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 16px;border-radius:12px;transition:transform .25s;z-index:50}
+#toast.on{transform:translateX(-50%)}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="card"><h2>Data toko kamu</h2>
+  <p class="hint">Diisi sekali. Semua caption dan gambar di bawah otomatis memakai data ini. Nama, WA, dan logo diambil dari <a href="ganti-merek.html">Ganti Merek</a>.</p>
+  <label class="f"><span>Nama merek</span><input id="nama" maxlength="40" placeholder="Contoh: Kasir Juragan"></label>
+  <label class="f"><span>Nomor WhatsApp</span><input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+  <label class="f"><span>Link toko aplikasimu (hasil online-kan)</span><input id="link" inputmode="url" placeholder="contoh: juragan.workers.dev"></label>
+  <div class="dua">
+   <label class="f"><span>Harga 1 aplikasi</span><input id="h1" inputmode="numeric" value="25000"></label>
+   <label class="f"><span>Harga semua (bundling)</span><input id="hs" inputmode="numeric" value="99000"></label>
+  </div>
+  <div class="catat">Harga di atas hanya contoh, kamu bebas menentukan sendiri. <b>Jangan menjanjikan penghasilan</b> atau hasil tertentu ke pembelimu (aturan lisensi).</div>
+ </div>
+
+ <div class="card"><h2>1. Caption jualan paket</h2>
+  <p class="hint">Untuk status WA, Facebook, Instagram, atau grup. Tekan Salin lalu tempel.</p>
+  <div id="paket"></div>
+ </div>
+
+ <div class="card"><h2>2. Poster paket</h2>
+  <p class="hint">Ukuran 1080×1350 (pas untuk Instagram & status WA).</p>
+  <canvas id="poster" width="1080" height="1350" style="display:block;width:100%;max-width:360px;margin:8px auto;border-radius:12px;border:1px solid var(--line)"></canvas>
+  <button class="btn main wide" id="unduhPoster">Unduh poster</button>
+ </div>
+
+ <div class="card"><h2>3. Caption + gambar per aplikasi</h2>
+  <p class="hint">45 aplikasi, masing-masing 1 caption dan 1 gambar promosi. Ketuk nama aplikasi untuk membuka.</p>
+  <div id="apps"></div>
+ </div>
+
+ <div class="card"><h2>4. Halaman jualan</h2>
+  <p class="hint" style="margin:0">Halaman depan toko aplikasimu (hasil <a href="ganti-merek.html">Ganti Merek</a> yang sudah kamu <a href="panduan-online.html">online-kan</a>) sudah jadi halaman jualan: berisi nama & logo kamu, daftar 45 aplikasi yang bisa langsung dicoba, dan tombol WA ke nomormu. Bagikan link itu di bio, status, dan caption.</p>
+ </div>
+
+ <div class="card"><h2>Tips singkat</h2>
+  <ul style="margin:0;padding-left:20px;line-height:1.7">
+   <li>Mulai dari orang terdekat: warung, olshop, atau kuliner yang kamu kenal.</li>
+   <li>Tawarkan untuk <b>dicoba dulu</b> lewat link. Orang lebih yakin setelah mencoba.</li>
+   <li>Posting 1 aplikasi per hari di status WA, jangan semuanya sekaligus.</li>
+   <li>Bantu pembeli pasang di HP-nya; kirim video tutorial dari halaman member kalau mereka bingung.</li>
+  </ul>
+ </div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+/*IKON*/
+const APPS=/*APPS*/[];
+const AKAR='../../';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+document.getElementById('top').innerHTML=`${ubin('share','Promosi')}<div class="ttl"><b>Materi Promosi</b><small>Paket Resell · caption & gambar siap pakai</small></div>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+const rp=n=>'Rp'+(Number(String(n).replace(/\D/g,''))||0).toLocaleString('id-ID');
+
+// data toko: dari Ganti Merek (gm:merek) + isian halaman ini (promo:toko)
+let gm={};try{gm=JSON.parse(localStorage.getItem('gm:merek')||'{}')}catch(e){}
+let tk={};try{tk=JSON.parse(localStorage.getItem('promo:toko')||'{}')}catch(e){}
+$('#nama').value=tk.nama||gm.nama||'';$('#wa').value=tk.wa||gm.wa||'';$('#link').value=tk.link||'';
+if(tk.h1)$('#h1').value=tk.h1;if(tk.hs)$('#hs').value=tk.hs;
+const D=()=>({nama:$('#nama').value.trim()||'[Nama Merek]',wa:$('#wa').value.trim()||'[nomor WA]',link:($('#link').value.trim()||'[link toko]').replace(/^https?:\/\//,''),h1:rp($('#h1').value),hs:rp($('#hs').value)});
+const logo=new Image();let adaLogo=false;if(gm.logo){logo.onload=()=>{adaLogo=true;gambarPoster()};logo.src=gm.logo}
+
+function capPaket(d){return [
+ ['Status WA / FB',`Masih nyatat jualan di buku? 📒\n\n${d.nama} punya 45 aplikasi usaha langsung di HP:\n✅ Kasir + struk ke WA\n✅ Stok barang\n✅ Catatan utang pelanggan\n✅ Nota & invoice\n✅ Buku kas & hitung modal\n\nBisa offline, tanpa langganan bulanan.\nCoba gratis dulu: ${d.link}\nInfo: wa.me/${d.wa.replace(/\D/g,'').replace(/^0/,'62')}`],
+ ['Instagram',`Usaha kecil juga bisa rapi 💪\n\nDari warung, olshop, kuliner, laundry, sampai bengkel — ada aplikasinya.\n45 aplikasi usaha dari ${d.nama}, bisa dipakai di HP walau tanpa internet.\n\n🔗 Coba dulu di ${d.link}\n💬 Pesan: WA ${d.wa}\n\n#umkm #usahakecil #aplikasikasir #warung #olshop`],
+ ['Grup / pesan pribadi',`Halo kak 🙏 Mau info, saya ada aplikasi usaha untuk bantu catat jualan: kasir, stok, utang pelanggan, nota, sampai hitung modal. Semuanya di HP, bisa offline, sekali bayar.\n\nBisa dicoba dulu di sini: ${d.link}\nKalau cocok, satu aplikasi ${d.h1}, semua 45 aplikasi ${d.hs}. Nanti saya bantu pasang di HP kakak.`],
+ ['Harga',`📲 ${d.nama.toUpperCase()} — APLIKASI USAHA DI HP\n\n• 1 aplikasi pilihan: ${d.h1}\n• Semua 45 aplikasi: ${d.hs}\n\nSekali bayar · tanpa biaya bulanan · bisa offline · dibantu pasang.\nCoba dulu: ${d.link}\nOrder: WA ${d.wa}`]]}
+function capApp(a,d){return `${a.judul} untuk usahamu 📲\n\n${a.ringkas}\n\nPakai langsung di HP, tetap jalan tanpa internet. Sekali bayar, tanpa langganan.\n\nCoba gratis: ${d.link}\nHarga: ${d.h1} · Order WA ${d.wa}\n— ${d.nama}`}
+
+function salin(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Caption disalin ✅'),()=>{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();toast('Caption disalin ✅')})}
+
+// gambar 1080x1350
+const W=1080,H=1350;
+function bungkus(c,t,x,y,mw,lh,maks){const k=t.split(' ');let b='',n=0;for(const w of k){const u=b?b+' '+w:w;if(c.measureText(u).width>mw&&b){c.fillText(b,x,y+n*lh);n++;b=w;if(n>=maks-1){const sisa=k.slice(k.indexOf(w)).join(' ');let s=sisa;while(c.measureText(s+'…').width>mw&&s.length)s=s.slice(0,-1);c.fillText(s+(s===sisa?'':'…'),x,y+n*lh);return n+1}}else b=u}if(b){c.fillText(b,x,y+n*lh);n++}return n}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function dasar(c,d){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#062723');g.addColorStop(1,'#0f766e');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<14;i++){c.beginPath();c.arc(Math.random()*W,Math.random()*H,30+Math.random()*90,0,7);c.fill()}
+ // merek
+ let x=70;if(adaLogo){rr(c,70,60,84,84,20);c.save();c.clip();c.drawImage(logo,70,60,84,84);c.restore();x=176}
+ c.fillStyle='#fff';c.font='700 44px system-ui,sans-serif';c.textBaseline='middle';c.fillText(d.nama,x,102);c.textBaseline='alphabetic'}
+function bawah(c,d){c.fillStyle='#facc15';rr(c,70,H-200,W-140,130,30);c.fill();c.fillStyle='#111';c.font='800 44px system-ui,sans-serif';c.textAlign='center';
+ c.fillText('Coba gratis: '+d.link,W/2,H-125);c.font='600 32px system-ui,sans-serif';c.fillText('Order WA '+d.wa,W/2,H-85);c.textAlign='left'}
+function hp(c,img,x,y,w){const h=w*16/9;c.fillStyle='#111';rr(c,x-14,y-14,w+28,h+28,48);c.fill();rr(c,x,y,w,h,36);c.save();c.clip();c.fillStyle='#fff';c.fillRect(x,y,w,h);
+ if(img&&img.complete&&img.naturalWidth){const s=w/img.naturalWidth;c.drawImage(img,x,y,w,img.naturalHeight*s)}c.restore()}
+function gambarApp(cv,a,img){const c=cv.getContext('2d'),d=D();dasar(c,d);
+ c.fillStyle='#facc15';c.font='700 30px system-ui,sans-serif';c.fillText(a.kategori.toUpperCase(),70,230);
+ c.fillStyle='#fff';c.font='800 74px system-ui,sans-serif';const n=bungkus(c,a.judul,70,310,W-140,84,2);
+ c.fillStyle='rgba(255,255,255,.85)';c.font='400 34px system-ui,sans-serif';bungkus(c,a.ringkas,70,310+n*84+10,520,46,6);
+ hp(c,img,630,300+n*30,360);
+ c.fillStyle='#fff';c.font='600 32px system-ui,sans-serif';['✓ Bisa offline','✓ Sekali bayar','✓ Tanpa langganan'].forEach((t,i)=>c.fillText(t,70,980+i*52));bawah(c,d)}
+const fotoPoster=['kasir','stok','utang'].map(s=>{const i=new Image();i.onload=()=>gambarPoster();i.src=AKAR+'img/'+s+'.jpg';return i});
+function gambarPoster(){const cv=$('#poster'),c=cv.getContext('2d'),d=D();dasar(c,d);
+ c.fillStyle='#fff';c.font='800 92px system-ui,sans-serif';c.fillText('45 Aplikasi',70,280);c.fillText('Usaha di HP',70,380);
+ c.fillStyle='#facc15';c.font='700 40px system-ui,sans-serif';c.fillText('Kasir · Stok · Utang · Nota · Buku Kas',70,450);
+ hp(c,fotoPoster[0],80,520,250);hp(c,fotoPoster[1],415,560,250);hp(c,fotoPoster[2],750,520,250);
+ c.fillStyle='#fff';c.font='700 40px system-ui,sans-serif';c.textAlign='center';c.fillText('Sekali bayar · Bisa offline · Mulai '+d.h1,W/2,1110);c.textAlign='left';bawah(c,d)}
+function unduh(cv,nama){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}
+
+function semua(){const d=D();localStorage.setItem('promo:toko',JSON.stringify({nama:$('#nama').value,wa:$('#wa').value,link:$('#link').value,h1:$('#h1').value,hs:$('#hs').value}));
+ $('#paket').innerHTML=capPaket(d).map(([j,t],i)=>`<div class="cap"><h3>${esc(j)}</h3><pre>${esc(t)}</pre><button class="btn wide" data-p="${i}">Salin caption</button></div>`).join('');
+ document.querySelectorAll('.app[open]').forEach(isiApp);gambarPoster()}
+$('#paket').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)salin(capPaket(D())[b.dataset.p][1])});
+$('#unduhPoster').onclick=()=>unduh($('#poster'),'poster-'+D().nama.replace(/\W+/g,'-').toLowerCase()+'.png');
+
+$('#apps').innerHTML=APPS.map((a,i)=>`<details class="app" data-i="${i}"><summary>${esc(a.judul)}<small>${esc(a.kategori)}</small></summary><div class="in"></div></details>`).join('');
+function isiApp(el){const a=APPS[el.dataset.i],d=D(),t=capApp(a,d);
+ el.querySelector('.in').innerHTML=`<div class="cap"><pre>${esc(t)}</pre><button class="btn wide" data-c>Salin caption</button></div><canvas width="1080" height="1350"></canvas><button class="btn main wide" data-u>Unduh gambar</button>`;
+ const cv=el.querySelector('canvas'),img=new Image();img.onload=()=>gambarApp(cv,a,img);img.src=AKAR+'img/'+a.slug+'.jpg';gambarApp(cv,a,img);
+ el.querySelector('[data-c]').onclick=()=>salin(capApp(a,D()));el.querySelector('[data-u]').onclick=()=>unduh(cv,a.slug+'-promo.png')}
+$('#apps').addEventListener('toggle',e=>{if(e.target.open)isiApp(e.target)},true);
+['nama','wa','link','h1','hs'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(semua.t);semua.t=setTimeout(semua,300)}));
+semua();
+</script></body></html>
