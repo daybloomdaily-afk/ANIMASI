@@ -984,3 +984,22 @@ Langkah berikutnya:
 2. Izin kirim ke Scalev lewat curl (slug promo). Produk perlu dimasukkan ke toko 107725 di dashboard.
 3. Tes 1 transaksi nyata + aktivasi.
 4. Hapus situs Vercel lama (masih menunggu izin).
+
+## F36 — Ganti arah: jual Paket Resell (11 Des 2026)
+Bos: yang dijual sekarang **45 aplikasi siap jual lagi** (meniru model kompetitor imronads.my.id/jualajadeh-2: 40 aplikasi AI, Rp97rb → Rp49rb). Satuan & Pakai Sendiri DITUNDA, nanti dijual terpisah.
+Keputusan: Resell **Rp99rb, harga coret Rp199rb**, naik 1 Januari · materi promosi dibuat sebelum iklan · tampilan tetap gelap-lime · Garansi Berfungsi.
+- Offer baru: `paket-umkm/landing/offer.md`. Value stack Rp695rb → Rp99rb, dengan 4 bonus: materi promosi, panduan online-kan, 48 video, WA + garansi.
+- Halaman (`src.html`) ditulis ulang. Isinya:
+  - hero sebelum/sesudah ganti merek
+  - demo Ganti Merek 4 langkah
+  - 3 cara jualan, pain "jam 8 malam, mau jualan apa", perbandingan
+  - ilustrasi "4 pembeli = balik modal" (diberi label bukan jaminan)
+  - cocok buat siapa, BUKAN untuk, 45 app, kenapa murah
+  - bonus, harga + hitung mundur, form (hanya varian Resell), FAQ, Stop Sebentar + P.S.
+- Pratinjau: https://claude.ai/artifact/4pQQnx1sEQefWdhD5adtR8
+
+Langkah berikutnya:
+1. Buat Materi Promosi (caption + gambar per app + halaman jualan yang ikut Ganti Merek). Taruh di halaman member Resell, ganti tulisan "menyusul".
+2. Ubah harga varian Resell di Scalev dari 199000 ke 99000 (perlu izin). Halaman membaca harga dari Scalev.
+3. Kirim halaman ke Scalev lewat curl (perlu izin), lalu tes 1 transaksi + aktivasi.
+4. Hapus situs Vercel lama (perlu izin).
