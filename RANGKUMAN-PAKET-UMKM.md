@@ -2,6 +2,7 @@
 
 ---
 ## ⭐ UPDATE TERBARU (11 Des 2026): BACA INI DULU
+> **Gaya bicara ke pemilik:** santai, "gua/lu", panggil **bos**. Jangan "Bapak/Ibu".
 Bagian ini menggantikan isi lama di bawahnya kalau ada yang bertentangan.
 
 ### A. Konsep dari pemilik (sudah diputuskan)
@@ -733,3 +734,8 @@ Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" 
 7. Kalimat jaminan/garansi. ❓
 8. Cek merek "Untung Bersih" (PDKI, Play Store, IG), manual oleh pemilik.
 9. Versi Satuan Rp27rb (F5b): masih dipakai atau dibatalkan? ❓ Paket Resell ditunda (F14).
+
+#### F19. ✅ Keputusan pemilik: produk resell dimajukan (11 Des)
+- Iklan bergaya "peluang usaha" seperti iklan Imron, **tanpa angka penghasilan**. Halaman jualan berisi semua tawaran: aplikasi satuan, Untung Bersih Lengkap (produk utama), dan bundle resell.
+- Pemilik tidak peduli reseller menjual ke siapa. Fokusnya: **produk yang benar-benar berguna dan menjawab pain di komentar** (F17).
+- ❓ Isi paket (aplikasi apa saja, cukup 15 atau tambah niche lain) masih dibahas.
