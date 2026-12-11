@@ -706,6 +706,11 @@ Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" 
 | 7 | **Ingin menjual ulang/ganti merek**: "Bisa dijual kembali?", "Lisensinya resmi?", "Cara ganti namanya/brand?", "Bisa jualan hanya dari HP?" | Permintaannya ada. Sesuai F14: **tidak** untuk produk inti, nanti dibuat produk terpisah. |
 | 8 | Harga: "Hrg brp", "Brapa duitan" | Tulis harga jelas di iklan (Rp99rb sekali bayar). |
 
+**Koreksi konteks (dari pemilik):** semua komentar itu berasal dari 1 iklan Imron Ads, "Masih jualan ebook? Siap-siap kalah sama yang jual TOOLS AI". Isinya: 40 aplikasi AI siap jual, ganti nama merek, "Profit Rp2.900.000+", akses selamanya, garansi update tools, dukungan komunitas. Di IG ada 314 suka dan 76 komentar; di FB 636 suka dan 52 kali dibagikan. **Penontonnya calon reseller/pebisnis digital, bukan pemilik warung.** Ada beberapa kejanggalan di iklan itu: "40 aplikasi" tapi "download 29 tools"; janji "akses selamanya" tapi dibalas "mengikuti kebijakan google"; dan klaim penghasilan.
+- Pain 1, 2, 4, dan 5 (kepercayaan, bantuan, biaya, akses) berlaku untuk **semua** produk digital, jadi tetap dipakai untuk Untung Bersih.
+- Pain 3 dan 6 (isi jelas, berguna, bukan sekadar banyak) adalah celah untuk **produk resell yang jujur**: aplikasinya benar-benar berguna, bisa didemokan, tanpa janji penghasilan.
+- Pain 7: permintaan resell besar sekali. Ini bukti untuk produk resell terpisah (F14), bukan untuk mengubah Untung Bersih.
+
 **Kesimpulan:** Pembeli tidak ragu soal ide aplikasinya. Mereka ragu soal **kepercayaan + bantuan setelah beli + kejelasan isi + biaya**. Penjualnya kompetitor tidak menjawab hal-hal ini. Iklan dan halaman jualan kita harus menjawab 8 pain di atas.
 
 **Usulan langkah (menunggu konfirmasi pemilik):**
