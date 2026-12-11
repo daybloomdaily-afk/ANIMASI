@@ -1054,3 +1054,11 @@ Berikutnya:
 - Tes live ✅: aktivasi → "Berhasil diaktifkan" → `/m/r-avrpxdzxw52s/`. Tanpa cookie /kasir.html, member, ganti-merek, promosi = 401; dengan cookie = 200. Slot perangkat terpakai 1/2 ("tes-claude").
 - Logika paket dicek dengan pesanan asli: orderlines varian 682375 → resell ✅. Yang BELUM teruji: cek "lunas" pada pembayaran sungguhan (baru terjadi di penjualan pertama).
 - Setelah tes selesai, hapus record: `npx wrangler@4 kv key delete "o:261211kvktnww" --namespace-id 1949c654b8fe45f79d8fe6645e9cc468 --remote`.
+
+## F42 — Pixel Meta terpasang (11 Des 2026)
+- Bos membuat pixel di Events Manager: **1486442350310288 "Mini Apps UMKM"** (akun iklan 2602070450000698).
+- Pixel didaftarkan di Scalev: fb-pixel id **64882** (tanpa CAPI).
+- Halaman promo (page 418914, display 4470489) memakai tracking_config baru Scalev: assets.fb=[64882], page_open → PageView + ViewContent, form_submit → InitiateCheckout.
+  - `kirim.py <page_id>` sekarang mengambil tracking_config + revisi terbaru, lalu memasang pixel otomatis. Kolom pixel legacy tidak lagi dikirim, karena memicu 409.
+- Purchase: diatur Scalev di level toko (non_cod_purchase_triggers: confirmed / upload bukti). Event dikirim ke pixel yang tersimpan di pesanan. Dicek lagi saat penjualan pertama (Events Manager).
+- Berikutnya: bos buka halaman sekali → cek pixel menyala (last_fired_time) → bos tambah metode pembayaran di akun iklan → tentukan budget → buat kampanye.

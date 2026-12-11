@@ -4,6 +4,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).parent
 API, H = 'https://api.scalev.com/v3', {'Authorization': 'Bearer proxy-injected', 'Content-Type': 'application/json'}
 STORE, VARIAN = 107725, [682375]  # Resell (Satuan & Pakai Sendiri ditunda)
+PIXEL = 64882  # id Scalev untuk pixel Meta 1486442350310288 "Mini Apps UMKM"
 html = (ROOT / 'dist/landing.html').read_text()
 kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel_ids', 'kwai_server_pixel_ids',
                           'onload_fb_events', 'onload_tiktok_events', 'onload_kwai_client_events', 'onload_kwai_server_events')}
@@ -21,13 +22,26 @@ def kirim(metode, url, isi):
     # pakai curl: urllib ditolak Cloudflare Scalev (error 1010)
     import subprocess, tempfile
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f: json.dump(isi, f)
-    r = subprocess.run(['curl', '-s', '-w', '\\n%{http_code}', '-X', metode, API + url, '--data-binary', '@' + f.name,
+    r = subprocess.run(['curl', '-s', '-w', '\\n%{http_code}', '-X', metode, API + url, *(['--data-binary', '@' + f.name] if isi is not None else []),
                         *sum((['-H', f'{k}: {v}'] for k, v in H.items()), [])], capture_output=True, text=True)
     badan, kode = r.stdout.rsplit('\n', 1)
     if not kode.startswith('2'): sys.exit(f'{kode} {badan[:2000]}')
     return json.loads(badan)
 page_id = sys.argv[1] if len(sys.argv) > 1 else None
+def pasang_pixel(page_id):
+    # tracking baru Scalev: ambil config + revisi terbaru, pasang pixel Meta + event (Purchase diatur di toko)
+    pd = kirim('GET', f'/pages/{page_id}', None); pd = pd.get('data', pd)['page_display']
+    tc = pd['tracking_config']; tc['assets']['fb'] = [PIXEL]
+    mau = {'page_open': ['PageView', 'ViewContent'], 'form_submit': ['InitiateCheckout']}
+    for t in tc['triggers']:
+        for n in mau.get(t['trigger'], []):
+            if not any(e['provider'] == 'fb' and e['name'] == n for e in t['events']):
+                t['events'].append({'provider': 'fb', 'name': n, 'channels': ['browser'], 'parameters': {}})
+    return {'tracking_config': tc, 'tracking_config_revision': pd['tracking_config_revision'], 'tracking_config_write_version': 1}
+
 if page_id:  # versi baru lalu terbitkan
+    display = {k: v for k, v in display.items() if k not in kosong}
+    display.update(pasang_pixel(page_id))
     d = kirim('POST', f'/pages/{page_id}/page-displays', display); d = d.get('data', d)
     p = kirim('PATCH', f'/pages/{page_id}', {'current_page_display_id': d['id'], 'is_published': True})
 else:
