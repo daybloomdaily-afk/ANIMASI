@@ -28,7 +28,7 @@ def kirim(metode, url, isi):
     return json.loads(badan)
 page_id = sys.argv[1] if len(sys.argv) > 1 else None
 if page_id:  # versi baru lalu terbitkan
-    d = kirim('POST', f'/pages/{page_id}/displays', display); d = d.get('data', d)
+    d = kirim('POST', f'/pages/{page_id}/page-displays', display); d = d.get('data', d)
     p = kirim('PATCH', f'/pages/{page_id}', {'current_page_display_id': d['id'], 'is_published': True})
 else:
     p = kirim('POST', '/pages', {'name': '45 Aplikasi Siap Jual - Promo Akhir Tahun', 'slug': 'promo', 'is_published': True, 'page_display': display})

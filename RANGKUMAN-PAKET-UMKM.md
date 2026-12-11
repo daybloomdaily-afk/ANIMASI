@@ -1032,3 +1032,11 @@ Berikutnya:
 Berikutnya:
 - Tes 1 transaksi + aktivasi (dilakukan Bos dari HP, karena butuh pembayaran nyata).
 - Pasang pixel Meta, lalu iklan. Budget dan target harus dikonfirmasi Bos dulu.
+
+## F39 — Galeri berjalan + pesanan tes (11 Des 2026)
+- Landing: galeri 10 gambar yang digeser manual diganti **2 baris berjalan otomatis** berisi semua 45 app (arah berlawanan, berhenti saat disentuh, ketuk untuk memperbesar). Gambar 180px webp, halaman jadi 377 KB. Sudah terbit di Scalev (display 4470196) + pratinjau artifact.
+- `kirim.py`: endpoint versi baru diperbaiki → `/pages/{id}/page-displays`.
+- Pesanan tes dibuat lewat API: **261211KVKTNWW** (QRIS, Rp99rb, email bos, nama "TES INTERNAL"). Scalev MENOLAK menandai lunas secara manual untuk pesanan QRIS (change-status diam saja, PATCH: "Cannot edit order with payment method qris"). Toko hanya punya QRIS + VA, tanpa transfer manual.
+  - Pilihan A: bos bayar QRIS sendiri lewat link pesanan → uang masuk saldo Scalev sendiri (kena biaya QRIS kecil).
+  - Pilihan B: bos aktifkan "Transfer Bank" manual di toko → Claude buat pesanan tes baru + tandai lunas via API.
+- Popup nama+kota acak: DITOLAK (aktivitas palsu = menyesatkan pembeli, juga melanggar kebijakan iklan Meta). Alternatif jujur ditawarkan.

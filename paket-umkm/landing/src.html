@@ -90,6 +90,18 @@ h2{font-size:clamp(1.75rem,6.6vw,3.2rem);line-height:1.08;text-align:center;max-
 .gal img{width:190px;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
 .gal figcaption{font-size:.8rem;text-align:center;margin-top:8px}
 .note{font-size:.74rem;color:var(--t4);text-align:center;margin-top:6px}
+.jl{overflow:hidden;padding:14px 0}
+.jl>div{display:flex;gap:14px;width:max-content;animation:geser 90s linear infinite}
+.jl.ki>div{animation-direction:reverse}
+.jl:hover>div,.jl.tahan>div{animation-play-state:paused}
+.jl figure{flex:0 0 150px;cursor:zoom-in}
+.jl img{width:150px;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.jl figcaption{font-size:.75rem;text-align:center;margin-top:6px}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{width:260px;max-height:80vh;max-width:92vw;border-radius:16px}
+.lb p{margin-top:10px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.jl{overflow-x:auto}.jl>div{animation:none}}
 .mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0}
 .mq div{display:flex;gap:26px;width:max-content;animation:geser 40s linear infinite;font-size:.8rem;font-weight:600;letter-spacing:.08em;white-space:nowrap}
 .mq i{color:var(--f);font-style:normal}
@@ -310,20 +322,11 @@ footer a{color:var(--f)}
 <section class="alt" id="tampilan" style="padding-bottom:50px"><div class="w">
  <span class="eb">Preview</span>
  <h2>Tampilan Asli <span class="v">Aplikasinya</span></h2>
- <p class="lead">Geser untuk lihat. Ini yang nanti dibuka pembelimu — dengan nama dan logo kamu.</p>
+ <p class="lead">Ketuk salah satu untuk memperbesar. Ini yang nanti dibuka pembelimu — dengan nama dan logo kamu.</p>
 </div>
- <div class="gal">
-  <figure><img src="/*IMG:kasir*/" alt="Kasir Simpel" loading="lazy"><figcaption>Kasir + struk</figcaption></figure>
-  <figure><img src="/*IMG:utang*/" alt="Catatan Utang" loading="lazy"><figcaption>Utang + tagih via WA</figcaption></figure>
-  <figure><img src="/*IMG:stok*/" alt="Stok Barang" loading="lazy"><figcaption>Stok barang</figcaption></figure>
-  <figure><img src="/*IMG:buku-kas*/" alt="Buku Kas" loading="lazy"><figcaption>Buku kas harian</figcaption></figure>
-  <figure><img src="/*IMG:nota*/" alt="Nota & Invoice" loading="lazy"><figcaption>Nota & invoice</figcaption></figure>
-  <figure><img src="/*IMG:hpp*/" alt="Hitung HPP" loading="lazy"><figcaption>Hitung HPP</figcaption></figure>
-  <figure><img src="/*IMG:laundry*/" alt="Laundry" loading="lazy"><figcaption>Kasir laundry</figcaption></figure>
-  <figure><img src="/*IMG:kos*/" alt="Kos" loading="lazy"><figcaption>Kelola kos</figcaption></figure>
-  <figure><img src="/*IMG:harga-online*/" alt="Harga Online" loading="lazy"><figcaption>Harga GoFood / Shopee</figcaption></figure>
-  <figure><img src="/*IMG:catering*/" alt="Catering" loading="lazy"><figcaption>Pesanan catering</figcaption></figure>
- </div>
+ <div class="jl" id="jl1"><div>/*GAL:0*/</div></div>
+ <div class="jl ki" id="jl2"><div>/*GAL:1*/</div></div>
+ <div class="lb" id="lb" hidden><img alt=""><p></p></div>
  <p class="note">Contoh tampilan aplikasi, bukan testimoni.</p>
 </section>
 
@@ -564,5 +567,14 @@ function mulaiCheckout(){
  });
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mulaiCheckout,{once:true}):mulaiCheckout();
+</script>
+<script>
+// galeri berjalan: gandakan isi tiap baris supaya putarannya mulus, ketuk untuk perbesar
+document.querySelectorAll('.jl').forEach(function(b){var d=b.firstElementChild;d.innerHTML+=d.innerHTML;
+ b.addEventListener('touchstart',function(){b.classList.add('tahan')},{passive:true});
+ b.addEventListener('touchend',function(){setTimeout(function(){b.classList.remove('tahan')},1500)});
+ b.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;var lb=document.getElementById('lb');
+  lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('p').textContent=f.textContent;lb.hidden=false})});
+document.getElementById('lb').onclick=function(){this.hidden=true};
 </script>
 </body></html>

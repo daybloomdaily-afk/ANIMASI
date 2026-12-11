@@ -20,14 +20,19 @@ for s in json.loads((MINI / 'src/urutan.json').read_text()):
     js = (MINI / 'src/apps' / f'{s}.js').read_text()
     apps.append({k: meta(js, k).replace("\\'", "'") for k in ('judul', 'ringkas', 'kategori')})
 
-def gambar(slug):
+def gambar(slug, lebar=280, mutu=72):
     im = Image.open(MINI / 'dist/img' / f'{slug}.jpg').convert('RGB')
-    im = im.resize((280, round(im.height * 280 / im.width)), Image.LANCZOS)
-    b = io.BytesIO(); im.save(b, 'WEBP', quality=72)
+    im = im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=mutu)
     return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 
 html = (ROOT / 'src.html').read_text()
 html = html.replace('/*APPS*/[]', json.dumps(apps, ensure_ascii=False).replace('</', '<\\/'))
+# galeri berjalan: semua 45 app dibagi 2 baris (gambar kecil supaya halaman tetap ringan)
+slugs = json.loads((MINI / 'src/urutan.json').read_text())
+fig = lambda s, a: f'<figure><img src="{gambar(s, 180, 50)}" alt="{a["judul"]}" loading="lazy"><figcaption>{a["judul"]}</figcaption></figure>'
+baris = [''.join(fig(s, a) for i, (s, a) in enumerate(zip(slugs, apps)) if i % 2 == n) for n in (0, 1)]
+html = re.sub(r'/\*GAL:(\d)\*/', lambda m: baris[int(m.group(1))], html)
 html = re.sub(r'/\*IMG:([\w-]+)\*/', lambda m: gambar(m.group(1)), html)
 html = re.sub(r'/\*V:(\w+)\*/', lambda m: VARIAN[m.group(1)], html)
 (ROOT / 'dist').mkdir(exist_ok=True)
