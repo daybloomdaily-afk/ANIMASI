@@ -916,3 +916,24 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - Dokumentasi API: https://dev.scalev.com/llms.txt (host docs/dev.scalev.com sudah diizinkan).
 - ⚠️ Pertanyaan bos: link Pakai Sendiri rawan disebar? Jawaban: ya, dan lebih besar lagi, **semua 45 app sekarang publik** di akar workers.dev (mis. /kasir.html). Link member hanya menambah video/panduan/lisensi. ❓ Bos pilih cara pengamanan (lihat chat).
 - 🔍 Link workers.dev: dari WiFi bos timeout, dari data seluler HP **terbuka** → diblokir provider WiFi. Keputusan bos: pakai workers.dev dulu, bos cek beli domain di **Rumahweb** (cukup domain saja, tanpa hosting) → nameserver diarahkan ke Cloudflare → Claude pasang custom domain ke Worker + ganti link di 3 produk Scalev.
+
+## F31 — Struk kasir + keputusan pengamanan (11 Des) ⭐ BACA INI UNTUK SESI BARU
+**✅ Selesai & live:** Kasir Simpel punya struk gaya toko besar (`src/apps/kasir.js`: `kanvasStruk`, `cetak`, `gambar`, form `aturStruk`).
+- Struk digambar di kanvas: logo usaha (dari ⚙ Data usaha, hitam-putih), nama usaha besar, alamat/WA, no. nota, tanggal, item, subtotal, TOTAL besar, bayar/kembali, TERIMA KASIH, tulisan bawah (bisa diatur), barcode Code128 nomor nota.
+- Tombol di lembar transaksi: 🖨️ Cetak struk (window.print, gambar selebar 48/72 mm) · 🖼️ Kirim gambar struk (PNG, share/unduh) · ⚙ Atur struk (kertas 58/80 mm, tulisan bawah, logo & barcode on/off) · teks WA & PDF tetap ada.
+- Printer Bluetooth Android: lewat aplikasi RawBT (hint di Atur struk). Belum dites dengan printer fisik.
+- Tes: tes.js 46/46 ✅, tes-alur kasir ✅, tes-merek ✅ (path tes diperbaiki ke folder member Resell). Sudah deploy ke workers.dev.
+- ⚠️ Video tutorial kasir (01-kasir.mp4) belum menampilkan fitur cetak → rekam ulang nanti.
+
+**Keputusan bos soal pengamanan (disetujui, BELUM dikerjakan):**
+- Aktivasi pakai **nomor pesanan + email Scalev**, maks **2 perangkat** per pesanan (reset lewat WA admin kalau ganti HP).
+- **Semua app dikunci**, termasuk alamat umum (mis. /kasir.html). Tidak ada app demo. Demo untuk calon pembeli = **cuplikan video singkat saja** (supaya model app tidak bisa ditiru).
+- Satuan: hanya 1 app yang dibeli yang terbuka. Resell: ZIP Ganti Merek tetap bebas (sesuai lisensi).
+- Domain: tetap workers.dev dulu (diblokir di WiFi bos, jalan di data seluler); beli domain di Rumahweb setelah ada penjualan.
+
+**Rancangan teknis aktivasi (untuk sesi berikut):**
+1. Worker (`cf/worker.js`): semua `*.html` app + `/m/*` butuh cookie token bertanda tangan (HMAC, secret Worker). Tanpa token → halaman aktivasi.
+2. `POST /aktivasi` {nomor pesanan, email} → Worker panggil Scalev API (`GET /v3/orders…`, key disimpan sebagai secret Worker) → cek lunas + produk (526581 Satuan / 526582 Pakai Sendiri / 526583 Resell; Satuan: app pilihan dari pesanan) → simpan daftar perangkat di KV (maks 2) → set cookie (paket, app yang boleh, id pesanan).
+3. Service worker: app tetap jalan offline setelah aktif.
+4. Perlu dicek dulu: format nomor pesanan & field email/produk/varian di respon Scalev order (lihat https://dev.scalev.com/llms.txt), cara pembeli Satuan memilih app (varian 45 pilihan atau kolom form).
+5. Halaman demo publik: cuplikan ±15 detik dari 48 video tutorial.

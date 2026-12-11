@@ -11,7 +11,7 @@ const gagal=[];const cek=(ok,pesan)=>{console.log((ok?'✅ ':'❌ ')+pesan);if(!
   const s1=layani(DIST),b=await chromium.launch();
   const ctx=await b.newContext({viewport:{width:390,height:800},acceptDownloads:true}),p=await ctx.newPage(),err=[];
   p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(m.type()==='error')err.push(m.text())});
-  await p.goto(`http://localhost:${s1.address().port}/ganti-merek.html`);
+  await p.goto(`http://localhost:${s1.address().port}/m/${JSON.parse(fs.readFileSync(path.join(__dirname,"src/member.json"))).resell}/ganti-merek.html`);
   await p.fill('input[name=nama]','Kasir Juragan');await p.fill('input[name=wa]','0812 3456 7890');
   await p.setInputFiles('input[name=logo]',logo);await p.waitForTimeout(800);
   const fr=p.frameLocator('#prev');
