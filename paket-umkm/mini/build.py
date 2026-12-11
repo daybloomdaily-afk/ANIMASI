@@ -80,7 +80,8 @@ for lama in ('ganti-merek.html', 'panduan-online.html', 'panduan'):  # dulu terb
 # video tutorial: mp4 dari ../video-iklan/out/tutorial (tidak di-commit, terlalu besar), poster dari galeri
 VSRC, PSRC = ROOT.parent / 'video-iklan/out/tutorial', ROOT.parent / 'video-iklan/galeri/poster'
 vdir = M / KODE['video']; vdir.mkdir(parents=True)
-JUDUL_RES = {'ganti-merek': 'Ganti Merek', 'online': 'Online-kan aplikasi', 'pasang-hp': 'Pasang di layar HP'}
+JUDUL_RES = {'ganti-merek': 'Ganti Merek', 'online': 'Online-kan aplikasi', 'pasang-hp': 'Pasang di layar HP',
+             'mulai': 'Video 0: Mulai dari sini', 'nawarin': 'Cara nawarin ke UMKM'}
 VID, judul = {}, {a['slug']: a['judul'] for a in apps}
 for pos in sorted(PSRC.glob('*.jpg')):
     no, slug = pos.stem.split('-', 1)
@@ -99,15 +100,19 @@ def bantu(slug):
     m = re.search(r"bantu:\[(.*?)\]\s*,\s*\n?\s*\w+:", js, re.S)
     return [x.replace("\\'", "'") for x in re.findall(r"'((?:[^'\\]|\\.)*)'", m.group(1))]
 apps_m = [dict(a, bantu=bantu(a['slug'])) for a in apps]
-PAKET = {'satuan': {'nama': 'Paket Satuan', 'satuan': True}, 'pakai': {'nama': 'Paket Pakai Sendiri'},
-         'resell': {'nama': 'Paket Resell', 'resell': True}}
+# Panduan PDF (dibuat oleh panduan-pdf/buat.js): versi umum di folder video, versi lengkap reseller di folder resell
+PDF = ROOT / 'panduan-pdf'
+PAKET = {'satuan': {'nama': 'Paket Satuan', 'satuan': True, 'pdf': f"../{KODE['video']}/panduan.pdf"},
+         'pakai': {'nama': 'Paket Pakai Sendiri', 'pdf': f"../{KODE['video']}/panduan.pdf"},
+         'resell': {'nama': 'Paket Resell', 'resell': True, 'pdf': 'panduan-lengkap.pdf'}}
+BANTU = json.loads((SRC / 'bantuan.json').read_text())
 tpl = (SRC / 'member.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
 for k, pk in PAKET.items():
     d = M / KODE[k]; d.mkdir(parents=True)
-    vid = {s: v for s, v in VID.items() if pk.get('resell') or s not in ('ganti-merek', 'online')}
+    vid = {s: v for s, v in VID.items() if pk.get('resell') or s not in ('ganti-merek', 'online', 'nawarin')}
     j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
     (d / 'index.html').write_text(tpl.replace('/*NAMA*/', pk['nama']).replace('/*PAKET*/{}', j(pk))
-                                  .replace('/*APPS*/[]', j(apps_m)).replace('/*VID*/{}', j(vid)))
+                                  .replace('/*APPS*/[]', j(apps_m)).replace('/*VID*/{}', j(vid)).replace('/*BANTU*/{}', j(BANTU)))
 
 # alat Ganti Merek + panduan online-kan: hanya di folder member resell (tidak ikut masuk ZIP)
 R = M / KODE['resell']
@@ -121,6 +126,9 @@ pr = (SRC / 'promosi.html').read_text().replace('/*CSS*/', css).replace('/*IKON*
 pr = pr.replace('/*APPS*/[]', json.dumps([{k: a[k] for k in ('slug', 'judul', 'ringkas', 'kategori')} for a in apps], ensure_ascii=False).replace('</', '<\\/'))
 (R / 'promosi.html').write_text(pr)
 shutil.copytree(SRC / 'panduan', R / 'panduan')
+for nama, ke in (('panduan.pdf', vdir / 'panduan.pdf'), ('panduan-lengkap.pdf', R / 'panduan-lengkap.pdf')):
+    if (PDF / nama).exists(): shutil.copy(PDF / nama, ke)
+    else: print('  !! PDF belum ada:', nama)
 # halaman aktivasi (Worker menampilkannya kalau perangkat belum aktif)
 akt = (SRC / 'aktivasi.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
 akt = akt.replace('/*APPS*/[]', json.dumps([{'slug': a['slug'], 'judul': a['judul']} for a in apps], ensure_ascii=False).replace('</', '<\\/'))

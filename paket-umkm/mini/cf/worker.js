@@ -3,10 +3,13 @@
 import manifestJSON from '__STATIC_CONTENT_MANIFEST';
 import KODE from '../src/member.json';
 import URUT from '../src/urutan.json';
+import BANTU from '../src/bantuan.json';
 const MANIFEST = JSON.parse(manifestJSON);
 const PUBLIK = ['index.html', 'aktivasi.html', 'sw.js', 'robots.txt'];
 const VARIAN = { 682373: 'satuan', 682374: 'pakai', 682375: 'resell' }; // varian produk Scalev
-const NILAI = { satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2;
+const NILAI = { satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2, JEDA_RESET = 30 * 864e5;
+const MAKS_TANYA = 20, MAKS_LAPOR = 5; // per pesanan per hari
+const MODEL_AI = ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 const JSONH = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const balas = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { ...JSONH, ...h } });
 
@@ -23,6 +26,31 @@ async function bacaToken(env, req) {
   const sah = b64(await crypto.subtle.sign('HMAC', await kunciHmac(env), new TextEncoder().encode(m[1])));
   if (sah !== m[2]) return null;
   try { return JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; }
+}
+// token sah hanya kalau perangkatnya masih terdaftar di pesanan (bisa dilepas lewat reset mandiri/admin).
+// KV dibaca per request, disimpan di memori Worker 3 menit supaya hemat.
+const CACHE = new Map();
+async function bacaRec(env, nomor) {
+  const c = CACHE.get(nomor);
+  if (c && Date.now() - c.t < 180e3) return c.rec;
+  const rec = await env.AKTIVASI.get('o:' + nomor, 'json');
+  CACHE.set(nomor, { t: Date.now(), rec });
+  return rec;
+}
+async function tokenSah(env, req) {
+  const tok = await bacaToken(env, req);
+  if (!tok || !tok.o || !tok.d) return null;
+  const rec = await bacaRec(env, tok.o);
+  return rec && rec.perangkat.includes(tok.d) ? tok : null;
+}
+const tanggal = ms => new Date(ms).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+const hariIni = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); // tanggal WIB
+// hitung pemakaian harian (KV, kedaluwarsa 2 hari). Kembalikan false kalau sudah lewat batas.
+async function kuota(env, kunci, maks) {
+  const k = `n:${kunci}:${hariIni()}`, n = Number(await env.AKTIVASI.get(k)) || 0;
+  if (n >= maks) return false;
+  await env.AKTIVASI.put(k, String(n + 1), { expirationTtl: 172800 });
+  return true;
 }
 // boleh membuka file p (path tanpa "/" depan)?
 function boleh(tok, p) {
@@ -83,14 +111,24 @@ async function aktivasi(req, env) {
     if (!URUT.includes(b.app)) { await env.AKTIVASI.put(kunci, JSON.stringify(rec)); return balas({ pilihApp: true, pesan: 'Pesanan ditemukan ✅ Sekarang pilih 1 aplikasi kamu, lalu tekan Aktifkan.' }); }
     rec.app = b.app;
   }
+  let pesan = 'Berhasil diaktifkan ✅ Membuka aplikasi…';
   if (!rec.perangkat.includes(dev)) {
-    if (rec.perangkat.length >= MAKS_PERANGKAT) return balas({ pesan: `Pesanan ini sudah aktif di ${MAKS_PERANGKAT} perangkat. Ganti HP? Chat WA admin untuk reset.` }, 403);
+    if (rec.perangkat.length >= MAKS_PERANGKAT) {
+      // reset mandiri: lepas perangkat TERLAMA, maksimal 1x per 30 hari
+      const boleh = !rec.resetTerakhir || Date.now() - rec.resetTerakhir >= JEDA_RESET;
+      if (!boleh) return balas({ pesan: `Pesanan ini sudah aktif di ${MAKS_PERANGKAT} perangkat, dan reset mandiri sudah dipakai tanggal ${tanggal(rec.resetTerakhir)}. Reset berikutnya bisa mulai ${tanggal(rec.resetTerakhir + JEDA_RESET)}. Sambil menunggu, pakai salah satu perangkat yang sudah aktif.` }, 403);
+      if (!b.lepas) return balas({ konfirmasiReset: true, pesan: `Pesanan ini sudah aktif di ${MAKS_PERANGKAT} perangkat. Ganti HP? Kamu bisa melepas perangkat yang PALING LAMA diaktifkan, lalu memakai perangkat ini. Perangkat lama langsung tidak bisa membuka halaman member. Reset mandiri hanya bisa 1x tiap 30 hari.` });
+      rec.perangkat.shift();
+      rec.resetTerakhir = Date.now();
+      pesan = 'Perangkat lama dilepas, perangkat ini aktif ✅ Membuka aplikasi…';
+    }
     rec.perangkat.push(dev);
   }
   await env.AKTIVASI.put(kunci, JSON.stringify(rec));
-  const tok = { o: nomor, p: rec.paket, a: rec.paket === 'satuan' ? rec.app : '*' };
+  CACHE.delete(nomor);
+  const tok = { o: nomor, p: rec.paket, a: rec.paket === 'satuan' ? rec.app : '*', d: dev };
   const ke = String(b.ke || '').replace(/^\/+/, '');
-  return balas({ pesan: 'Berhasil diaktifkan ✅ Membuka aplikasi…', ke: ke && boleh(tok, ke.endsWith('/') ? ke + 'index.html' : ke) ? '/' + ke : halamanMember(rec.paket) }, 200,
+  return balas({ pesan, ke: ke && boleh(tok, ke.endsWith('/') ? ke + 'index.html' : ke) ? '/' + ke : halamanMember(rec.paket) }, 200,
     { 'set-cookie': `akses=${await buatToken(env, tok)}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax` });
 }
 
@@ -100,9 +138,80 @@ async function resetAdmin(req, env) {
   const kunci = 'o:' + String(b.nomor || '').trim().replace(/^#/, '').toLowerCase(), rec = await env.AKTIVASI.get(kunci, 'json');
   if (!rec) return balas({ pesan: 'Pesanan ini belum pernah diaktifkan.' }, 404);
   rec.perangkat = [];
+  delete rec.resetTerakhir;
   await env.AKTIVASI.put(kunci, JSON.stringify(rec));
+  CACHE.delete(kunci.slice(2));
   return balas({ pesan: `Perangkat direset ✅ (paket ${rec.paket}${rec.app ? ', app ' + rec.app : ''}). Pembeli bisa aktivasi lagi.` });
 }
+// ---- lapor gangguan: dari halaman member (cookie) atau dari halaman aktivasi (nomor + email, belum bisa masuk) ----
+const potong = (x, n) => String(x || '').trim().slice(0, n);
+async function lapor(req, env) {
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  const tok = await tokenSah(env, req);
+  let nomor = tok && tok.o, email = '';
+  if (!tok) {
+    nomor = potong(b.nomor, 40).replace(/^#/, '').toLowerCase(); email = potong(b.email, 100).toLowerCase();
+    if (!nomor || !/^\S+@\S+\.\S+$/.test(email)) return balas({ pesan: 'Isi nomor pesanan dan email saat membeli.' }, 400);
+  }
+  const masalah = potong(b.masalah, 1500);
+  if (masalah.length < 10) return balas({ pesan: 'Ceritakan masalahnya dulu (minimal 1 kalimat).' }, 400);
+  const gambar = typeof b.gambar === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(b.gambar) && b.gambar.length < 400e3 ? b.gambar : null;
+  const ip = req.headers.get('cf-connecting-ip') || 'x';
+  if (!(await kuota(env, 'l:' + (tok ? nomor : 'ip:' + ip), MAKS_LAPOR))) return balas({ pesan: `Batas ${MAKS_LAPOR} laporan per hari sudah tercapai. Laporanmu sebelumnya sudah kami terima, coba lagi besok.` }, 429);
+  const isi = { waktu: new Date().toISOString(), nomor, email, masuk: !!tok, paket: tok ? tok.p : null, app: potong(b.app, 60), masalah,
+    langkah: potong(b.langkah, 1500), perangkat: potong(b.perangkat, 200), ua: potong(req.headers.get('user-agent'), 200), gambar };
+  await env.AKTIVASI.put(`l:${isi.waktu}:${nomor}`, JSON.stringify(isi), { expirationTtl: 180 * 86400 });
+  return balas({ pesan: 'Laporan terkirim ✅ Kami cek dan perbaiki. Kabar perbaikan dikirim lewat email dan muncul sebagai update di halaman member.' });
+}
+async function laporanAdmin(req, env) {
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  if (!env.ADMIN_KUNCI || b.kunci !== env.ADMIN_KUNCI) return balas({ pesan: 'Kunci admin salah.' }, 403);
+  const daftar = await env.AKTIVASI.list({ prefix: 'l:', limit: 1000 });
+  const kunci = daftar.keys.map(k => k.name).sort().reverse().slice(0, 50);
+  const isi = await Promise.all(kunci.map(k => env.AKTIVASI.get(k, 'json')));
+  return balas({ laporan: isi.filter(Boolean) });
+}
+
+// ---- Asisten AI (Workers AI): jawab dari isi panduan/FAQ saja ----
+const SISTEM = `${BANTU.ai}
+
+FAQ resmi:
+${BANTU.faq.map(([, t, j]) => `- ${t} → ${j}`).join('\n')}
+
+Batasan produk:
+${BANTU.batasan.map(x => '- ' + x).join('\n')}
+
+Aturan menjawab:
+- Jawab dalam Bahasa Indonesia santai dan singkat (maksimal 120 kata), langkah bernomor kalau perlu.
+- Hanya jawab berdasarkan informasi di atas. Kalau tidak ada di informasi, bilang belum tahu dan sarankan cek Panduan PDF / video di halaman member. Jangan mengarang fitur, harga, atau kebijakan.
+- Jangan menjanjikan atau memperkirakan penghasilan/keuntungan. Kalau ditanya, jelaskan tidak ada jaminan penghasilan.
+- Tidak ada layanan WA/chat admin, jangan sarankan menghubungi admin lewat WA.
+- Kalau pengguna melaporkan error, aplikasi tidak jalan, bug, data hilang karena kerusakan, atau keluhan, beri 1-2 langkah cek cepat lalu minta isi form Lapor Gangguan, dan akhiri jawaban dengan tanda [LAPOR].
+- Tolak permintaan di luar produk ini (misalnya menulis kode, PR, topik lain) dengan sopan.`;
+async function tanya(req, env) {
+  const tok = await tokenSah(env, req);
+  if (!tok) return balas({ pesan: 'Aktivasi dulu untuk memakai Asisten AI.' }, 401);
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  const q = potong(b.q, 500);
+  if (q.length < 3) return balas({ pesan: 'Tulis pertanyaannya dulu.' }, 400);
+  if (!env.AI) return balas({ pesan: 'Asisten AI belum aktif.' }, 503);
+  if (!(await kuota(env, 't:' + tok.o, MAKS_TANYA))) return balas({ pesan: `Batas ${MAKS_TANYA} pertanyaan hari ini sudah habis. Coba lagi besok, atau cari di FAQ dan Panduan PDF.` }, 429);
+  const riwayat = (Array.isArray(b.riwayat) ? b.riwayat : []).slice(-4)
+    .filter(m => m && ['user', 'assistant'].includes(m.role)).map(m => ({ role: m.role, content: potong(m.content, 600) }));
+  const messages = [{ role: 'system', content: SISTEM }, ...riwayat, { role: 'user', content: q }];
+  for (const model of MODEL_AI) {
+    try {
+      const r = await env.AI.run(model, { messages, max_tokens: 400, temperature: 0.3 });
+      let jawab = String((r && r.response) || '').trim();
+      if (!jawab) continue;
+      const lapor = /\[LAPOR\]/i.test(jawab);
+      jawab = jawab.replace(/\s*\[LAPOR\]\s*/gi, ' ').trim();
+      return balas({ jawab, lapor });
+    } catch (e) { /* coba model berikutnya */ }
+  }
+  return balas({ pesan: 'Asisten AI sedang sibuk. Coba lagi sebentar, atau cari di FAQ dan Panduan PDF.' }, 502);
+}
+
 const TIPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json', txt: 'text/plain; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml',
   webp: 'image/webp', ico: 'image/x-icon', mp4: 'video/mp4', webmanifest: 'application/manifest+json' };
@@ -112,6 +221,9 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'POST' && url.pathname === '/aktivasi') return aktivasi(req, env);
     if (req.method === 'POST' && url.pathname === '/admin/reset') return resetAdmin(req, env);
+    if (req.method === 'POST' && url.pathname === '/admin/laporan') return laporanAdmin(req, env);
+    if (req.method === 'POST' && url.pathname === '/lapor') return lapor(req, env);
+    if (req.method === 'POST' && url.pathname === '/tanya') return tanya(req, env);
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405 });
     let p = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (p === '' || p.endsWith('/')) p += 'index.html';
@@ -120,7 +232,7 @@ export default {
     if (!key && MANIFEST[p + '.html']) key = MANIFEST[(p += '.html')];
     if (!key) return new Response('Halaman tidak ditemukan', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 
-    if (!boleh(await bacaToken(env, req), p)) {
+    if (!boleh(PUBLIK.includes(p) || p.startsWith('img/') ? null : await tokenSah(env, req), p)) {
       const akt = await env.__STATIC_CONTENT.get(MANIFEST['aktivasi.html'], 'text');
       return new Response(req.method === 'HEAD' ? null : akt, { status: 401, headers: { 'content-type': TIPE.html, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     }
