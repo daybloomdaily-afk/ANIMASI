@@ -37,7 +37,7 @@ function boleh(tok, p) {
 
 // ---- cek pesanan di Scalev ----
 async function cariPesanan(env, nomor) {
-  const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}` };
+  const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' };
   const r = await fetch(`${api}/v3/orders?search=${encodeURIComponent(nomor)}&search_field=order_id&page_size=10`, { headers: h });
   if (!r.ok) throw new Error('scalev ' + r.status);
   const o = ((await r.json()).data || []).find(x => String(x.order_id).toLowerCase() === nomor);
@@ -69,7 +69,7 @@ async function aktivasi(req, env) {
     if (rec.email !== email) return balas({ pesan: 'Email tidak cocok dengan pesanan ini. Pakai email yang diisi saat membeli.' }, 403);
   } else {
     let od;
-    try { od = await cariPesanan(env, nomor); } catch { return balas({ pesan: 'Server pesanan sedang sibuk. Coba lagi beberapa menit lagi.' }, 502); }
+    try { od = await cariPesanan(env, nomor); } catch (e) { return balas({ pesan: 'Server pesanan sedang sibuk. Coba lagi beberapa menit lagi.', kode: String(e.message).slice(0, 40) }, 502); }
     if (!od) return balas({ pesan: 'Nomor pesanan tidak ditemukan. Cek lagi di email / WA bukti pembelian.' }, 404);
     if (String((od.customer && od.customer.email) || od.email || '').trim().toLowerCase() !== email)
       return balas({ pesan: 'Email tidak cocok dengan pesanan ini. Pakai email yang diisi saat membeli.' }, 403);
