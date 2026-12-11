@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Aplikasi UMKM</title>
+<style>/*CSS*/
+.hero{background:var(--b);color:var(--on);padding:calc(22px + env(safe-area-inset-top)) 18px 22px}
+.hero h1{margin:0 0 4px;font-size:22px;line-height:1.25}
+.hero p{margin:0;opacity:.9;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.app .ik{font-size:28px;line-height:1}
+.app b{font-size:15px;line-height:1.3}
+.app small{color:var(--mute);font-size:13px;line-height:1.35}
+h2.kat{font-size:15px;margin:18px 2px 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+</style></head>
+<body>
+<div class="hero"><h1 id="nm"></h1><p id="sub"></p></div>
+<main>
+<input class="cari" id="q" type="search" placeholder="Cari aplikasi… (kasir, nota, stok)" aria-label="Cari aplikasi">
+<div id="daftar"></div>
+<div class="card" style="margin-top:16px"><h2>Cara pakai</h2><ol class="langkah">
+<li>Ketuk aplikasi yang dibutuhkan. Semua sudah berisi <b>data contoh</b>, jadi langsung kelihatan cara kerjanya.</li>
+<li>Kalau cocok, ketuk <b>Mulai pakai</b> untuk menghapus contoh dan isi data usahamu sendiri.</li>
+<li>Pasang di layar utama: menu browser (⋮) → <b>Tambahkan ke layar utama</b>.</li>
+<li>Setelah dibuka sekali, aplikasi jalan <b>tanpa internet</b>. Data tersimpan di HP-mu sendiri.</li></ol>
+<div class="acts" id="wa"></div></div>
+<div class="foot" id="kaki"></div>
+</main><div id="toast"></div>
+<script>
+/*MEREK*/
+const APPS=/*APPS*/;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.documentElement.style.setProperty('--b',MEREK.warna);
+document.querySelector('meta[name=theme-color]').content=MEREK.warna;
+document.title=MEREK.nama;
+nm.textContent=MEREK.nama;
+sub.textContent=APPS.length+' aplikasi untuk usaha kecil. Jalan di HP, tanpa internet, tanpa langganan.';
+kaki.textContent=MEREK.kaki;
+if(MEREK.wa)wa.innerHTML=`<a class="btn main" href="https://wa.me/${esc(MEREK.wa)}?text=${encodeURIComponent('Halo admin '+MEREK.nama+', saya mau tanya soal aplikasinya.')}" target="_blank" rel="noopener">💬 Tanya admin di WhatsApp</a>`;
+function tampil(q=''){q=q.toLowerCase().trim();const kat={};
+  APPS.filter(a=>!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)).forEach(a=>(kat[a.kategori]=kat[a.kategori]||[]).push(a));
+  daftar.innerHTML=Object.keys(kat).length?Object.entries(kat).map(([k,as])=>`<h2 class="kat">${esc(k)}</h2><div class="grid">${as.map(a=>`<a class="app" href="${esc(a.slug)}.html"><span class="ik">${a.ikon}</span><b>${esc(a.judul)}</b><small>${esc(a.ringkas)}</small></a>`).join('')}</div>`).join(''):'<div class="card kosong">Tidak ketemu. Coba kata lain.</div>'}
+q.addEventListener('input',()=>tampil(q.value));tampil();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
