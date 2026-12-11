@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex,nofollow">
+<title>Aktivasi Mini Apps UMKM</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>/*CSS*/
+.top .ubin{width:40px;height:40px}
+input,select{width:100%}
+#pesan{display:none;border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+#pesan.salah{display:block;background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
+#pesan.ok{display:block;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line))}
+.btn.besar{width:100%;padding:14px;font-size:16px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="card">
+  <h2 id="judul">Aktifkan aplikasi kamu</h2>
+  <p class="hint" id="ket">Isi nomor pesanan dan email yang kamu pakai saat membeli. Cukup sekali di HP/laptop ini.</p>
+  <div id="pesan" role="status"></div>
+  <form id="form">
+   <label class="f" id="f-kunci" hidden><span>Kunci admin</span><input id="kunci" type="password" autocomplete="off"></label>
+   <label class="f"><span>Nomor pesanan</span><input id="nomor" required autocomplete="off" placeholder="Lihat di email / WA bukti pembelian"></label>
+   <label class="f" id="f-email"><span>Email saat membeli</span><input id="email" type="email" required autocomplete="email" inputmode="email"></label>
+   <label class="f" id="f-app" hidden><span>Pilih 1 aplikasi (paket Satuan)</span><select id="app"><option value="">— pilih aplikasi —</option></select>
+    <small class="hint">Aplikasi yang dipilih tidak bisa diganti, jadi pilih dengan teliti.</small></label>
+   <button class="btn main besar" id="kirim">Aktifkan</button>
+  </form>
+  <p class="hint">Bisa dipakai di 2 perangkat. Ganti HP atau ada kendala? <a id="wa" target="_blank" rel="noopener">Chat WA admin</a>.</p>
+ </div>
+</main>
+<script>
+/*IKON*/
+const APPS=/*APPS*/[],WA='6282292033555',ADMIN=location.search.includes('admin');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Mini Apps UMKM</b><small>Aktivasi pembeli</small></div>`;
+$('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Halo admin, saya mau tanya soal aktivasi Mini Apps UMKM. Nomor pesanan: ')}`;
+$('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
+if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
+ $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#kirim').textContent='Reset perangkat'}
+// id perangkat: dibuat sekali, disimpan di HP ini
+let dev=localStorage.getItem('mini:perangkat');
+if(!dev){dev=crypto.getRandomValues(new Uint32Array(4)).join('-');localStorage.setItem('mini:perangkat',dev)}
+const tampil=(t,ok)=>{const p=$('#pesan');p.className=ok?'ok':'salah';p.textContent=t};
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const b=$('#kirim');b.disabled=true;
+ try{
+  const kirim=ADMIN?{kunci:$('#kunci').value,nomor:$('#nomor').value}:{nomor:$('#nomor').value,email:$('#email').value,app:$('#app').value,perangkat:dev,ke:location.pathname==='/aktivasi'?'':location.pathname};
+  const r=await fetch(ADMIN?'/admin/reset':'/aktivasi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(kirim)});
+  const d=await r.json();
+  if(d.pilihApp){$('#f-app').hidden=false;$('#app').required=true;tampil(d.pesan,true);$('#app').focus();return}
+  if(!r.ok)return tampil(d.pesan||'Gagal, coba lagi.');
+  tampil(d.pesan,true);
+  if(d.ke)setTimeout(()=>location.href=d.ke,800)
+ }catch(err){tampil('Tidak tersambung ke internet. Coba lagi.')}
+ finally{b.disabled=false}
+};
+</script></body></html>

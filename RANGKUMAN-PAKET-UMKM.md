@@ -937,3 +937,21 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 3. Service worker: app tetap jalan offline setelah aktif.
 4. Perlu dicek dulu: format nomor pesanan & field email/produk/varian di respon Scalev order (lihat https://dev.scalev.com/llms.txt), cara pembeli Satuan memilih app (varian 45 pilihan atau kolom form).
 5. Halaman demo publik: cuplikan ±15 detik dari 48 video tutorial.
+
+## F32 — Aktivasi pembeli ONLINE (11 Des) ⭐ BACA INI UNTUK SESI BARU
+**✅ Selesai & live di https://mini-apps.untungbersih.workers.dev**
+- Semua 45 app (`/kasir.html` dll.), halaman member `/m/*`, video, dan Ganti Merek **dikunci**. Tanpa aktivasi → muncul halaman aktivasi (status 401). Yang tetap terbuka: `/` (katalog), `/aktivasi`, `sw.js`, `robots.txt`, `img/`.
+- Pembeli isi **nomor pesanan + email** (Satuan: sekalian **pilih 1 app** di form yang sama — keputusan bos: "yang mudah, jangan dipersulit"; app tidak bisa diganti, kecuali admin). Maks **2 perangkat** per pesanan.
+- Kode: `mini/cf/worker.js` (cookie `akses` bertanda tangan HMAC, umur 400 hari; cek Scalev `GET /v3/orders?search=<nomor>&search_field=order_id` lalu `GET /v3/orders/{id}`; lunas = payment_status paid/settled atau status completed; paket dari varian 682373 Satuan / 682374 Pakai Sendiri / 682375 Resell, cadangan dari nama produk). Pesanan yang sudah aktif disimpan di KV `AKTIVASI` (id 1949c654b8fe45f79d8fe6645e9cc468): email, paket, app, daftar perangkat. Halaman: `mini/src/aktivasi.html` (build.py → `dist/aktivasi.html`).
+- Akses: Satuan → app pilihannya + member Satuan + video. Pakai Sendiri → semua app + member Pakai + video. Resell → semua + member Resell & Pakai + video.
+- Offline: `src/sw.js` menyimpan halaman satu per satu (app yang dikunci dilewati). Bug ditemukan & diperbaiki: respons 401 yang tidak dibaca membuat instal offline macet.
+- **Reset perangkat (ganti HP):** buka `/aktivasi?admin` → isi kunci admin + nomor pesanan → Reset. Kunci admin sudah diberikan ke bos lewat chat (TIDAK disimpan di repo).
+- Secret Worker: `RAHASIA` ✅, `ADMIN_KUNCI` ✅, **`SCALEV_KEY` ❌ belum** → sampai diisi, aktivasi menjawab "Server pesanan sedang sibuk".
+- Tes lokal (Scalev tiruan) lolos semua: Satuan/Resell, pilih app, app lain tetap terkunci, perangkat ke-3 ditolak, email salah, belum lunas, nomor tidak ada, cookie palsu, reset admin, offline. tes.js 46/46 ✅, tes-alur ✅, tes-merek ✅.
+- Tes lokal: `cf/.dev.vars` (tidak di-commit) berisi RAHASIA, ADMIN_KUNCI, SCALEV_KEY, `SCALEV_API=http://127.0.0.1:8788` (alamat Scalev tiruan) → `npx wrangler@4 dev`.
+
+**Menunggu bos:**
+1. Isi `SCALEV_KEY` di Cloudflare (Workers & Pages → mini-apps → Settings → Variables and Secrets → Add → Secret). Nilai = API key Scalev (butuh izin order:list & order:read).
+2. Setelah itu: tes dengan 1 pesanan asli/percobaan → cek format nomor pesanan & data email/varian di respon asli.
+3. ⚠️ Deploy lama Vercel (mini-apps-umkm-daybloom1.vercel.app) masih membuka semua app tanpa kunci → perlu izin bos untuk dihapus.
+4. Rekam ulang video kasir (fitur cetak) & cuplikan demo ±15 detik (masih rencana F31).

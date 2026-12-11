@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex,nofollow">
+<title>Aktivasi Mini Apps UMKM</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f4f7,#0b0c0f);--card:light-dark(#ffffff,#16181d);--card2:light-dark(#f8f9fb,#1c1f25);
+  --ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5f6672,#9aa1ad);--line:light-dark(#e4e6eb,#272a31);--field:light-dark(#f7f8fa,#111317);
+  --b:#0f766e;--on:#fff;--b2:color-mix(in srgb,var(--b) 11%,var(--card));--b3:color-mix(in srgb,var(--b) 70%,#000);
+  --ok:light-dark(#08754b,#4ade9b);--warn:light-dark(#a35a00,#fbbf4a);--bad:light-dark(#c42b2b,#ff7b72);
+  --sh:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.18);--r:18px}
+:root.gelap{color-scheme:dark}:root.terang{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:clip;padding-bottom:calc(28px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+svg.i{width:1.2em;height:1.2em;flex:none;vertical-align:-.22em}
+/* ---- kepala aplikasi ---- */
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 10px 10px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+header.top .ttl{flex:1;min-width:0}
+header.top b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px;line-height:1.2;overflow:hidden;letter-spacing:-.01em}
+header.top small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ubin{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--u1),var(--u2));box-shadow:0 6px 16px -6px var(--u1),inset 0 1px 0 rgba(255,255,255,.25)}
+.ubin svg{width:24px;height:24px;stroke-width:1.8}
+.ib{background:none;border:0;color:var(--ink);width:42px;height:42px;border-radius:12px;font:inherit;cursor:pointer;flex:none;display:grid;place-items:center;text-decoration:none}
+.ib svg{width:22px;height:22px}
+.ib:hover,.ib:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ib.ai{width:auto;padding:0 12px;gap:6px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);border-radius:999px;height:36px;box-shadow:0 6px 16px -8px #7c3aed}
+.ib.ai svg{width:17px;height:17px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;background:var(--bg);position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:4;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:8px 16px;font:650 15px inherit;font-family:inherit;cursor:pointer;min-height:42px}
+nav.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+main{max-width:680px;margin:0 auto;padding:14px 14px 0}
+/* ---- kartu & isian ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.card h3{font-size:16px;margin:14px 0 8px}
+.hint{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:13.5px;font-weight:650;color:var(--mute);margin-bottom:5px}
+input,select,textarea{width:100%;font:16.5px inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--b)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 22%,transparent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+/* ---- tombol ---- */
+.btn{font:700 15.5px inherit;font-family:inherit;border-radius:14px;padding:11px 16px;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:linear-gradient(180deg,color-mix(in srgb,var(--b) 88%,#fff),var(--b));border-color:var(--b);color:var(--on);box-shadow:0 8px 18px -10px var(--b),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.add{width:100%;border-style:dashed;color:var(--b);background:transparent;box-shadow:none}
+.btn.bad{color:var(--bad)}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px;border-radius:11px;gap:6px}
+.btn.wide{width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts>.btn{flex:1 1 auto}
+/* ---- daftar ---- */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;box-shadow:var(--sh)}
+.item:active{transform:scale(.995)}
+.item .mid{flex:1;min-width:0}
+.item b{display:block;overflow-wrap:anywhere;font-size:16.5px}
+.item small{color:var(--mute);display:block;font-size:14px}
+.item .r{text-align:right;flex:none;font-weight:750}
+/* ---- angka ringkas ---- */
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi small{color:var(--mute);font-size:13px;display:block;font-weight:600}
+.kpi b{font-size:20px;display:block;overflow-wrap:anywhere;letter-spacing:-.01em}
+.kpi .full{grid-column:1/-1;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--b) 55%,#fff) 0%,var(--b) 45%,var(--b3) 100%);border-color:transparent;color:var(--on);padding:16px 18px}
+.kpi .full small{color:inherit;opacity:.85}
+.kpi .full b{font-size:28px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--b2);color:var(--b);white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t td,table.t th{padding:9px 3px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-size:12.5px;color:var(--mute);font-weight:700}
+table.t th.n{white-space:normal}
+table.t .n{text-align:right;white-space:nowrap}
+table.t tr.tot td{font-weight:800;border-bottom:0}
+.hasil{background:var(--b2);border:1px solid color-mix(in srgb,var(--b) 25%,transparent);border-radius:16px;padding:14px;margin-top:8px}
+.hasil .besar{font-size:30px;font-weight:800;color:var(--b);line-height:1.15;letter-spacing:-.02em}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row span:last-child{font-weight:700;text-align:right}
+.baris{display:grid;gap:8px;align-items:end;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.baris .f{margin:0}
+.baris .x{min-height:48px;width:40px;border:0;background:none;color:var(--bad);font-size:20px;cursor:pointer}
+.kosong{text-align:center;color:var(--mute);padding:30px 14px}
+.kosong .ubin{margin:0 auto 12px;width:56px;height:56px;border-radius:17px;opacity:.9}
+.kosong .ubin svg{width:28px;height:28px}
+.banner{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner svg{color:var(--warn)}
+.banner .btn{flex:none;white-space:nowrap}
+input[type=file]{padding:8px;font-size:14.5px}
+input[type=file]::file-selector-button{border:0;background:var(--b2);color:var(--b);font:700 14px inherit;font-family:inherit;border-radius:9px;padding:8px 12px;margin-right:10px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:650 14px inherit;font-family:inherit;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chips button.on{background:var(--b2);border-color:var(--b);color:var(--b)}
+/* ---- lembar bawah ---- */
+.ov{position:fixed;inset:0;background:rgba(6,8,12,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:muncul .18s ease-out}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:93vh;overflow:auto;border-radius:26px 26px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));animation:naik .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet .sh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:8px;padding:18px 0 10px;z-index:2}
+.sheet .sh::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--line)}
+.sheet .sh b{flex:1;font-size:19px;letter-spacing:-.01em}
+@keyframes muncul{from{opacity:0}}@keyframes naik{from{transform:translateY(40px);opacity:.4}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#111318;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.langkah{counter-reset:l;list-style:none;padding:0;margin:0}
+.langkah li{counter-increment:l;position:relative;padding:2px 0 14px 44px}
+.langkah li::before{content:counter(l);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:10px;background:var(--b2);color:var(--b);display:grid;place-items:center;font-weight:800;font-size:14.5px}
+.pre{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;max-height:340px;overflow:auto;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5}
+.cari{margin-bottom:12px}
+.prod{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.prod button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:76px;position:relative;box-shadow:var(--sh)}
+.prod button b{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.prod button small{color:var(--b);font-weight:750}
+.prod button i{position:absolute;top:8px;right:8px;background:var(--b);color:var(--on);font-style:normal;font-weight:800;font-size:12.5px;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px}
+.qty{display:inline-flex;align-items:center;gap:4px}
+.qty button{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px inherit;cursor:pointer}
+.qty b{min-width:28px;text-align:center}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;padding:18px 10px 4px}
+.foot a{color:inherit}
+.foto{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none;background:var(--line)}
+/* ---- pilihan tema & asisten AI ---- */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;color:var(--mute);font:650 14.5px inherit;font-family:inherit;border-radius:10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.aihero{border:0;color:#fff;background:radial-gradient(120% 150% at 100% 0%,#db2777 0%,#7c3aed 45%,#312e81 100%)}
+.aihero .hint{color:rgba(255,255,255,.85)}
+.aihero h2{display:flex;align-items:center;gap:8px;font-size:19px}
+.ai-ub{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777)}
+.ai-ub svg{width:21px;height:21px}
+@media (max-width:370px){.g3{grid-template-columns:1fr 1fr}.kpi b{font-size:17.5px}header.top b{font-size:16.5px}.ib.ai span{display:none}.ib.ai{padding:0 10px}}
+@media print{header.top,nav.tabs,.acts,.foot{display:none}}
+
+.top .ubin{width:40px;height:40px}
+input,select{width:100%}
+#pesan{display:none;border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+#pesan.salah{display:block;background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
+#pesan.ok{display:block;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line))}
+.btn.besar{width:100%;padding:14px;font-size:16px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="card">
+  <h2 id="judul">Aktifkan aplikasi kamu</h2>
+  <p class="hint" id="ket">Isi nomor pesanan dan email yang kamu pakai saat membeli. Cukup sekali di HP/laptop ini.</p>
+  <div id="pesan" role="status"></div>
+  <form id="form">
+   <label class="f" id="f-kunci" hidden><span>Kunci admin</span><input id="kunci" type="password" autocomplete="off"></label>
+   <label class="f"><span>Nomor pesanan</span><input id="nomor" required autocomplete="off" placeholder="Lihat di email / WA bukti pembelian"></label>
+   <label class="f" id="f-email"><span>Email saat membeli</span><input id="email" type="email" required autocomplete="email" inputmode="email"></label>
+   <label class="f" id="f-app" hidden><span>Pilih 1 aplikasi (paket Satuan)</span><select id="app"><option value="">— pilih aplikasi —</option></select>
+    <small class="hint">Aplikasi yang dipilih tidak bisa diganti, jadi pilih dengan teliti.</small></label>
+   <button class="btn main besar" id="kirim">Aktifkan</button>
+  </form>
+  <p class="hint">Bisa dipakai di 2 perangkat. Ganti HP atau ada kendala? <a id="wa" target="_blank" rel="noopener">Chat WA admin</a>.</p>
+ </div>
+</main>
+<script>
+const APP_WARNA={"kasir": ["#4338ca", "#6366f1"], "nota": ["#047857", "#10b981"], "buku-kas": ["#c2410c", "#fb923c"], "stok": ["#be185d", "#ec4899"], "pesanan": ["#0369a1", "#38bdf8"], "utang": ["#6d28d9", "#a78bfa"], "pelanggan": ["#0f766e", "#2dd4bf"], "katalog": ["#b91c1c", "#f87171"], "prompt-ai": ["#b45309", "#fbbf24"], "hpp": ["#1d4ed8", "#60a5fa"], "harga-online": ["#a21caf", "#e879f9"], "cek-promo": ["#15803d", "#4ade80"], "balik-modal": ["#be123c", "#fb7185"], "gaji": ["#0e7490", "#22d3ee"], "laundry": ["#7e22ce", "#c084fc"], "antrean": ["#4d7c0f", "#a3e635"], "servis": ["#4338ca", "#6366f1"], "olshop": ["#047857", "#10b981"], "kos": ["#c2410c", "#fb923c"], "penawaran": ["#be185d", "#ec4899"], "kalender-promo": ["#0369a1", "#38bdf8"], "skala-resep": ["#6d28d9", "#a78bfa"], "belanja": ["#0f766e", "#2dd4bf"], "catering": ["#b91c1c", "#f87171"], "tarif-laundry": ["#b45309", "#fbbf24"], "titip-jual": ["#1d4ed8", "#60a5fa"], "reseller": ["#a21caf", "#e879f9"], "arisan": ["#15803d", "#4ade80"], "ternak": ["#be123c", "#fb7185"], "grosir": ["#0e7490", "#22d3ee"], "stempel": ["#7e22ce", "#c084fc"], "label-harga": ["#4d7c0f", "#a3e635"], "pajak": ["#4338ca", "#6366f1"], "shift": ["#047857", "#10b981"], "jahit": ["#c2410c", "#fb923c"], "percetakan": ["#be185d", "#ec4899"], "konter": ["#0369a1", "#38bdf8"], "rental": ["#6d28d9", "#a78bfa"], "target": ["#0f766e", "#2dd4bf"], "cicilan": ["#b91c1c", "#f87171"], "repack": ["#b45309", "#fbbf24"], "bagi-hasil": ["#1d4ed8", "#60a5fa"], "supplier": ["#a21caf", "#e879f9"], "tagihan": ["#15803d", "#4ade80"], "nama-usaha": ["#be123c", "#fb7185"]};
+// ===== ikon garis (SVG), dipakai aplikasi & halaman daftar =====
+const IKON={
+  star:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8Z"/>',
+  barcode:'<path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>',
+  percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  layers:'<path d="m12 2 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1 2.5-.5 5.1-2.1 6.8-4.9"/>',
+  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m11.5 11.5 9.5-9.5M18 5l3 3M15 8l3 3"/>',
+  chef:'<path d="M17 21a1 1 0 0 0 1-1v-5.4a4 4 0 0 0 1.5-7.4 5 5 0 0 0-9.6-2.7A4 4 0 0 0 6 14.6V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
+  ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+  coins:'<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>',
+  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  swap:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6z"/>',
+  calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+  store:'<path d="m2 7 1.5-4h17L22 7"/><path d="M4 11v9h16v-9"/><path d="M2 7h20v1a3 3 0 0 1-5 2.2 3 3 0 0 1-5 0 3 3 0 0 1-5 0A3 3 0 0 1 2 8Z"/><path d="M10 20v-5h4v5"/>',
+  tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  shirt:'<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+  clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 12h8M8 16h5"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  close:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  external:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+  cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 6H5.1"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  offline:'<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.5-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-11.3-3.8M2 2l20 20"/>',
+  zap:'<path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/>',
+  arrow:'<path d="M5 12h14M13 5l7 7-7 7"/>',
+  print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+};
+const ik=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n]||IKON.grid}</svg>`;
+// warna ubin ikon per kategori
+const KAT_WARNA={'Jualan Harian':['#4f46e5','#7c3aed'],'Keuangan':['#047857','#10b981'],'Harga & Modal':['#c2410c','#f59e0b'],'Promosi':['#be185d','#f43f5e'],'Khusus Usaha':['#0369a1','#06b6d4']};
+const ubin=(nama,kat,cls='ubin')=>{const [a,b]=(typeof APP_WARNA!=='undefined'&&APP_WARNA[kat])||KAT_WARNA[kat]||['#334155','#64748b'];return `<span class="${cls}" style="--u1:${a};--u2:${b}">${ik(nama)}</span>`};
+// emoji lama di tombol -> ikon garis
+const EMOJI_IKON={'📄':'file','💬':'chat','📣':'bell','✅':'check','📋':'copy','📤':'share','🖼️':'image','🚚':'truck','🏷️':'tag','🛒':'cart','⬇':'download','⬆':'upload','👀':'eye','✏️':'edit','➕':'plus','➖':'minus','📸':'image','📢':'bell','🎬':'zap','💡':'sparkles','🗓️':'calendar','🖨️':'print','🔔':'bell','📞':'phone','💰':'wallet','🧾':'receipt'};
+function hiasIkon(root){
+  root.querySelectorAll('.btn,.chips button,label.item b,.prod button b').forEach(el=>{
+    const t=el.firstChild;if(!t||t.nodeType!==3)return;const s=t.textContent.trimStart();
+    for(const [e,n] of Object.entries(EMOJI_IKON)){const e2=e.replace('️','');
+      if(s.startsWith(e)||s.startsWith(e2)){const pj=s.startsWith(e)?e.length:e2.length;t.textContent=s.slice(pj).replace(/^️?\s*/,'');el.insertAdjacentHTML('afterbegin',ik(n));break}}
+  });
+}
+
+const APPS=[{"slug": "kasir", "judul": "Kasir Simpel"}, {"slug": "nota", "judul": "Nota & Invoice"}, {"slug": "buku-kas", "judul": "Buku Kas Harian"}, {"slug": "stok", "judul": "Stok Barang"}, {"slug": "pesanan", "judul": "Catatan Pesanan (PO) & DP"}, {"slug": "utang", "judul": "Utang Piutang"}, {"slug": "pelanggan", "judul": "Data Pelanggan & Repeat Order"}, {"slug": "katalog", "judul": "Katalog & Daftar Harga WA"}, {"slug": "prompt-ai", "judul": "Prompt Promosi AI"}, {"slug": "hpp", "judul": "Hitung HPP & Harga Jual"}, {"slug": "harga-online", "judul": "Harga Marketplace & Ojol"}, {"slug": "cek-promo", "judul": "Cek Promo & Diskon Aman"}, {"slug": "balik-modal", "judul": "Hitung Modal & Balik Modal"}, {"slug": "gaji", "judul": "Gaji & Absen Karyawan"}, {"slug": "laundry", "judul": "Nota Laundry"}, {"slug": "antrean", "judul": "Antrean & Booking"}, {"slug": "servis", "judul": "Nota Servis & Pengingat"}, {"slug": "olshop", "judul": "Rekap Pesanan Olshop"}, {"slug": "kos", "judul": "Tagihan Kos & Kontrakan"}, {"slug": "penawaran", "judul": "Surat Penawaran Harga"}, {"slug": "kalender-promo", "judul": "Kalender Promo & Ide Konten"}, {"slug": "skala-resep", "judul": "Skala Resep"}, {"slug": "belanja", "judul": "Daftar Belanja Bahan"}, {"slug": "catering", "judul": "Hitung Paket Catering & Hampers"}, {"slug": "tarif-laundry", "judul": "Hitung Tarif Laundry"}, {"slug": "titip-jual", "judul": "Catatan Titip Jual"}, {"slug": "reseller", "judul": "Hitung Untung Reseller & Dropship"}, {"slug": "arisan", "judul": "Catatan Arisan"}, {"slug": "ternak", "judul": "Catatan Pakan & Panen"}, {"slug": "grosir", "judul": "Harga Grosir & Eceran"}, {"slug": "stempel", "judul": "Kartu Stempel Pelanggan"}, {"slug": "label-harga", "judul": "Label Harga & Barcode"}, {"slug": "pajak", "judul": "Hitung Pajak UMKM 0,5%"}, {"slug": "shift", "judul": "Jadwal Shift Karyawan"}, {"slug": "jahit", "judul": "Nota Jahit & Ukuran Badan"}, {"slug": "percetakan", "judul": "Nota Percetakan & Sablon"}, {"slug": "konter", "judul": "Buku Konter Pulsa & PPOB"}, {"slug": "rental", "judul": "Catatan Sewa & Rental"}, {"slug": "target", "judul": "Target Penjualan"}, {"slug": "cicilan", "judul": "Cicilan & Kredit Pelanggan"}, {"slug": "repack", "judul": "Hitung Harga Repack"}, {"slug": "bagi-hasil", "judul": "Bagi Hasil & Patungan"}, {"slug": "supplier", "judul": "Supplier & Banding Harga"}, {"slug": "tagihan", "judul": "Pengingat Tagihan Usaha"}, {"slug": "nama-usaha", "judul": "Ide Nama Usaha & Slogan (AI)"}],WA='6282292033555',ADMIN=location.search.includes('admin');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Mini Apps UMKM</b><small>Aktivasi pembeli</small></div>`;
+$('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Halo admin, saya mau tanya soal aktivasi Mini Apps UMKM. Nomor pesanan: ')}`;
+$('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
+if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
+ $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#kirim').textContent='Reset perangkat'}
+// id perangkat: dibuat sekali, disimpan di HP ini
+let dev=localStorage.getItem('mini:perangkat');
+if(!dev){dev=crypto.getRandomValues(new Uint32Array(4)).join('-');localStorage.setItem('mini:perangkat',dev)}
+const tampil=(t,ok)=>{const p=$('#pesan');p.className=ok?'ok':'salah';p.textContent=t};
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const b=$('#kirim');b.disabled=true;
+ try{
+  const kirim=ADMIN?{kunci:$('#kunci').value,nomor:$('#nomor').value}:{nomor:$('#nomor').value,email:$('#email').value,app:$('#app').value,perangkat:dev,ke:location.pathname==='/aktivasi'?'':location.pathname};
+  const r=await fetch(ADMIN?'/admin/reset':'/aktivasi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(kirim)});
+  const d=await r.json();
+  if(d.pilihApp){$('#f-app').hidden=false;$('#app').required=true;tampil(d.pesan,true);$('#app').focus();return}
+  if(!r.ok)return tampil(d.pesan||'Gagal, coba lagi.');
+  tampil(d.pesan,true);
+  if(d.ke)setTimeout(()=>location.href=d.ke,800)
+ }catch(err){tampil('Tidak tersambung ke internet. Coba lagi.')}
+ finally{b.disabled=false}
+};
+</script></body></html>

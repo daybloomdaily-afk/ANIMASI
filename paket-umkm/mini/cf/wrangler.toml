@@ -7,3 +7,9 @@ workers_dev = true
 
 [site]
 bucket = "../dist"
+
+# Daftar pesanan yang sudah aktivasi (perangkat, app pilihan Satuan).
+# Secret (wrangler secret put): RAHASIA (tanda tangan cookie), ADMIN_KUNCI (reset perangkat), SCALEV_KEY (API key Scalev).
+[[kv_namespaces]]
+binding = "AKTIVASI"
+id = "1949c654b8fe45f79d8fe6645e9cc468"

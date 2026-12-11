@@ -2,7 +2,8 @@
 const VERSI = 'mini-/*VERSI*/';
 const BERKAS = /*BERKAS*/;
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS)).then(() => self.skipWaiting()));
+  // satu per satu: aplikasi yang tidak termasuk paket pembeli (dikunci) dilewati saja
+  e.waitUntil(caches.open(VERSI).then(c => Promise.allSettled(BERKAS.map(b => fetch(b).then(r => r.ok ? c.put(b, r) : r.body && r.body.cancel())))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSI).map(k => caches.delete(k)))).then(() => self.clients.claim()));

@@ -2,7 +2,8 @@
 const VERSI = 'mini-e822052ffb';
 const BERKAS = ["./", "index.html", "kasir.html", "nota.html", "buku-kas.html", "stok.html", "pesanan.html", "utang.html", "pelanggan.html", "katalog.html", "prompt-ai.html", "hpp.html", "harga-online.html", "cek-promo.html", "balik-modal.html", "gaji.html", "laundry.html", "antrean.html", "servis.html", "olshop.html", "kos.html", "penawaran.html", "kalender-promo.html", "skala-resep.html", "belanja.html", "catering.html", "tarif-laundry.html", "titip-jual.html", "reseller.html", "arisan.html", "ternak.html", "grosir.html", "stempel.html", "label-harga.html", "pajak.html", "shift.html", "jahit.html", "percetakan.html", "konter.html", "rental.html", "target.html", "cicilan.html", "repack.html", "bagi-hasil.html", "supplier.html", "tagihan.html", "nama-usaha.html"];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS)).then(() => self.skipWaiting()));
+  // satu per satu: aplikasi yang tidak termasuk paket pembeli (dikunci) dilewati saja
+  e.waitUntil(caches.open(VERSI).then(c => Promise.allSettled(BERKAS.map(b => fetch(b).then(r => r.ok ? c.put(b, r) : r.body && r.body.cancel())))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSI).map(k => caches.delete(k)))).then(() => self.clients.claim()));
