@@ -739,3 +739,20 @@ Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" 
 - Iklan bergaya "peluang usaha" seperti iklan Imron, **tanpa angka penghasilan**. Halaman jualan berisi semua tawaran: aplikasi satuan, Untung Bersih Lengkap (produk utama), dan bundle resell.
 - Pemilik tidak peduli reseller menjual ke siapa. Fokusnya: **produk yang benar-benar berguna dan menjawab pain di komentar** (F17).
 - ❓ Isi paket (aplikasi apa saja, cukup 15 atau tambah niche lain) masih dibahas.
+
+#### F20. Riset jumlah aplikasi paket resell (11 Des)
+Sumber: Meta Ads Library (ID, iklan aktif) + pencarian web.
+| Pemain | Jumlah | Catatan |
+|---|---|---|
+| Imron Ads | "40 aplikasi" (unduhan 29 tools) | ≥10 iklan aktif. Iklan pertama ±6 Nov (±35 hari). Iklan baru 9 Des "Beli 40 Aplikasi Siap Jual" → kemungkinan besar laku. |
+| Nishima Media | "40 Aplikasi AI Siap Pakai & Dijual" | Mulai 10 Des, meniru angka 40. |
+| R-digital | 77 aplikasi, Rp59rb | Dari riset F1. |
+| CreatorSuite ID | 51 app white-label | Bentuknya dashboard. |
+| Ratakan AI Bundle | 10 software white-label | |
+| Paket PLR campuran | 500 sampai "1 juta+" produk, Rp50rb | Ebook/template campur. |
+| Pembanding non-resell | ARIAL "3 Tools UMKM dalam 1 Aplikasi"; Digitera kasir Rp79rb + **garansi uang kembali** | |
+
+**Kesimpulan:** angka patokan pasar sekarang **40**. Angka yang jauh lebih besar (77, 500) dipakai produk asal-asalan. Keluhan di komentar menunjukkan angka besar tidak membuat orang percaya.
+- 💡 Usulan Claude: **40 mini app UMKM**. Jumlahnya sama dengan patokan pasar, tapi menang di isi: semua untuk UMKM, semua bisa dicoba, ada daftar tulisan lengkap, ada support WA.
+- Semua app dibangun dari 1 kerangka bersama supaya cepat dan seragam.
+- ❓ Menunggu keputusan pemilik soal jumlah dan daftar.
