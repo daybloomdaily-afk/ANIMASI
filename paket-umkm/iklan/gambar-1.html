@@ -2,39 +2,33 @@
 <html lang="id"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#fff;overflow:hidden;background:radial-gradient(800px 700px at 70% 55%,#0f4a30 0%,transparent 65%),#050d1a}
-.wrap{height:100%;padding:48px 56px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;align-self:flex-start}
-.brand img{width:52px;height:52px;border-radius:12px}
-h1{font-family:"Inter Display";font-weight:900;font-size:96px;line-height:.98;letter-spacing:-3px;margin-top:34px}
-h1 span{color:#4ade80}
-.vis{position:relative;display:flex;align-items:center;gap:26px;margin-top:44px}
-.ph{border-radius:34px;border:8px solid #1e293b;overflow:hidden;background:#0b1220}
-.ph img{display:block;width:100%}
-.a{width:270px;height:500px;filter:grayscale(1) brightness(.6);transform:rotate(-5deg)}
-.b{width:330px;height:600px;border-color:#4ade80;box-shadow:0 0 80px #22c55e88}
-.lab{font-weight:900;font-size:24px;margin-top:14px}
-.lab.g{color:#4ade80}.lab.m{color:#64748b}
-.arr{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:900;font-size:22px;color:#facc15}
-.arr b{font-size:70px;line-height:.8}
-.ticks{display:flex;gap:28px;margin-top:34px;font-size:28px;font-weight:800}
-.ticks span:before{content:"✓ ";color:#4ade80}
-.bot{margin-top:auto;display:flex;gap:18px;width:100%;align-items:stretch}
-.price{border:3px solid #facc15;border-radius:24px;padding:12px 24px}
-.old{font-size:26px;color:#94a3b8;text-decoration:line-through;text-decoration-color:#f87171;text-decoration-thickness:4px;font-weight:700}
-.new{font-family:"Inter Display";font-size:64px;font-weight:900;color:#facc15;line-height:1}
-.cta{flex:1;background:#22c55e;color:#052e16;border-radius:24px;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:900;font-size:42px;box-shadow:0 8px 0 #14532d}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#fff;overflow:hidden;background:linear-gradient(160deg,#0a1628 0%,#050b16 60%,#1a0d05 100%)}
+.wrap{position:relative;height:100%;padding:56px 60px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;opacity:.9}
+.brand img{width:46px;height:46px;border-radius:10px}
+.pre{margin-top:44px;font-size:26px;font-weight:800;letter-spacing:.5px;color:#cbd5e1;text-transform:uppercase;width:560px}
+h1{font-family:"Inter Display";font-weight:900;font-size:80px;line-height:.95;letter-spacing:-2px;margin-top:18px;text-transform:uppercase;width:640px}
+h1 em{font-style:normal;color:#fb923c}
+ul{list-style:none;margin-top:44px;width:600px}
+li{font-size:31px;font-weight:600;margin:16px 0;line-height:1.2;color:#e2e8f0}
+li:before{content:"→ ";color:#fb923c;font-weight:900}
+li.b{font-weight:900;color:#fff}
+.ph{position:absolute;right:-30px;top:250px;width:400px;height:820px;border-radius:52px;border:12px solid #1e293b;overflow:hidden;transform:rotate(6deg);box-shadow:0 40px 90px #000c,0 0 0 2px #fb923c55}
+.ph img{width:100%;display:block}
+.micro{position:absolute;left:60px;bottom:170px;font-size:26px;color:#94a3b8;font-weight:700}
+.micro s{text-decoration-color:#f87171;text-decoration-thickness:3px}
+.micro b{color:#fb923c;font-size:34px}
+.btn{position:absolute;left:60px;right:60px;bottom:56px;background:#fb923c;color:#1a0d05;border-radius:999px;padding:24px;text-align:center;font-family:"Inter Display";font-weight:900;font-size:40px}
 </style></head><body><div class="wrap">
 <div class="brand"><img src="aset/logo.png">Usaha Digital</div>
-<h1>45 Aplikasi UMKM<br><span>Atas Nama Merekmu.</span></h1>
-<div class="vis">
- <div><div class="ph a"><img src="aset/sebelum.png"></div><div class="lab m">Toko Contoh</div></div>
- <div class="arr"><b>→</b>1x ganti</div>
- <div><div class="ph b"><img src="aset/sesudah-depan.png"></div><div class="lab g">Merek kamu</div></div>
-</div>
-<div class="ticks"><span>Tanpa coding</span><span>Sekali bayar</span><span>Hak jual ulang</span></div>
-<div class="bot">
- <div class="price"><div class="old">Rp199.000</div><div class="new">Rp99rb</div></div>
- <div class="cta">Ambil Sekarang →</div>
-</div>
+<div class="pre">Pengin punya produk digital sendiri?</div>
+<h1>Jual aplikasi yang dipakai UMKM <em>tiap hari.</em></h1>
+<ul>
+ <li>Bukan tools yang sekali coba lalu dihapus</li>
+ <li>Bukan bikin aplikasi dari nol</li>
+ <li class="b">Cuma 45 aplikasi kasir, stok, nota… atas namamu</li>
+</ul>
+<div class="ph"><img src="aset/sesudah-depan.png"></div>
+<div class="micro"><s>Rp199rb</s> <b>Rp99rb</b> sekali bayar · s.d. 31 Des</div>
+<div class="btn">👉 Lihat 45 Aplikasinya</div>
 </div></body></html>
