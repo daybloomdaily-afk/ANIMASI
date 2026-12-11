@@ -2,84 +2,59 @@
 <html lang="id"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#fff;overflow:hidden;
- background:radial-gradient(900px 600px at 85% 10%,#0f3d2a 0%,transparent 60%),radial-gradient(800px 600px at 0% 100%,#0b2a4a 0%,transparent 60%),#050b16}
-.wrap{position:relative;height:100%;padding:44px 52px}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#0b1a2e;overflow:hidden;background:#eef7f1}
+.wrap{height:100%;padding:44px 50px;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:28px;letter-spacing:-.3px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:28px}
 .brand img{width:58px;height:58px;border-radius:14px}
-.promo{background:#facc15;color:#111;font-weight:900;font-size:22px;padding:10px 20px;border-radius:999px;transform:rotate(-2deg)}
-h1{font-family:"Inter Display";font-weight:900;font-size:68px;line-height:.98;letter-spacing:-2px;margin-top:24px;text-transform:uppercase}
-h1 .y{color:#facc15}
-h1 .g{color:#22c55e}
-.sub{font-size:27px;font-weight:600;color:#cbd5e1;margin-top:16px;line-height:1.25}
-.sub b{color:#fff}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
-.card{border-radius:26px;padding:22px 22px 24px;position:relative;overflow:hidden}
-.lama{background:linear-gradient(180deg,#2a0f14,#170a0e);border:2px solid #7f1d1d}
-.baru{background:linear-gradient(180deg,#0d2e20,#081a13);border:2px solid #22c55e;box-shadow:0 0 50px #22c55e44}
-.tag{display:inline-block;font-weight:900;font-size:24px;padding:8px 16px;border-radius:12px;margin-bottom:16px}
-.lama .tag{background:#7f1d1d;color:#fecaca}
-.baru .tag{background:#22c55e;color:#052e16}
-.li{display:flex;gap:10px;align-items:flex-start;font-size:23px;font-weight:600;line-height:1.2;margin:9px 0}
-.li i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px}
-.lama .li i{background:#dc2626}
-.baru .li i{background:#22c55e;color:#052e16}
-.lama .li{color:#fca5a5}
-.phones{display:flex;gap:12px;margin-top:14px}
-.ph{flex:1;border-radius:20px;border:5px solid #0b1220;overflow:hidden;height:215px;background:#0b1220;box-shadow:0 10px 30px #0008}
+.pill{background:#0b1a2e;color:#fff;font-weight:800;font-size:20px;padding:10px 18px;border-radius:999px}
+.pill b{color:#4ade80}
+.kick{margin-top:30px;font-size:26px;font-weight:800;color:#15803d}
+h1{font-family:"Inter Display";font-weight:900;font-size:70px;line-height:1.08;letter-spacing:-2px;margin-top:8px}
+h1 u{text-decoration:none;background:#0b1a2e;color:#4ade80;padding:0 12px;border-radius:12px}
+.sub{font-size:27px;font-weight:600;color:#334155;margin-top:16px;line-height:1.3}
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;position:relative}
+.day:before{content:"";position:absolute;left:30px;right:30px;top:21px;height:4px;background:#86efac;border-radius:4px}
+.slot{position:relative}
+.jam{position:relative;display:inline-block;background:#16a34a;color:#fff;font-weight:900;font-size:21px;padding:8px 14px;border-radius:12px}
+.what{font-size:20px;font-weight:800;margin-top:12px;line-height:1.15;min-height:46px}
+.ph{margin-top:10px;height:440px;border-radius:22px;border:5px solid #0b1a2e;overflow:hidden;background:#fff;box-shadow:0 14px 30px #0b1a2e33}
 .ph img{width:100%;display:block}
-.ph.grey img{filter:grayscale(1) brightness(.7)}
-.cap{font-size:17px;font-weight:700;text-align:center;margin-top:8px;color:#94a3b8}
-.baru .cap{color:#86efac}
-.steps{display:flex;align-items:center;gap:10px;margin-top:20px}
-.st{flex:1;background:#0f172a;border:2px solid #1e293b;border-radius:18px;padding:14px 12px;text-align:center;font-weight:800;font-size:22px;line-height:1.15}
-.st span{display:block;color:#22c55e;font-size:18px;font-weight:900;margin-bottom:4px}
-.arr{color:#facc15;font-size:34px;font-weight:900}
-.price{display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#0f172a;border:2px solid #facc15;border-radius:24px;padding:16px 26px}
-.old{font-size:30px;color:#94a3b8;text-decoration:line-through;text-decoration-color:#ef4444;text-decoration-thickness:4px;font-weight:700}
-.new{font-family:"Inter Display";font-size:68px;font-weight:900;color:#facc15;line-height:1;letter-spacing:-2px}
-.note{font-size:20px;font-weight:700;color:#e2e8f0;text-align:right;line-height:1.3}
-.note b{color:#f87171}
-.cta{margin-top:18px;background:linear-gradient(180deg,#22c55e,#16a34a);color:#052e16;border-radius:22px;padding:16px;text-align:center;font-family:"Inter Display";font-weight:900;font-size:40px;letter-spacing:-.5px;box-shadow:0 10px 0 #14532d}
-.foot{text-align:center;font-size:19px;color:#94a3b8;margin-top:20px;font-weight:600}
+.app{margin-top:10px;font-size:19px;font-weight:800;color:#15803d}
+.who{margin-top:24px;background:#fff;border-radius:22px;padding:18px 22px;border:2px solid #bbf7d0}
+.who h3{font-size:23px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#ecfdf5;border:2px solid #86efac;font-size:19px;font-weight:700;padding:5px 12px;border-radius:999px}
+.chip.d{background:#0b1a2e;border-color:#0b1a2e;color:#fff}
+.bottom{margin-top:auto;display:flex;gap:16px;align-items:stretch}
+.price{background:#0b1a2e;color:#fff;border-radius:22px;padding:14px 22px;text-align:center}
+.old{font-size:24px;color:#94a3b8;text-decoration:line-through;text-decoration-color:#f87171;text-decoration-thickness:3px;font-weight:700}
+.new{font-family:"Inter Display";font-size:60px;font-weight:900;color:#4ade80;line-height:1}
+.cta{flex:1;background:#16a34a;color:#fff;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:"Inter Display";font-weight:900;font-size:36px;line-height:1.1;box-shadow:0 8px 0 #14532d}
+.cta small{font-family:Inter;font-size:19px;font-weight:700;margin-top:6px;color:#dcfce7}
 </style></head><body><div class="wrap">
 <div class="top">
  <div class="brand"><img src="aset/logo.png">Usaha Digital</div>
- <div class="promo">PROMO AKHIR TAHUN</div>
+ <div class="pill">Promo s.d. <b>31 Des</b></div>
 </div>
-<h1>Nggak bisa ngoding?<br>Tetap bisa <span class="y">jual 45 aplikasi</span> <span class="g">atas namamu.</span></h1>
-<p class="sub">Aplikasi usaha UMKM yang <b>sudah jadi</b>. Kamu tinggal ganti nama &amp; logo, lalu jual lagi.</p>
+<div class="kick">Bukan aplikasi iseng yang sekali coba lalu dihapus.</div>
+<h1>Ini aplikasi yang dibuka UMKM <u>tiap hari.</u></h1>
+<p class="sub">Dan sekarang bisa kamu jual atas nama merekmu sendiri.</p>
 
-<div class="vs">
- <div class="card lama">
-  <div class="tag">❌ CARA LAMA</div>
-  <div class="li"><i>✕</i>Belajar coding berbulan-bulan</div>
-  <div class="li"><i>✕</i>Sewa programmer, mahal</div>
-  <div class="li"><i>✕</i>Bayar server tiap bulan</div>
-  <div class="phones"><div class="ph grey"><img src="aset/sebelum.png"></div></div>
-  <div class="cap">Masih nama orang lain</div>
- </div>
- <div class="card baru">
-  <div class="tag">✅ PAKAI PAKET INI</div>
-  <div class="li"><i>✓</i>45 aplikasi langsung jadi</div>
-  <div class="li"><i>✓</i>Ganti merek otomatis</div>
-  <div class="li"><i>✓</i>Online hari ini, hosting gratis</div>
-  <div class="phones"><div class="ph"><img src="aset/sesudah-depan.png"></div><div class="ph"><img src="aset/sesudah-app.png"></div></div>
-  <div class="cap">Jadi merek kamu sendiri</div>
- </div>
+<div class="day">
+ <div class="slot"><span class="jam">07.00</span><div class="what">Buka toko, cek barang menipis</div><div class="ph"><img src="aset/hari-stok.png"></div><div class="app">Stok Barang</div></div>
+ <div class="slot"><span class="jam">12.00</span><div class="what">Pembeli ramai, hitung cepat</div><div class="ph"><img src="aset/hari-kasir.png"></div><div class="app">Kasir + struk WA</div></div>
+ <div class="slot"><span class="jam">16.00</span><div class="what">Ada yang bayar nanti</div><div class="ph"><img src="aset/hari-utang.png"></div><div class="app">Utang Piutang</div></div>
+ <div class="slot"><span class="jam">21.00</span><div class="what">Tutup toko, hitung uang</div><div class="ph"><img src="aset/hari-kas.png"></div><div class="app">Buku Kas Harian</div></div>
 </div>
 
-<div class="steps">
- <div class="st"><span>LANGKAH 1</span>Isi nama + logo</div><div class="arr">›</div>
- <div class="st"><span>LANGKAH 2</span>Unduh 1 file ZIP</div><div class="arr">›</div>
- <div class="st"><span>LANGKAH 3</span>Online &amp; jual</div>
+<div class="who">
+ <h3>45 aplikasi, pembelinya jelas:</h3>
+ <div class="chips"><span class="chip">Warung</span><span class="chip">Kuliner</span><span class="chip">Laundry</span><span class="chip">Kos-kosan</span><span class="chip">Olshop</span><span class="chip">Servis HP</span><span class="chip">Jahit</span><span class="chip">Percetakan</span><span class="chip">Catering</span><span class="chip d">+ lainnya</span></div>
 </div>
 
-<div class="price">
- <div><div class="old">Rp199.000</div><div class="new">Rp99.000</div></div>
- <div class="note">Sekali bayar, tanpa biaya bulanan<br><b>Harga naik 1 Januari 2027</b></div>
+<div class="bottom">
+ <div class="price"><div class="old">Rp199.000</div><div class="new">Rp99rb</div></div>
+ <div class="cta">Ambil Paket 45 Aplikasi<small>Hak jual ulang · ganti merek otomatis · sekali bayar</small></div>
 </div>
-<div class="cta">AMBIL PAKETNYA SEKARANG →</div>
-<div class="foot">Hak jual ulang · 48 video tutorial · Materi promosi siap pakai · Garansi Berfungsi</div>
 </div></body></html>
