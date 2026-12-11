@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, use
 
 export type Kotak = {x: number; y: number; w: number; h: number} | null;
 export type Frame = {img: string; langkah: number; kotak: Kotak; jenis: 'ketuk' | 'hasil' | 'sorot' | 'layar'};
-export type DataTutorial = {slug: string; judul: string; ringkas: string; warna: string; ubin: string; bantu: string[]; frames: Frame[]};
+export type DataTutorial = {slug: string; judul: string; ringkas: string; warna: string; ubin: string; bantu: string[]; frames: Frame[]; penutup?: string};
 
 export const FPS = 30;
 const INTRO = 75, OUTRO = 90;
@@ -52,7 +52,7 @@ const Gambar: React.FC<{d: DataTutorial; f: Frame; dur: number; masuk: boolean}>
   const denyut = 1 + .04 * Math.sin(fr / 6);
   return (
     <AbsoluteFill style={{opacity: op}}>
-      <Img src={staticFile(`tutorial/${d.slug}/${f.img}`)} style={{width: HP_W, height: HP_H}} />
+      <Img src={staticFile(`tutorial/${d.slug}/${f.img}`)} style={{width: HP_W, height: HP_H, objectFit: 'cover', objectPosition: 'top'}} />
       {k && f.jenis === 'sorot' && (
         <div style={{position: 'absolute', left: k.x * SKALA - 10, top: k.y * SKALA - 10, width: k.w * SKALA + 20, height: k.h * SKALA + 20, borderRadius: 22,
           boxShadow: `0 0 0 4000px rgba(10,12,20,${.55 * sorot}), 0 0 0 ${6 * sorot}px ${d.warna}`, transform: `scale(${denyut})`}} />
@@ -127,7 +127,7 @@ export const Tutorial: React.FC<DataTutorial> = (d) => {
         <AbsoluteFill style={{opacity: outroOp, justifyContent: 'center', alignItems: 'center', padding: 90, textAlign: 'center', gap: 36}}>
           <Ubin html={d.ubin} size={180} />
           <div style={{fontSize: 92, fontWeight: 800, letterSpacing: -2}}>Selesai! 🎉</div>
-          <div style={{fontSize: 46, lineHeight: 1.4, color: '#e2e8f0', maxWidth: 900}}>Masih bingung? Ketuk tombol <b style={{background: d.warna, padding: '0 14px', borderRadius: 12}}>?</b> di aplikasi untuk melihat cara pakai kapan saja.</div>
+          <div style={{fontSize: 46, lineHeight: 1.4, color: '#e2e8f0', maxWidth: 900}}>{d.penutup ? <Tebal teks={d.penutup} warna={d.warna} /> : <>Masih bingung? Ketuk tombol <b style={{background: d.warna, padding: '0 14px', borderRadius: 12}}>?</b> di aplikasi untuk melihat cara pakai kapan saja.</>}</div>
         </AbsoluteFill>
       )}
     </AbsoluteFill>

@@ -33,7 +33,7 @@ for(const slug of urut){
   const tandai=async(target,dalamSheet)=>p.evaluate(([target,dalamSheet])=>{
     document.querySelectorAll('[data-sorot]').forEach(e=>e.removeAttribute('data-sorot'));
     const lihat=e=>e&&e.offsetParent!==null;let el,bisaKetuk=true;
-    if(target.startsWith('css:')){el=[...document.querySelectorAll(target.slice(4))].find(lihat)}
+    if(target.startsWith('css:')){const sh=document.querySelector('.sheet');el=[...document.querySelectorAll(target.slice(4))].find(e=>lihat(e)&&(!sh||sh.contains(e)))}
     else{const norm=s=>s.replace(/\s+/g,' ').trim().toLowerCase().replace(/^[+−\-⬇⬆📄📤💬]\s*/,'');const k=norm(target);
       const akar=dalamSheet?document.querySelector('.sheet'):document.querySelector('main')||document.body;if(!akar)return null;
       const klik=[...akar.querySelectorAll('button,a,select,label,.item,[data-act]')].concat(dalamSheet?[]:[...document.querySelectorAll('#tabs button,#top button')]);
@@ -42,12 +42,15 @@ for(const slug of urut){
       if(!el){bisaKetuk=false;el=[...akar.querySelectorAll('h2,b,small,label,th,td,div,span,p')].find(e=>lihat(e)&&e.children.length<4&&cocok(e)&&(e.innerText||'').length<120)}}
     if(!el)return null;el.scrollIntoView({block:'center',behavior:'instant'});el.setAttribute('data-sorot','1');
     if(el.tagName==='SELECT'||el.tagName==='LABEL'||el.tagName==='OPTION')bisaKetuk=false;return {bisaKetuk}},[target,!!dalamSheet]);
-  const isiForm=async(nilai={})=>p.evaluate(nilai=>{document.querySelectorAll('.sheet form input, .sheet form textarea, .sheet form select').forEach(e=>{
+  const isiForm=async(nilai={},akar='.sheet form')=>p.evaluate(([nilai,akar])=>{document.querySelectorAll(akar+' input, '+akar+' textarea, '+akar+' select').forEach(e=>{
       if(e.name in nilai){e.value=nilai[e.name];e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return}
       if(e.tagName==='SELECT'||['hidden','file','checkbox','radio'].includes(e.type)||e.value)return;
+      const lb=((e.closest('label')||{}).innerText||e.name||'').toLowerCase();
       if(e.type==='date')e.value=new Date().toISOString().slice(0,10);else if(e.type==='time')e.value='10:00';
-      else if(e.dataset.rp!==undefined)e.value='250.000';else if(e.type==='number')e.value='2';else if(e.type==='tel')e.value='0812 3456 7890';
-      else e.value=e.placeholder||'Contoh';e.dispatchEvent(new Event('input',{bubbles:true}))})},nilai);
+      else if(e.dataset.rp!==undefined)e.value=/diskon|potong/.test(lb)?'0':/ongkir|kirim/.test(lb)?'10.000':/dp|dibayar|bayar/.test(lb)?'10.000':/modal|beli/.test(lb)?'15.000':'25.000';
+      else if(e.type==='number')e.value=/min/.test(lb)?'5':/persen|%|untung/.test(lb)?'30':'2';else if(e.type==='tel')e.value='0812 3456 7890';
+      else if(e.placeholder&&!/^0?8x+$/.test(e.placeholder))e.value=e.placeholder.replace(/^(contoh|misal|mis\.)[:,]?\s*/i,'');
+      else e.value=/pelanggan|pembeli|pemesan|penyewa|penghuni|kepada|pembayar|berutang|nama$/.test(lb)?'Bu Rina':/alamat/.test(lb)?'Jl. Melati No. 5':/barang|produk|jasa|menu/.test(lb)?'Kopi Susu Aren':/kendaraan|merk/.test(lb)?'Honda Beat DN 1234 AB':/keluhan|catatan|keterangan/.test(lb)?'Ambil sore':/kamar/.test(lb)?'Kamar C1':'';e.dispatchEvent(new Event('input',{bubbles:true}))})},[nilai,akar]);
   const adaSheet=async()=>!!(await p.$('.sheet'));
   const tutupSheet=async()=>{if(!await adaSheet())return;const sim=await p.$('.sheet form button.main:not([type=button])');
     if(sim)await sim.click();else await p.click('.sheet [data-act=_tutup]');await tunggu(700);
@@ -65,7 +68,12 @@ for(const slug of urut){
     if(hasil)await foto('hasil');return true};
   const sorot=async target=>{let r=null;if(await adaSheet())r=await tandai(target,true);if(!r){await tutupSheet();r=await tandai(target,false)}
     if(!r)return false;await foto('sorot');await lepas();return true};
-  const api={p,foto,ketuk,sorot,tandai,lepas,isiForm,tutupSheet,tunggu,adaSheet,
+  // isi kolom tertentu (di lembar atau halaman), tanpa mengisi kolom lain
+  const isi=async(nilai)=>p.evaluate(nilai=>{for(const [k,v] of Object.entries(nilai)){const e=[...document.querySelectorAll(`.sheet [name="${k}"]`)].concat([...document.querySelectorAll(`main [name="${k}"]`)]).find(x=>x.offsetParent!==null);if(!e)continue;
+      if(e.type==='checkbox')e.checked=!!v;else e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}},nilai);
+  const kolom=async name=>sorot(`css:label:has([name="${name}"])`);
+  const gulir=async(target,jenis='layar')=>{const r=await tandai(target,await adaSheet());if(!r)return false;await foto(jenis);await lepas();return true};
+  const api={p,foto,ketuk,sorot,tandai,lepas,isiForm,isi,kolom,gulir,tutupSheet,tunggu,adaSheet,
     tab:async id=>{await tutupSheet();await p.click(`#tabs [data-t="${id}"]`);await tunggu(300);await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}))}};
   const khusus=AKSI[slug]||{};
   if(khusus.awal)await khusus.awal(api);

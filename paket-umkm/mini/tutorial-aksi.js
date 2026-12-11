@@ -1,5 +1,264 @@
 // Aksi khusus video tutorial per app. Kunci angka = nomor langkah "bantu" (mulai 1).
-// Fungsi menerima api: ketuk(target,{foto,hasil,isi}), sorot(target), tab(id), foto(jenis), isiForm(nilai), tutupSheet(), tunggu(ms), p (halaman Playwright).
+// Fungsi menerima api: ketuk(target,{foto,hasil,isi}), sorot(target), kolom(name), isi({name:nilai}), gulir(target,jenis),
+//   tab(id), foto(jenis), isiForm(nilai), tutupSheet(), tunggu(ms), p (halaman Playwright).
 // target = teks tombol/label, atau "css:<selektor>".
+const T=id=>`css:#tabs [data-t="${id}"]`;
 module.exports={
+  kasir:{
+    1:async a=>{await a.ketuk(T('produk'));await a.ketuk('+ Tambah produk',{isi:{nama:'Teh Tarik',harga:'8.000'}})},
+    2:async a=>{await a.tutupSheet();await a.ketuk(T('kasir'),{hasil:false});await a.ketuk('Nasi Goreng',{hasil:false});await a.ketuk('Es Teh',{hasil:false});await a.ketuk('Es Teh',{hasil:false});await a.gulir('Pesanan','layar')},
+    3:async a=>{await a.isi({bayar:'50.000'});await a.gulir('css:main [name=bayar]','sorot');await a.ketuk('Bayar & simpan')},
+    4:async a=>{await a.ketuk(T('riwayat'))},
+  },
+  nota:{
+    1:async a=>{await a.ketuk('css:#top [data-t=_atur]',{hasil:false});await a.gulir('css:form[data-form=_usaha]','sorot')},
+    2:async a=>{await a.ketuk('css:#top [aria-label=Kembali]',{foto:false,hasil:false});await a.ketuk('+ Nota baru')},
+    3:async a=>{await a.gulir('css:.sheet form','layar')},
+    4:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:true});await a.sorot('PDF')},
+    5:async a=>{await a.sorot('Tandai lunas')},
+  },
+  'buku-kas':{
+    2:async a=>{await a.ketuk('− Uang keluar',{hasil:false});await a.isi({jml:'500.000',kat:'Ambil pribadi',ket:'Uang sekolah anak'});await a.kolom('kat')},
+    3:async a=>{await a.tutupSheet();await a.sorot('css:main .kpi')},
+  },
+  stok:{
+    1:async a=>{await a.ketuk('+ Barang',{hasil:false});await a.isi({nama:'Kopi bubuk 250 g',satuan:'bungkus',min:'5',stok:'12'});await a.kolom('min')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=lihat]')},
+    3:async a=>{await a.tutupSheet();await a.sorot('css:main .item[data-act=lihat]')},
+  },
+  pesanan:{
+    2:async a=>{await a.tutupSheet();await a.ketuk(T('datang'),{hasil:false});await a.sorot('Hari ini')},
+    3:async a=>{await a.ketuk('css:main .item[data-act=ubah]');await a.sorot('Status')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  utang:{
+    1:async a=>{await a.ketuk(T('utang'));await a.ketuk(T('piutang'),{foto:false})},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=lihat]');await a.sorot('Bayar')},
+    4:async a=>{await a.sorot('Tagih via WA')},
+  },
+  pelanggan:{
+    1:async a=>{await a.ketuk(T('semua'),{hasil:false});await a.ketuk('+ Pelanggan')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=lihat]');await a.sorot('Catat order')},
+    3:async a=>{await a.tutupSheet();await a.ketuk(T('sapa'),{hasil:false});await a.sorot('Sapa via WA')},
+    4:async a=>{await a.ketuk(T('semua'),{hasil:false});await a.ketuk('Paling sering')},
+  },
+  katalog:{
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.sorot('Tersedia')},
+  },
+  hpp:{
+    1:async a=>{await a.ketuk('+ Tambah produk',{hasil:false});await a.isi({nama:'Donat Kentang',hasil:'40'});await a.foto('hasil')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Harga beli','sorot')},
+    3:async a=>{await a.gulir('Biaya','sorot')},
+    4:async a=>{await a.gulir('Untung','sorot')},
+    5:async a=>{await a.sorot('PDF')},
+  },
+  'harga-online':{
+    1:async a=>{await a.isi({modal:'12.000',untung:'5.000'});await a.kolom('modal');await a.kolom('untung')},
+    2:async a=>{await a.gulir('css:main [data-hasil]','sorot')},
+    3:async a=>{await a.isi({sekarang:'22.000'});await a.kolom('sekarang');await a.gulir('css:main [data-hasil]','sorot')},
+    4:async a=>{await a.ketuk(T('kanal'))},
+  },
+  'cek-promo':{
+    1:async a=>{await a.kolom('harga');await a.kolom('modal')},
+    2:async a=>{await a.kolom('jenis')},
+    3:async a=>{await a.gulir('css:main [data-hasil]','sorot')},
+    4:async a=>{await a.gulir('Diskon maksimal','sorot')},
+  },
+  'balik-modal':{
+    1:async a=>{await a.gulir('1. Modal awal','sorot')},
+    2:async a=>{await a.gulir('2. Perkiraan penjualan','sorot')},
+    3:async a=>{await a.gulir('3. Biaya tetap per bulan','sorot')},
+    4:async a=>{await a.gulir('Balik modal','sorot')},
+    5:async a=>{await a.isi({terjual:'40'});await a.kolom('terjual');await a.gulir('Balik modal','sorot')},
+  },
+  gaji:{
+    1:async a=>{await a.ketuk(T('karyawan'),{hasil:false});await a.ketuk('+ Karyawan',{isi:{nama:'Sari'}})},
+    2:async a=>{await a.tutupSheet();await a.ketuk(T('absen'),{hasil:false});await a.ketuk('Izin')},
+    3:async a=>{await a.ketuk(T('karyawan'),{hasil:false});await a.ketuk('+ Catat kasbon')},
+    4:async a=>{await a.tutupSheet();await a.ketuk(T('gaji'),{hasil:false});await a.sorot('Slip ke WA')},
+  },
+  laundry:{
+    1:async a=>{await a.ketuk(T('layanan'))},
+    2:async a=>{await a.ketuk(T('proses'),{hasil:false});await a.ketuk('+ Cucian masuk',{isi:{nama:'Bu Rina'}})},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Kabari siap','sorot')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  antrean:{
+    1:async a=>{await a.ketuk(T('atur'))},
+    2:async a=>{await a.ketuk(T('hari'),{hasil:false});await a.ketuk('+ Antrean')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Status','sorot')},
+    4:async a=>{await a.tutupSheet();await a.ketuk(T('rekap'))},
+  },
+  servis:{
+    1:async a=>{await a.ketuk('+ Servis baru')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Jasa / sparepart','sorot')},
+    3:async a=>{await a.gulir('Servis berikutnya','sorot');await a.tutupSheet();await a.ketuk(T('ingat'))},
+    4:async a=>{await a.sorot('Ingatkan')},
+  },
+  olshop:{
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Status','sorot')},
+    3:async a=>{await a.gulir('Format label','sorot')},
+    4:async a=>{await a.tutupSheet();await a.ketuk(T('rekap'))},
+  },
+  kos:{
+    1:async a=>{await a.ketuk(T('kamar'),{hasil:false});await a.ketuk('+ Kamar')},
+    2:async a=>{await a.tutupSheet();await a.ketuk(T('bulan'))},
+    3:async a=>{await a.sorot('Ingatkan');await a.ketuk('Terima bayar')},
+    4:async a=>{await a.tutupSheet();await a.ketuk(T('riwayat'),{hasil:false});await a.ketuk('css:main [data-act=kwitansi]',{hasil:false});await a.foto('layar')},
+  },
+  penawaran:{
+    1:async a=>{await a.ketuk('css:#top [data-t=_atur]',{hasil:false});await a.gulir('css:form[data-form=_usaha]','sorot')},
+    2:async a=>{await a.ketuk('css:#top [aria-label=Kembali]',{foto:false,hasil:false});await a.ketuk('+ Penawaran baru')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Barang / jasa','sorot')},
+    4:async a=>{await a.gulir('Syarat & ketentuan','sorot');await a.sorot('PDF')},
+    5:async a=>{await a.sorot('Duplikat')},
+  },
+  'kalender-promo':{
+    1:async a=>{await a.ketuk(T('momen'))},
+    2:async a=>{await a.ketuk('css:main [data-act=momen]',{hasil:false});await a.gulir('Masukkan ke rencana','sorot')},
+    3:async a=>{await a.tutupSheet();await a.ketuk(T('rencana'))},
+    4:async a=>{await a.ketuk('css:#top [data-t=_ai]')},
+  },
+  'skala-resep':{
+    1:async a=>{await a.ketuk('+ Resep baru')},
+    2:async a=>{await a.gulir('Harga','sorot')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.foto('hasil')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  belanja:{
+    1:async a=>{await a.ketuk(T('bahan'))},
+    2:async a=>{await a.ketuk('css:main [data-act=masuk]')},
+    3:async a=>{await a.tutupSheet();await a.ketuk(T('daftar'),{hasil:false});await a.sorot('css:main [data-act=buka]')},
+    4:async a=>{await a.sorot('Kirim ke WA');await a.sorot('Selesai belanja')},
+  },
+  catering:{
+    1:async a=>{await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.foto('hasil')},
+    2:async a=>{await a.gulir('Jumlah box','sorot')},
+    3:async a=>{await a.gulir('Untung','sorot')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  'tarif-laundry':{
+    1:async a=>{await a.gulir('css:main label:has([name="biaya.nama"])','sorot')},
+    2:async a=>{await a.kolom('kg')},
+    3:async a=>{await a.kolom('untung');await a.gulir('css:main [data-hasil]','sorot')},
+    4:async a=>{await a.ketuk(T('tarif'),{hasil:false});await a.sorot('Kirim daftar tarif')},
+  },
+  'titip-jual':{
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.gulir('Sisa','sorot')},
+    3:async a=>{await a.sorot('Nota ke WA')},
+    4:async a=>{await a.ketuk(T('rekap'))},
+  },
+  reseller:{
+    1:async a=>{await a.ketuk('+ Produk')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Admin','sorot')},
+    3:async a=>{await a.tutupSheet();await a.sorot('css:main .item[data-act=ubah]')},
+    4:async a=>{await a.kolom('target')},
+  },
+  arisan:{
+    1:async a=>{await a.ketuk(T('atur'))},
+    2:async a=>{await a.ketuk(T('putaran'),{hasil:false});await a.sorot('Bayar')},
+    3:async a=>{await a.ketuk('Kocok pemenang')},
+    4:async a=>{await a.tutupSheet();await a.sorot('Kirim rekap')},
+  },
+  ternak:{
+    1:async a=>{await a.ketuk('+ Periode')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.foto('hasil')},
+    3:async a=>{await a.isi({panenKg:'320',panenHarga:'22.000'});await a.gulir('css:.sheet form[data-form=panen]','sorot');await a.ketuk('Simpan panen',{hasil:false})},
+    4:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.gulir('css:.sheet .kpi','sorot')},
+  },
+  grosir:{
+    1:async a=>{await a.ketuk('+ Produk')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Mulai','sorot')},
+    3:async a=>{await a.gulir('Cek pesanan','sorot')},
+    4:async a=>{await a.tutupSheet();await a.sorot('Kirim semua harga')},
+  },
+  stempel:{
+    1:async a=>{await a.ketuk(T('atur'))},
+    2:async a=>{await a.ketuk(T('kartu'),{hasil:false});await a.ketuk('+ Pelanggan')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.ketuk('+1 stempel')},
+    4:async a=>{await a.sorot('Tukar hadiah')},
+  },
+  'label-harga':{
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Jumlah label','sorot')},
+    3:async a=>{await a.tutupSheet();await a.kolom('ukuran')},
+  },
+  pajak:{
+    1:async a=>{await a.kolom('jenis')},
+    2:async a=>{await a.ketuk('css:main [data-act=isi]')},
+    3:async a=>{await a.tutupSheet();await a.sorot('css:main .kpi')},
+    4:async a=>{await a.gulir('css:main [data-act=isi]:last-of-type','layar')},
+  },
+  shift:{
+    1:async a=>{await a.ketuk(T('atur'))},
+    2:async a=>{await a.ketuk(T('jadwal'),{hasil:false});await a.ketuk('css:main [data-act=ganti]')},
+    3:async a=>{await a.sorot('Salin minggu lalu')},
+    4:async a=>{await a.sorot('Kirim ke WA')},
+  },
+  jahit:{
+    2:async a=>{await a.tutupSheet();await a.ketuk(T('ukuran'),{hasil:false});await a.ketuk('css:main [data-act=lihatUk]')},
+    3:async a=>{await a.tutupSheet();await a.ketuk(T('pesanan'),{hasil:false});await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Status','sorot')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  percetakan:{
+    1:async a=>{await a.ketuk(T('harga'))},
+    2:async a=>{await a.ketuk(T('pesanan'),{hasil:false});await a.ketuk('+ Pesanan')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Status','sorot')},
+    4:async a=>{await a.sorot('PDF')},
+  },
+  konter:{
+    1:async a=>{await a.ketuk(T('produk'))},
+    2:async a=>{await a.ketuk(T('jual'),{hasil:false});await a.ketuk('Token PLN 50rb')},
+    3:async a=>{await a.tutupSheet();await a.ketuk(T('deposit'))},
+    4:async a=>{await a.ketuk(T('jual'),{hasil:false});await a.sorot('css:main .kpi')},
+  },
+  rental:{
+    1:async a=>{await a.ketuk(T('barang'))},
+    2:async a=>{await a.ketuk(T('sewa'),{hasil:false});await a.ketuk('+ Sewa')},
+    3:async a=>{await a.tutupSheet();await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.foto('hasil')},
+    4:async a=>{await a.sorot('Sudah kembali')},
+  },
+  target:{
+    1:async a=>{await a.kolom('target');await a.kolom('buka')},
+    2:async a=>{await a.ketuk('css:main [data-act=isi]')},
+    3:async a=>{await a.tutupSheet();await a.gulir('css:main .card:has(.row)','sorot')},
+    4:async a=>{await a.sorot('Kirim progres ke WA')},
+  },
+  cicilan:{
+    1:async a=>{await a.ketuk('+ Kredit')},
+    2:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.gulir('Angsuran','sorot')},
+    3:async a=>{await a.sorot('Bayar')},
+    4:async a=>{await a.sorot('Tagih via WA')},
+  },
+  repack:{
+    1:async a=>{await a.ketuk('css:main .item[data-act=ubah]',{hasil:false});await a.gulir('Harga beli','sorot')},
+    2:async a=>{await a.gulir('Susut','sorot')},
+    3:async a=>{await a.gulir('Ukuran','sorot')},
+    4:async a=>{await a.gulir('Untung','sorot')},
+  },
+  'bagi-hasil':{
+    1:async a=>{await a.ketuk(T('atur'))},
+    2:async a=>{await a.gulir('css:main label:has([name=kas])','sorot')},
+    3:async a=>{await a.ketuk(T('bagi'),{hasil:false});await a.ketuk('+ Bagi hasil')},
+    4:async a=>{await a.tutupSheet();await a.ketuk('css:main [data-act=buka]',{hasil:false});await a.sorot('PDF')},
+  },
+  supplier:{
+    1:async a=>{await a.ketuk(T('sup'))},
+    2:async a=>{await a.ketuk(T('barang'),{hasil:false});await a.ketuk('css:main [data-act=buka]')},
+    3:async a=>{await a.sorot('Termurah')},
+    4:async a=>{await a.sorot('Pesan')},
+  },
+  tagihan:{
+    2:async a=>{await a.tutupSheet();await a.sorot('css:main .item[data-act=ubah]')},
+  },
+  'prompt-ai':{
+    1:async a=>{await a.ketuk(T('profil'))},
+    2:async a=>{await a.ketuk(T('buat'))},
+    3:async a=>{await a.sorot('Salin prompt');await a.sorot('Buka ChatGPT')},
+    4:async a=>{await a.gulir('Salin prompt','layar')},
+  },
+  'nama-usaha':{
+    1:async a=>{await a.kolom('jenis');await a.kolom('produk')},
+    2:async a=>{await a.gulir('css:main label:has([name=pilih])','sorot')},
+    4:async a=>{await a.ketuk(T('fav'),{hasil:false});await a.sorot('Minta pendapat via WA')},
+  },
 };
