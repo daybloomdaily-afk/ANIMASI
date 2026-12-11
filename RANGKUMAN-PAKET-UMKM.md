@@ -843,3 +843,10 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - ⚠️ Sekarang alat bisa dibuka siapa saja yang tahu link-nya (`/ganti-merek.html`, tidak tercantum di halaman depan, noindex). Nanti dikunci lewat halaman member Scalev.
 
 **Berikutnya:** panduan online-kan app gratis (hosting) → halaman member (akses dari Scalev) → landing page jualan + panduan pakai + lisensi + materi promosi.
+
+## F25 — Panduan online-kan + Remotion (11 Des)
+- **Panduan online-kan** `paket-umkm/mini/src/panduan-online.html` → `dist/panduan-online.html` (gambar di `src/panduan/`). Isi: siapkan ZIP · bandingkan hosting (Cloudflare Drop disarankan: pengunjung tak terbatas, wajib klaim 60 menit; Netlify Drop cadangan: kuota 300 kredit/bln ≈3.000 kunjungan lalu situs berhenti, link berpassword sebelum klaim; Vercel ✗ non-komersial; Tiiny ✗ 3 MB) · langkah Cloudflare · langkah Netlify · setelah online · update · kalau gagal. Bos minta semua pilihan + kekurangan, user pilih sendiri.
+- ZIP Ganti Merek sekarang **tanpa folder pembungkus** (index.html langsung di akar ZIP, syarat hosting drop). Panduan bilang: ZIP jangan diekstrak, langsung unggah.
+- ⏳ Belum: screenshot langkah setelah upload (Accept → link + Claim → daftar akun) & cara update di Cloudflare. Upload ke Cloudflare Drop dari sandbox butuh izin bos (ToS + situs publik sementara). Penanda `<!--CF-LANJUT-->`, `<!--NF-LANJUT-->`, `<!--UPDATE-->` di panduan.
+- Host Cloudflare & Netlify sudah ditambahkan ke jaringan environment.
+- **Remotion terpasang** di `paket-umkm/video-iklan/` (render 9:16 jalan, pakai Chromium bawaan: `npx remotion render src/index.ts <id> out/x.mp4`). Untuk video iklan "model viral" → konsep menunggu bos.
