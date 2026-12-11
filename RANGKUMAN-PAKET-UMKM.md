@@ -907,3 +907,8 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 4. Materi promosi reseller (caption, gambar, halaman jualan siap pakai) → taruh di halaman member Resell.
 5. Matikan deploy lama Vercel (mini-apps-umkm-daybloom1.vercel.app, masih membuka /ganti-merek.html) — minta izin bos dulu.
 6. Terakhir: video iklan.
+
+## F30 — Claude tersambung ke Scalev (11 Des)
+- API key Scalev disimpan sebagai network secret (host api.scalev.com) di environment Default. Panggil dengan header `Authorization: Bearer proxy-injected`.
+- Tes: `GET https://api.scalev.com/v3/products` → 200, daftar produk masih kosong.
+- Keputusan bos: landing page nanti dibuat **sekalian di Scalev**, jangan dulu dibangun terpisah.
