@@ -912,3 +912,6 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - API key Scalev disimpan sebagai network secret (host api.scalev.com) di environment Default. Panggil dengan header `Authorization: Bearer proxy-injected`.
 - Tes: `GET https://api.scalev.com/v3/products` → 200, daftar produk masih kosong.
 - Keputusan bos: landing page nanti dibuat **sekalian di Scalev**, jangan dulu dibangun terpisah.
+- ✅ 3 produk digital dibuat lewat API (belum dipasang ke toko/halaman): Satuan id 526581 (Rp25rb), Pakai Sendiri 526582 (Rp79rb), Resell 526583 (Rp199rb). Pengiriman = `self_file_urls` berisi link member. Toko: "Apps's Store" id 107725.
+- Dokumentasi API: https://dev.scalev.com/llms.txt (host docs/dev.scalev.com sudah diizinkan).
+- ⚠️ Pertanyaan bos: link Pakai Sendiri rawan disebar? Jawaban: ya, dan lebih besar lagi, **semua 45 app sekarang publik** di akar workers.dev (mis. /kasir.html). Link member hanya menambah video/panduan/lisensi. ❓ Bos pilih cara pengamanan (lihat chat).
