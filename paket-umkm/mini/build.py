@@ -68,17 +68,58 @@ versi = hashlib.sha1(''.join((DIST / b).read_text() for b in berkas[1:]).encode(
 sw = (SRC / 'sw.js').read_text().replace('/*VERSI*/', versi).replace('/*BERKAS*/', json.dumps(berkas))
 (DIST / 'sw.js').write_text(sw)
 
-# alat Ganti Merek (khusus pembeli paket resell, tidak ikut masuk ZIP)
+# ---- halaman member (link rahasia dari Scalev): dist/m/<kode>/ ----
+import shutil
+KODE = json.loads((SRC / 'member.json').read_text())
+M = DIST / 'm'
+shutil.rmtree(M, ignore_errors=True)
+for lama in ('ganti-merek.html', 'panduan-online.html', 'panduan'):  # dulu terbuka di akar, sekarang hanya untuk resell
+    q = DIST / lama
+    shutil.rmtree(q) if q.is_dir() else q.unlink(missing_ok=True)
+
+# video tutorial: mp4 dari ../video-iklan/out/tutorial (tidak di-commit, terlalu besar), poster dari galeri
+VSRC, PSRC = ROOT.parent / 'video-iklan/out/tutorial', ROOT.parent / 'video-iklan/galeri/poster'
+vdir = M / KODE['video']; vdir.mkdir(parents=True)
+JUDUL_RES = {'ganti-merek': 'Ganti Merek', 'online': 'Online-kan aplikasi', 'pasang-hp': 'Pasang di layar HP'}
+VID, judul = {}, {a['slug']: a['judul'] for a in apps}
+for pos in sorted(PSRC.glob('*.jpg')):
+    no, slug = pos.stem.split('-', 1)
+    shutil.copy(pos, vdir / pos.name)
+    mp4 = VSRC / (pos.stem + '.mp4')
+    if mp4.exists(): shutil.copy(mp4, vdir / mp4.name)
+    else: print('  !! video belum ada:', mp4.name)
+    dur = 0
+    try: dur = round(float(__import__('subprocess').check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp4)])))
+    except Exception: pass
+    VID[slug] = {'file': f"../{KODE['video']}/{pos.stem}.mp4", 'poster': f"../{KODE['video']}/{pos.name}", 'dur': dur,
+                 'judul': JUDUL_RES.get(slug) or 'Cara pakai ' + judul[slug]}
+
+def bantu(slug):
+    js = (SRC / 'apps' / f'{slug}.js').read_text()
+    m = re.search(r"bantu:\[(.*?)\]\s*,\s*\n?\s*\w+:", js, re.S)
+    return [x.replace("\\'", "'") for x in re.findall(r"'((?:[^'\\]|\\.)*)'", m.group(1))]
+apps_m = [dict(a, bantu=bantu(a['slug'])) for a in apps]
+PAKET = {'satuan': {'nama': 'Paket Satuan', 'satuan': True}, 'pakai': {'nama': 'Paket Pakai Sendiri'},
+         'resell': {'nama': 'Paket Resell', 'resell': True}}
+tpl = (SRC / 'member.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
+for k, pk in PAKET.items():
+    d = M / KODE[k]; d.mkdir(parents=True)
+    vid = {s: v for s, v in VID.items() if pk.get('resell') or s not in ('ganti-merek', 'online')}
+    j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    (d / 'index.html').write_text(tpl.replace('/*NAMA*/', pk['nama']).replace('/*PAKET*/{}', j(pk))
+                                  .replace('/*APPS*/[]', j(apps_m)).replace('/*VID*/{}', j(vid)))
+
+# alat Ganti Merek + panduan online-kan: hanya di folder member resell (tidak ikut masuk ZIP)
+R = M / KODE['resell']
 isi_zip = berkas[1:] + ['sw.js'] + sorted(f'img/{f.name}' for f in (DIST / 'img').glob('*.jpg'))
 gm = (SRC / 'ganti-merek.html').read_text()
-gm = gm.replace('/*CSS*/', css).replace('/*IKON*/', ikon).replace('/*BERKAS*/', json.dumps(isi_zip))
-(DIST / 'ganti-merek.html').write_text(gm)
-
-# panduan online-kan (khusus pembeli paket resell) + gambarnya
-import shutil
+gm = gm.replace('/*CSS*/', css).replace('/*IKON*/', ikon).replace('/*BERKAS*/', json.dumps(isi_zip)).replace("/*AKAR*/''", "'../../'")
+(R / 'ganti-merek.html').write_text(gm)
 pd = (SRC / 'panduan-online.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
-(DIST / 'panduan-online.html').write_text(pd)
-shutil.copytree(SRC / 'panduan', DIST / 'panduan', dirs_exist_ok=True)
+(R / 'panduan-online.html').write_text(pd)
+shutil.copytree(SRC / 'panduan', R / 'panduan')
+(DIST / 'robots.txt').write_text('User-agent: *\nDisallow: /m/\n')
+print('member:', ', '.join(f'{k}=/m/{v}/' for k, v in KODE.items()))
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:
     print(f"  {a['slug']:<14} {(DIST / (a['slug'] + '.html')).stat().st_size // 1024} KB  {a['judul']}")

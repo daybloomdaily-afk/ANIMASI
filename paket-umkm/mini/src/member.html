@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Halaman Member · /*NAMA*/</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>/*CSS*/
+.top .ubin{width:40px;height:40px}
+.simpan{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));border-radius:14px;padding:12px 14px;font-size:14.5px;margin:0 0 14px}
+.isi a{display:flex;gap:10px;align-items:center;padding:10px 0;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line);font-weight:650}.isi a:last-child{border:0}
+.isi a .ubin{width:34px;height:34px;flex:none}
+.vid{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.vid img{width:54px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.vid b{display:block}.vid small{color:var(--mute)}
+.app{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card2);overflow:hidden}
+.app summary{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}.app summary::-webkit-details-marker{display:none}
+.app summary .ubin{width:38px;height:38px;flex:none}.app summary b{display:block;line-height:1.25}.app summary small{color:var(--mute);font-size:13px}
+.app .dlm{padding:0 12px 12px}.app ol{margin:4px 0 10px;padding-left:20px}.app li{margin:3px 0;font-size:15px}
+.app .aksi{display:flex;gap:8px;flex-wrap:wrap}
+.cari{width:100%;margin-bottom:10px}
+dialog{border:0;padding:0;background:#000;border-radius:18px;max-width:min(420px,94vw);overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog video{display:block;width:100%;max-height:82vh;background:#000}
+dialog .bar{display:flex;gap:8px;padding:8px;background:#111}
+dialog .bar .btn{flex:1}
+.lis p,.lis li{font-size:15px}.lis ul{padding-left:20px;margin:6px 0 12px}
+.ya{color:var(--ok);font-weight:700}.tdk{color:var(--bad);font-weight:700}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="simpan"><b>Simpan link halaman ini</b> (bookmark / kirim ke WA sendiri). Ini akses kamu untuk membuka aplikasi, video, dan update gratis. Jangan dibagikan ke orang lain.</div>
+
+ <div class="card"><h2>Mulai di sini</h2>
+  <ol class="langkah" id="mulai"></ol>
+ </div>
+
+ <div class="card isi"><h2>Isi paket kamu</h2><div id="isi"></div></div>
+
+ <div class="card" id="reseller" hidden><h2>Alat & panduan reseller</h2>
+  <p class="hint">Ganti nama, logo, dan nomor WA semua aplikasi jadi merek kamu, unduh ZIP, lalu online-kan gratis.</p>
+  <div style="display:grid;gap:8px;margin-bottom:14px">
+   <a class="btn main wide" href="ganti-merek.html">Buka Ganti Merek</a>
+   <a class="btn wide" href="panduan-online.html">Panduan online-kan aplikasi</a>
+  </div>
+  <div id="vidRes"></div>
+  <div class="simpan" style="margin:4px 0 0">Materi promosi (caption, gambar, halaman jualan siap pakai) menyusul di halaman ini. Kamu akan dikabari lewat WA/email.</div>
+ </div>
+
+ <div class="card"><h2 id="pasang">Pasang di layar HP</h2>
+  <p class="hint">Buka aplikasi di Chrome (Android) atau Safari (iPhone), lalu pilih <b>Tambahkan ke layar utama</b>. Setelah itu aplikasi bisa dibuka seperti aplikasi biasa, juga tanpa internet.</p>
+  <div id="vidPasang"></div>
+ </div>
+
+ <div class="card"><h2 id="aplikasi">Aplikasi & cara pakai</h2>
+  <p class="hint" id="appKet"></p>
+  <input class="cari" id="cari" type="search" placeholder="Cari aplikasi, misalnya kasir">
+  <div id="apps"></div>
+ </div>
+
+ <div class="card lis"><h2 id="lisensi">Lisensi</h2><div id="lis"></div></div>
+
+ <div class="card"><h2>Garansi Berfungsi & bantuan</h2>
+  <p class="hint">Kalau aplikasi tidak jalan seperti di panduan/video, kami bantu perbaiki atau kirim ulang. Garansi ini berupa perbaikan, bukan uang kembali.</p>
+  <a class="btn main wide" id="wa" target="_blank" rel="noopener">Chat admin di WhatsApp</a>
+ </div>
+</main>
+
+<dialog id="dlg"><video id="vplay" controls playsinline preload="none"></video><div class="bar"><a class="btn sm" id="vunduh" download>Unduh</a><button class="btn sm" type="button" id="vtutup">Tutup</button></div></dialog>
+
+<script>
+/*IKON*/
+const PAKET=/*PAKET*/{},APPS=/*APPS*/[],VID=/*VID*/{},WA='6285166662517';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Halaman Member</b><small>${esc(PAKET.nama)} · ${APPS.length} aplikasi</small></div>`;
+$('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Halo admin, saya pembeli '+PAKET.nama+'. ')}`;
+
+const mulai=PAKET.resell
+ ?['Tonton video <b>Ganti Merek</b> di bawah, lalu buka alatnya dan isi nama, logo, dan WA kamu.','Ketuk <b>Unduh ZIP</b>, lalu ikuti <b>Panduan online-kan</b> supaya aplikasimu punya link sendiri (gratis).','Bagikan link itu ke pembelimu. Ajari mereka cara pakai dengan video tiap aplikasi (boleh diberikan ke pembeli).']
+ :PAKET.satuan
+ ?['Cari aplikasi yang kamu pilih saat membeli di daftar <a href="#aplikasi">Aplikasi & cara pakai</a>.','Ketuk <b>Buka aplikasi</b>, lalu <a href="#pasang">pasang di layar HP</a> supaya bisa dibuka kapan saja.','Tonton videonya. Di aplikasi, ketuk ikon <b>?</b> kalau lupa caranya.']
+ :['Pilih aplikasi yang cocok untuk usahamu di daftar <a href="#aplikasi">Aplikasi & cara pakai</a>.','Ketuk <b>Buka aplikasi</b>, lalu <a href="#pasang">pasang di layar HP</a>. Boleh pasang sebanyak yang kamu perlukan.','Tonton video tiap aplikasi. Di aplikasi, ketuk ikon <b>?</b> kalau lupa caranya.'];
+$('#mulai').innerHTML=mulai.map(s=>`<li>${s}</li>`).join('');
+
+const isi=[[ 'grid',PAKET.satuan?'1 aplikasi pilihanmu (semua tampil di bawah)':APPS.length+' aplikasi siap pakai','#aplikasi'],
+ ['eye',PAKET.satuan?'Video & panduan cara pakai':'Video & panduan cara pakai '+APPS.length+' aplikasi','#aplikasi'],
+ ['phone','Cara pasang di layar HP','#pasang']];
+if(PAKET.resell)isi.push(['sliders','Alat Ganti Merek + ZIP','#reseller'],['share','Panduan online-kan + video reseller','#reseller']);
+isi.push(['clipboard','Lisensi tertulis','#lisensi'],['shield','Garansi Berfungsi + bantuan WA','#wa']);
+$('#isi').innerHTML=isi.map(([i,t,h])=>`<a href="${h}">${ubin(i,'Keuangan')}<span>${t}</span></a>`).join('');
+
+const kartuVid=k=>{const v=VID[k];return v?`<button class="vid" type="button" data-v="${k}"><img src="${v.poster}" alt="" loading="lazy"><span><b>${esc(v.judul)}</b><small>Video ${v.dur} detik · ketuk untuk putar</small></span></button>`:''};
+$('#vidPasang').innerHTML=kartuVid('pasang-hp');
+if(PAKET.resell){$('#reseller').hidden=false;$('#vidRes').innerHTML=kartuVid('ganti-merek')+kartuVid('online')}
+
+$('#appKet').innerHTML=PAKET.satuan?'Paket Satuan: lisensimu berlaku untuk <b>1 aplikasi</b> yang kamu pilih saat membeli. Mau semua aplikasi? Tanya admin soal upgrade.':'Ketuk nama aplikasi untuk melihat langkah, video, dan tombol buka.';
+function daftar(){const q=$('#cari').value.trim().toLowerCase();
+ $('#apps').innerHTML=APPS.filter(a=>!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)).map(a=>`<details class="app"><summary>${ubin(a.ikon,a.slug)}<span><b>${esc(a.judul)}</b><small>${esc(a.kategori)} · ${esc(a.ringkas)}</small></span></summary>
+ <div class="dlm"><ol>${a.bantu.map(s=>`<li>${s}</li>`).join('')}</ol><div class="aksi"><a class="btn sm main" href="../../${a.slug}.html" target="_blank" rel="noopener">${ik('external')}Buka aplikasi</a>${VID[a.slug]?`<button class="btn sm" type="button" data-v="${a.slug}">${ik('eye')}Tonton video</button>`:''}</div></div></details>`).join('')||'<p class="hint">Tidak ada yang cocok.</p>'}
+$('#cari').oninput=daftar;daftar();
+
+const dlg=$('#dlg'),vp=$('#vplay');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=VID[b.dataset.v];vp.src=v.file;vp.poster=v.poster;$('#vunduh').href=v.file;dlg.showModal();vp.play().catch(()=>{})});
+const tutup=()=>{vp.pause();dlg.close()};$('#vtutup').onclick=tutup;dlg.onclick=e=>{if(e.target===dlg)tutup()};dlg.onclose=()=>vp.pause();
+
+$('#lis').innerHTML=PAKET.resell?`<p><b>Paket Resell</b> memberi hak jual ulang aplikasi.</p>
+<p class="ya">Boleh:</p><ul><li>Mengganti nama, logo, dan nomor WA aplikasi dengan alat Ganti Merek.</li><li>Menjual ulang aplikasi hasil Ganti Merek (dalam bentuk link atau ZIP) dengan harga bebas, ke pembeli tanpa batas jumlah.</li><li>Memberikan video cara pakai tiap aplikasi kepada pembelimu.</li><li>Memakai semua aplikasi untuk usaha sendiri.</li></ul>
+<p class="tdk">Tidak boleh:</p><ul><li>Menjual ulang atau membagikan <b>hak resell</b>, alat Ganti Merek, halaman member ini, video & panduan khusus reseller, atau materi promosi.</li><li>Mengaku sebagai pembuat asli kode aplikasi.</li><li>Menjanjikan penghasilan tertentu kepada pembeli.</li></ul>`
+:`<p><b>${esc(PAKET.nama)}</b>: lisensi pakai sendiri.</p>
+<p class="ya">Boleh:</p><ul><li>Memakai ${PAKET.satuan?'aplikasi yang kamu beli':'semua aplikasi'} untuk usaha sendiri, tanpa batas waktu dan tanpa batas jumlah HP.</li></ul>
+<p class="tdk">Tidak boleh:</p><ul><li>Menjual, membagikan, atau mengunggah ulang aplikasi, video, dan halaman member ini.</li><li>Mengganti merek aplikasi untuk dijual. Untuk itu tersedia Paket Resell.</li></ul>`;
+</script></body></html>

@@ -876,3 +876,6 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - ✅ Galeri video lengkap dicek: 48 video + 48 poster + index (97 file).
 - ✅ Keputusan bos: akses member = **link rahasia dulu, login email nanti** · landing page = **3 paket mini apps** (Satuan 25rb / Pakai Sendiri 79rb / Resell 199rb), Untung Bersih tetap halaman sendiri · urutan **Member → Landing → Promosi**. Video iklan paling akhir.
 - Draf konsep member + lisensi: `paket-umkm/KONSEP-MEMBER.md`. Menunggu bos ❓: setuju isi/lisensi, cara jual Satuan di Scalev, hosting (saran pindah Cloudflare Pages karena Vercel Hobby non-komersial), video di hosting atau YouTube.
+- ✅ Bos setuju (11 Des): isi + lisensi sesuai draf · Satuan = 1 produk Scalev, pembeli pilih app di form · hosting pindah **Cloudflare Pages** · video di hosting sendiri.
+- ✅ Halaman member jadi (build.py → `dist/m/<kode>/`, kode di `src/member.json`): Satuan, Pakai Sendiri, Resell (+ Ganti Merek & panduan online-kan, sudah dipindah dari akar). Video di `dist/m/<kode-video>/` (mp4 tidak di-commit; build menyalin dari `video-iklan/out/tutorial`). robots.txt melarang /m/. Tes: 3 halaman tanpa error, video putar, preview + ZIP Ganti Merek jalan.
+- Berikutnya: deploy ke Cloudflare Pages (butuh token API Cloudflare dari bos) → isi link member di Scalev → landing page 3 paket.
