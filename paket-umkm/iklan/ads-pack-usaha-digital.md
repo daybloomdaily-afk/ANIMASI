@@ -11,7 +11,7 @@ Link: https://miniapps.myscalev.com/promo · Tombol Meta: **Pesan Sekarang**
 - **Janji utama:** punya toko aplikasi atas nama merekmu sendiri, online hari ini, tanpa coding.
 - **BELIEF SHIFT:** paket aplikasi siap jual gagal **bukan karena jumlah aplikasinya kurang**, tapi karena **aplikasinya nggak dipakai tiap hari**.
 - **Named mechanism:** "Aturan Pakai Harian": aplikasi yang dibuka UMKM tiap hari (kasir, stok, nota, utang, buku kas) jauh lebih gampang ditawarkan daripada tools yang cuma dicoba sekali.
-- **Proof & angka (asli):** 45 aplikasi · 48 video tutorial · Ganti Merek 1 formulir → 1 ZIP · hosting gratis · tanpa biaya bulanan/API · Garansi Berfungsi · admin WA 0851-6666-2517.
+- **Proof & angka (asli):** 45 aplikasi · 48 video tutorial · Ganti Merek 1 formulir → 1 ZIP · hosting gratis · tanpa biaya bulanan/API · Garansi Berfungsi · panduan lengkap dari nol (tanpa layanan chat).
 - **Diagnosis salah dari "guru":** "Makin banyak aplikasi/AI tools di paket, makin bernilai."
 - **Bahasa:** Indonesia, sapaan "kamu".
 - **Kepatuhan:** tanpa angka penghasilan, tanpa testimoni, tanpa jumlah pembeli. Faceless: tidak ada cerita "aku" karangan.
@@ -34,7 +34,7 @@ Makanya paket ini disusun pakai "Aturan Pakai Harian": isinya cuma aplikasi yang
 
 Dan semuanya bisa kamu jual lagi atas nama merekmu sendiri. Cukup isi nama, logo, dan nomor WA sekali, lalu 45 aplikasi langsung berganti merek. Tanpa coding.
 
-Sekali bayar, tanpa biaya bulanan, jalan tanpa internet. Bingung? Ada 48 video tutorial dan admin WA.
+Sekali bayar, tanpa biaya bulanan, jalan tanpa internet. Bingung? Ada 48 video tutorial langkah demi langkah.
 
 Promo akhir tahun Rp99.000 (normal Rp199.000, naik lagi 1 Januari).
 
@@ -56,7 +56,7 @@ Rasa ragu itu wajar. Yang bikin produk digital laku bukan banyaknya isi, tapi se
 
 Itu sebabnya paket ini isinya aplikasi harian UMKM: kasir untuk jam makan siang, stok untuk pagi hari, catatan utang untuk pelanggan langganan, buku kas untuk tutup toko. Semuanya 45 aplikasi, dan bisa kamu lihat satu per satu sebelum bayar.
 
-Ganti nama dan logo sekali, semuanya jadi merekmu. Unggah ke hosting gratis, hari ini juga tokomu online. Ada 48 video tutorial, admin WA, dan Garansi Berfungsi kalau ada yang nggak jalan.
+Ganti nama dan logo sekali, semuanya jadi merekmu. Unggah ke hosting gratis, hari ini juga tokomu online. Ada 48 video tutorial langkah demi langkah dan Garansi Berfungsi kalau ada yang nggak jalan.
 
 Rp99.000 sekali bayar, harga naik lagi 1 Januari.
 
@@ -75,7 +75,7 @@ Instagram feed ad, 4:5 ratio (1080x1350). Dark navy-to-black background with a s
 
 ### Image 2 — Problem Callout Ad (terang)
 ```
-Instagram feed ad, 4:5 ratio (1080x1350). Clean light-gray background, no people, typography-first design. Layout top to bottom, centered: full-width orange banner with white bold uppercase text "BELI PAKET APLIKASI SIAP JUAL, TAPI UJUNGNYA NGGAK KEPAKE?", then a black horizontal bar with large white bold uppercase headline "YANG DICARI UMKM ITU APLIKASI HARIAN." where the word "HARIAN." is italic and orange, then three left-aligned lines with orange arrows and bold black text: "→ Bukan puluhan tools yang bingung buat apa", "→ Tapi kasir, stok, nota, utang, buku kas", "→ Ganti merek sekali, semua jadi milikmu", then a row of six colorful rounded app icons labeled "Kasir", "Stok", "Nota", "Utang", "Buku Kas", "Laundry", then small gray centered text "45 aplikasi · tanpa biaya bulanan · video tutorial + admin WA", then a large black pill button with white bold text "✨ Lihat Isinya — Rp99rb". Bold direct-response design, strong visual hierarchy, crisp legible typography.
+Instagram feed ad, 4:5 ratio (1080x1350). Clean light-gray background, no people, typography-first design. Layout top to bottom, centered: full-width orange banner with white bold uppercase text "BELI PAKET APLIKASI SIAP JUAL, TAPI UJUNGNYA NGGAK KEPAKE?", then a black horizontal bar with large white bold uppercase headline "YANG DICARI UMKM ITU APLIKASI HARIAN." where the word "HARIAN." is italic and orange, then three left-aligned lines with orange arrows and bold black text: "→ Bukan puluhan tools yang bingung buat apa", "→ Tapi kasir, stok, nota, utang, buku kas", "→ Ganti merek sekali, semua jadi milikmu", then a row of six colorful rounded app icons labeled "Kasir", "Stok", "Nota", "Utang", "Buku Kas", "Laundry", then small gray centered text "45 aplikasi · tanpa biaya bulanan · video tutorial lengkap", then a large black pill button with white bold text "✨ Lihat Isinya — Rp99rb". Bold direct-response design, strong visual hierarchy, crisp legible typography.
 ```
 
 ## Cek sebelum tayang

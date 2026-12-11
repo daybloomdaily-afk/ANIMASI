@@ -61,7 +61,7 @@ g1 = page(f'''
 <div class="pan" style="right:40px;background:linear-gradient(#3a1a08,#1a0d05);border:3px solid #fb923c;color:#fff;box-shadow:0 0 50px #fb923c44">
  <div class="tt D" style="background:#fb923c;color:#1a0d05">Jadi begini!</div>
  <div class="hp"><img src="aset/sesudah-depan.png"></div>
- <ul class="v"><li><i>✓</i>45 aplikasi harian UMKM</li><li><i>✓</i>Jalan tanpa internet, tanpa biaya bulanan</li><li><i>✓</i>Ganti merek 1 formulir, jadi milikmu</li><li><i>✓</i>48 video tutorial + admin WA</li></ul>
+ <ul class="v"><li><i>✓</i>45 aplikasi harian UMKM</li><li><i>✓</i>Jalan tanpa internet, tanpa biaya bulanan</li><li><i>✓</i>Ganti merek 1 formulir, jadi milikmu</li><li><i>✓</i>48 video tutorial langkah demi langkah</li></ul>
  <div class="pill" style="background:#fb923c;color:#1a0d05">Dipakai tiap hari ✓</div>
 </div>
 <div class="lg D" style="color:#fde68a">✨ Cuma 3 langkah — tanpa coding ✨</div>
@@ -96,6 +96,6 @@ g2 = page(f'''
 <div class="cta" style="background:#0f172a;color:#fff">
  <div class="D">👉 <span style="color:#fb923c">Lihat isinya</span> &amp; ambil paketnya!</div>
  <div class="h"><s>Rp199rb</s> <span style="color:#fb923c">Rp99rb</span> sekali bayar · s.d. 31 Des</div>
- <p style="color:#cbd5e1">Garansi Berfungsi · 48 video tutorial · Admin WA siap bantu</p>
+ <p style="color:#cbd5e1">Garansi Berfungsi · 48 video tutorial · Panduan lengkap dari nol</p>
 </div>''', 'body{background:radial-gradient(900px 600px at 80% 0%,#fed7aa,transparent 70%),#f8fafc} .st .c{box-shadow:0 8px 20px #0f172a18}')
 open('gambar-1.html','w').write(g1); open('gambar-2.html','w').write(g2)
