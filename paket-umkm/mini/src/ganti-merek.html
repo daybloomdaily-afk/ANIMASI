@@ -32,16 +32,15 @@
   <div class="pratinjau"><div class="hp"><iframe id="prev" title="Pratinjau"></iframe></div></div>
  </div>
  <div class="card"><h2>Unduh</h2>
-  <p class="hint">Hasilnya 1 file ZIP berisi 1 folder: 45 aplikasi, halaman depan, gambar, dan file supaya jalan tanpa internet.</p>
+  <p class="hint">Hasilnya 1 file ZIP berisi 45 aplikasi, halaman depan, gambar, dan file supaya jalan tanpa internet. ZIP ini langsung diunggah ke hosting, tidak perlu diekstrak.</p>
   <button class="btn main wide" id="unduh" type="button"></button>
   <div class="bar" id="bar" hidden><i></i></div>
   <p class="hint" id="status" role="status" style="margin:8px 0 0"></p>
  </div>
  <div class="card"><h2>Setelah unduh</h2><ol class="langkah">
-  <li><b>Ekstrak ZIP</b>, nanti muncul 1 folder dengan nama merek kamu.</li>
-  <li><b>Online-kan folder itu</b> di hosting gratis, ikuti panduan online-kan aplikasi di halaman member. Folder tidak perlu diubah apa-apa.</li>
+  <li><b>Unggah file ZIP itu</b> ke hosting gratis. Ikuti <a href="panduan-online.html">panduan online-kan aplikasi</a> (ada pilihan hosting + kekurangannya).</li>
   <li>Bagikan link hasilnya ke pembeli kamu. Halaman depan otomatis jadi halaman demo + daftar aplikasi.</li></ol>
-  <p class="hint" style="margin:0">Mau ganti nama, logo, atau WA? Ubah di atas lalu unduh lagi, kemudian unggah ulang folder yang baru.</p>
+  <p class="hint" style="margin:0">Mau ganti nama, logo, atau WA? Ubah di atas lalu unduh lagi, kemudian unggah ulang ZIP yang baru.</p>
  </div>
 </main>
 <div id="toast" role="status"></div>
@@ -115,7 +114,7 @@ function dataURLkeByte(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.lengt
 $('#unduh').onclick=async()=>{const d=data();
   if(!d.nama){toast('Isi nama merek dulu');form.nama.focus();return}
   const tb=$('#unduh'),bar=$('#bar'),st=$('#status');tb.disabled=true;bar.hidden=false;
-  try{const enc=new TextEncoder(),m=merek(d,logo?'logo.png':''),dir=slugNama(d.nama)+'/',files=[];
+  try{const enc=new TextEncoder(),m=merek(d,logo?'logo.png':''),dir='',files=[];
     for(const [i,f] of BERKAS.entries()){
       st.textContent='Menyiapkan '+f+' ('+(i+1)+'/'+BERKAS.length+')';bar.firstChild.style.width=Math.round(i/BERKAS.length*90)+'%';
       if(f.endsWith('.html'))files.push({name:dir+f,data:enc.encode(ganti(await ambil(f),m,f)),kempis:true});

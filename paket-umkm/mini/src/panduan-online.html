@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<title>Panduan Online-kan Aplikasi · Paket Resell</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>/*CSS*/
+.top .ubin{width:40px;height:40px}
+.pilih{display:grid;gap:12px}
+.opsi{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card2)}
+.opsi.utama{border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 15%,transparent)}
+.opsi h3{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opsi ul{margin:6px 0 0;padding-left:20px}.opsi li{margin:3px 0}
+.plus{color:var(--ok)}.min{color:var(--bad)}
+.gbr{display:block;margin:10px auto 4px;max-width:100%;border:1px solid var(--line);border-radius:14px}
+.gbr.hp{width:240px}
+.ket{text-align:center;color:var(--mute);font-size:13px;margin:0 0 6px}
+.toc a{display:block;padding:8px 0;color:var(--b);font-weight:650;text-decoration:none;border-bottom:1px dashed var(--line)}.toc a:last-child{border:0}
+h2[id]{scroll-margin-top:80px}
+.catat{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));border-radius:14px;padding:12px 14px;font-size:14.5px;margin:10px 0}
+code{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="card"><h2>Hasil akhirnya</h2>
+  <p class="hint" style="margin:0">Aplikasi kamu punya link sendiri, misalnya <code>toko-kamu.workers.dev</code>. Link itu yang kamu bagikan ke pembeli. Mereka buka di HP, coba, lalu pasang di layar utama. Hosting di bawah ini <b>gratis</b>, tidak perlu beli domain atau sewa server.</p>
+ </div>
+ <div class="card toc"><h2>Isi panduan</h2>
+  <a href="#siapkan">1. Siapkan file ZIP</a>
+  <a href="#pilih">2. Pilih hosting (bandingkan dulu)</a>
+  <a href="#cloudflare">3a. Cara pakai Cloudflare Drop</a>
+  <a href="#netlify">3b. Cara pakai Netlify Drop</a>
+  <a href="#sesudah">4. Setelah online</a>
+  <a href="#update">5. Ganti merek / pasang versi baru</a>
+  <a href="#gagal">6. Kalau gagal</a>
+ </div>
+
+ <div class="card"><h2 id="siapkan">1. Siapkan file ZIP</h2>
+  <ol class="langkah">
+   <li>Buka <a href="ganti-merek.html"><b>Ganti Merek</b></a>, isi nama merek, nomor WA, dan logo.</li>
+   <li>Ketuk <b>Unduh ZIP</b>. File masuk ke folder <b>Download / Unduhan</b>, namanya sesuai merek, misalnya <code>toko-kamu.zip</code>.</li>
+   <li><b>Jangan diekstrak.</b> File ZIP itu langsung diunggah ke hosting.</li>
+  </ol>
+ </div>
+
+ <div class="card"><h2 id="pilih">2. Pilih hosting</h2>
+  <p class="hint">Semuanya gratis. Pilih satu. Kalau bingung, pakai <b>Cloudflare Drop</b>.</p>
+  <div class="pilih">
+   <div class="opsi utama"><h3>Cloudflare Drop <span class="tag ok">Disarankan</span></h3>
+    <ul>
+     <li class="plus">Gratis, <b>pengunjung tidak dibatasi</b>. Cocok kalau pembeli kamu banyak.</li>
+     <li class="plus">Bisa dari HP atau laptop. Tinggal pilih file ZIP.</li>
+     <li class="plus">Situs sangat cepat di seluruh Indonesia.</li>
+     <li class="min">Wajib <b>diklaim dalam 60 menit</b> (daftar akun gratis + cek email). Kalau lewat, situs hilang, tinggal ulangi.</li>
+     <li class="min">Tampilan situs Cloudflare berbahasa Inggris.</li>
+     <li class="min">Nama link dibuat otomatis, tidak bisa dipilih bebas di awal.</li>
+    </ul></div>
+   <div class="opsi"><h3>Netlify Drop <span class="tag">Cadangan</span></h3>
+    <ul>
+     <li class="plus">Gratis dan sama mudahnya: pilih atau seret file ZIP.</li>
+     <li class="plus">Memperbarui gampang: cukup seret ZIP baru di halaman proyek.</li>
+     <li class="min"><b>Kuota gratis terbatas</b> (300 kredit/bulan). Kira-kira cukup untuk ±3.000 kunjungan pertama per bulan. Kalau habis, <b>situs berhenti</b> sampai bulan berikutnya.</li>
+     <li class="min">Sebelum diklaim, link dikunci kata sandi sementara. Pembeli belum bisa membuka sebelum kamu klaim (daftar akun gratis).</li>
+     <li class="min">Tampilan berbahasa Inggris.</li>
+    </ul></div>
+   <div class="opsi"><h3>Tidak disarankan</h3>
+    <ul>
+     <li class="min"><b>Vercel</b>: paket gratisnya hanya untuk pemakaian non-komersial, sedangkan kamu berjualan.</li>
+     <li class="min"><b>Tiiny Host</b>: paket gratis maksimal 3 MB, ZIP aplikasi ±3 MB lebih + hanya 1 situs.</li>
+    </ul></div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Aturan gratis tiap hosting bisa berubah sewaktu-waktu. Dicek terakhir: Desember 2026.</p>
+ </div>
+
+ <div class="card"><h2 id="cloudflare">3a. Cloudflare Drop</h2>
+  <ol class="langkah">
+   <li>Buka <a href="https://www.cloudflare.com/drop/" target="_blank" rel="noopener"><b>cloudflare.com/drop</b></a>.
+    <img class="gbr hp" src="panduan/cf-hp-1.jpg" alt="Halaman Cloudflare Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
+    <img class="gbr" src="panduan/cf-pc-1.jpg" alt="Halaman Cloudflare Drop di laptop" loading="lazy"><p class="ket">Tampilan di laptop</p></li>
+   <li><b>Di HP:</b> ketuk <b>Browse files</b>, pilih file ZIP dari folder Download.<br><b>Di laptop:</b> seret file ZIP ke kotak oranye, atau klik <b>Browse files</b>.<br>Jangan pilih <i>Browse folders</i>.</li>
+   <li>Muncul kotak <b>Terms of Service</b>. Ketuk <b>Accept</b>.
+    <img class="gbr hp" src="panduan/cf-hp-2.jpg" alt="Kotak persetujuan Terms of Service" loading="lazy"></li>
+   <!--CF-LANJUT-->
+  </ol>
+ </div>
+
+ <div class="card"><h2 id="netlify">3b. Netlify Drop</h2>
+  <ol class="langkah">
+   <li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener"><b>app.netlify.com/drop</b></a>.
+    <img class="gbr hp" src="panduan/nf-hp-1.jpg" alt="Halaman Netlify Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
+    <img class="gbr" src="panduan/nf-pc-1.jpg" alt="Halaman Netlify Drop di laptop" loading="lazy"><p class="ket">Tampilan di laptop</p></li>
+   <li><b>Di HP:</b> ketuk tulisan <b>file</b> (di kalimat "or choose a file"), pilih file ZIP.<br><b>Di laptop:</b> seret file ZIP ke kotak, atau klik <b>file</b>.</li>
+   <!--NF-LANJUT-->
+  </ol>
+ </div>
+
+ <div class="card"><h2 id="sesudah">4. Setelah online</h2>
+  <ol class="langkah">
+   <li><b>Buka link kamu</b> di HP. Pastikan nama merek, logo, dan tombol WA sudah benar. Coba buka 2–3 aplikasi.</li>
+   <li><b>Simpan link</b> itu. Pasang di bio, katalog, atau halaman jualan kamu.</li>
+   <li>Ajari pembeli memasang di layar utama: buka link → menu browser (⋮ atau tombol Bagikan di iPhone) → <b>Tambahkan ke layar utama</b>. Setelah dibuka sekali, aplikasi jalan tanpa internet.</li>
+  </ol>
+ </div>
+
+ <div class="card"><h2 id="update">5. Ganti merek / pasang versi baru</h2>
+  <p class="hint">Kalau mengubah nama, logo, atau WA, atau ada pembaruan aplikasi dari kami: unduh ZIP baru dari <a href="ganti-merek.html">Ganti Merek</a>, lalu unggah ulang.</p>
+  <!--UPDATE-->
+ </div>
+
+ <div class="card"><h2 id="gagal">6. Kalau gagal</h2>
+  <ul style="margin:0;padding-left:20px">
+   <li><b>Situsnya hilang / link tidak bisa dibuka:</b> kemungkinan belum diklaim lewat dari batas waktu. Ulangi dari langkah 3, lalu langsung klaim.</li>
+   <li><b>Muncul halaman kosong atau "404":</b> pastikan yang diunggah file ZIP asli dari Ganti Merek, bukan hasil ekstrak yang dibungkus ulang. Tunggu 1 menit lalu muat ulang.</li>
+   <li><b>Nama/logo masih lama:</b> tutup lalu buka lagi aplikasinya (atau muat ulang 2 kali). HP menyimpan versi lama sebentar supaya bisa jalan tanpa internet.</li>
+   <li><b>Masih bingung:</b> chat admin, kirim screenshot langkah yang macet.</li>
+  </ul>
+ </div>
+</main>
+<script>
+/*IKON*/
+document.getElementById('top').innerHTML=`${ubin('share','Keuangan')}<div class="ttl"><b>Online-kan Aplikasi</b><small>Panduan Paket Resell · gratis</small></div>`;
+</script></body></html>

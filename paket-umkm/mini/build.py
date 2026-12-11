@@ -73,6 +73,12 @@ isi_zip = berkas[1:] + ['sw.js'] + sorted(f'img/{f.name}' for f in (DIST / 'img'
 gm = (SRC / 'ganti-merek.html').read_text()
 gm = gm.replace('/*CSS*/', css).replace('/*IKON*/', ikon).replace('/*BERKAS*/', json.dumps(isi_zip))
 (DIST / 'ganti-merek.html').write_text(gm)
+
+# panduan online-kan (khusus pembeli paket resell) + gambarnya
+import shutil
+pd = (SRC / 'panduan-online.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
+(DIST / 'panduan-online.html').write_text(pd)
+shutil.copytree(SRC / 'panduan', DIST / 'panduan', dirs_exist_ok=True)
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:
     print(f"  {a['slug']:<14} {(DIST / (a['slug'] + '.html')).stat().st_size // 1024} KB  {a['judul']}")

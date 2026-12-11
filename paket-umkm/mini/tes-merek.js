@@ -26,7 +26,7 @@ const gagal=[];const cek=(ok,pesan)=>{console.log((ok?'✅ ':'❌ ')+pesan);if(!
   console.log('   status:',await p.textContent('#status'));
   // ekstrak pakai pustaka zip python (cek ZIP valid + CRC)
   const out=path.join(tmp,'x');execFileSync('python3',['-c',`import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;z.extractall(sys.argv[2])`,zip,out]);
-  const dir=path.join(out,'kasir-juragan'),semua=[];
+  const dir=out,semua=[];
   (function jalan(d){for(const f of fs.readdirSync(d)){const x=path.join(d,f);fs.statSync(x).isDirectory()?jalan(x):semua.push(path.relative(dir,x))}})(dir);
   const html=semua.filter(f=>f.endsWith('.html'));
   cek(html.length===46&&semua.includes('sw.js')&&semua.includes('logo.png')&&semua.filter(f=>f.startsWith('img/')).length===45,`isi ZIP lengkap (${semua.length} file: ${html.length} html, sw.js, logo.png, ${semua.filter(f=>f.startsWith('img/')).length} gambar)`);
