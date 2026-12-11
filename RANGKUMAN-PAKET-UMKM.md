@@ -1081,3 +1081,4 @@ Berikutnya:
   3. Buat logo + 3 gambar iklan 4:5 + 3 teks → tunjukkan ke bos (link artifact).
   4. Buat kampanye draft (Sales, CBO Rp50rb/hari, Indonesia 21+, InitiateCheckout, pixel 1486442350310288, link https://miniapps.myscalev.com/promo) → bos cek → aktifkan.
   5. Bersihkan record tes KV `o:261211kvktnww` kalau sudah tidak dipakai.
+- Update sesi baru (11 Des 2026): halaman **"Usaha Digital Id" page_id 1477575028774205** sudah muncul di `ads_get_user_pages` (bisa dipakai iklan dari akun 2602070450000698). IG @usahadigital.id belum ada (IG yang tersambung ke akun iklan baru radjafarm517). Menunggu bos: setuju konsep iklan + keputusan IG.
