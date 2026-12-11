@@ -1074,4 +1074,10 @@ Berikutnya:
   - optimasi InitiateCheckout dulu (event Purchase belum pernah menyala)
   - dibuat dalam keadaan PAUSED/draft, bos cek dulu sebelum tayang
 - Aturan bos: pakai gaya /caveman + CLAUDE.md (konsep dulu, konfirmasi, hasil berupa link/file, rangkuman sebelum /clear).
-- Langkah berikut: bos pilih nama → pandu buat halaman FB + sambungkan ke akun iklan → buat 3 gambar → buat kampanye draft → bos cek → aktifkan.
+- Status terakhir: bos sedang membuat halaman FB "Usaha Digital" (tipe: Pelaku bisnis; kategori Produk/Layanan Digital; bio "Alat & aplikasi siap pakai untuk UMKM. Praktis, sekali bayar.").
+- Langkah berikut (sesi baru):
+  1. Cek halaman baru muncul di `ads_get_user_pages` → catat page_id.
+  2. Pandu bos: buat IG @usahadigital.id, sambungkan ke halaman, lalu sambungkan halaman ke akun iklan 2602070450000698.
+  3. Buat logo + 3 gambar iklan 4:5 + 3 teks → tunjukkan ke bos (link artifact).
+  4. Buat kampanye draft (Sales, CBO Rp50rb/hari, Indonesia 21+, InitiateCheckout, pixel 1486442350310288, link https://miniapps.myscalev.com/promo) → bos cek → aktifkan.
+  5. Bersihkan record tes KV `o:261211kvktnww` kalau sudah tidak dipakai.
