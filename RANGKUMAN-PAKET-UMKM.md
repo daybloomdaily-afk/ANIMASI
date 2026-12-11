@@ -826,3 +826,4 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 **Berikutnya:** bos cek 45 app di HP → putuskan harga → alat Ganti Merek + ZIP → landing page jualan + panduan + lisensi.
 
 **Update setelah cek Imron:** pasar resell ada di Rp49rb, jadi Rp299rb terlalu jauh. Usulan Claude: Satuan Rp25rb · Pakai Sendiri Rp79rb · Resell **Rp199rb perkenalan** (naik ke Rp299rb kalau laku) · order bump ±Rp15–29rb. Menunggu bos ❓
+**✅ Keputusan bos (11 Des): harga awal** Satuan Rp25rb · Pakai Sendiri Rp79rb · Resell Rp199rb (perkenalan) · order bump ±Rp15–29rb. Naik kalau sudah laris.
