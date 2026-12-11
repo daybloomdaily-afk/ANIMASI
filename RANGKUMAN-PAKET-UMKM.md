@@ -1150,7 +1150,7 @@ Bos: "jangan dulu terbitkan, nanti gua aja" → semua masih **DRAFT** di Ads Man
 - Ads Manager: https://www.facebook.com/adsmanager/manage/campaigns?act=2602070450000698&selected_campaign_ids=120251216550400069
 
 **Perbaikan sebelum terbit:**
-- Deskripsi produk Scalev 526583 (produk + varian): "bantuan WA admin" dihapus, sekarang ada cara akses (buka link produk, isi nomor pesanan + email).
+- Deskripsi produk Scalev 526583 Resell, 526582 Pakai Sendiri, 526581 Satuan (produk + varian): "bantuan WA admin" dihapus, sekarang ada cara akses (buka link produk, isi nomor pesanan + email; Satuan + pilih aplikasi).
 - `mini/src/panduan-online.html`: "chat admin" diganti Asisten AI + Lapor Gangguan. Worker dideploy (versi 34102556). tes-worker 30/30 lulus.
 - Dicek: semua link video/PDF di 3 halaman member ada filenya (50 video termasuk R0-mulai & R4-nawarin, panduan.pdf, panduan-lengkap.pdf).
 
