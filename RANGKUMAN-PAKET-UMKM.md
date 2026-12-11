@@ -819,8 +819,10 @@ Tambahan 31–45: kartu stempel/poin · label harga+barcode · pajak UMKM 0,5% �
 | Lisensi resell produk digital (AdCanvas, MiniDoc, Viproc) | Rp257–513rb |
 | Loyalty Apps paket reseller (web app) | Rp499rb (coret Rp799rb) |
 | Paket AI Jualan UMKM (7 paket) | Rp249rb |
-| Harga paket Imron Ads | belum ketemu (perlu cek manual dari iklannya) |
+| Imron Ads #JualAjaDeh! 2 (imronads.my.id/jualajadeh-2, dicek 11 Des) | **Rp49rb** (40 app + hak rebranding & jual ulang) + order bump kelas cara bikin **Rp15rb** ("normal Rp49rb"). Klaim "1 Juta Sehari". Bayar QRIS/e-wallet/bank. Tidak ada teks garansi. Detail lain di gambar. |
 Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **terlalu murah**, di bawah paket asal-asalan. Usulan baru menunggu bos:
 - Satuan Rp25rb · Pakai Sendiri (45 app) Rp79rb · Resell (45 app + Ganti Merek + hak jual + materi) **Rp299rb harga perkenalan** (normal Rp499rb, sesuai F5b) · Untung Bersih Lengkap Rp99rb.
 
 **Berikutnya:** bos cek 45 app di HP → putuskan harga → alat Ganti Merek + ZIP → landing page jualan + panduan + lisensi.
+
+**Update setelah cek Imron:** pasar resell ada di Rp49rb, jadi Rp299rb terlalu jauh. Usulan Claude: Satuan Rp25rb · Pakai Sendiri Rp79rb · Resell **Rp199rb perkenalan** (naik ke Rp299rb kalau laku) · order bump ±Rp15–29rb. Menunggu bos ❓
