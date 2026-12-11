@@ -3,7 +3,7 @@
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).parent
 API, H = 'https://api.scalev.com/v3', {'Authorization': 'Bearer proxy-injected', 'Content-Type': 'application/json'}
-STORE, VARIAN = 107725, [682375]  # Resell (Satuan & Pakai Sendiri ditunda)
+STORE, VARIAN = 107725, [682375, 682373]  # Resell + Satuan (Pakai Sendiri ditunda)
 PIXEL = 64882  # id Scalev untuk pixel Meta 1486442350310288 "Mini Apps UMKM"
 html = (ROOT / 'dist/landing.html').read_text()
 kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel_ids', 'kwai_server_pixel_ids',

@@ -434,9 +434,10 @@ footer a{color:var(--f)}
   </ul>
   <div class="ex"><b>EKSKLUSIF PEMBELI</b><p>Panduan PDF lengkap + Asisten AI 24 jam + Garansi Berfungsi: kalau aplikasinya nggak jalan, lapor lewat form, kami perbaiki.</p></div>
   <a class="btn btn-v btn-b" href="#beli">Ya, Saya Ambil Paketnya — Rp99.000<small>Akses dikirim ke email setelah bayar</small></a>
+  <p class="nt" style="margin-top:12px">Cuma butuh 1 aplikasi untuk usaha sendiri? Pilih <b>Satuan Rp25.000</b> di formulir bawah (tanpa hak jual ulang).</p>
   <p class="tr">🔒 QRIS & virtual account semua bank · Dicek otomatis</p>
  </div>
- <div class="gar"><div class="sh">🛡️</div><div><b>Garansi Berfungsi.</b> Kalau aplikasinya nggak jalan di HP atau laptop kamu, admin kami bantu dan perbaiki sampai bisa dipakai.</div></div>
+ <div class="gar"><div class="sh">🛡️</div><div><b>Garansi Berfungsi.</b> Kalau aplikasinya nggak jalan di HP atau laptop kamu, lapor lewat form Lapor Gangguan, kami perbaiki sampai bisa dipakai.</div></div>
 </div></section>
 
 <section class="alt" id="beli"><div class="w">
@@ -466,6 +467,7 @@ footer a{color:var(--f)}
   <details><summary>Kalau pembeliku nanya cara pakai?</summary><p>Ada 48 video tutorial pemakaian yang bisa kamu bagikan. Aplikasinya juga dibuat sederhana: tulisan besar, tombol jelas.</p></details>
   <details><summary>Bayarnya bulanan?</summary><p>Tidak. Sekali bayar. Tidak ada biaya server bulanan karena aplikasinya jalan di HP pengguna.</p></details>
   <details><summary>Setelah bayar, aksesnya dapat dari mana?</summary><p>Link akses & nomor pesanan dikirim ke email kamu. Buka link, aktivasi pakai nomor pesanan & email, lalu buka Ganti Merek. Satu pesanan bisa dipakai di 2 perangkat.</p></details>
+  <details><summary>Bisa beli 1 aplikasi saja?</summary><p>Bisa. Pilih <b>Satuan Rp25.000</b> di formulir. Setelah bayar, kamu pilih 1 dari 45 aplikasi saat aktivasi (pilihan tidak bisa diganti). Satuan untuk dipakai sendiri, tanpa hak jual ulang dan tanpa Ganti Merek. Dapat video cara pakai, panduan PDF, Asisten AI, dan Garansi Berfungsi.</p></details>
   <details><summary>Kalau ada update aplikasi?</summary><p>Update dikabari lewat email. Tinggal unduh ZIP baru dari Ganti Merek lalu unggah ulang.</p></details>
   <details><summary>Kalau bingung, tanya ke siapa?</summary><p>Tidak ada layanan chat admin, supaya harganya bisa semurah ini. Sebagai gantinya: 48 video tutorial, Panduan PDF lengkap dari awal sampai akhir, FAQ, dan Asisten AI 24 jam di halaman member. Kalau aplikasinya error, lapor lewat form dan kami perbaiki (Garansi Berfungsi).</p></details>
   <details><summary>Ada jaminan penghasilan?</summary><p>Tidak ada. Kami menyediakan produk, alat, dan materi promosinya. Hasil tiap orang berbeda, tergantung usaha dan caranya berjualan.</p></details>
@@ -499,8 +501,8 @@ footer a{color:var(--f)}
 
 <script>
 const APPS=/*APPS*/[];
-const PAKET={resell:{nama:'45 Aplikasi Siap Jual',ket:'Hak resell + Ganti Merek + 4 bonus',coret:199000,varian:'/*V:resell*/'}};
-const HARGA={resell:99000};
+const PAKET={resell:{nama:'45 Aplikasi Siap Jual',ket:'Hak resell + Ganti Merek + 4 bonus',coret:199000,varian:'/*V:resell*/'},satuan:{nama:'1 Aplikasi Saja (Satuan)',ket:'Pakai sendiri, pilih 1 dari 45 saat aktivasi · tanpa hak jual',coret:49000,varian:'/*V:satuan*/'}};
+const HARGA={resell:99000,satuan:25000};
 const AKHIR=new Date('2026-12-31T23:59:59+07:00').getTime();
 const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
