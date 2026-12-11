@@ -1163,3 +1163,33 @@ Bos: "jangan dulu terbitkan, nanti gua aja" → semua masih **DRAFT** di Ads Man
 **F47 lanjutan — Satuan di landing (bos minta, buat tes beli murah):**
 - `landing/src.html`: pilihan kedua di form "1 Aplikasi Saja (Satuan)" Rp25rb (coret 49rb), catatan di bawah tombol harga, FAQ "Bisa beli 1 aplikasi saja?", garansi tanpa "admin kami bantu". `kirim.py` VARIAN = [682375, 682373]. Tes lokal: 2 pilihan muncul, total ikut berubah, tanpa error.
 - ⛔ Kirim ke Scalev ditolak: produk Satuan belum masuk toko "Apps's Store" (tidak bisa lewat API). Bos: dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Mini Apps UMKM - Satuan". ✅ Bos sudah menambahkan, landing terkirim ulang (page 418914 terbit, ada pilihan Satuan, pixel tetap). Berikutnya: bos tes beli Satuan Rp25rb → cek email (nomor pesanan + link) → aktivasi + pilih app → halaman member.
+
+## F48 — Aktivasi cukup email + nomor WA, tombol WA Scalev dimatikan (12 Des 2026)
+
+Bos sudah tes beli Satuan: alur jalan. Lalu bos minta 2 perubahan:
+
+1. **Aktivasi tanpa nomor pesanan: cukup email + nomor WA saat membeli.**
+   - `cf/worker.js` → `cariPesananKontak`:
+     - Cari di Scalev `GET /v3/orders?search=<email>&search_field=customer_email`.
+     - Cocokkan email persis dan nomor WA (dinormalkan: 08…/+62…/8… → 62…).
+     - Ambil detail tiap pesanan. Pilih paket tertinggi yang lunas.
+     - Kalau semua Satuan, utamakan pesanan yang belum pilih aplikasi, lalu yang sudah aktif di perangkat ini.
+   - Pesan galat: email tidak ditemukan (404), WA tidak cocok (403), belum lunas (402), bukan pembelian Mini Apps (403).
+   - Data tetap disimpan per pesanan (`o:<nomor>`), jadi pesanan lama tetap jalan.
+   - `nomor` masih diterima (untuk admin/reset). Lapor dari halaman aktivasi pakai email + WA (disimpan sebagai `wa:62…` kalau tanpa nomor).
+   - `aktivasi.html`: isian Email + Nomor WhatsApp. Kolom nomor pesanan hanya muncul di mode admin (`/aktivasi?admin`).
+   - Teks di-update di:
+     - FAQ (`bantuan.json`) dan prompt Asisten AI
+     - Panduan PDF (2 versi, dibuat ulang)
+     - Video 0 "Mulai dari sini" (R0, direkam + render ulang, sudah di dist)
+     - landing (FAQ akses + keterangan email; terkirim ulang)
+     - deskripsi 3 produk Scalev
+   - Tes: tes-worker 35/35 ✅ (termasuk 2 pesanan Satuan, WA beda format, WA salah, email salah).
+   - Deploy 686d2739. Tes live pakai pesanan bos `261212LFQLUFU`:
+     - WA salah → ditolak; email salah → ditolak.
+     - Email + WA (format 08…) → berhasil ke member Satuan (app: utang).
+     - Perangkat tes sudah dihapus lagi (sisa 1 = HP bos).
+   - Batasan diketahui: pembeli dengan 2+ pesanan Satuan → cookie di 1 perangkat hanya memegang 1 aplikasi (pesanan terakhir yang diaktifkan).
+2. **Tombol chat WA admin setelah bayar dihilangkan.** Toko 107725 `is_show_whatsapp` = false (lewat API). Masalah tetap lewat Lapor Gangguan.
+
+**Berikutnya:** bos cek ulang halaman pesanan Scalev (tombol WA sudah hilang?) dan coba aktivasi di HP lain pakai email + WA.

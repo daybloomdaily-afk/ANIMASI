@@ -12,7 +12,7 @@ const srv = http.createServer((q, s) => {
   if (q.method === 'POST') {
     let b = ''; q.on('data', d => b += d); q.on('end', () => {
       s.setHeader('content-type', 'application/json');
-      if (q.url === '/tanya') return s.end(JSON.stringify({ jawab: 'Buka link aktivasi di HP baru, isi nomor pesanan dan email. Kalau 2 slot sudah penuh, ketuk "Ya, lepas perangkat terlama". Reset mandiri bisa 1x tiap 30 hari.' }));
+      if (q.url === '/tanya') return s.end(JSON.stringify({ jawab: 'Buka link aktivasi di HP baru, isi email dan nomor WhatsApp. Kalau 2 slot sudah penuh, ketuk "Ya, lepas perangkat terlama". Reset mandiri bisa 1x tiap 30 hari.' }));
       if (q.url === '/aktivasi') return s.end(JSON.stringify({ konfirmasiReset: true, pesan: 'Pesanan ini sudah aktif di 2 perangkat. Ganti HP? Kamu bisa melepas perangkat yang PALING LAMA diaktifkan, lalu memakai perangkat ini. Perangkat lama langsung tidak bisa membuka halaman member. Reset mandiri hanya bisa 1x tiap 30 hari.' }));
       s.end('{}');
     }); return;
@@ -31,7 +31,7 @@ async function foto(b) {
   const buka = async (u, t = 500) => { await p.goto(URL0() + u); await p.waitForTimeout(t); };
   // aktivasi
   await buka('/aktivasi.html'); await jepret('aktivasi');
-  await p.fill('#nomor', '261211ABCDE'); await p.fill('#email', 'kamu@email.com'); await p.click('#kirim'); await p.waitForTimeout(300); await jepret('aktivasi-reset');
+  await p.fill('#email', 'kamu@email.com'); await p.fill('#wa', '081234567890'); await p.click('#kirim'); await p.waitForTimeout(300); await jepret('aktivasi-reset');
   await p.click('#kartuLapor summary'); await jepret('aktivasi-lapor', '#kartuLapor');
   // member resell
   const M = `/m/${KODE.resell}/`;
@@ -111,7 +111,7 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0}td,th{bord
  <h3>Yang perlu disiapkan</h3>
  <ul>
   <li>HP Android (Chrome) atau iPhone (Safari), atau laptop. Internet untuk membuka pertama kali.</li>
-  <li><b>Nomor pesanan</b> + <b>email</b> yang dipakai saat membeli (ada di email bukti pembelian Scalev; cek folder Spam/Promosi).</li>
+  <li><b>Email</b> + <b>nomor WhatsApp</b> yang dipakai saat mengisi formulir pembelian. Tidak perlu nomor pesanan.</li>
   <li class="${R}">Logo usahamu (gambar persegi PNG/JPG, opsional) + nomor WA yang akan dipakai pembelimu untuk menghubungimu.</li>
   <li class="${R}">Email aktif untuk daftar akun hosting gratis (Cloudflare atau Netlify).</li>
  </ul>
@@ -121,23 +121,23 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0}td,th{bord
 <section><h2>Aktivasi</h2>
  <ol>
   <li>Buka link akses dari email pembelian (atau link aplikasi mana pun). Muncul halaman <b>Aktifkan aplikasi kamu</b>.</li>
-  <li>Isi <b>nomor pesanan</b> (tanda # boleh ditulis atau tidak) dan <b>email saat membeli</b>, lalu ketuk <b>Aktifkan</b>.</li>
+  <li>Isi <b>email</b> dan <b>nomor WhatsApp</b> saat membeli (08… atau 628… sama saja), lalu ketuk <b>Aktifkan</b>.</li>
   <li>Berhasil → kamu langsung dibawa ke halaman member. <b>Simpan link halaman member</b> (bookmark atau kirim ke WA sendiri).</li>
  </ol>
  <div class="kotak"><b>2 perangkat.</b> Satu pesanan bisa aktif di 2 HP/laptop sekaligus. Membuka ulang di perangkat yang sama tidak menambah slot.</div>
  <h3>Ganti HP (reset mandiri)</h3>
  <ol>
-  <li>Di HP baru, buka link aktivasi dan isi nomor pesanan + email seperti biasa.</li>
+  <li>Di HP baru, buka link aktivasi dan isi email + nomor WhatsApp seperti biasa.</li>
   <li>Kalau 2 slot sudah penuh, muncul pertanyaan <b>Ganti HP?</b>. Ketuk <b>Ya, lepas perangkat terlama & aktifkan di sini</b>.</li>
   <li>Perangkat yang paling lama diaktifkan langsung tidak bisa membuka halaman member lagi. Perangkat lainnya tetap aktif.</li>
  </ol>
  <div class="kotak awas">Reset mandiri hanya bisa <b>1 kali tiap 30 hari</b>. Kalau sudah dipakai, pesan di layar menyebut tanggal kapan boleh reset lagi. Data aplikasi tidak ikut pindah: pindahkan lewat file cadangan (bab 3).</div>
  <h3>Kalau gagal</h3>
  <table><tr><th>Pesan</th><th>Yang dilakukan</th></tr>
-  <tr><td>Nomor pesanan tidak ditemukan</td><td>Salin nomor dari email bukti pembelian, jangan diketik ulang.</td></tr>
+  <tr><td>Email tidak ditemukan / nomor WA tidak cocok</td><td>Pakai email dan nomor WA yang sama persis dengan di formulir pembelian. Cek ejaan email.</td></tr>
   <tr><td>Email tidak cocok</td><td>Pakai email yang sama persis dengan saat membeli.</td></tr>
   <tr><td>Pesanan belum lunas</td><td>Tunggu 5–10 menit setelah bayar lalu coba lagi.</td></tr>
-  <tr><td>Masih gagal lebih dari 1 jam setelah bayar</td><td>Buka <b>Lapor masalah aktivasi</b> di bawah form, isi nomor pesanan + email + ceritakan masalahnya.</td></tr>
+  <tr><td>Masih gagal lebih dari 1 jam setelah bayar</td><td>Buka <b>Lapor masalah aktivasi</b> di bawah form, isi email + nomor WA + ceritakan masalahnya.</td></tr>
  </table>
  <div class="gbr">${img(g('aktivasi'), 'Form aktivasi')}${img(g('aktivasi-reset'), 'Konfirmasi ganti HP')}${img(g('aktivasi-lapor'), 'Lapor masalah aktivasi', 'l')}</div>
 </section>

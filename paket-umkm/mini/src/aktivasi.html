@@ -22,24 +22,25 @@ textarea{width:100%}
 <main>
  <div class="card">
   <h2 id="judul">Aktifkan aplikasi kamu</h2>
-  <p class="hint" id="ket">Isi nomor pesanan dan email yang kamu pakai saat membeli. Cukup sekali di HP/laptop ini.</p>
+  <p class="hint" id="ket">Isi email dan nomor WhatsApp yang kamu pakai saat membeli. Cukup sekali di HP/laptop ini.</p>
   <div id="pesan" role="status"></div>
   <form id="form">
    <label class="f" id="f-kunci" hidden><span>Kunci admin</span><input id="kunci" type="password" autocomplete="off"></label>
-   <label class="f"><span>Nomor pesanan</span><input id="nomor" required autocomplete="off" placeholder="Lihat di email / WA bukti pembelian"></label>
+   <label class="f" id="f-nomor" hidden><span>Nomor pesanan</span><input id="nomor" autocomplete="off"></label>
    <label class="f" id="f-email"><span>Email saat membeli</span><input id="email" type="email" required autocomplete="email" inputmode="email"></label>
+   <label class="f" id="f-wa"><span>Nomor WhatsApp saat membeli</span><input id="wa" required autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
    <label class="f" id="f-app" hidden><span>Pilih 1 aplikasi (paket Satuan)</span><select id="app"><option value="">— pilih aplikasi —</option></select>
     <small class="hint">Aplikasi yang dipilih tidak bisa diganti, jadi pilih dengan teliti.</small></label>
    <button class="btn main besar" id="kirim">Aktifkan</button>
    <button class="btn besar" type="button" id="lepas" hidden style="margin-top:8px">Ya, lepas perangkat terlama & aktifkan di sini</button>
    <button class="btn besar" type="button" id="lihatLap" hidden style="margin-top:8px">Lihat laporan gangguan</button>
   </form>
-  <p class="hint" id="catatan">Bisa dipakai di 2 perangkat. <b>Ganti HP?</b> Aktifkan saja di HP baru: kalau 2 slot penuh, kamu bisa melepas perangkat terlama sendiri (1x tiap 30 hari). Nomor pesanan ada di email bukti pembelian (cek folder Spam).</p>
+  <p class="hint" id="catatan">Bisa dipakai di 2 perangkat. <b>Ganti HP?</b> Aktifkan saja di HP baru: kalau 2 slot penuh, kamu bisa melepas perangkat terlama sendiri (1x tiap 30 hari). Pakai email & nomor WA yang sama seperti di formulir pembelian.</p>
  </div>
  <div id="daftarLap"></div>
  <details class="card" id="kartuLapor"><summary><b>Lapor masalah aktivasi</b> <small class="hint">(sudah bayar tapi tetap gagal)</small></summary>
   <form id="formLapor" style="margin-top:10px">
-   <p class="hint">Isi nomor pesanan & email di atas dulu, lalu ceritakan masalahnya. Tidak ada layanan chat; laporan dicek berkala dan kabarnya dikirim lewat email.</p>
+   <p class="hint">Isi email & nomor WhatsApp di atas dulu, lalu ceritakan masalahnya. Tidak ada layanan chat; laporan dicek berkala dan kabarnya dikirim lewat email.</p>
    <label class="f"><span>Apa yang terjadi?</span><textarea id="lMasalah" rows="3" required minlength="10" maxlength="1500" placeholder="Contoh: sudah bayar QRIS jam 10, sampai sekarang tertulis belum lunas"></textarea></label>
    <button class="btn besar" id="lKirim">Kirim laporan</button>
   </form>
@@ -52,8 +53,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 $('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Mini Apps UMKM</b><small>Aktivasi pembeli</small></div>`;
 $('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
 if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
- $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#kirim').textContent='Reset perangkat';
- $('#lihatLap').hidden=false;$('#catatan').hidden=true;$('#kartuLapor').hidden=true;$('#nomor').required=false}
+ $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#f-wa').hidden=true;$('#wa').required=false;$('#f-nomor').hidden=false;$('#kirim').textContent='Reset perangkat';
+ $('#lihatLap').hidden=false;$('#catatan').hidden=true;$('#kartuLapor').hidden=true}
 // id perangkat: dibuat sekali, disimpan di HP ini
 let dev=localStorage.getItem('mini:perangkat');
 if(!dev){dev=crypto.getRandomValues(new Uint32Array(4)).join('-');localStorage.setItem('mini:perangkat',dev)}
@@ -64,7 +65,7 @@ $('#form').onsubmit=async e=>{
  e.preventDefault();const b=$('#kirim');b.disabled=true;
  if(ADMIN&&!$('#nomor').value.trim()){b.disabled=false;return tampil('Isi nomor pesanan yang mau direset.')}
  try{
-  const kirim=ADMIN?{kunci:$('#kunci').value,nomor:$('#nomor').value}:{nomor:$('#nomor').value,email:$('#email').value,app:$('#app').value,perangkat:dev,lepas,ke:location.pathname==='/aktivasi'?'':location.pathname};
+  const kirim=ADMIN?{kunci:$('#kunci').value,nomor:$('#nomor').value}:{email:$('#email').value,wa:$('#wa').value,app:$('#app').value,perangkat:dev,lepas,ke:location.pathname==='/aktivasi'?'':location.pathname};
   lepas=false;
   const r=await fetch(ADMIN?'/admin/reset':'/aktivasi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(kirim)});
   const d=await r.json();
@@ -79,7 +80,7 @@ $('#form').onsubmit=async e=>{
 };
 // laporan masalah aktivasi (tanpa login)
 $('#formLapor').onsubmit=async e=>{e.preventDefault();const b=$('#lKirim');b.disabled=true;
- try{const r=await fetch('/lapor',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nomor:$('#nomor').value,email:$('#email').value,app:'Aktivasi',masalah:$('#lMasalah').value})});
+ try{const r=await fetch('/lapor',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('#email').value,wa:$('#wa').value,app:'Aktivasi',masalah:$('#lMasalah').value})});
   const d=await r.json();tampil(d.pesan,r.ok);if(r.ok)$('#lMasalah').value='';scrollTo(0,0)}
  catch(err){tampil('Tidak tersambung ke internet. Coba lagi.')}finally{b.disabled=false}};
 // admin: daftar laporan gangguan terbaru

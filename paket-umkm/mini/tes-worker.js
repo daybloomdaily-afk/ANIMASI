@@ -7,12 +7,18 @@ const KODE = require('./src/member.json');
 
 // ---- Scalev tiruan: 1 pesanan resell lunas, 1 belum lunas ----
 const PESANAN = {
-  'tesa1': { id: 1, order_id: 'TESA1', payment_status: 'paid', customer: { email: 'a@contoh.id' }, orderlines: [{ variant: 682375, product_name: 'Mini Apps UMKM - Resell' }] },
-  'tesb2': { id: 2, order_id: 'TESB2', payment_status: 'unpaid', customer: { email: 'b@contoh.id' }, orderlines: [{ variant: 682375 }] },
+  'tesa1': { id: 1, order_id: 'TESA1', payment_status: 'paid', customer: { email: 'a@contoh.id', phone: '6281234567890' }, orderlines: [{ variant: 682375, product_name: 'Mini Apps UMKM - Resell' }] },
+  'tesb2': { id: 2, order_id: 'TESB2', payment_status: 'unpaid', customer: { email: 'b@contoh.id', phone: '6281111111111' }, orderlines: [{ variant: 682375 }] },
+  'tesc3': { id: 3, order_id: 'TESC3', status: 'completed', customer: { email: 'c@contoh.id', phone: '6282222222222' }, orderlines: [{ variant: 682373, product_name: 'Mini Apps UMKM - Satuan' }] },
+  'tesc4': { id: 4, order_id: 'TESC4', status: 'completed', customer: { email: 'c@contoh.id', phone: '6282222222222' }, orderlines: [{ variant: 682373, product_name: 'Mini Apps UMKM - Satuan' }] },
 };
 const scalev = http.createServer((q, s) => {
   const u = new URL(q.url, 'http://x'); s.setHeader('content-type', 'application/json');
-  if (u.pathname === '/v3/orders') { const o = PESANAN[(u.searchParams.get('search') || '').toLowerCase()]; return s.end(JSON.stringify({ data: o ? [o] : [] })); }
+  if (u.pathname === '/v3/orders') {
+    const q = (u.searchParams.get('search') || '').toLowerCase();
+    if (u.searchParams.get('search_field') === 'customer_email') return s.end(JSON.stringify({ data: Object.values(PESANAN).filter(o => o.customer.email.includes(q)).map(({ orderlines, ...o }) => o) }));
+    const o = PESANAN[q]; return s.end(JSON.stringify({ data: o ? [o] : [] }));
+  }
   const m = /^\/v3\/orders\/(\d+)$/.exec(u.pathname), o = m && Object.values(PESANAN).find(x => x.id == m[1]);
   if (o) return s.end(JSON.stringify({ data: o }));
   s.statusCode = 404; s.end('{}');
@@ -34,13 +40,23 @@ const cek = (nama, ok, info = '') => { ok ? lulus++ : gagal++; console.log((ok ?
 
 (async () => {
   for (let i = 0; i < 90; i++) { try { await fetch(BASE + '/'); break; } catch { await new Promise(r => setTimeout(r, 1000)); } }
-  const M = `/m/${KODE.resell}/`, akt = (dev, x = {}) => post('/aktivasi', { nomor: '#TESA1', email: 'A@contoh.id', perangkat: dev, ...x });
+  const M = `/m/${KODE.resell}/`, akt = (dev, x = {}) => post('/aktivasi', { email: 'A@contoh.id ', wa: '0812-3456-7890', perangkat: dev, ...x });
   try {
     cek('member tanpa cookie = 401', await get(M) === 401);
-    const b = await post('/aktivasi', { nomor: 'tesb2', email: 'b@contoh.id', perangkat: 'x' });
+    const b = await post('/aktivasi', { email: 'b@contoh.id', wa: '081111111111', perangkat: 'x' });
     cek('belum lunas = 402', b.s === 402, JSON.stringify(b));
-    const e = await post('/aktivasi', { nomor: 'tesa1', email: 'salah@contoh.id', perangkat: 'x' });
-    cek('email salah = 403', e.s === 403);
+    const e = await post('/aktivasi', { email: 'salah@contoh.id', wa: '081234567890', perangkat: 'x' });
+    cek('email tidak ada = 404', e.s === 404, JSON.stringify(e));
+    const w = await post('/aktivasi', { email: 'a@contoh.id', wa: '089999999999', perangkat: 'x' });
+    cek('WA tidak cocok = 403', w.s === 403 && /WhatsApp/.test(w.d.pesan), JSON.stringify(w));
+    cek('tanpa WA = 400', (await post('/aktivasi', { email: 'a@contoh.id', perangkat: 'x' })).s === 400);
+    // satuan: 2 pesanan, masing-masing pilih 1 app
+    const s1 = await post('/aktivasi', { email: 'c@contoh.id', wa: '+62 822-2222-2222', perangkat: 's' });
+    cek('satuan: minta pilih app', s1.s === 200 && s1.d.pilihApp, JSON.stringify(s1.d));
+    const s2 = await post('/aktivasi', { email: 'c@contoh.id', wa: '082222222222', perangkat: 's', app: 'kasir' });
+    cek('satuan: kasir aktif, app lain terkunci', s2.s === 200 && await get('/kasir.html', s2.c) === 200 && await get('/nota.html', s2.c) === 401, JSON.stringify(s2.d));
+    const s3 = await post('/aktivasi', { email: 'c@contoh.id', wa: '082222222222', perangkat: 's' });
+    cek('satuan: pesanan ke-2 minta pilih app lagi', s3.s === 200 && s3.d.pilihApp, JSON.stringify(s3.d));
     const a1 = await akt('hp1'), a2 = await akt('hp2');
     cek('aktivasi hp1 & hp2', a1.s === 200 && a2.s === 200 && a1.c.startsWith('akses='), JSON.stringify(a1.d));
     cek('member dengan cookie hp1 = 200', await get(M, a1.c) === 200);
@@ -66,11 +82,11 @@ const cek = (nama, ok, info = '') => { ok ? lulus++ : gagal++; console.log((ok ?
     for (let i = 0; i < 4; i++) await post('/lapor', { masalah: 'laporan ke ' + (i + 2) + ' isinya' }, a3.c);
     cek('lapor ke-6 hari ini = 429', (await post('/lapor', { masalah: 'laporan keenam isinya' }, a3.c)).s === 429);
     cek('lapor tanpa login tanpa email = 400', (await post('/lapor', { nomor: 'X1', masalah: 'sudah bayar belum lunas' })).s === 400);
-    const l2 = await post('/lapor', { nomor: '#ABC9', email: 'c@contoh.id', masalah: 'sudah bayar tapi belum lunas' });
+    const l2 = await post('/lapor', { wa: '0812 9999 0000', email: 'c@contoh.id', masalah: 'sudah bayar tapi belum lunas' });
     cek('lapor dari halaman aktivasi = 200', l2.s === 200);
     cek('laporan admin: kunci salah = 403', (await post('/admin/laporan', { kunci: 'salah' })).s === 403);
     const la = await post('/admin/laporan', { kunci: VARS.ADMIN_KUNCI });
-    cek('laporan admin: 6 laporan, terbaru dulu, ada gambar', la.s === 200 && la.d.laporan.length === 6 && la.d.laporan[0].nomor === 'abc9' && la.d.laporan.some(l => l.gambar && l.app === 'Kasir'), JSON.stringify(la.d).slice(0, 300));
+    cek('laporan admin: 6 laporan, terbaru dulu, ada gambar', la.s === 200 && la.d.laporan.length === 6 && la.d.laporan[0].nomor === 'wa:6281299990000' && la.d.laporan.some(l => l.gambar && l.app === 'Kasir'), JSON.stringify(la.d).slice(0, 300));
 
     // tanya
     cek('tanya tanpa cookie = 401', (await post('/tanya', { q: 'cara ganti HP?' })).s === 401);

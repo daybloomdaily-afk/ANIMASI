@@ -75,6 +75,30 @@ async function cariPesanan(env, nomor) {
   const d = await r2.json();
   return d.data || d;
 }
+// cari pesanan lewat email + nomor WA pembeli (tanpa nomor pesanan)
+const normHp = x => { let d = String(x || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d; };
+const lunasKah = od => ['paid', 'settled'].includes(od.payment_status) || od.status === 'completed';
+async function cariPesananKontak(env, email, hp) {
+  const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' };
+  const r = await fetch(`${api}/v3/orders?search=${encodeURIComponent(email)}&search_field=customer_email&page_size=25`, { headers: h });
+  if (!r.ok) throw new Error('scalev ' + r.status);
+  const semua = ((await r.json()).data || []).filter(x => String((x.customer && x.customer.email) || '').trim().toLowerCase() === email);
+  if (!semua.length) return { galat: 'email' };
+  const cocok = semua.filter(x => normHp(x.customer && x.customer.phone) === hp).slice(0, 10);
+  if (!cocok.length) return { galat: 'hp' };
+  const det = await Promise.all(cocok.map(async o => {
+    const r2 = await fetch(`${api}/v3/orders/${o.id}`, { headers: h });
+    if (!r2.ok) throw new Error('scalev ' + r2.status);
+    const d = await r2.json(), od = d.data || d;
+    if (!od.customer) od.customer = o.customer;
+    return od;
+  }));
+  const milik = det.map(od => ({ od, paket: paketDari(od) })).filter(x => x.paket);
+  if (!milik.length) return { galat: 'bukan' };
+  const lunas = milik.filter(x => lunasKah(x.od));
+  if (!lunas.length) return { galat: 'belum' };
+  return { lunas: lunas.sort((a, b) => NILAI[b.paket] - NILAI[a.paket]) };
+}
 function paketDari(od) {
   let pk = null;
   for (const l of od.orderlines || []) {
@@ -88,20 +112,37 @@ const halamanMember = p => `/m/${KODE[p]}/`;
 
 async function aktivasi(req, env) {
   let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
-  const nomor = String(b.nomor || '').trim().replace(/^#/, '').toLowerCase(), email = String(b.email || '').trim().toLowerCase();
-  const dev = String(b.perangkat || '').slice(0, 60);
-  if (!nomor || !email || !dev) return balas({ pesan: 'Isi nomor pesanan dan email dulu.' }, 400);
+  let nomor = String(b.nomor || '').trim().replace(/^#/, '').toLowerCase();
+  const email = String(b.email || '').trim().toLowerCase(), hp = normHp(b.wa), dev = String(b.perangkat || '').slice(0, 60);
+  if (!email || !dev || (!nomor && hp.length < 10)) return balas({ pesan: 'Isi email dan nomor WhatsApp yang dipakai saat membeli.' }, 400);
+  let dariKontak = null;
+  if (!nomor) {
+    let h;
+    try { h = await cariPesananKontak(env, email, hp); } catch (e) { return balas({ pesan: 'Server pesanan sedang sibuk. Coba lagi beberapa menit lagi.', kode: String(e.message).slice(0, 40) }, 502); }
+    if (h.galat === 'email') return balas({ pesan: 'Email ini tidak ditemukan di pesanan mana pun. Pakai email yang diisi saat membeli (cek ejaannya).' }, 404);
+    if (h.galat === 'hp') return balas({ pesan: 'Nomor WhatsApp tidak cocok dengan email ini. Pakai nomor WA yang diisi saat membeli.' }, 403);
+    if (h.galat === 'bukan') return balas({ pesan: 'Pesanan dengan email ini bukan pembelian Mini Apps UMKM.' }, 403);
+    if (h.galat === 'belum') return balas({ pesan: 'Pesanan belum lunas. Kalau sudah bayar, tunggu beberapa menit lalu coba lagi.' }, 402);
+    // paket tertinggi. Kalau semuanya Satuan: utamakan pesanan yang belum pilih aplikasi, lalu yang sudah aktif di perangkat ini.
+    let pilih = h.lunas[0];
+    if (pilih.paket === 'satuan') {
+      const recs = await Promise.all(h.lunas.map(x => env.AKTIVASI.get('o:' + String(x.od.order_id).toLowerCase(), 'json')));
+      const i = recs.findIndex(r => !r || !r.app), j = recs.findIndex(r => r && r.perangkat.includes(dev));
+      pilih = h.lunas[i >= 0 ? i : j >= 0 ? j : 0];
+    }
+    nomor = String(pilih.od.order_id).toLowerCase(); dariKontak = pilih;
+  }
   const kunci = 'o:' + nomor;
   let rec = await env.AKTIVASI.get(kunci, 'json');
   if (rec) {
     if (rec.email !== email) return balas({ pesan: 'Email tidak cocok dengan pesanan ini. Pakai email yang diisi saat membeli.' }, 403);
   } else {
-    let od;
-    try { od = await cariPesanan(env, nomor); } catch (e) { return balas({ pesan: 'Server pesanan sedang sibuk. Coba lagi beberapa menit lagi.', kode: String(e.message).slice(0, 40) }, 502); }
+    let od = dariKontak && dariKontak.od;
+    if (!od) try { od = await cariPesanan(env, nomor); } catch (e) { return balas({ pesan: 'Server pesanan sedang sibuk. Coba lagi beberapa menit lagi.', kode: String(e.message).slice(0, 40) }, 502); }
     if (!od) return balas({ pesan: 'Nomor pesanan tidak ditemukan. Cek lagi di email / WA bukti pembelian.' }, 404);
     if (String((od.customer && od.customer.email) || od.email || '').trim().toLowerCase() !== email)
       return balas({ pesan: 'Email tidak cocok dengan pesanan ini. Pakai email yang diisi saat membeli.' }, 403);
-    if (!['paid', 'settled'].includes(od.payment_status) && od.status !== 'completed')
+    if (!lunasKah(od))
       return balas({ pesan: 'Pesanan belum lunas. Kalau sudah bayar, tunggu beberapa menit lalu coba lagi.' }, 402);
     const paket = paketDari(od);
     if (!paket) return balas({ pesan: 'Pesanan ini bukan pembelian Mini Apps UMKM.' }, 403);
@@ -143,7 +184,7 @@ async function resetAdmin(req, env) {
   CACHE.delete(kunci.slice(2));
   return balas({ pesan: `Perangkat direset ✅ (paket ${rec.paket}${rec.app ? ', app ' + rec.app : ''}). Pembeli bisa aktivasi lagi.` });
 }
-// ---- lapor gangguan: dari halaman member (cookie) atau dari halaman aktivasi (nomor + email, belum bisa masuk) ----
+// ---- lapor gangguan: dari halaman member (cookie) atau dari halaman aktivasi (email + WA, belum bisa masuk) ----
 const potong = (x, n) => String(x || '').trim().slice(0, n);
 async function lapor(req, env) {
   let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
@@ -151,7 +192,9 @@ async function lapor(req, env) {
   let nomor = tok && tok.o, email = '';
   if (!tok) {
     nomor = potong(b.nomor, 40).replace(/^#/, '').toLowerCase(); email = potong(b.email, 100).toLowerCase();
-    if (!nomor || !/^\S+@\S+\.\S+$/.test(email)) return balas({ pesan: 'Isi nomor pesanan dan email saat membeli.' }, 400);
+    const hp = normHp(b.wa);
+    if (!nomor && hp.length >= 10) nomor = 'wa:' + hp;
+    if (!nomor || !/^\S+@\S+\.\S+$/.test(email)) return balas({ pesan: 'Isi email dan nomor WhatsApp yang dipakai saat membeli.' }, 400);
   }
   const masalah = potong(b.masalah, 1500);
   if (masalah.length < 10) return balas({ pesan: 'Ceritakan masalahnya dulu (minimal 1 kalimat).' }, 400);

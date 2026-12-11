@@ -37,16 +37,16 @@ const srv = http.createServer((q, s) => {
   await rekam('mulai', {
     judul: 'Mulai dari Sini', ringkas: 'Setelah bayar: aktivasi, masuk halaman member, lalu urutan belajar supaya tidak bingung.',
     warna: '#0f766e', ubin: ubin('shield', '#0f766e', '#2dd4bf'), bantu: [
-      'Setelah bayar, buka **email bukti pembelian**. Salin **nomor pesanan**, lalu buka link aksesnya.',
-      'Isi **nomor pesanan** dan **email saat membeli**, lalu ketuk **Aktifkan**. Bisa dipakai di **2 perangkat**.',
+      'Setelah bayar, buka **email bukti pembelian**, lalu buka **link aksesnya**.',
+      'Isi **email** dan **nomor WhatsApp** saat membeli, lalu ketuk **Aktifkan**. Bisa dipakai di **2 perangkat**.',
       'Kamu masuk **halaman member**. Simpan link-nya: bookmark, atau kirim ke WA sendiri.',
       'Urutan belajar: buka **Panduan PDF**, tonton video aplikasi, lalu (Paket Resell) **Ganti Merek** → **Online-kan** → **Materi Promosi**.',
       'Bingung? Cari di **FAQ** atau tanya **Asisten AI** 24 jam. Aplikasi error? Isi **Lapor Gangguan**.'],
     penutup: 'Mulai sekarang: buka **Panduan PDF** dan ikuti bab demi bab.',
   }, async (p, foto, buka) => {
     await buka('/aktivasi.html');
-    await foto(0, 'sorot', '#nomor');
-    await p.fill('#nomor', '261211ABCDE'); await p.fill('#email', 'kamu@email.com');
+    await foto(0, 'sorot', '#form');
+    await p.fill('#email', 'kamu@email.com'); await p.fill('#wa', '081234567890');
     await foto(1, 'sorot', '#form');
     await foto(1, 'ketuk', '#kirim');
     await p.click('#kirim'); await p.waitForTimeout(400);
@@ -57,7 +57,7 @@ const srv = http.createServer((q, s) => {
     await foto(3, 'sorot', '#reseller');
     await foto(4, 'sorot', '#faq');
     await p.fill('#q', 'Saya ganti HP, gimana?');
-    await p.evaluate(() => { const c = document.querySelector('#chat'); c.insertAdjacentHTML('beforeend', '<div class="m u">Saya ganti HP, gimana?</div><div class="m a">Buka link aktivasi di HP baru, isi nomor pesanan dan email. Kalau 2 slot penuh, ketuk "Ya, lepas perangkat terlama". Bisa 1x tiap 30 hari.</div>'); document.querySelector('#q').value = ''; });
+    await p.evaluate(() => { const c = document.querySelector('#chat'); c.insertAdjacentHTML('beforeend', '<div class="m u">Saya ganti HP, gimana?</div><div class="m a">Buka link aktivasi di HP baru, isi email dan nomor WhatsApp saat membeli. Kalau 2 slot penuh, ketuk "Ya, lepas perangkat terlama". Bisa 1x tiap 30 hari.</div>'); document.querySelector('#q').value = ''; });
     await foto(4, 'sorot', '#asisten');
     await foto(4, 'sorot', '#lapor');
   });
