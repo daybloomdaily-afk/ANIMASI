@@ -54,7 +54,7 @@ const IKON={
 const ik=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n]||IKON.grid}</svg>`;
 // warna ubin ikon per kategori
 const KAT_WARNA={'Jualan Harian':['#4f46e5','#7c3aed'],'Keuangan':['#047857','#10b981'],'Harga & Modal':['#c2410c','#f59e0b'],'Promosi':['#be185d','#f43f5e'],'Khusus Usaha':['#0369a1','#06b6d4']};
-const ubin=(nama,kat,cls='ubin')=>{const [a,b]=KAT_WARNA[kat]||['#334155','#64748b'];return `<span class="${cls}" style="--u1:${a};--u2:${b}">${ik(nama)}</span>`};
+const ubin=(nama,kat,cls='ubin')=>{const [a,b]=(typeof APP_WARNA!=='undefined'&&APP_WARNA[kat])||KAT_WARNA[kat]||['#334155','#64748b'];return `<span class="${cls}" style="--u1:${a};--u2:${b}">${ik(nama)}</span>`};
 // emoji lama di tombol -> ikon garis
 const EMOJI_IKON={'📄':'file','💬':'chat','📣':'bell','✅':'check','📋':'copy','📤':'share','🖼️':'image','🚚':'truck','🏷️':'tag','🛒':'cart','⬇':'download','⬆':'upload','👀':'eye','✏️':'edit','➕':'plus','➖':'minus','📸':'image','📢':'bell','🎬':'zap','💡':'sparkles','🗓️':'calendar','🖨️':'print','🔔':'bell','📞':'phone','💰':'wallet','🧾':'receipt'};
 function hiasIkon(root){

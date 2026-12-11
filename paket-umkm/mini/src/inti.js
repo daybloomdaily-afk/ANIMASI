@@ -39,6 +39,7 @@ function muat(){
 function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(D))}catch(e){toast('Memori HP penuh. Hapus foto/data lama.')}}
 function simpanUsaha(){try{localStorage.setItem('mini:usaha',JSON.stringify(U))}catch(e){toast('Gagal menyimpan (memori penuh)')}}
 const namaUsaha=()=>U.nama||MEREK.nama;
+const WARNA=(APP_WARNA[APP.slug]||[MEREK.warna])[0]; // warna khas aplikasi ini
 
 // ===== tampilan =====
 let TAB=null,SHEET=false;
@@ -48,9 +49,9 @@ const adaAI=()=>typeof AI_TUGAS!=='undefined'&&AI_TUGAS.length>0;
 function terapTema(){const r=document.documentElement;r.classList.remove('gelap','terang');if(U.tema==='gelap'||U.tema==='terang')r.classList.add(U.tema)}
 function render(){
   const t=TAB||tabs()[0][0],khusus=!!JUDUL_KHUSUS[t];
-  document.documentElement.style.setProperty('--b',MEREK.warna);terapTema();
+  document.documentElement.style.setProperty('--b',WARNA);terapTema();
   $('#top').innerHTML=(khusus?`<button class="ib" data-act="_tab" data-t="${esc(tabs()[0][0])}" aria-label="Kembali">${ik('back')}</button>`:(MEREK.beranda?`<a class="ib" href="${esc(MEREK.beranda)}" aria-label="Semua aplikasi">${ik('grid')}</a>`:''))+
-    ubin(t==='_ai'?'sparkles':APP.ikon,t==='_ai'?'Promosi':APP.kategori)+
+    ubin(t==='_ai'?'sparkles':APP.ikon,t==='_ai'?'Promosi':APP.slug)+
     `<div class="ttl"><b>${esc(khusus?JUDUL_KHUSUS[t]:APP.judul)}</b><small>${esc(U.nama?U.nama:MEREK.nama)}</small></div>`+
     (adaAI()&&t!=='_ai'?`<button class="ib ai" data-act="_tab" data-t="_ai" aria-label="Asisten AI">${ik('sparkles')}<span>AI</span></button>`:'')+
     (t!=='_bantu'?`<button class="ib" data-act="_tab" data-t="_bantu" aria-label="Cara pakai">${ik('help')}</button>`:'')+(t!=='_atur'?`<button class="ib" data-act="_tab" data-t="_atur" aria-label="Pengaturan">${ik('sliders')}</button>`:'');
@@ -124,7 +125,7 @@ function unduh(nama,isi,tipe){const f=isi instanceof Blob?isi:new Blob([isi],{ty
 async function kecilkanGambar(file,maks=480,q=.82){const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
   const s=Math.min(1,maks/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*s)),h=Math.max(1,Math.round(img.height*s));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,0,0,w,h);URL.revokeObjectURL(img.src);return cv.toDataURL('image/jpeg',q)}
-const kosong=(ikon,teks,tombol='')=>`<div class="card kosong">${ubin(APP.ikon,APP.kategori)}${teks}${tombol?`<div class="acts" style="justify-content:center">${tombol}</div>`:''}</div>`;
+const kosong=(ikon,teks,tombol='')=>`<div class="card kosong">${ubin(APP.ikon,APP.slug)}${teks}${tombol?`<div class="acts" style="justify-content:center">${tombol}</div>`:''}</div>`;
 const row=(l,v,cls='')=>`<div class="row"><span>${l}</span><span class="${cls}">${v}</span></div>`;
 const tanya=t=>confirm(t);
 const salam=()=>{const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'};
@@ -144,7 +145,7 @@ async function pdfLogo(){if(!U.logo)return null;
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,0,0,w,h);
     return {w,h,data:atob(cv.toDataURL('image/jpeg',.88).split(',')[1])}}catch(e){return null}}
 function pdfDoc(judul,sub){
-  const W=595.28,H=841.89,M=40,brand=hexRgb(MEREK.warna);
+  const W=595.28,H=841.89,M=40,brand=hexRgb(WARNA);
   const pages=[];let cur,y;
   const doc={judul,W,M,isi:W-2*M,brand};
   const newPage=()=>{cur=[];pages.push(cur);y=M};
@@ -254,7 +255,7 @@ function viewAI(){
   <button class="item" data-act="_aiBuka" data-i="-1" style="align-items:center"><span class="ai-ub" style="background:linear-gradient(135deg,#0f766e,#06b6d4)">${ik('chat')}</span><div class="mid"><b>Tanya bebas</b><small>Tulis pertanyaanmu sendiri, data aplikasi ikut terlampir otomatis.</small></div>${ik('arrow')}</button></div>`;
 }
 function viewBantu(){
-  return `<div class="card"><h2 style="display:flex;gap:12px;align-items:center">${ubin(APP.ikon,APP.kategori)}${esc(APP.judul)}</h2><p class="hint">${esc(APP.ringkas)}</p><ol class="langkah">${APP.bantu.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  return `<div class="card"><h2 style="display:flex;gap:12px;align-items:center">${ubin(APP.ikon,APP.slug)}${esc(APP.judul)}</h2><p class="hint">${esc(APP.ringkas)}</p><ol class="langkah">${APP.bantu.map(s=>`<li>${s}</li>`).join('')}</ol></div>
   <div class="card"><h2>Tips</h2><ul style="margin:0;padding-left:20px">
   <li>Pasang di layar utama HP: buka menu browser (⋮) → <b>Tambahkan ke layar utama</b>.</li>
   <li>Setelah dibuka sekali, aplikasi tetap jalan tanpa internet.</li>
@@ -311,7 +312,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('form[data-live]');if(f)hitungLive(f)});
 function mulai(){
   document.title=APP.judul+' · '+MEREK.nama;
-  const mt=$('meta[name=theme-color]');if(mt)mt.content=MEREK.warna;
+  const mt=$('meta[name=theme-color]');if(mt)mt.content=WARNA;
   muat();
   const h=location.hash.slice(1);TAB=(h&&((JUDUL_KHUSUS[h]&&(h!=='_ai'||adaAI()))||tabs().some(t=>t[0]===h)))?h:tabs()[0][0];
   render();

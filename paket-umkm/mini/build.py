@@ -17,6 +17,11 @@ merek = (SRC / 'merek.js').read_text().strip()
 ikon = (SRC / 'ikon.js').read_text()
 AI = json.loads((SRC / 'ai.json').read_text())
 
+# warna tiap aplikasi (berurutan, supaya yang bersebelahan beda warna)
+PALET = [['#4338ca','#6366f1'],['#047857','#10b981'],['#c2410c','#fb923c'],['#be185d','#ec4899'],['#0369a1','#38bdf8'],
+         ['#6d28d9','#a78bfa'],['#0f766e','#2dd4bf'],['#b91c1c','#f87171'],['#b45309','#fbbf24'],['#1d4ed8','#60a5fa'],
+         ['#a21caf','#e879f9'],['#15803d','#4ade80'],['#be123c','#fb7185'],['#0e7490','#22d3ee'],['#7e22ce','#c084fc'],['#4d7c0f','#a3e635']]
+
 def meta(js, key):
     m = re.search(key + r"\s*:\s*'([^']*)'", js)
     return m.group(1) if m else ''
@@ -42,6 +47,8 @@ mulai();
 
 apps = []
 urut = json.loads((SRC / 'urutan.json').read_text())
+WARNA = {slug: PALET[i % len(PALET)] for i, slug in enumerate(urut)}
+ikon = 'const APP_WARNA=' + json.dumps(WARNA) + ';\n' + ikon
 for slug in urut:
     js = (SRC / 'apps' / f'{slug}.js').read_text()
     info = {k: meta(js, k) for k in ('slug', 'judul', 'ikon', 'ringkas', 'kategori')}

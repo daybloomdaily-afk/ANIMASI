@@ -253,6 +253,7 @@ footer{color:var(--mute);font-size:13.5px;text-align:center;padding:26px 18px ca
 <footer id="kaki"></footer>
 <script>
 /*MEREK*/const MEREK={nama:'Untung Bersih',warna:'#0f766e',wa:'6285166662517',kaki:'Untung Bersih · Aplikasi usaha sekali beli, data aman di HP',beranda:'index.html'};/*/MEREK*/
+const APP_WARNA={"kasir": ["#4338ca", "#6366f1"], "nota": ["#047857", "#10b981"], "buku-kas": ["#c2410c", "#fb923c"], "stok": ["#be185d", "#ec4899"], "pesanan": ["#0369a1", "#38bdf8"], "utang": ["#6d28d9", "#a78bfa"], "pelanggan": ["#0f766e", "#2dd4bf"], "katalog": ["#b91c1c", "#f87171"], "prompt-ai": ["#b45309", "#fbbf24"], "hpp": ["#1d4ed8", "#60a5fa"], "harga-online": ["#a21caf", "#e879f9"], "cek-promo": ["#15803d", "#4ade80"], "balik-modal": ["#be123c", "#fb7185"], "gaji": ["#0e7490", "#22d3ee"], "laundry": ["#7e22ce", "#c084fc"], "antrean": ["#4d7c0f", "#a3e635"], "servis": ["#4338ca", "#6366f1"], "olshop": ["#047857", "#10b981"], "kos": ["#c2410c", "#fb923c"], "penawaran": ["#be185d", "#ec4899"]};
 // ===== ikon garis (SVG), dipakai aplikasi & halaman daftar =====
 const IKON={
   receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
@@ -309,7 +310,7 @@ const IKON={
 const ik=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n]||IKON.grid}</svg>`;
 // warna ubin ikon per kategori
 const KAT_WARNA={'Jualan Harian':['#4f46e5','#7c3aed'],'Keuangan':['#047857','#10b981'],'Harga & Modal':['#c2410c','#f59e0b'],'Promosi':['#be185d','#f43f5e'],'Khusus Usaha':['#0369a1','#06b6d4']};
-const ubin=(nama,kat,cls='ubin')=>{const [a,b]=KAT_WARNA[kat]||['#334155','#64748b'];return `<span class="${cls}" style="--u1:${a};--u2:${b}">${ik(nama)}</span>`};
+const ubin=(nama,kat,cls='ubin')=>{const [a,b]=(typeof APP_WARNA!=='undefined'&&APP_WARNA[kat])||KAT_WARNA[kat]||['#334155','#64748b'];return `<span class="${cls}" style="--u1:${a};--u2:${b}">${ik(nama)}</span>`};
 // emoji lama di tombol -> ikon garis
 const EMOJI_IKON={'📄':'file','💬':'chat','📣':'bell','✅':'check','📋':'copy','📤':'share','🖼️':'image','🚚':'truck','🏷️':'tag','🛒':'cart','⬇':'download','⬆':'upload','👀':'eye','✏️':'edit','➕':'plus','➖':'minus','📸':'image','📢':'bell','🎬':'zap','💡':'sparkles','🗓️':'calendar','🖨️':'print','🔔':'bell','📞':'phone','💰':'wallet','🧾':'receipt'};
 function hiasIkon(root){
@@ -347,9 +348,9 @@ let kat='Semua';
 function filter(){$('#filter').innerHTML=['Semua',...KAT].map(k=>`<button class="${k===kat?'on':''}" data-k="${esc(k)}">${esc(k)} <em>${k==='Semua'?APPS.length:APPS.filter(a=>a.kategori===k).length}</em></button>`).join('')}
 function tampil(){const q=$('#q').value.toLowerCase().trim();
   const L=APPS.filter(a=>(kat==='Semua'||a.kategori===kat)&&(!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)));
-  $('#daftar').innerHTML=L.length?L.map(a=>{const [u1,u2]=KAT_WARNA[a.kategori]||['#334155','#64748b'];
+  $('#daftar').innerHTML=L.length?L.map(a=>{const [u1,u2]=APP_WARNA[a.slug]||['#334155','#64748b'];
     return `<a class="app" href="${esc(a.slug)}.html" style="--u1:${u1};--u2:${u2}"><div class="vis"><span class="lbl">${esc(a.kategori)}</span><div class="mini"><img loading="lazy" alt="Tampilan ${esc(a.judul)}" src="img/${esc(a.slug)}.jpg" onerror="this.style.visibility='hidden'"></div></div>
-    <div class="bd">${ubin(a.ikon,a.kategori)}<b>${esc(a.judul)}</b><p>${esc(a.ringkas)}</p><div class="kaki"><span class="buka">Buka aplikasi ${ik('arrow')}</span>${a.slug!=='prompt-ai'?`<span class="ai">${ik('sparkles')}AI</span>`:''}</div></div></a>`}).join('')
+    <div class="bd">${ubin(a.ikon,a.slug)}<b>${esc(a.judul)}</b><p>${esc(a.ringkas)}</p><div class="kaki"><span class="buka">Buka aplikasi ${ik('arrow')}</span>${a.slug!=='prompt-ai'?`<span class="ai">${ik('sparkles')}AI</span>`:''}</div></div></a>`}).join('')
   :'<div class="card kosong" style="grid-column:1/-1">Tidak ketemu. Coba kata lain.</div>'}
 $('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;filter();tampil()});
 $('#q').addEventListener('input',tampil);filter();tampil();
