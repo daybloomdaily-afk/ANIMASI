@@ -1129,3 +1129,16 @@ Berikutnya:
 **5. Batasan** tampil di member, PDF, dan dipakai AI. **6.** KV bersih (record tes + laporan tes dihapus). ⚠️ HP bos yang dulu aktif dengan pesanan tes ikut terlepas.
 **Urutan ulang setelah ubah isi:** `python3 build.py && node panduan-pdf/buat.js && python3 build.py && node tes-worker.js` → deploy (F28).
 **Berikutnya:** bos cek video iklan + PDF + halaman member → kampanye Meta PAUSED (F43) → tes 1 pembelian asli.
+
+## F46 — Kampanye Meta DRAFT siap terbit (11 Des 2026) ⭐ BACA INI UNTUK SESI BARU
+Bos: "jangan dulu terbitkan, nanti gua aja" → semua masih **DRAFT** di Ads Manager (akun 2602070450000698), belum ada yang tayang/belum keluar biaya. Validasi Meta: semua VALIDATED, 0 error.
+- **Kampanye** `120251216550400069` "UD - Paket Resell 45 Apps - Sales - Des26": Penjualan, anggaran kampanye Rp50.000/hari, biaya terendah.
+- **Ad set** `120251216552310069` "UD - Indonesia 21+ - Advantage+ - InitiateCheckout": Indonesia, 21–65+, Advantage+ audiens & penempatan, optimasi Initiate Checkout pixel 1486442350310288, tujuan website.
+- **6 iklan** (semua link https://miniapps.myscalev.com/promo, tombol "Pesan Sekarang", Page Usaha Digital Id + IG usahadigitalid517, teks utama Copy A + Copy B, 2 judul, 2 deskripsi; peningkatan otomatis Advantage+ dimatikan):
+  - Gambar 1 `120251216567210069` (creative 2261342544727899) · Gambar 2 `120251216567240069` (3038891256472938)
+  - V1 Karya untuk UMKM `120251216567280069` (1029072340251478) · V2 Dua Pembeli `120251216567290069` (2007611353547311)
+  - V3 Buku Tulis `120251216567320069` (2607006223122007) · V4 Payung Kemarau `120251216567360069` (1696755448835704)
+- Media: video id V1 1689173686015090, V2 1427125806167362, V3 1443478081140372, V4 1594748429004633; gambar hash 9fc2130e…, 292b32e4…. Diunggah lewat URL sementara di Worker `/img/iklan/` → sudah dihapus lagi (deploy 2f0af8db, cek 404 ✅).
+- **Cara terbit (bos):** Ads Manager → filter Draf → kampanye di atas → cek → "Terbitkan". Setelah terbit, Meta review dulu (biasanya beberapa menit–jam) baru tayang.
+- Catatan: teks Copy A/B menyinggung "komentar di iklan-iklan paket aplikasi lain" — kalau mau lebih aman dari review, ganti dulu sebelum terbit.
+**Masih terbuka:** kirim PDF lewat email Scalev (belum dicek); galeri video lama belum ditambah R0/R4; tes 1 pembelian asli setelah tayang.
