@@ -869,3 +869,5 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
   4. `python3 galeri/buat.py` → halaman galeri.
 - Komposisi: `video-iklan/src/Tutorial.tsx` (1080×1920, intro ikon+judul, HP dengan layar app, teks langkah dengan kata tebal berwarna, animasi jari ketuk / sorot, penutup). Musik buatan sendiri `video-iklan/musik/buat-musik.py` → `public/latar.mp3` (bebas lisensi).
 - Bahan rekaman (`public/tutorial/`) dan video (`out/`) TIDAK di-git (besar, bisa dibuat ulang).
+- ✅ 48 video selesai (21 menit, 151 MB) dan diterbitkan di galeri artifact: https://claude.ai/artifact/Gb9oH7B6tcV4m31GctSm92 (putar + tombol Unduh). Unggah per tahap karena batas 64 MB per publish.
+- Berikutnya: bos cek video → revisi → (nanti) video iklan dari contoh iklan kompetitor + suara AI.
