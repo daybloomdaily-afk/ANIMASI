@@ -780,3 +780,19 @@ Tambahan 31–45: kartu stempel/poin · label harga+barcode · pajak UMKM 0,5% �
 
 **Langkah berikutnya:** bos cek 20 app → revisi → batch 2 (25 app) → alat Ganti Merek + ZIP → panduan, lisensi, landing page.
 **Belum diputuskan ❓:** nama merek paket resell · harga tiap tier (satuan / pakai sendiri / resell) · kalimat garansi.
+
+## F22 — Revisi tampilan batch 1 (permintaan bos)
+
+**Dikerjakan:**
+- Nama merek sementara → **"Untung Bersih"** (nama kita). Versi reseller nanti pakai alat Ganti Merek.
+- Tampilan baru semua app: ikon garis profesional (bukan emoji) dalam ubin warna per kategori, huruf & tombol lebih besar, kartu dengan bayangan halus, lembar bawah beranimasi.
+- **Tema Terang / Gelap / Otomatis** di ⚙ Pengaturan (berlaku untuk semua app + halaman depan).
+- **Asisten AI di 19 app** (tombol "AI" di kepala app): 4 tugas khusus per app + "Tanya bebas". Prompt otomatis berisi data app (JSON ringkas) → Salin / buka ChatGPT / Gemini. Tugas ada di `src/ai.json`.
+- Halaman depan baru: hero gelap elegan + 3 mockup HP, angka ringkas, filter kategori, kartu app dengan **screenshot asli** tiap app (`node foto.js` → `dist/img/`), bagian keunggulan, cara pakai, ajakan WA.
+- Tes: tes.js ✅, tes-alur.js ✅, tes AI + tema tiap app ✅.
+
+**Usulan menunggu persetujuan bos ❓:**
+- Harga: Satuan Rp15rb/app · Paket Pakai Sendiri (45 app) Rp39rb · Paket Resell (45 app + Ganti Merek + hak jual ulang + materi jualan) Rp79rb harga perkenalan (coret Rp149rb) · Untung Bersih Lengkap tetap Rp99rb.
+- Garansi: "Garansi Berfungsi" (bukan uang kembali) — lihat kalimat di laporan ke bos.
+
+**Berikutnya:** revisi dari bos → batch 2 (25 app) → alat Ganti Merek + ZIP → landing page jualan + panduan + lisensi.
