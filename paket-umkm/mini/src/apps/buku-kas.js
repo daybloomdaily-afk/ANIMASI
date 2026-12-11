@@ -1,4 +1,4 @@
-const APP={slug:'buku-kas',judul:'Buku Kas Harian',ikon:'📒',kategori:'Keuangan',
+const APP={slug:'buku-kas',judul:'Buku Kas Harian',ikon:'wallet',kategori:'Keuangan',
 ringkas:'Catat uang masuk & keluar, pisahkan uang usaha dan uang pribadi. Saldo dan laporan bulanan langsung jadi.',
 bantu:['Ketuk <b>+ Uang masuk</b> atau <b>− Uang keluar</b>, isi jumlah dan keterangannya.',
   'Pilih kategori (penjualan, belanja bahan, gaji, sewa, dll.). Kategori <b>Ambil pribadi</b> untuk uang usaha yang dipakai keperluan rumah.',

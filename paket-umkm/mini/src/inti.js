@@ -43,19 +43,24 @@ const namaUsaha=()=>U.nama||MEREK.nama;
 // ===== tampilan =====
 let TAB=null,SHEET=false;
 const tabs=()=>APP.tabs||[['utama',APP.judul]];
+const JUDUL_KHUSUS={_atur:'Pengaturan',_bantu:'Cara pakai',_ai:'Asisten AI'};
+const adaAI=()=>typeof AI_TUGAS!=='undefined'&&AI_TUGAS.length>0;
+function terapTema(){const r=document.documentElement;r.classList.remove('gelap','terang');if(U.tema==='gelap'||U.tema==='terang')r.classList.add(U.tema)}
 function render(){
-  const t=TAB||tabs()[0][0],khusus=t==='_atur'||t==='_bantu';
-  document.documentElement.style.setProperty('--b',MEREK.warna);
-  $('#top').innerHTML=(khusus?`<button class="ib" data-act="_tab" data-t="${esc(tabs()[0][0])}" aria-label="Kembali">←</button>`:(MEREK.beranda?`<a class="ib" href="${esc(MEREK.beranda)}" aria-label="Semua aplikasi">⌂</a>`:''))+
-    `<div class="ttl"><b>${APP.ikon} ${esc(khusus?(t==='_atur'?'Pengaturan':'Cara pakai'):APP.judul)}</b><small>${esc(U.nama?U.nama+' · '+MEREK.nama:MEREK.nama)}</small></div>`+
-    `<button class="ib" data-act="_tab" data-t="_bantu" aria-label="Cara pakai">?</button><button class="ib" data-act="_tab" data-t="_atur" aria-label="Pengaturan">⚙</button>`;
+  const t=TAB||tabs()[0][0],khusus=!!JUDUL_KHUSUS[t];
+  document.documentElement.style.setProperty('--b',MEREK.warna);terapTema();
+  $('#top').innerHTML=(khusus?`<button class="ib" data-act="_tab" data-t="${esc(tabs()[0][0])}" aria-label="Kembali">${ik('back')}</button>`:(MEREK.beranda?`<a class="ib" href="${esc(MEREK.beranda)}" aria-label="Semua aplikasi">${ik('grid')}</a>`:''))+
+    ubin(t==='_ai'?'sparkles':APP.ikon,t==='_ai'?'Promosi':APP.kategori)+
+    `<div class="ttl"><b>${esc(khusus?JUDUL_KHUSUS[t]:APP.judul)}</b><small>${esc(U.nama?U.nama:MEREK.nama)}</small></div>`+
+    (adaAI()&&t!=='_ai'?`<button class="ib ai" data-act="_tab" data-t="_ai" aria-label="Asisten AI">${ik('sparkles')}<span>AI</span></button>`:'')+
+    (t!=='_bantu'?`<button class="ib" data-act="_tab" data-t="_bantu" aria-label="Cara pakai">${ik('help')}</button>`:'')+(t!=='_atur'?`<button class="ib" data-act="_tab" data-t="_atur" aria-label="Pengaturan">${ik('sliders')}</button>`:'');
   const nav=$('#tabs');
   if(khusus||tabs().length<2){nav.hidden=true}else{nav.hidden=false;nav.innerHTML=tabs().map(([id,l])=>`<button class="${id===t?'on':''}" data-act="_tab" data-t="${id}">${esc(l)}</button>`).join('')}
   let h='';
-  if(D._contoh&&!khusus)h+=`<div class="banner"><span>👀 Ini <b>data contoh</b> supaya kelihatan cara kerjanya.</span><button class="btn sm" data-act="_mulai">Mulai pakai</button></div>`;
-  h+=t==='_atur'?viewAtur():t==='_bantu'?viewBantu():APP.view(t);
+  if(D._contoh&&!khusus)h+=`<div class="banner"><span>${ik('eye')} Ini <b>data contoh</b> supaya kelihatan cara kerjanya.</span><button class="btn sm main" data-act="_mulai">Mulai pakai</button></div>`;
+  h+=t==='_atur'?viewAtur():t==='_bantu'?viewBantu():t==='_ai'?viewAI():APP.view(t);
   h+=`<div class="foot">${esc(MEREK.kaki)}</div>`;
-  $('#isi').innerHTML=h;
+  $('#isi').innerHTML=h;hiasIkon($('#isi'));
   $$('form[data-live]',$('#isi')).forEach(hitungLive);
 }
 function keTab(t){TAB=t;history.replaceState(history.state,'','#'+t);render();scrollTo(0,0)}
@@ -65,10 +70,10 @@ function buka(judul,html){
   let ov=$('#ov');
   if(!ov){ov=document.createElement('div');ov.id='ov';ov.className='ov';document.body.appendChild(ov);
     ov.addEventListener('click',e=>{if(e.target===ov)tutup()})}
-  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="sh"><b>${esc(judul)}</b><button class="ib" data-act="_tutup" aria-label="Tutup">✕</button></div>${html}</div>`;
+  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="sh"><b>${esc(judul)}</b><button class="ib" data-act="_tutup" aria-label="Tutup">${ik('close')}</button></div>${html}</div>`;
   if(!SHEET){SHEET=true;history.pushState({sheet:1},'')}
   document.body.style.overflow='hidden';
-  $$('form[data-live]',ov).forEach(hitungLive);
+  hiasIkon(ov);$$('form[data-live]',ov).forEach(hitungLive);
 }
 function tutupDom(){const ov=$('#ov');if(ov)ov.remove();document.body.style.overflow=''}
 function tutup(){if(!SHEET)return;SHEET=false;tutupDom();if(history.state&&history.state.sheet)history.back()}
@@ -119,7 +124,7 @@ function unduh(nama,isi,tipe){const f=isi instanceof Blob?isi:new Blob([isi],{ty
 async function kecilkanGambar(file,maks=480,q=.82){const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
   const s=Math.min(1,maks/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*s)),h=Math.max(1,Math.round(img.height*s));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,0,0,w,h);URL.revokeObjectURL(img.src);return cv.toDataURL('image/jpeg',q)}
-const kosong=(ikon,teks,tombol='')=>`<div class="card kosong"><b>${ikon}</b>${teks}${tombol?`<div class="acts" style="justify-content:center">${tombol}</div>`:''}</div>`;
+const kosong=(ikon,teks,tombol='')=>`<div class="card kosong">${ubin(APP.ikon,APP.kategori)}${teks}${tombol?`<div class="acts" style="justify-content:center">${tombol}</div>`:''}</div>`;
 const row=(l,v,cls='')=>`<div class="row"><span>${l}</span><span class="${cls}">${v}</span></div>`;
 const tanya=t=>confirm(t);
 const salam=()=>{const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'};
@@ -219,7 +224,10 @@ async function buatPDF(fn,...arg){toast('Membuat PDF...');try{const logo=await p
 
 // ===== halaman bawaan: pengaturan & bantuan =====
 function viewAtur(){
-  return `<div class="card"><h2>Data usaha</h2><p class="hint">Dipakai di nota, PDF, dan pesan WA. Cukup isi sekali, berlaku untuk semua aplikasi di HP ini.</p>
+  const tm=U.tema||'auto';
+  return `<div class="card"><h2>Tampilan</h2><p class="hint">Pilih tema terang atau gelap. "Otomatis" mengikuti pengaturan HP.</p>
+  <div class="seg">${[['terang','sun','Terang'],['gelap','moon','Gelap'],['auto','auto','Otomatis']].map(([v,i,l])=>`<button type="button" class="${tm===v?'on':''}" data-act="_tema" data-v="${v}">${ik(i)}${l}</button>`).join('')}</div></div>
+  <div class="card"><h2>Data usaha</h2><p class="hint">Dipakai di nota, PDF, dan pesan WA. Cukup isi sekali, berlaku untuk semua aplikasi di HP ini.</p>
   <form data-form="_usaha">${F.teks('nama','Nama usaha',U.nama||'',{ph:'Contoh: Warung Bu Sri'})}${F.teks('alamat','Alamat',U.alamat||'')}${F.wa('telp','No. WA / telepon usaha',U.telp||'')}
   ${F.area('bayar','Info pembayaran (rekening / QRIS / e-wallet)',U.bayar||'',{ph:'BCA 1234567890 a.n. Sri'})}
   <label class="f"><span>Logo usaha (opsional)</span><input type="file" accept="image/*" name="_logo"></label>
@@ -230,14 +238,29 @@ function viewAtur(){
   ${D._contoh?'':'<button class="btn" data-act="_lihatContoh">Lihat data contoh lagi</button>'}<button class="btn bad" data-act="_hapusSemua">Hapus semua data</button></div></div>
   <div class="card"><h2>Tentang</h2><p class="hint" style="margin:0">${esc(APP.judul)} · ${esc(MEREK.nama)}<br>Jalan tanpa internet setelah dibuka sekali. Tanpa langganan.</p></div>`;
 }
+function dataAI(){
+  const bersih=v=>{if(Array.isArray(v))return v.slice(-40).map(bersih);
+    if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v)){if(k[0]==='_'||k==='id'||k==='foto'||k==='logo'||x===''||x==null)continue;if(typeof x==='string'&&x.startsWith('data:'))continue;o[k]=bersih(x)}return o}return v};
+  let s=JSON.stringify(bersih(D));if(s.length>7000)s=s.slice(0,7000)+' …(dipotong)';return s}
+function promptAI(i,tambah){
+  const tg=i<0?null:AI_TUGAS[i];
+  return `Kamu adalah konsultan bisnis berpengalaman untuk usaha kecil (UMKM) di Indonesia.\n\nUsahaku: ${U.nama||"(nama usaha belum diisi)"}${U.alamat?' ('+U.alamat+')':''}.\nAku memakai aplikasi "${APP.judul}": ${APP.ringkas}\nTanggal hari ini: ${tglPanjang(hariIni())}.\n\nBerikut data dari aplikasi itu (format JSON, tanggal YYYY-MM-DD, uang dalam Rupiah)${D._contoh?' — catatan: ini masih data contoh':''}:\n${dataAI()}\n\n`+
+    (tg?`Tugas: ${tg[1]}${tambah?'\nPermintaan tambahan: '+tambah:''}`:`Pertanyaanku: ${tambah||'(tulis pertanyaanmu di sini)'}`)+
+    `\n\nAturan jawaban: bahasa Indonesia sehari-hari yang mudah dipahami, langsung ke poin, pakai angka dari data di atas (jangan mengarang data yang tidak ada), dan tutup dengan 3 langkah yang bisa langsung kulakukan minggu ini.`}
+APP.live=APP.live||{};APP.live._ai=o=>`<div class="pre" id="promptAI">${esc(promptAI(+o.i,o.tanya))}</div>`;
+function viewAI(){
+  return `<div class="card aihero"><h2>${ik('sparkles')} Asisten AI usahamu</h2><p class="hint" style="margin:0">Pilih tugas di bawah. Prompt otomatis terisi data dari aplikasi ini, tinggal salin ke <b>ChatGPT</b> atau <b>Gemini</b> gratis. Tanpa API key, tanpa biaya.</p></div>
+  <div class="list">${AI_TUGAS.map((t,i)=>`<button class="item" data-act="_aiBuka" data-i="${i}" style="align-items:center"><span class="ai-ub">${ik('sparkles')}</span><div class="mid"><b>${esc(t[0])}</b><small>${esc(t[1].length>92?t[1].slice(0,90)+'…':t[1])}</small></div>${ik('arrow')}</button>`).join('')}
+  <button class="item" data-act="_aiBuka" data-i="-1" style="align-items:center"><span class="ai-ub" style="background:linear-gradient(135deg,#0f766e,#06b6d4)">${ik('chat')}</span><div class="mid"><b>Tanya bebas</b><small>Tulis pertanyaanmu sendiri, data aplikasi ikut terlampir otomatis.</small></div>${ik('arrow')}</button></div>`;
+}
 function viewBantu(){
-  return `<div class="card"><h2>${APP.ikon} ${esc(APP.judul)}</h2><p class="hint">${esc(APP.ringkas)}</p><ol class="langkah">${APP.bantu.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  return `<div class="card"><h2 style="display:flex;gap:12px;align-items:center">${ubin(APP.ikon,APP.kategori)}${esc(APP.judul)}</h2><p class="hint">${esc(APP.ringkas)}</p><ol class="langkah">${APP.bantu.map(s=>`<li>${s}</li>`).join('')}</ol></div>
   <div class="card"><h2>Tips</h2><ul style="margin:0;padding-left:20px">
   <li>Pasang di layar utama HP: buka menu browser (⋮) → <b>Tambahkan ke layar utama</b>.</li>
   <li>Setelah dibuka sekali, aplikasi tetap jalan tanpa internet.</li>
   <li>Isi <b>Data usaha</b> di ⚙ supaya nama usahamu muncul di nota dan PDF.</li>
   <li>Data tersimpan di HP ini. Unduh cadangan dari ⚙ secara rutin.</li></ul></div>
-  ${MEREK.wa?`<div class="card"><h2>Masih bingung?</h2><p class="hint">Tanya langsung ke admin lewat WhatsApp.</p><button class="btn main wide" data-act="_tanyaAdmin">💬 Chat admin di WhatsApp</button></div>`:''}`;
+  ${MEREK.wa?`<div class="card"><h2>Masih bingung?</h2><p class="hint">Tanya langsung ke admin lewat WhatsApp.</p><button class="btn main wide" data-act="_tanyaAdmin">${ik('chat')}Chat admin di WhatsApp</button></div>`:''}`;
 }
 const AKSI_INTI={
   _tab:el=>{keTab(el.dataset.t);return false},
@@ -252,9 +275,18 @@ const AKSI_INTI={
       if(j.app!==APP.slug||!j.data)throw 0;if(!tanya('Pulihkan cadangan tanggal '+tglID(isoTgl(j.tgl))+'? Data sekarang akan diganti.'))return;
       D={...APP.awal(),...j.data};simpan();if(j.usaha&&!U.nama){U=j.usaha;simpanUsaha()}toast('Data berhasil dipulihkan');keTab(tabs()[0][0])}catch(e){toast('File cadangan tidak cocok untuk aplikasi ini')}};i.click();return false},
   _hapusLogo:()=>{delete U.logo;simpanUsaha();return true},
+  _tema:el=>{U.tema=el.dataset.v;simpanUsaha();terapTema();return true},
+  _aiBuka:el=>{const i=+el.dataset.i,tg=i<0?['Tanya bebas','']:AI_TUGAS[i];
+    buka(tg[0],`<form data-form="_aiF" data-live="_ai"><input type="hidden" name="i" value="${i}">${i<0?F.area('tanya','Pertanyaanmu ke AI','',{ph:'Contoh: kenapa omzet minggu ini turun? apa yang harus kulakukan?'}):`<p class="hint">${esc(tg[1])}</p>`}
+    ${i<0?'':F.teks('tanya','Tambahan permintaan (opsional)','',{ph:'Contoh: jawab singkat saja / buat dalam tabel'})}<h3>Prompt siap tempel</h3><div data-hasil></div>
+    <div class="acts"><button type="button" class="btn main wide" data-act="_aiSalin">${ik('copy')}Salin prompt</button><button type="button" class="btn" data-act="_aiBukaWeb" data-u="https://chatgpt.com/">${ik('external')}ChatGPT</button><button type="button" class="btn" data-act="_aiBukaWeb" data-u="https://gemini.google.com/app">${ik('external')}Gemini</button></div>
+    <p class="hint" style="margin-top:12px">Gratis: cukup akun ChatGPT / Gemini biasa. Data hanya terkirim kalau kamu sendiri yang menempelkannya.</p></form>`);return false},
+  _aiSalin:async()=>{const ok=await salin($('#promptAI').textContent);toast(ok?'Prompt disalin! Tempel di ChatGPT / Gemini.':'Tekan lama teks prompt lalu salin');return false},
+  _aiBukaWeb:async el=>{await salin($('#promptAI').textContent);toast('Prompt disalin. Tempel di kolom chat.');window.open(el.dataset.u,'_blank');return false},
   _tanyaAdmin:()=>{kirimWA(MEREK.wa,`Halo admin ${MEREK.nama}, saya mau tanya soal aplikasi ${APP.judul}: `);return false}
 };
 const FORM_INTI={
+  _aiF:()=>false,
   _usaha:async(o,form)=>{const file=form._logo.files[0];delete o._logo;Object.assign(U,o);if(file){try{U.logo=await kecilkanGambar(file,300,.9)}catch(e){toast('Gambar logo tidak bisa dibaca')}}simpanUsaha();toast('Data usaha disimpan');render()}
 };
 
@@ -281,7 +313,7 @@ function mulai(){
   document.title=APP.judul+' · '+MEREK.nama;
   const mt=$('meta[name=theme-color]');if(mt)mt.content=MEREK.warna;
   muat();
-  const h=location.hash.slice(1);TAB=(h&&(h==='_atur'||h==='_bantu'||tabs().some(t=>t[0]===h)))?h:tabs()[0][0];
+  const h=location.hash.slice(1);TAB=(h&&((JUDUL_KHUSUS[h]&&(h!=='_ai'||adaAI()))||tabs().some(t=>t[0]===h)))?h:tabs()[0][0];
   render();
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

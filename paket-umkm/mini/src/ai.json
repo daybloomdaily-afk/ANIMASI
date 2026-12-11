@@ -1,0 +1,97 @@
+{
+"kasir":[
+ ["Analisis penjualan","Analisis data penjualan ini: produk paling laku dan paling jarang laku, jam/hari paling ramai, dan rata-rata belanja per transaksi. Beri saran konkret untuk menaikkan omzet."],
+ ["Ide paket bundling","Dari daftar produk dan harganya, buatkan 5 ide paket combo/bundling yang menarik tapi tetap untung, lengkap dengan isi paket dan harga paket yang disarankan."],
+ ["Target omzet bulan depan","Hitung rata-rata omzet harian dari data, lalu buatkan target harian dan mingguan yang realistis untuk bulan depan beserta strategi untuk mencapainya."],
+ ["Caption promo produk terlaris","Pilih 3 produk terlaris dari data, lalu buatkan caption promosi untuk status WhatsApp dan Instagram untuk masing-masing produk."]],
+"nota":[
+ ["Rekap tagihan belum lunas","Rekap invoice yang belum lunas: siapa saja, berapa totalnya, mana yang paling lama atau sudah lewat jatuh tempo. Susun urutan prioritas penagihan."],
+ ["Pesan tagihan yang sopan","Buatkan 3 versi pesan WhatsApp untuk menagih invoice yang belum lunas: pengingat halus, tegas tapi sopan, dan pemberitahuan terakhir. Sebutkan nomor invoice dan nominalnya."],
+ ["Pelanggan paling berharga","Dari data invoice, siapa pelanggan dengan total transaksi terbesar? Beri saran cara menjaga dan menambah order dari mereka."],
+ ["Syarat pembayaran profesional","Buatkan teks syarat & ketentuan pembayaran yang profesional untuk dicantumkan di invoice: DP, jatuh tempo, keterlambatan, dan retur/pembatalan."]],
+"buku-kas":[
+ ["Cek kesehatan keuangan","Analisis arus kas: total pemasukan, pengeluaran, kategori pengeluaran terbesar, dan apakah pengambilan pribadi terlalu besar. Beri penilaian (sehat / waspada / bahaya) beserta alasannya."],
+ ["Cari pengeluaran yang bisa dihemat","Cari pengeluaran yang bisa dikurangi dari data ini dan beri 7 cara hemat yang realistis untuk usaha kecil, lengkap dengan perkiraan penghematannya."],
+ ["Gaji wajar untuk pemilik","Bantu tentukan berapa gaji bulanan yang wajar untuk pemilik dari data ini, dan cara disiplin memisahkan uang usaha dengan uang pribadi."],
+ ["Anggaran bulan depan","Buatkan rencana anggaran bulan depan per kategori berdasarkan pola pemasukan dan pengeluaran di data, termasuk dana cadangan."]],
+"stok":[
+ ["Daftar belanja prioritas","Dari stok sekarang, stok minimum, dan riwayat barang keluar, buatkan daftar belanja prioritas minggu ini beserta jumlah yang disarankan."],
+ ["Barang lambat laku","Cari barang yang lambat laku atau stoknya terlalu banyak. Beri ide cara menghabiskannya tanpa rugi (bundling, promo, cuci gudang)."],
+ ["Cegah barang rusak & hilang","Beri SOP sederhana untuk penyimpanan, pencatatan, dan stock opname supaya barang tidak rusak, kedaluwarsa, atau hilang."],
+ ["Nego harga ke supplier","Buatkan pesan WhatsApp yang sopan untuk menegosiasikan harga lebih murah atau tempo pembayaran ke supplier, berdasarkan barang yang paling sering dibeli."]],
+"pesanan":[
+ ["Jadwal persiapan pesanan","Dari daftar pesanan, susun jadwal persiapan per hari supaya semua pesanan selesai tepat waktu. Tandai hari yang paling padat."],
+ ["Pesan konfirmasi & pengingat","Buatkan template pesan WhatsApp untuk: konfirmasi pesanan, pengingat pelunasan, pesanan siap diambil, dan ucapan terima kasih setelah selesai."],
+ ["Aturan DP & pembatalan","Buatkan aturan DP, perubahan pesanan, dan pembatalan yang adil dan jelas untuk dibagikan ke pelanggan sebelum order."],
+ ["Ide tambah nilai pesanan","Beri 5 ide upselling (tambahan produk atau layanan) yang cocok ditawarkan ke pelanggan yang sedang memesan."]],
+"utang":[
+ ["Prioritas penagihan","Urutkan piutang yang harus ditagih lebih dulu berdasarkan nominal dan lamanya. Beri strategi supaya uang cepat kembali tanpa merusak hubungan."],
+ ["Pesan tagih 3 tingkat","Buatkan pesan tagih WhatsApp 3 tingkat (ramah, tegas, terakhir) yang sopan dan tidak mempermalukan pelanggan."],
+ ["Rencana bayar utang","Dari daftar utang ke supplier, buatkan rencana cicilan pembayaran yang realistis supaya usaha tetap jalan."],
+ ["Aturan kasbon pelanggan","Buatkan aturan kasbon/bon yang jelas untuk pelanggan: siapa boleh, batas maksimal, dan batas waktu bayar. Sertakan kalimat yang enak untuk menolak bon."]],
+"pelanggan":[
+ ["Kelompokkan pelanggan","Kelompokkan pelanggan menjadi: setia, mulai jarang datang, dan sudah lama hilang. Beri strategi untuk masing-masing kelompok."],
+ ["Pesan sapa yang personal","Buatkan pesan WhatsApp personal untuk menyapa pelanggan yang sudah lama tidak order supaya mereka kembali, tidak terasa seperti spam."],
+ ["Program member sederhana","Rancang program member/loyalitas sederhana (poin, stempel, atau hadiah) yang cocok dan tetap untung untuk usaha ini."],
+ ["Minta testimoni","Buatkan pesan untuk meminta testimoni atau ulasan dari pelanggan setia, plus cara memakai testimoni itu untuk promosi."]],
+"katalog":[
+ ["Deskripsi produk menarik","Tulis ulang deskripsi singkat yang menggugah untuk setiap produk di katalog, maksimal 2 kalimat per produk."],
+ ["Rapikan katalog & harga","Beri saran urutan produk, pengelompokan, nama produk, dan harga yang lebih menarik (misalnya harga psikologis) untuk katalog ini."],
+ ["Caption katalog","Buatkan 3 caption untuk membagikan katalog ini di status WhatsApp, Instagram, dan grup."],
+ ["Ide foto produk pakai HP","Beri panduan foto produk yang bagus hanya dengan HP untuk produk-produk di katalog ini: latar, cahaya, sudut, dan properti."]],
+"hpp":[
+ ["Cek margin & harga jual","Periksa HPP dan harga jual tiap produk: mana yang margin untungnya terlalu tipis dan mana yang masih bisa dinaikkan. Sarankan harga baru."],
+ ["Cara menurunkan HPP","Beri cara-cara menurunkan HPP produk-produk ini tanpa menurunkan kualitas (bahan, porsi, kemasan, cara belanja)."],
+ ["Naik harga tanpa kehilangan pelanggan","Kalau harga harus naik, beri strategi menaikkan harga yang halus dan buatkan teks pengumuman kenaikan harga yang sopan."],
+ ["Produk baru dari bahan yang ada","Beri 5 ide produk atau menu baru yang bisa dibuat dari bahan-bahan yang sudah ada, lengkap dengan perkiraan HPP dan harga jualnya."]],
+"harga-online":[
+ ["Strategi harga online","Bandingkan harga jual di tiap marketplace/ojol dengan potongannya. Sarankan harga online yang tetap untung dan masih bersaing."],
+ ["Promo ojol yang aman","Beri ide promo di aplikasi ojol/marketplace yang tidak bikin rugi setelah dipotong komisi."],
+ ["Deskripsi toko online","Buatkan deskripsi toko dan judul produk yang mudah dicari di marketplace dan aplikasi ojol."],
+ ["Paket khusus online","Rancang 3 paket khusus untuk pembeli online yang menaikkan nilai belanja dan menutup potongan komisi."]],
+"cek-promo":[
+ ["Evaluasi promo","Nilai apakah promo yang sedang dihitung aman untuk keuntungan. Jelaskan risikonya dan beri versi promo yang lebih aman."],
+ ["Promo tanpa diskon besar","Beri 7 ide promo kreatif selain potong harga yang tetap menarik pembeli tapi tidak menggerus untung."],
+ ["Teks pengumuman promo","Buatkan teks pengumuman promo untuk status WhatsApp, Instagram, dan spanduk kecil, lengkap dengan batas waktu dan syaratnya."],
+ ["Kalender promo 3 bulan","Buatkan kalender promo 3 bulan ke depan yang memanfaatkan tanggal gajian, hari besar, dan momen lokal."]],
+"balik-modal":[
+ ["Evaluasi rencana usaha","Analisis perhitungan modal, titik impas, dan lama balik modal ini. Apakah realistis? Apa risiko terbesarnya?"],
+ ["Percepat balik modal","Beri 7 cara konkret untuk mempercepat balik modal berdasarkan angka di data ini."],
+ ["Skenario terburuk","Hitung skenario kalau penjualan hanya 60% dari target. Berapa lama balik modalnya dan apa yang harus disiapkan?"],
+ ["Ringkasan untuk pinjaman/investor","Buatkan ringkasan rencana usaha 1 halaman berdasarkan data ini untuk diajukan ke bank, koperasi, atau calon investor."]],
+"gaji":[
+ ["Evaluasi biaya karyawan","Analisis total biaya gaji, uang makan, dan kasbon. Apakah masih sehat untuk usaha kecil? Beri saran pengaturannya."],
+ ["Aturan kerja & absensi","Buatkan aturan kerja sederhana: jam kerja, izin, terlambat, dan kasbon, dengan bahasa yang tegas tapi kekeluargaan."],
+ ["Sistem bonus yang adil","Rancang sistem bonus atau insentif sederhana yang adil dan memotivasi karyawan tanpa membebani usaha."],
+ ["Pesan apresiasi & teguran","Buatkan contoh pesan apresiasi untuk karyawan rajin dan teguran sopan untuk karyawan yang sering terlambat."]],
+"laundry":[
+ ["Analisis order laundry","Analisis order: layanan paling laris, rata-rata berat per nota, omzet, dan berapa yang belum bayar. Beri saran menaikkan omzet."],
+ ["Paket langganan laundry","Rancang paket langganan/member laundry bulanan (kiloan) yang menarik dan tetap untung."],
+ ["Balas komplain laundry","Buatkan template balasan komplain: pakaian luntur, hilang, rusak, dan telat selesai. Minta maaf dengan tulus dan beri solusi yang adil."],
+ ["SOP terima cucian","Buatkan SOP penerimaan cucian supaya tidak ada salah hitung, pakaian tertukar, atau barang tertinggal di saku."]],
+"antrean":[
+ ["Analisis jam ramai & layanan","Analisis jam paling ramai, layanan paling laku, dan kinerja tiap kapster/terapis. Beri saran pengaturan jadwal."],
+ ["Target & komisi tim","Rancang target harian dan skema komisi yang adil untuk tiap kapster/terapis berdasarkan data."],
+ ["Pesan booking & follow up","Buatkan template WhatsApp untuk konfirmasi booking, pengingat H-1, dan ajakan datang lagi setelah 3–4 minggu."],
+ ["Paket & member","Rancang 3 paket layanan dan program member yang membuat pelanggan datang rutin."]],
+"servis":[
+ ["Analisis servis","Analisis data servis: keluhan paling sering, pembagian pendapatan jasa dan sparepart, dan pelanggan yang paling sering datang."],
+ ["Pesan pengingat servis","Buatkan pesan WhatsApp pengingat servis berkala yang ramah dan membuat pelanggan mau datang lagi."],
+ ["Daftar harga jasa","Buatkan daftar harga jasa servis yang rapi dan masuk akal berdasarkan data, untuk dipajang di bengkel/toko."],
+ ["Balas komplain garansi","Buatkan template balasan untuk komplain setelah servis (kerusakan muncul lagi) dan aturan garansi servis yang adil."]],
+"olshop":[
+ ["Analisis penjualan olshop","Analisis pesanan: sumber order terbanyak (WA, Shopee, TikTok, dll.), produk terlaris, dan untung bersih. Beri saran fokus jualan."],
+ ["Produk andalan & restock","Tentukan produk andalan yang harus selalu ada stoknya dan produk yang sebaiknya dikurangi."],
+ ["Template chat CS","Buatkan template chat customer service olshop: tanya stok, ongkir, nego harga, konfirmasi bayar, dan komplain paket."],
+ ["Strategi ongkir & bundling","Beri strategi ongkir (gratis ongkir minimal belanja) dan paket bundling yang menaikkan nilai belanja per pesanan."]],
+"kos":[
+ ["Laporan okupansi & pendapatan","Hitung tingkat hunian, pendapatan bulanan, dan penyewa yang sering telat bayar. Beri saran pengelolaannya."],
+ ["Pesan tagihan sewa","Buatkan template pesan WhatsApp untuk pengingat jatuh tempo, keterlambatan, dan ucapan terima kasih setelah bayar."],
+ ["Peraturan kos","Buatkan peraturan kos/kontrakan yang jelas dan sopan: jam tamu, kebersihan, listrik, keterlambatan bayar."],
+ ["Iklan kamar kosong","Buatkan iklan kamar kosong yang menarik untuk Facebook Marketplace, grup, dan status WhatsApp."]],
+"penawaran":[
+ ["Perkuat penawaran","Periksa rincian penawaran ini. Beri saran supaya lebih meyakinkan: susunan item, harga, nilai tambah, dan syarat."],
+ ["Pesan pengantar penawaran","Buatkan pesan WhatsApp dan email pengantar yang profesional untuk mengirim surat penawaran ini."],
+ ["Follow up penawaran","Buatkan 3 pesan follow up untuk penawaran yang belum dijawab (hari ke-3, ke-7, dan ke-14) yang sopan dan tidak memaksa."],
+ ["Jawab keberatan harga","Kalau calon klien bilang harganya mahal, buatkan 5 cara menjawab yang menjelaskan nilai tanpa langsung banting harga."]]
+}

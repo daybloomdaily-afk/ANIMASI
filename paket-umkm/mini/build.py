@@ -14,6 +14,8 @@ DIST.mkdir(exist_ok=True)
 css = (SRC / 'inti.css').read_text()
 inti = (SRC / 'inti.js').read_text()
 merek = (SRC / 'merek.js').read_text().strip()
+ikon = (SRC / 'ikon.js').read_text()
+AI = json.loads((SRC / 'ai.json').read_text())
 
 def meta(js, key):
     m = re.search(key + r"\s*:\s*'([^']*)'", js)
@@ -25,10 +27,13 @@ HALAMAN = """<!DOCTYPE html>
 <meta name="theme-color" content="#0f766e">
 <title>{judul}</title>
 <meta name="description" content="{ringkas}">
+<script>try{{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{{}}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}}catch(e){{}}</script>
 <style>{css}</style></head>
 <body><header class="top" id="top"></header><nav class="tabs" id="tabs" hidden></nav><main id="isi"></main><div id="toast" role="status"></div>
 <script>
 {merek}
+{ikon}
+const AI_TUGAS={ai};
 {app}
 {inti}
 mulai();
@@ -41,13 +46,13 @@ for slug in urut:
     js = (SRC / 'apps' / f'{slug}.js').read_text()
     info = {k: meta(js, k) for k in ('slug', 'judul', 'ikon', 'ringkas', 'kategori')}
     assert info['slug'] == slug, slug
-    html = HALAMAN.format(judul=info['judul'], ringkas=info['ringkas'].replace('"', '&quot;'), css=css, merek=merek, app=js, inti=inti)
+    html = HALAMAN.format(judul=info['judul'], ringkas=info['ringkas'].replace('"', '&quot;'), css=css, merek=merek, ikon=ikon, ai=json.dumps(AI.get(slug, []), ensure_ascii=False), app=js, inti=inti)
     (DIST / f'{slug}.html').write_text(html)
     apps.append(info)
 
 # halaman daftar aplikasi (juga dipakai sebagai halaman demo)
 hub = (SRC / 'hub.html').read_text()
-hub = hub.replace('/*CSS*/', css).replace('/*MEREK*/', merek).replace('/*APPS*/', json.dumps(apps, ensure_ascii=False))
+hub = hub.replace('/*CSS*/', css).replace('/*MEREK*/', merek + '\n' + ikon).replace('/*APPS*/', json.dumps(apps, ensure_ascii=False))
 (DIST / 'index.html').write_text(hub)
 
 # service worker: simpan semua halaman supaya jalan tanpa internet
@@ -57,4 +62,4 @@ sw = (SRC / 'sw.js').read_text().replace('/*VERSI*/', versi).replace('/*BERKAS*/
 (DIST / 'sw.js').write_text(sw)
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:
-    print(f"  {a['ikon']} {a['slug']:<14} {(DIST / (a['slug'] + '.html')).stat().st_size // 1024} KB  {a['judul']}")
+    print(f"  {a['slug']:<14} {(DIST / (a['slug'] + '.html')).stat().st_size // 1024} KB  {a['judul']}")

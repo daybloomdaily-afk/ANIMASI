@@ -1,4 +1,4 @@
-const APP={slug:'pelanggan',judul:'Data Pelanggan & Repeat Order',ikon:'👥',kategori:'Promosi',
+const APP={slug:'pelanggan',judul:'Data Pelanggan & Repeat Order',ikon:'users',kategori:'Promosi',
 ringkas:'Simpan kontak pelanggan dan riwayat belanjanya. Tahu siapa yang lama tidak order, lalu sapa lagi lewat WA.',
 bantu:['Ketuk <b>+ Pelanggan</b>, isi nama dan nomor WA.',
   'Setiap pelanggan belanja, buka datanya lalu <b>Catat order</b> (tanggal & nominal).',

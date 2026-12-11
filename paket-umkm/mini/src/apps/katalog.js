@@ -1,4 +1,4 @@
-const APP={slug:'katalog',judul:'Katalog & Daftar Harga WA',ikon:'🛍️',kategori:'Promosi',
+const APP={slug:'katalog',judul:'Katalog & Daftar Harga WA',ikon:'bag',kategori:'Promosi',
 ringkas:'Simpan daftar produk + foto + harga. Sekali ketuk jadi teks katalog WA atau gambar daftar harga untuk status.',
 bantu:['Ketuk <b>+ Produk</b>, isi nama, harga, kategori, keterangan singkat, dan foto (opsional).',
   'Matikan <b>Tersedia</b> kalau produk sedang habis, supaya tidak ikut di katalog.',

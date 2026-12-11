@@ -1,4 +1,4 @@
-const APP={slug:'laundry',judul:'Nota Laundry',ikon:'👕',kategori:'Khusus Usaha',
+const APP={slug:'laundry',judul:'Nota Laundry',ikon:'shirt',kategori:'Khusus Usaha',
 ringkas:'Nota laundry kiloan & satuan, estimasi selesai otomatis, status cucian, dan kabari pelanggan "cucian siap" lewat WA.',
 bantu:['Atur daftar layanan & harga di tab <b>Layanan</b> (kiloan, satuan, express).',
   'Ketuk <b>+ Cucian masuk</b>, isi nama & WA pelanggan, pilih layanan, berat/jumlah. Total dan estimasi selesai muncul otomatis.',

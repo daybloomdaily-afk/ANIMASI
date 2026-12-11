@@ -1,4 +1,4 @@
-const APP={slug:'utang',judul:'Utang Piutang',ikon:'🤝',kategori:'Keuangan',
+const APP={slug:'utang',judul:'Utang Piutang',ikon:'swap',kategori:'Keuangan',
 ringkas:'Catat siapa yang belum bayar (bon/kasbon) dan utangmu ke supplier. Tagih sopan lewat WA sekali ketuk.',
 bantu:['Pilih tab <b>Piutang</b> (orang berutang ke kamu) atau <b>Utang</b> (kamu berutang ke supplier).',
   'Ketuk <b>+ Catat</b>, isi nama, nomor WA, jumlah, dan tanggal jatuh tempo.',

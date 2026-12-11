@@ -1,4 +1,4 @@
-const APP={slug:'olshop',judul:'Rekap Pesanan Olshop',ikon:'📮',kategori:'Khusus Usaha',
+const APP={slug:'olshop',judul:'Rekap Pesanan Olshop',ikon:'truck',kategori:'Khusus Usaha',
 ringkas:'Untuk jualan online lewat WA/IG/FB. Catat pesanan, ongkir, resi, status kirim, dan untung bersih per pesanan.',
 bantu:['Ketuk <b>+ Pesanan</b>, isi nama pembeli, alamat, produk, modal, ongkir, dan kurir.',
   'Ubah status: Belum bayar → Dibayar → Dikemas → Dikirim (isi resi) → Selesai.',

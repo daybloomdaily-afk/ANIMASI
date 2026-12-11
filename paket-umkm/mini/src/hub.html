@@ -1,46 +1,162 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0b1220">
 <title>Aplikasi UMKM</title>
+<meta name="description" content="Kumpulan aplikasi usaha untuk UMKM: kasir, nota, stok, buku kas, laundry, servis, kos, dan lainnya. Jalan di HP, tanpa internet, tanpa langganan.">
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
 <style>/*CSS*/
-.hero{background:var(--b);color:var(--on);padding:calc(22px + env(safe-area-inset-top)) 18px 22px}
-.hero h1{margin:0 0 4px;font-size:22px;line-height:1.25}
-.hero p{margin:0;opacity:.9;font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;min-height:132px}
-.app .ik{font-size:28px;line-height:1}
-.app b{font-size:15px;line-height:1.3}
-.app small{color:var(--mute);font-size:13px;line-height:1.35}
-h2.kat{font-size:15px;margin:18px 2px 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+body{padding-bottom:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* bilah atas */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#0b1220 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:10px;height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap}.logo span{overflow:hidden;text-overflow:ellipsis}
+.logo .ubin{width:36px;height:36px;border-radius:11px}.logo .ubin svg{width:20px;height:20px}
+.nav .ib{color:#fff}.nav .ib:hover{background:rgba(255,255,255,.1)}
+.nav .wa{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0b1220;border-radius:999px;padding:8px 14px;font-weight:750;font-size:14px;text-decoration:none}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 85% 10%,rgba(20,184,166,.35),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0b1220}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent);mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
+.hero .wrap{position:relative;display:grid;gap:28px;padding-top:38px;padding-bottom:0}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 14px 6px 8px;font-size:13.5px;font-weight:650;width:max-content;max-width:100%}
+.badge i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2);font-style:normal}
+.hero h1{font-size:clamp(32px,8.6vw,58px);line-height:1.04;margin:16px 0 14px;letter-spacing:-.035em;font-weight:850}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#a78bfa 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:17.5px;line-height:1.55;color:rgba(255,255,255,.78);margin:0 0 22px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:15px;font-weight:750;font-size:16px;text-decoration:none;flex:1 1 auto}
+.cta .p1{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;box-shadow:0 14px 30px -12px rgba(20,184,166,.7)}
+.cta .p2{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:7px 12px}
+.pills svg{color:#5eead4}
+/* mockup HP */
+.hp-set{position:relative;height:430px;margin:0 auto;width:100%;max-width:520px}
+.hp{position:absolute;bottom:-40px;width:210px;aspect-ratio:9/18.5;border-radius:34px;padding:8px;background:linear-gradient(160deg,#3a3f4b,#14161b);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px;display:block;background:#f3f4f7}
+.hp::after{content:"";position:absolute;top:12px;left:50%;width:44px;height:12px;margin-left:-22px;border-radius:9px;background:#0b0c0f}
+.hp.a{left:50%;margin-left:-105px;z-index:3;bottom:-60px}
+.hp.b{left:50%;margin-left:-250px;transform:rotate(-9deg) scale(.88);z-index:2;opacity:.95}
+.hp.c{left:50%;margin-left:40px;transform:rotate(9deg) scale(.88);z-index:1;opacity:.95}
+/* angka */
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:-1px 0 0;position:relative;z-index:4;box-shadow:var(--sh)}
+.stat div{background:var(--card);padding:16px 18px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat small{color:var(--mute);font-size:13.5px}
+section{padding:42px 0 6px}
+.sek{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+h2.judul{font-size:clamp(26px,6vw,38px);letter-spacing:-.03em;line-height:1.12;margin:8px 0 10px}
+p.sub{color:var(--mute);font-size:16.5px;margin:0 0 20px;max-width:620px}
+/* filter */
+.filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.filter::-webkit-scrollbar{display:none}
+.filter button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:650 14.5px inherit;font-family:inherit;cursor:pointer;min-height:42px;display:inline-flex;gap:7px;align-items:center}
+.filter button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filter button em{font-style:normal;opacity:.6;font-size:13px}
+.carib{position:relative;margin-bottom:14px}.carib svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.carib input{padding-left:44px;border-radius:15px;min-height:52px;background:var(--card);box-shadow:var(--sh)}
+/* kartu aplikasi */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s}
+.app:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 24px 40px -18px rgba(16,24,40,.35)}
+.app .vis{position:relative;height:210px;overflow:hidden;background:radial-gradient(120% 120% at 100% 0%,var(--u2),var(--u1));}
+.app .vis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:16px 16px;opacity:.6}
+.app .vis .mini{position:absolute;left:50%;top:28px;width:190px;margin-left:-95px;height:330px;border-radius:26px;padding:6px;background:#111318;box-shadow:0 24px 40px -14px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.app .vis .mini img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:21px;display:block;background:#f3f4f7}
+.app .vis .lbl{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+.app .bd{padding:0 18px 18px;position:relative}
+.app .bd .ubin{margin-top:-24px;width:50px;height:50px;border-radius:15px;box-shadow:0 10px 22px -8px var(--u1),0 0 0 4px var(--card)}
+.app .bd .ubin svg{width:26px;height:26px}
+.app b{display:block;font-size:19px;letter-spacing:-.015em;margin:12px 0 6px;line-height:1.25}
+.app p{color:var(--mute);font-size:15px;line-height:1.5;margin:0 0 14px}
+.app .kaki{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.app .buka{display:inline-flex;align-items:center;gap:6px;font-weight:750;color:light-dark(var(--b),#5eead4);font-size:15px}
+.app .ai{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:750;color:light-dark(#a21caf,#f0abfc);background:color-mix(in srgb,#c026d3 12%,var(--card));border-radius:999px;padding:4px 10px}
+.app .bd{display:flex;flex-direction:column;flex:1}
+/* fitur */
+.fit{display:grid;grid-template-columns:1fr;gap:12px}
+.fit div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;gap:14px;box-shadow:var(--sh)}
+.fit .ubin{width:46px;height:46px}
+.fit b{display:block;font-size:16.5px;margin-bottom:3px}
+.fit small{color:var(--mute);font-size:14.5px;line-height:1.5;display:block}
+.tutup{margin:46px 0 0;border-radius:28px;padding:30px 22px;color:#fff;background:radial-gradient(100% 120% at 100% 0%,rgba(20,184,166,.45),transparent 60%),radial-gradient(80% 100% at 0% 100%,rgba(124,58,237,.4),transparent 60%),#0b1220;text-align:center}
+.tutup h2{font-size:clamp(24px,6vw,34px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.15}
+.tutup p{color:rgba(255,255,255,.78);margin:0 auto 20px;max-width:520px}
+.tutup .cta{justify-content:center}.tutup .cta a{flex:0 1 auto}
+footer{color:var(--mute);font-size:13.5px;text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}.fit{grid-template-columns:1fr 1fr}.stat{grid-template-columns:repeat(4,1fr)}.cta a{flex:0 1 auto}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.fit{grid-template-columns:repeat(3,1fr)}.hero .wrap{grid-template-columns:1.05fr 1fr;align-items:end;padding-top:60px}.hero .txt{padding-bottom:70px}.hp-set{height:520px}.hp{width:240px}.hp.a{margin-left:-120px}.hp.b{margin-left:-270px}.hp.c{margin-left:30px}}
+@media (max-width:380px){.hp{width:180px}.hp.a{margin-left:-90px}.hp.b{margin-left:-215px}.hp.c{margin-left:35px}.hp-set{height:380px}.nav .wa span{display:none}}
 </style></head>
 <body>
-<div class="hero"><h1 id="nm"></h1><p id="sub"></p></div>
-<main>
-<input class="cari" id="q" type="search" placeholder="Cari aplikasi… (kasir, nota, stok)" aria-label="Cari aplikasi">
-<div id="daftar"></div>
-<div class="card" style="margin-top:16px"><h2>Cara pakai</h2><ol class="langkah">
-<li>Ketuk aplikasi yang dibutuhkan. Semua sudah berisi <b>data contoh</b>, jadi langsung kelihatan cara kerjanya.</li>
-<li>Kalau cocok, ketuk <b>Mulai pakai</b> untuk menghapus contoh dan isi data usahamu sendiri.</li>
-<li>Pasang di layar utama: menu browser (⋮) → <b>Tambahkan ke layar utama</b>.</li>
-<li>Setelah dibuka sekali, aplikasi jalan <b>tanpa internet</b>. Data tersimpan di HP-mu sendiri.</li></ol>
-<div class="acts" id="wa"></div></div>
-<div class="foot" id="kaki"></div>
-</main><div id="toast"></div>
+<div class="nav"><div class="wrap"><div class="logo" id="logo"></div><button class="ib" id="tema" aria-label="Ganti tema"></button><a class="wa" id="waAtas" target="_blank" rel="noopener"></a></div></div>
+<header class="hero"><div class="wrap">
+ <div class="txt">
+  <span class="badge"><i></i><span id="jmlBadge"></span></span>
+  <h1>Aplikasi usaha yang <em>beneran kepake</em>, siap jalan di HP.</h1>
+  <p class="lead">Kasir, nota, stok, buku kas, sampai laundry, servis, dan kos. Tiap aplikasi bisa langsung dicoba dengan data contoh. Tanpa internet, tanpa langganan, data aman di HP sendiri.</p>
+  <div class="cta"><a class="p1" href="#aplikasi" id="ctaLihat"></a><a class="p2" id="ctaWA" target="_blank" rel="noopener"></a></div>
+  <div class="pills" id="pills"></div>
+ </div>
+ <div class="hp-set" aria-hidden="true"><div class="hp b"><img alt="" src="img/laundry.jpg"></div><div class="hp c"><img alt="" src="img/buku-kas.jpg"></div><div class="hp a"><img alt="" src="img/kasir.jpg"></div></div>
+</div></header>
+<main class="wrap" style="padding:0 18px;max-width:1120px">
+ <div class="stat" id="stat"></div>
+ <section id="aplikasi"><div class="sek">Daftar aplikasi</div><h2 class="judul">Pilih, coba, langsung pakai.</h2><p class="sub">Ketuk kartu untuk membuka. Semua sudah berisi data contoh supaya kelihatan cara kerjanya.</p>
+  <div class="carib" id="carib"></div>
+  <div class="filter" id="filter"></div>
+  <div class="grid" id="daftar"></div></section>
+ <section><div class="sek">Kenapa beda</div><h2 class="judul">Dibuat untuk dipakai setiap hari.</h2><p class="sub">Bukan sekadar banyak. Tiap aplikasi fokus menyelesaikan satu pekerjaan usaha dengan rapi.</p>
+  <div class="fit" id="fitur"></div></section>
+ <section><div class="sek">Cara pakai</div><h2 class="judul">Tiga langkah, langsung jalan.</h2>
+  <div class="card" style="margin-top:14px"><ol class="langkah">
+  <li><b>Buka aplikasi</b> yang dibutuhkan. Sudah ada data contoh, jadi langsung kelihatan cara kerjanya.</li>
+  <li>Ketuk <b>Mulai pakai</b> untuk menghapus contoh, lalu isi data usahamu sendiri. Isi nama & logo usaha sekali di Pengaturan.</li>
+  <li>Pasang di layar utama: menu browser (⋮) → <b>Tambahkan ke layar utama</b>. Setelah dibuka sekali, jalan tanpa internet.</li></ol></div></section>
+ <div class="tutup"><h2>Masih ada yang mau ditanyakan?</h2><p>Admin siap bantu lewat WhatsApp: cara pakai, cara pasang di HP, atau aplikasi mana yang cocok untuk usahamu.</p><div class="cta"><a class="p1" id="ctaWA2" target="_blank" rel="noopener"></a></div></div>
+</main>
+<footer id="kaki"></footer>
 <script>
 /*MEREK*/
 const APPS=/*APPS*/;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
 document.documentElement.style.setProperty('--b',MEREK.warna);
-document.querySelector('meta[name=theme-color]').content=MEREK.warna;
-document.title=MEREK.nama;
-nm.textContent=MEREK.nama;
-sub.textContent=APPS.length+' aplikasi untuk usaha kecil. Jalan di HP, tanpa internet, tanpa langganan.';
-kaki.textContent=MEREK.kaki;
-if(MEREK.wa)wa.innerHTML=`<a class="btn main" href="https://wa.me/${esc(MEREK.wa)}?text=${encodeURIComponent('Halo admin '+MEREK.nama+', saya mau tanya soal aplikasinya.')}" target="_blank" rel="noopener">💬 Tanya admin di WhatsApp</a>`;
-function tampil(q=''){q=q.toLowerCase().trim();const kat={};
-  APPS.filter(a=>!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)).forEach(a=>(kat[a.kategori]=kat[a.kategori]||[]).push(a));
-  daftar.innerHTML=Object.keys(kat).length?Object.entries(kat).map(([k,as])=>`<h2 class="kat">${esc(k)}</h2><div class="grid">${as.map(a=>`<a class="app" href="${esc(a.slug)}.html"><span class="ik">${a.ikon}</span><b>${esc(a.judul)}</b><small>${esc(a.ringkas)}</small></a>`).join('')}</div>`).join(''):'<div class="card kosong">Tidak ketemu. Coba kata lain.</div>'}
-q.addEventListener('input',()=>tampil(q.value));tampil();
+document.title=MEREK.nama+' · '+APPS.length+' Aplikasi Usaha';
+const waURL=t=>'https://wa.me/'+MEREK.wa+'?text='+encodeURIComponent(t);
+const tanya=waURL('Halo admin '+MEREK.nama+', saya mau tanya soal aplikasinya.');
+$('#logo').innerHTML=ubin('zap','Keuangan')+`<span>${esc(MEREK.nama)}</span>`;
+$('#jmlBadge').textContent=APPS.length+' aplikasi siap pakai untuk UMKM';
+$('#ctaLihat').innerHTML=ik('grid')+'Lihat semua aplikasi';
+if(MEREK.wa){$('#ctaWA').href=tanya;$('#ctaWA').innerHTML=ik('chat')+'Tanya admin';$('#waAtas').href=tanya;$('#waAtas').innerHTML=ik('chat')+'<span>Tanya admin</span>';$('#ctaWA2').href=tanya;$('#ctaWA2').innerHTML=ik('chat')+'Chat admin di WhatsApp'}
+else{$('#ctaWA').remove();$('#waAtas').remove();document.querySelector('.tutup').remove()}
+$('#pills').innerHTML=[['offline','Jalan tanpa internet'],['shield','Data aman di HP'],['sparkles','Asisten AI gratis'],['file','PDF & kirim WA']].map(([i,t])=>`<span>${ik(i)}${t}</span>`).join('');
+const KAT=[...new Set(APPS.map(a=>a.kategori))];
+$('#stat').innerHTML=[[APPS.length,'aplikasi siap pakai'],[KAT.length,'kategori usaha'],['Rp0','biaya bulanan'],['100%','jalan offline']].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
+$('#fitur').innerHTML=[['offline','Jalan tanpa internet','Setelah dibuka sekali, aplikasi tetap jalan walau sinyal hilang atau kuota habis.','Khusus Usaha'],
+ ['shield','Data milik sendiri','Semua data tersimpan di HP pemakai, tidak dikirim ke server mana pun. Bisa dicadangkan ke file kapan saja.','Keuangan'],
+ ['sparkles','Asisten AI di tiap aplikasi','Prompt otomatis terisi data usaha, tinggal tempel di ChatGPT atau Gemini gratis. Tanpa API key.','Promosi'],
+ ['file','PDF profesional','Nota, invoice, kwitansi, slip gaji, dan laporan rapi dengan nama & logo usaha.','Jualan Harian'],
+ ['chat','Kirim WA sekali ketuk','Nota, tagihan, pengingat, dan konfirmasi langsung terkirim ke WhatsApp pelanggan.','Harga & Modal'],
+ ['moon','Tema terang & gelap','Nyaman dipakai siang atau malam. Tampilan besar dan jelas, enak dibaca.','Jualan Harian']]
+ .map(([i,b,s,k])=>`<div>${ubin(i,k)}<span><b>${b}</b><small>${s}</small></span></div>`).join('');
+$('#carib').innerHTML=ik('search')+'<input class="cari" id="q" type="search" placeholder="Cari aplikasi… (kasir, nota, stok, laundry)" aria-label="Cari aplikasi" style="margin:0">';
+let kat='Semua';
+function filter(){$('#filter').innerHTML=['Semua',...KAT].map(k=>`<button class="${k===kat?'on':''}" data-k="${esc(k)}">${esc(k)} <em>${k==='Semua'?APPS.length:APPS.filter(a=>a.kategori===k).length}</em></button>`).join('')}
+function tampil(){const q=$('#q').value.toLowerCase().trim();
+  const L=APPS.filter(a=>(kat==='Semua'||a.kategori===kat)&&(!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)));
+  $('#daftar').innerHTML=L.length?L.map(a=>{const [u1,u2]=KAT_WARNA[a.kategori]||['#334155','#64748b'];
+    return `<a class="app" href="${esc(a.slug)}.html" style="--u1:${u1};--u2:${u2}"><div class="vis"><span class="lbl">${esc(a.kategori)}</span><div class="mini"><img loading="lazy" alt="Tampilan ${esc(a.judul)}" src="img/${esc(a.slug)}.jpg" onerror="this.style.visibility='hidden'"></div></div>
+    <div class="bd">${ubin(a.ikon,a.kategori)}<b>${esc(a.judul)}</b><p>${esc(a.ringkas)}</p><div class="kaki"><span class="buka">Buka aplikasi ${ik('arrow')}</span>${a.slug!=='prompt-ai'?`<span class="ai">${ik('sparkles')}AI</span>`:''}</div></div></a>`}).join('')
+  :'<div class="card kosong" style="grid-column:1/-1">Tidak ketemu. Coba kata lain.</div>'}
+$('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;filter();tampil()});
+$('#q').addEventListener('input',tampil);filter();tampil();
+// tema
+const TEMA=['auto','terang','gelap'],IK_TEMA={auto:'auto',terang:'sun',gelap:'moon'};
+const U=(()=>{try{return JSON.parse(localStorage.getItem('mini:usaha'))||{}}catch(e){return {}}})();
+function terap(){const r=document.documentElement;r.classList.remove('gelap','terang');if(U.tema==='gelap'||U.tema==='terang')r.classList.add(U.tema);$('#tema').innerHTML=ik(IK_TEMA[U.tema||'auto']);$('#tema').title='Tema: '+(U.tema||'otomatis')}
+$('#tema').addEventListener('click',()=>{U.tema=TEMA[(TEMA.indexOf(U.tema||'auto')+1)%3];try{localStorage.setItem('mini:usaha',JSON.stringify(U))}catch(e){}terap()});terap();
+$('#kaki').textContent=MEREK.kaki+' · © '+new Date().getFullYear();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

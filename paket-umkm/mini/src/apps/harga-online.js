@@ -1,4 +1,4 @@
-const APP={slug:'harga-online',judul:'Harga Marketplace & Ojol',ikon:'🛵',kategori:'Harga & Modal',
+const APP={slug:'harga-online',judul:'Harga Marketplace & Ojol',ikon:'store',kategori:'Harga & Modal',
 ringkas:'Hitung harga jual di GoFood, GrabFood, ShopeeFood, Shopee, TikTok Shop supaya untung tidak habis kena potongan.',
 bantu:['Isi <b>modal per produk</b> dan <b>untung bersih</b> yang mau kamu terima per produk.',
   'Aplikasi langsung menghitung harga jual minimal di tiap tempat jualan.',

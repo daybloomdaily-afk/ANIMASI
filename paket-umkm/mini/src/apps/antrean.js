@@ -1,4 +1,4 @@
-const APP={slug:'antrean',judul:'Antrean & Booking',ikon:'💈',kategori:'Khusus Usaha',
+const APP={slug:'antrean',judul:'Antrean & Booking',ikon:'scissors',kategori:'Khusus Usaha',
 ringkas:'Untuk salon, barbershop, klinik kecantikan, bengkel cuci. Atur antrean hari ini, booking jam, dan hitung komisi tiap kapster.',
 bantu:['Isi daftar <b>layanan</b> dan nama <b>kapster/staf</b> beserta komisinya di tab Pengaturan.',
   'Pelanggan datang: ketuk <b>+ Antrean</b>. Nomor antrean otomatis. Pelanggan booking: ketuk <b>+ Booking</b> dan pilih tanggal & jam.',

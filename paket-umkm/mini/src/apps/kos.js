@@ -1,4 +1,4 @@
-const APP={slug:'kos',judul:'Tagihan Kos & Kontrakan',ikon:'🏠',kategori:'Khusus Usaha',
+const APP={slug:'kos',judul:'Tagihan Kos & Kontrakan',ikon:'home',kategori:'Khusus Usaha',
 ringkas:'Daftar kamar & penghuni, siapa yang sudah/belum bayar bulan ini, pengingat jatuh tempo lewat WA, dan kwitansi PDF.',
 bantu:['Ketuk <b>+ Kamar</b>, isi nama/nomor kamar, harga sewa per bulan, nama penghuni, nomor WA, dan <b>tanggal jatuh tempo</b> tiap bulan.',
   'Tab <b>Bulan ini</b> menampilkan kamar yang belum bayar, paling atas yang sudah lewat jatuh tempo.',

@@ -1,4 +1,4 @@
-const APP={slug:'gaji',judul:'Gaji & Absen Karyawan',ikon:'👷',kategori:'Keuangan',
+const APP={slug:'gaji',judul:'Gaji & Absen Karyawan',ikon:'briefcase',kategori:'Keuangan',
 ringkas:'Absen harian sekali ketuk, catat kasbon, lalu gaji dihitung otomatis lengkap dengan slip gaji PDF / WA.',
 bantu:['Tab <b>Karyawan</b>: tambahkan karyawan, pilih gaji <b>harian</b> atau <b>bulanan</b>, dan uang makan per hari masuk (opsional).',
   'Tab <b>Absen</b>: tiap hari ketuk status tiap karyawan (Hadir / Izin / Libur / Alpa).',

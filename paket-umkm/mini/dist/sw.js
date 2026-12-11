@@ -1,5 +1,5 @@
 // Mini Apps UMKM: supaya semua aplikasi tetap jalan tanpa internet.
-const VERSI = 'mini-7e85047691';
+const VERSI = 'mini-a4ae5fc74d';
 const BERKAS = ["./", "index.html", "kasir.html", "nota.html", "buku-kas.html", "stok.html", "pesanan.html", "utang.html", "pelanggan.html", "katalog.html", "prompt-ai.html", "hpp.html", "harga-online.html", "cek-promo.html", "balik-modal.html", "gaji.html", "laundry.html", "antrean.html", "servis.html", "olshop.html", "kos.html", "penawaran.html"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS)).then(() => self.skipWaiting()));

@@ -1,4 +1,4 @@
-const APP={slug:'prompt-ai',judul:'Prompt Promosi AI',ikon:'✨',kategori:'Promosi',
+const APP={slug:'prompt-ai',judul:'Prompt Promosi AI',ikon:'sparkles',kategori:'Promosi',
 ringkas:'Prompt siap pakai yang otomatis terisi data usahamu. Salin ke ChatGPT / Gemini gratis, tanpa API key, tanpa kuota.',
 bantu:['Isi <b>Profil usaha</b> sekali saja: jenis usaha, produk andalan, harga, keunggulan, target pembeli, kota.',
   'Pilih <b>jenis konten</b> yang dibutuhkan (caption, iklan, balas chat, balas ulasan, dll.).',

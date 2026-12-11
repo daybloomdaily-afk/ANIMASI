@@ -1,4 +1,4 @@
-const APP={slug:'hpp',judul:'Hitung HPP & Harga Jual',ikon:'🧮',kategori:'Harga & Modal',
+const APP={slug:'hpp',judul:'Hitung HPP & Harga Jual',ikon:'calc',kategori:'Harga & Modal',
 ringkas:'Hitung modal asli per produk dari resep/bahan, lalu dapat saran harga jual yang tetap untung.',
 bantu:['Ketuk <b>+ Tambah produk</b>. Isi nama produk dan jumlah hasil jadi (misal 1 adonan jadi 40 pcs).',
   'Isi bahan: <b>harga beli</b>, <b>isi kemasan yang dibeli</b> (misal 1000 gram), dan <b>yang dipakai</b> untuk 1 adonan (misal 250 gram).',

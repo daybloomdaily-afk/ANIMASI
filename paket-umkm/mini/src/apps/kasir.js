@@ -1,4 +1,4 @@
-const APP={slug:'kasir',judul:'Kasir Simpel',ikon:'🧾',kategori:'Jualan Harian',
+const APP={slug:'kasir',judul:'Kasir Simpel',ikon:'receipt',kategori:'Jualan Harian',
 ringkas:'Tap produk, langsung keluar total dan kembalian. Struk bisa dikirim ke WA atau PDF. Ada rekap omzet harian.',
 bantu:['Masuk tab <b>Produk</b>, tambahkan produk dan harganya.',
   'Di tab <b>Kasir</b>, ketuk produk yang dibeli. Ketuk lagi untuk menambah jumlah, atau pakai tombol − / +.',

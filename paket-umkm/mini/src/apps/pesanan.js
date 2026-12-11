@@ -1,4 +1,4 @@
-const APP={slug:'pesanan',judul:'Catatan Pesanan (PO) & DP',ikon:'🗓️',kategori:'Jualan Harian',
+const APP={slug:'pesanan',judul:'Catatan Pesanan (PO) & DP',ikon:'calendar',kategori:'Jualan Harian',
 ringkas:'Catat pesanan yang diambil/dikirim nanti: tanggal, isi, DP, dan sisa bayar. Tidak ada lagi pesanan yang terlupa.',
 bantu:['Ketuk <b>+ Pesanan</b>, isi nama pemesan, tanggal ambil/kirim, isi pesanan, total harga, dan DP.',
   'Tab <b>Akan datang</b> mengurutkan pesanan dari yang paling dekat. Pesanan hari ini & besok diberi tanda.',

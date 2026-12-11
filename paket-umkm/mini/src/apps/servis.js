@@ -1,4 +1,4 @@
-const APP={slug:'servis',judul:'Nota Servis & Pengingat',ikon:'🔧',kategori:'Khusus Usaha',
+const APP={slug:'servis',judul:'Nota Servis & Pengingat',ikon:'wrench',kategori:'Khusus Usaha',
 ringkas:'Untuk bengkel motor/mobil, servis HP & elektronik. Nota jasa + sparepart, riwayat per pelanggan, dan pengingat servis berikutnya.',
 bantu:['Ketuk <b>+ Servis baru</b>, isi pelanggan, kendaraan/barang (plat nomor / merk), dan keluhan.',
   'Tambahkan baris <b>jasa</b> dan <b>sparepart</b>. Total dihitung otomatis.',

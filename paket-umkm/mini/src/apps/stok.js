@@ -1,4 +1,4 @@
-const APP={slug:'stok',judul:'Stok Barang',ikon:'📦',kategori:'Jualan Harian',
+const APP={slug:'stok',judul:'Stok Barang',ikon:'box',kategori:'Jualan Harian',
 ringkas:'Pantau stok barang masuk & keluar, dapat peringatan stok menipis, dan daftar belanja otomatis.',
 bantu:['Ketuk <b>+ Barang</b>, isi nama, satuan, stok sekarang, dan <b>stok minimum</b> (batas aman).',
   'Saat barang datang atau terjual/terpakai, ketuk barangnya lalu pilih <b>Masuk</b> atau <b>Keluar</b>.',

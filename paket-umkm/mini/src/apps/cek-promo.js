@@ -1,4 +1,4 @@
-const APP={slug:'cek-promo',judul:'Cek Promo & Diskon Aman',ikon:'🏷️',kategori:'Harga & Modal',
+const APP={slug:'cek-promo',judul:'Cek Promo & Diskon Aman',ikon:'tag',kategori:'Harga & Modal',
 ringkas:'Sebelum pasang diskon, beli 2 gratis 1, atau gratis ongkir, cek dulu masih untung atau malah rugi.',
 bantu:['Isi <b>harga jual normal</b> dan <b>modal per produk</b>.',
   'Pilih jenis promo: diskon persen, potongan rupiah, beli X gratis Y, harga paket, atau gratis ongkir.',

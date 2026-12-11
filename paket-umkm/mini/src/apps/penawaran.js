@@ -1,4 +1,4 @@
-const APP={slug:'penawaran',judul:'Surat Penawaran Harga',ikon:'📝',kategori:'Jualan Harian',
+const APP={slug:'penawaran',judul:'Surat Penawaran Harga',ikon:'clipboard',kategori:'Jualan Harian',
 ringkas:'Buat surat penawaran harga (quotation) resmi untuk kantor, sekolah, atau acara. PDF rapi dengan kop, rincian, syarat, dan tanda tangan.',
 bantu:['Isi <b>Data usaha</b> di ⚙ supaya kop surat lengkap (nama, alamat, logo).',
   'Ketuk <b>+ Penawaran baru</b>. Nomor surat terisi otomatis.',

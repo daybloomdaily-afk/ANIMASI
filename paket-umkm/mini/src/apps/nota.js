@@ -1,4 +1,4 @@
-const APP={slug:'nota',judul:'Nota & Invoice',ikon:'📄',kategori:'Jualan Harian',
+const APP={slug:'nota',judul:'Nota & Invoice',ikon:'file',kategori:'Jualan Harian',
 ringkas:'Buat nota atau invoice rapi dengan logo usaha, nomor otomatis, DP & sisa bayar. Kirim PDF atau teks ke WA.',
 bantu:['Isi <b>Data usaha</b> di ⚙ (nama, alamat, logo, info rekening) supaya muncul di invoice.',
   'Ketuk <b>+ Nota baru</b>. Nomor dan tanggal terisi otomatis.',

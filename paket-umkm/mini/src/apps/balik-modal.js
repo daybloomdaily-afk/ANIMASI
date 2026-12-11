@@ -1,4 +1,4 @@
-const APP={slug:'balik-modal',judul:'Hitung Modal & Balik Modal',ikon:'📈',kategori:'Harga & Modal',
+const APP={slug:'balik-modal',judul:'Hitung Modal & Balik Modal',ikon:'trend',kategori:'Harga & Modal',
 ringkas:'Mau buka usaha atau tambah gerobak? Hitung modal awal, untung per bulan, dan berapa bulan modal kembali.',
 bantu:['Isi daftar <b>modal awal</b>: peralatan, renovasi, stok pertama, dll.',
   'Isi perkiraan penjualan: harga jual, modal per produk, dan berapa terjual per hari.',

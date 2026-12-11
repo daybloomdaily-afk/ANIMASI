@@ -1,1 +1,1 @@
-/*MEREK*/const MEREK={nama:'Mini Apps UMKM',warna:'#0f766e',wa:'6285166662517',kaki:'Mini Apps UMKM · Sekali beli, data aman di HP',beranda:'index.html'};/*/MEREK*/
+/*MEREK*/const MEREK={nama:'Untung Bersih',warna:'#0f766e',wa:'6285166662517',kaki:'Untung Bersih · Aplikasi usaha sekali beli, data aman di HP',beranda:'index.html'};/*/MEREK*/
