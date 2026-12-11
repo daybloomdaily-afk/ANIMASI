@@ -756,3 +756,27 @@ Sumber: Meta Ads Library (ID, iklan aktif) + pencarian web.
 - 💡 Usulan Claude: **40 mini app UMKM**. Jumlahnya sama dengan patokan pasar, tapi menang di isi: semua untuk UMKM, semua bisa dicoba, ada daftar tulisan lengkap, ada support WA.
 - Semua app dibangun dari 1 kerangka bersama supaya cepat dan seragam.
 - ❓ Menunggu keputusan pemilik soal jumlah dan daftar.
+
+## F21 — Paket resell "Mini Apps UMKM": 45 app, batch 1 (20 app) jadi
+
+**Keputusan (dari bos):**
+- Jumlah **45 app** (beda dari Imron 40). Untung Bersih TIDAK masuk paket resell.
+- Tiap app = 1 file HTML, offline, data di HP (localStorage), tanpa login/Supabase. AI = salin prompt ke ChatGPT/Gemini.
+- Isi paket resell: 45 app · alat Ganti Merek (nama/logo/warna/WA → ZIP) · panduan online-in app gratis · halaman jualan siap pakai + link demo · materi promosi · panduan pakai tiap app (bisa ganti merek) · lisensi tertulis · bonus panduan iklan Meta (tidak boleh dijual ulang) · support WA + update gratis. Kirim: email link ZIP + halaman member.
+- Tier "pakai sendiri" (45 app tanpa hak jual ulang & Ganti Merek) — diusulkan, bos bilang "oke setuju" (konfirmasi ulang saat bahas harga).
+
+**Daftar 45 app** (✅ = sudah dibuat batch 1):
+Umum: ✅kasir · ✅nota/invoice · ✅buku kas · ✅stok · ✅pesanan/PO+DP · ✅utang piutang · ✅pelanggan+sapa ulang · ✅katalog WA · ✅prompt promosi AI · ✅HPP · ✅harga marketplace/ojol · ✅cek promo · ✅modal & balik modal · ✅gaji & absen · kalender promo + ide konten
+Niche: skala resep · daftar belanja bahan · paket catering · ✅nota laundry · tarif laundry · ✅antrean & booking (salon/barber, sudah termasuk komisi) · komisi kapster (gabung/ganti) · ✅nota servis + pengingat · ✅rekap olshop · untung reseller/dropship · ✅tagihan kos · ✅surat penawaran · arisan · pakan & panen · grosir vs eceran
+Tambahan 31–45: kartu stempel/poin · label harga+barcode · pajak UMKM 0,5% · jadwal shift · nota jahit+ukuran · nota percetakan · nota konter pulsa/servis HP · rental alat · target penjualan · cicilan/kredit · harga repack · bagi hasil/patungan · supplier+banding harga · nama usaha & slogan (AI) · pengingat tagihan usaha
+(Catatan: "komisi kapster" sudah tercakup di antrean → slot bisa diganti app lain saat batch 2.)
+
+**Teknis (`paket-umkm/mini/`):**
+- `src/inti.js` + `src/inti.css` = kerangka bersama (form, sheet, PDF offline, WA, cadangan JSON, data usaha bersama `mini:usaha`, halaman Bantuan + tombol WA admin).
+- `src/merek.js` blok `/*MEREK*/…/*/MEREK*/` → nanti diganti alat Ganti Merek. Nama sementara **"Mini Apps UMKM"** ❓ (belum diputuskan bos).
+- `src/apps/<slug>.js` per app; `src/urutan.json` urutan; `python3 build.py` → `dist/` (hub index.html + 20 app + sw.js).
+- Tes: `node tes.js` (asap 360px) & `OUT=dir node tes-alur.js` (PDF valid, WA, buat data baru) — semua ✅.
+- Hosting: project Vercel terpisah **mini-apps-umkm** (root `paket-umkm/mini/dist`, tanpa build) → https://mini-apps-umkm-daybloom1.vercel.app
+
+**Langkah berikutnya:** bos cek 20 app → revisi → batch 2 (25 app) → alat Ganti Merek + ZIP → panduan, lisensi, landing page.
+**Belum diputuskan ❓:** nama merek paket resell · harga tiap tier (satuan / pakai sendiri / resell) · kalimat garansi.
