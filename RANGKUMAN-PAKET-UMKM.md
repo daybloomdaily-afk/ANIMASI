@@ -1193,3 +1193,18 @@ Bos sudah tes beli Satuan: alur jalan. Lalu bos minta 2 perubahan:
 2. **Tombol chat WA admin setelah bayar dihilangkan.** Toko 107725 `is_show_whatsapp` = false (lewat API). Masalah tetap lewat Lapor Gangguan.
 
 **Berikutnya:** bos cek ulang halaman pesanan Scalev (tombol WA sudah hilang?) dan coba aktivasi di HP lain pakai email + WA.
+
+## F49 — Cek ulang semua (12 Des 2026)
+
+Bos: tombol WA Scalev tidak usah dicek lagi (sudah dimatikan lewat API). Minta cek ulang semuanya.
+
+- Build ulang `dist`: tidak ada perubahan (dist = sumber).
+- tes-worker 35/35 ✅ · tes.js 46/46 ✅ (45 app + hub) · tes-alur 45/45 ✅ · tes-merek SEMUA LULUS ✅.
+- Live `mini-apps.untungbersih.workers.dev`: landing/aktivasi 200, app & 3 halaman member 401 tanpa cookie (terkunci benar), `/aktivasi` email salah → 404 dari Scalev (API tersambung).
+- Tidak bisa dicek dari sesi (proxy blokir): halaman Scalev `miniapps.myscalev.com`, dashboard Cloudflare.
+
+**Ditunda (bos: "nanti aja"), sudah disetujui konsepnya:** pembeli Satuan masih melihat 45 app di halaman member (`/m/s-qkt45srr7rmq/`, halaman statis yang sama untuk semua). Hanya app pilihannya yang bisa dibuka, tapi tampilannya membingungkan. Rencana:
+1. Setelah aktivasi Satuan → langsung ke app-nya (`ke` = `<app>.html`).
+2. Halaman member Satuan hanya tampilkan 1 app miliknya (ambil dari token, mis. endpoint `/saya` di worker) + PDF, Asisten AI, Lapor.
+3. Pilihan Lapor Gangguan: hanya app itu.
+Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
