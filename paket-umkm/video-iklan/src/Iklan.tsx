@@ -296,12 +296,13 @@ export const Iklan: React.FC<{id: string}> = ({id}) => {
   const n = NASKAH.find((x) => x.id === id) as Naskah;
   const {out} = jadwal(n);
   const terang = n.tema === 'terang';
-  const vol = interpolate(fr, [0, 10, durationInFrames - 30, durationInFrames - 1], [0, .35, .35, 0], cl);
+  const vol = interpolate(fr, [0, 10, durationInFrames - 30, durationInFrames - 1], [0, .12, .12, 0], cl);
   const bg = terang ? 'radial-gradient(1100px 800px at 50% 30%, #ffedd5, transparent 70%), #f3f4f6'
     : 'radial-gradient(1000px 900px at 85% 95%, #7c2d1255, transparent 70%), linear-gradient(160deg,#0a1628 0%,#050b16 70%)';
   // garis progres tipis di atas
   return <AbsoluteFill style={{fontFamily: font, background: bg, color: terang ? '#0f172a' : '#fff'}}>
     <Audio src={staticFile('latar.mp3')} volume={vol} loop />
+    <Audio src={staticFile(`vo/${id.split('-')[0]}.mp3`)} />
     {out.map((o, i) => {const A = ADEGAN[id][i]; return (
       <Sequence key={i} from={o.from} durationInFrames={o.dur}>
         <AdeganWrap A={A} d={o.dur} terang={terang} cap={n.baris[i].cap ?? n.baris[i].vo} />
