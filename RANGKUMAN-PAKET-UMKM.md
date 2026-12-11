@@ -827,3 +827,8 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 
 **Update setelah cek Imron:** pasar resell ada di Rp49rb, jadi Rp299rb terlalu jauh. Usulan Claude: Satuan Rp25rb · Pakai Sendiri Rp79rb · Resell **Rp199rb perkenalan** (naik ke Rp299rb kalau laku) · order bump ±Rp15–29rb. Menunggu bos ❓
 **✅ Keputusan bos (11 Des): harga awal** Satuan Rp25rb · Pakai Sendiri Rp79rb · Resell Rp199rb (perkenalan) · order bump ±Rp15–29rb. Naik kalau sudah laris.
+
+## F24 — Keputusan bos sebelum alat Ganti Merek (11 Des)
+- **Warna:** tetap warna khas tiap app. Reseller cuma ganti **nama, logo, WA** (+ kalimat kaki).
+- **Checkout: Scalev.**
+- Langkah berikutnya: konsep alat Ganti Merek + ZIP dikirim ke bos → tunggu oke → kerjakan.
