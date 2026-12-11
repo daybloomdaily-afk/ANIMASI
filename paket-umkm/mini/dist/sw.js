@@ -1,6 +1,6 @@
 // Mini Apps UMKM: supaya semua aplikasi tetap jalan tanpa internet.
-const VERSI = 'mini-f23f4381cf';
-const BERKAS = ["./", "index.html", "kasir.html", "nota.html", "buku-kas.html", "stok.html", "pesanan.html", "utang.html", "pelanggan.html", "katalog.html", "prompt-ai.html", "hpp.html", "harga-online.html", "cek-promo.html", "balik-modal.html", "gaji.html", "laundry.html", "antrean.html", "servis.html", "olshop.html", "kos.html", "penawaran.html"];
+const VERSI = 'mini-2573f901ba';
+const BERKAS = ["./", "index.html", "kasir.html", "nota.html", "buku-kas.html", "stok.html", "pesanan.html", "utang.html", "pelanggan.html", "katalog.html", "prompt-ai.html", "hpp.html", "harga-online.html", "cek-promo.html", "balik-modal.html", "gaji.html", "laundry.html", "antrean.html", "servis.html", "olshop.html", "kos.html", "penawaran.html", "kalender-promo.html", "skala-resep.html", "belanja.html", "catering.html", "tarif-laundry.html", "titip-jual.html", "reseller.html", "arisan.html", "ternak.html", "grosir.html", "stempel.html", "label-harga.html", "pajak.html", "shift.html", "jahit.html", "percetakan.html", "konter.html", "rental.html", "target.html", "cicilan.html", "repack.html", "bagi-hasil.html", "supplier.html", "tagihan.html", "nama-usaha.html"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS)).then(() => self.skipWaiting()));
 });

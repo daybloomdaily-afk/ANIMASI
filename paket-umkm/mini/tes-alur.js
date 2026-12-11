@@ -2,7 +2,7 @@
 // Pakai: OUT=/folder/pdf node tes-alur.js [slug...]
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');const {execFileSync}=require('child_process');
 const DIST=path.join(__dirname,'dist');const OUT=process.env.OUT||path.join(__dirname,'.tes-pdf');fs.mkdirSync(OUT,{recursive:true});
-const EKSPOR=['pdf','pdfSemua','pdfRekap','wa','teks','gambar','belanja','slipWA','slipPDF','kwitansi','ingat','sapa','salin','tagih','label','buka'];
+const EKSPOR=['kirim','kirimSatu','kirimHarga','minta','pesan','pdf','pdfSemua','pdfRekap','wa','teks','gambar','belanja','slipWA','slipPDF','kwitansi','ingat','sapa','salin','tagih','label','buka'];
 (async()=>{const b=await chromium.launch();let gagal=0;const urut=process.argv.slice(2).length?process.argv.slice(2):JSON.parse(fs.readFileSync(path.join(__dirname,'src/urutan.json')));
 for(const slug of urut){
   const ctx=await b.newContext({viewport:{width:360,height:740},permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();const err=[];let nPdf=0,nWa=0,nBaru=0;

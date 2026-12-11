@@ -148,7 +148,7 @@ function tampil(){const q=$('#q').value.toLowerCase().trim();
   const L=APPS.filter(a=>(kat==='Semua'||a.kategori===kat)&&(!q||(a.judul+' '+a.ringkas+' '+a.kategori).toLowerCase().includes(q)));
   $('#daftar').innerHTML=L.length?L.map(a=>{const [u1,u2]=APP_WARNA[a.slug]||['#334155','#64748b'];
     return `<a class="app" href="${esc(a.slug)}.html" style="--u1:${u1};--u2:${u2}"><div class="vis"><span class="lbl">${esc(a.kategori)}</span><div class="mini"><img loading="lazy" alt="Tampilan ${esc(a.judul)}" src="img/${esc(a.slug)}.jpg" onerror="this.style.visibility='hidden'"></div></div>
-    <div class="bd">${ubin(a.ikon,a.slug)}<b>${esc(a.judul)}</b><p>${esc(a.ringkas)}</p><div class="kaki"><span class="buka">Buka aplikasi ${ik('arrow')}</span>${a.slug!=='prompt-ai'?`<span class="ai">${ik('sparkles')}AI</span>`:''}</div></div></a>`}).join('')
+    <div class="bd">${ubin(a.ikon,a.slug)}<b>${esc(a.judul)}</b><p>${esc(a.ringkas)}</p><div class="kaki"><span class="buka">Buka aplikasi ${ik('arrow')}</span>${!['prompt-ai','nama-usaha'].includes(a.slug)?`<span class="ai">${ik('sparkles')}AI</span>`:''}</div></div></a>`}).join('')
   :'<div class="card kosong" style="grid-column:1/-1">Tidak ketemu. Coba kata lain.</div>'}
 $('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;filter();tampil()});
 $('#q').addEventListener('input',tampil);filter();tampil();
