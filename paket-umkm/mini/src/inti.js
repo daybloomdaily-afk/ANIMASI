@@ -313,6 +313,7 @@ document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closes
 function mulai(){
   document.title=APP.judul+' · '+MEREK.nama;
   const mt=$('meta[name=theme-color]');if(mt)mt.content=WARNA;
+  if(MEREK.logo){const l=document.createElement('link');l.rel='icon';l.href=MEREK.logo;document.head.append(l)}
   muat();
   const h=location.hash.slice(1);TAB=(h&&((JUDUL_KHUSUS[h]&&(h!=='_ai'||adaAI()))||tabs().some(t=>t[0]===h)))?h:tabs()[0][0];
   render();

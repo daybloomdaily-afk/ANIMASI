@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<title>Ganti Merek · Paket Resell</title>
+<script>try{var t=JSON.parse(localStorage.getItem('mini:usaha')||'{}').tema;if(t==='gelap'||t==='terang')document.documentElement.className=t}catch(e){}</script>
+<style>/*CSS*/
+.top .ubin{width:40px;height:40px}
+.pratinjau{display:flex;justify-content:center;margin-top:10px}
+.hp{width:300px;height:600px;border-radius:30px;border:8px solid #111827;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.hp iframe{width:375px;height:750px;border:0;transform:scale(.7787);transform-origin:0 0}
+.logo-kecil{height:52px;width:52px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff;vertical-align:middle}
+.bar{height:10px;border-radius:99px;background:var(--b2);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--b);transition:width .15s}
+</style></head>
+<body>
+<header class="top" id="top"></header>
+<main>
+ <div class="card"><h2>Merek kamu</h2>
+  <p class="hint">Isi sekali, lalu unduh. Semua 45 aplikasi dan halaman depan langsung memakai nama, logo, dan nomor WA kamu. Warna tiap aplikasi tetap.</p>
+  <form id="form" autocomplete="off">
+   <label class="f"><span>Nama merek *</span><input name="nama" required maxlength="40" placeholder="Contoh: Kasir Juragan"></label>
+   <label class="f"><span>Nomor WhatsApp admin</span><input name="wa" inputmode="tel" placeholder="Contoh: 0812 3456 7890"></label>
+   <p class="hint" style="margin-top:-4px">Muncul sebagai tombol "Tanya admin". Kosongkan kalau tidak mau ada tombol WA.</p>
+   <label class="f"><span>Logo (opsional, sebaiknya persegi)</span><input type="file" name="logo" accept="image/*"></label>
+   <p class="hint" id="logoInfo" hidden></p>
+   <label class="f"><span>Kalimat kaki (bawah halaman)</span><input name="kaki" maxlength="90"></label>
+  </form>
+ </div>
+ <div class="card"><h2>Pratinjau</h2>
+  <div class="chips" id="pilihPrev"><button type="button" class="on" data-f="index.html">Halaman depan</button><button type="button" data-f="kasir.html">Contoh aplikasi</button></div>
+  <div class="pratinjau"><div class="hp"><iframe id="prev" title="Pratinjau"></iframe></div></div>
+ </div>
+ <div class="card"><h2>Unduh</h2>
+  <p class="hint">Hasilnya 1 file ZIP berisi 1 folder: 45 aplikasi, halaman depan, gambar, dan file supaya jalan tanpa internet.</p>
+  <button class="btn main wide" id="unduh" type="button"></button>
+  <div class="bar" id="bar" hidden><i></i></div>
+  <p class="hint" id="status" role="status" style="margin:8px 0 0"></p>
+ </div>
+ <div class="card"><h2>Setelah unduh</h2><ol class="langkah">
+  <li><b>Ekstrak ZIP</b>, nanti muncul 1 folder dengan nama merek kamu.</li>
+  <li><b>Online-kan folder itu</b> di hosting gratis, ikuti panduan online-kan aplikasi di halaman member. Folder tidak perlu diubah apa-apa.</li>
+  <li>Bagikan link hasilnya ke pembeli kamu. Halaman depan otomatis jadi halaman demo + daftar aplikasi.</li></ol>
+  <p class="hint" style="margin:0">Mau ganti nama, logo, atau WA? Ubah di atas lalu unduh lagi, kemudian unggah ulang folder yang baru.</p>
+ </div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+/*IKON*/
+const BERKAS=/*BERKAS*/;
+const $=s=>document.querySelector(s),form=$('#form');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RE=/\/\*MEREK\*\/[\s\S]*?\/\*\/MEREK\*\//;
+const SIMPAN='gm:merek';
+let logo='';// data URL PNG 256px
+let prevFile='index.html';const asli={};
+
+$('#top').innerHTML=`${ubin('sliders','Keuangan')}<div class="ttl"><b>Ganti Merek</b><small>Paket Resell · ${BERKAS.filter(f=>f.endsWith('.html')).length-1} aplikasi</small></div>`;
+$('#unduh').innerHTML=ik('download')+'Unduh ZIP';
+
+const kakiBawaan=n=>(n||'Nama merek')+' · Aplikasi usaha sekali beli, data aman di HP';
+function noWA(s){s=String(s||'').replace(/\D/g,'');if(s.startsWith('0'))s='62'+s.slice(1);else if(s.startsWith('8'))s='62'+s;return s}
+function data(){const n=form.nama.value.trim();return {nama:n,wa:noWA(form.wa.value),kaki:form.kaki.value.trim()||kakiBawaan(n)}}
+function merek(d,logoSrc){return {nama:d.nama||'Nama merek',warna:'#0f766e',wa:d.wa,logo:logoSrc,kaki:d.kaki,beranda:'index.html'}}
+const blok=m=>'/*MEREK*/const MEREK='+JSON.stringify(m).replace(/</g,'\\u003c')+';/*/MEREK*/';
+function ganti(teks,m,file){if(!RE.test(teks))throw new Error('Penanda merek tidak ada di '+file);return teks.replace(RE,()=>blok(m))}
+const slugNama=n=>(n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'aplikasi-umkm').slice(0,40);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+async function ambil(f,teks=true){const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw new Error('Gagal mengambil '+f);return teks?r.text():new Uint8Array(await r.arrayBuffer())}
+
+// pratinjau
+let tPrev;
+function jadwalPrev(){clearTimeout(tPrev);tPrev=setTimeout(prev,250)}
+async function prev(){try{asli[prevFile]??=await ambil(prevFile);
+  const d=data();localStorage.setItem(SIMPAN,JSON.stringify({...d,wa:form.wa.value,kakiIsi:form.kaki.value,logo}));
+  form.kaki.placeholder=kakiBawaan(d.nama);
+  $('#prev').srcdoc=ganti(asli[prevFile],merek(d,logo),prevFile)}catch(e){console.error(e);$('#status').textContent=e.message}}
+$('#pilihPrev').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pilihPrev button').forEach(x=>x.classList.toggle('on',x===b));prevFile=b.dataset.f;prev()};
+form.addEventListener('input',e=>{if(e.target.name!=='logo')jadwalPrev()});
+form.addEventListener('submit',e=>e.preventDefault());
+
+// logo: dikecilkan jadi PNG maksimal 256px
+function infoLogo(){const i=$('#logoInfo');i.hidden=!logo;i.innerHTML=logo?`<img class="logo-kecil" src="${logo}" alt=""> <button type="button" class="btn sm" id="hapusLogo">Hapus logo</button>`:'';
+  if(logo)$('#hapusLogo').onclick=()=>{logo='';form.logo.value='';infoLogo();prev()}}
+form.logo.onchange=async()=>{const f=form.logo.files[0];if(!f)return;
+  try{const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+    const s=Math.min(1,256/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*s)),h=Math.max(1,Math.round(img.naturalHeight*s));
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);logo=c.toDataURL('image/png');URL.revokeObjectURL(url);
+    infoLogo();prev()}catch(e){toast('Gambar logo tidak bisa dibaca')}};
+
+// ZIP (tanpa pustaka): file teks dikompres kalau browser mendukung, gambar disimpan apa adanya
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+async function kempis(d){if(typeof CompressionStream==='undefined')return null;
+  try{return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}catch(e){return null}}
+async function buatZip(files){const enc=new TextEncoder(),parts=[],pusat=[];let off=0;
+  const t=new Date(),jam=(t.getHours()<<11)|(t.getMinutes()<<5)|(t.getSeconds()>>1),tgl=((t.getFullYear()-1980)<<9)|((t.getMonth()+1)<<5)|t.getDate();
+  for(const f of files){const n=enc.encode(f.name),c=crc32(f.data),sz=f.data.length;
+    let isi=f.data,cara=0;if(f.kempis){const k=await kempis(f.data);if(k&&k.length<sz){isi=k;cara=8}}
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,cara,true);h.setUint16(10,jam,true);h.setUint16(12,tgl,true);
+    h.setUint32(14,c,true);h.setUint32(18,isi.length,true);h.setUint32(22,sz,true);h.setUint16(26,n.length,true);
+    parts.push(h.buffer,n,isi);
+    const k=new DataView(new ArrayBuffer(46));
+    k.setUint32(0,0x02014b50,true);k.setUint16(4,20,true);k.setUint16(6,20,true);k.setUint16(8,0x0800,true);k.setUint16(10,cara,true);k.setUint16(12,jam,true);k.setUint16(14,tgl,true);
+    k.setUint32(16,c,true);k.setUint32(20,isi.length,true);k.setUint32(24,sz,true);k.setUint16(28,n.length,true);k.setUint32(42,off,true);
+    pusat.push(k.buffer,n);off+=30+n.length+isi.length}
+  const ps=pusat.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,ps,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...pusat,e.buffer],{type:'application/zip'})}
+
+function dataURLkeByte(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+
+$('#unduh').onclick=async()=>{const d=data();
+  if(!d.nama){toast('Isi nama merek dulu');form.nama.focus();return}
+  const tb=$('#unduh'),bar=$('#bar'),st=$('#status');tb.disabled=true;bar.hidden=false;
+  try{const enc=new TextEncoder(),m=merek(d,logo?'logo.png':''),dir=slugNama(d.nama)+'/',files=[];
+    for(const [i,f] of BERKAS.entries()){
+      st.textContent='Menyiapkan '+f+' ('+(i+1)+'/'+BERKAS.length+')';bar.firstChild.style.width=Math.round(i/BERKAS.length*90)+'%';
+      if(f.endsWith('.html'))files.push({name:dir+f,data:enc.encode(ganti(await ambil(f),m,f)),kempis:true});
+      else if(f==='sw.js'){let s=await ambil(f);const v=Array.from(enc.encode(JSON.stringify(m))).reduce((h,c)=>(h*31+c)>>>0,7).toString(36);
+        s=s.replace(/const VERSI = '([^']*)'/,(_,a)=>`const VERSI = '${a}-${v}'`);if(logo)s=s.replace('"index.html", ','"index.html", "logo.png", ');
+        files.push({name:dir+f,data:enc.encode(s),kempis:true})}
+      else files.push({name:dir+f,data:await ambil(f,false)})}
+    if(logo)files.push({name:dir+'logo.png',data:dataURLkeByte(logo)});
+    st.textContent='Membuat ZIP...';bar.firstChild.style.width='95%';
+    const z=await buatZip(files),a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=slugNama(d.nama)+'.zip';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    bar.firstChild.style.width='100%';st.textContent='Selesai: '+a.download+' ('+(z.size/1048576).toFixed(1)+' MB). Cek folder Unduhan.';
+  }catch(e){console.error(e);st.textContent='Gagal: '+e.message+'. Coba lagi, pastikan internet menyala.'}
+  finally{tb.disabled=false;setTimeout(()=>bar.hidden=true,1500)}};
+
+// isi dari simpanan terakhir
+try{const s=JSON.parse(localStorage.getItem(SIMPAN)||'null');if(s){form.nama.value=s.nama||'';form.wa.value=s.wa||'';form.kaki.value=s.kakiIsi||'';logo=s.logo||''}}catch(e){}
+infoLogo();prev();
+</script></body></html>

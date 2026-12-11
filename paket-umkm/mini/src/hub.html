@@ -126,7 +126,8 @@ document.documentElement.style.setProperty('--b',MEREK.warna);
 document.title=MEREK.nama+' · '+APPS.length+' Aplikasi Usaha';
 const waURL=t=>'https://wa.me/'+MEREK.wa+'?text='+encodeURIComponent(t);
 const tanya=waURL('Halo admin '+MEREK.nama+', saya mau tanya soal aplikasinya.');
-$('#logo').innerHTML=ubin('zap','Keuangan')+`<span>${esc(MEREK.nama)}</span>`;
+$('#logo').innerHTML=(MEREK.logo?`<img class="ubin" src="${esc(MEREK.logo)}" alt="" style="object-fit:contain;background:#fff">`:ubin('zap','Keuangan'))+`<span>${esc(MEREK.nama)}</span>`;
+if(MEREK.logo){const l=document.createElement('link');l.rel='icon';l.href=MEREK.logo;document.head.append(l)}
 $('#jmlBadge').textContent=APPS.length+' aplikasi siap pakai untuk UMKM';
 $('#ctaLihat').innerHTML=ik('grid')+'Lihat semua aplikasi';
 if(MEREK.wa){$('#ctaWA').href=tanya;$('#ctaWA').innerHTML=ik('chat')+'Tanya admin';$('#waAtas').href=tanya;$('#waAtas').innerHTML=ik('chat')+'<span>Tanya admin</span>';$('#ctaWA2').href=tanya;$('#ctaWA2').innerHTML=ik('chat')+'Chat admin di WhatsApp'}

@@ -142,7 +142,7 @@ input[type=file]::file-selector-button{border:0;background:var(--b2);color:var(-
 </style></head>
 <body><header class="top" id="top"></header><nav class="tabs" id="tabs" hidden></nav><main id="isi"></main><div id="toast" role="status"></div>
 <script>
-/*MEREK*/const MEREK={nama:'Untung Bersih',warna:'#0f766e',wa:'6285166662517',kaki:'Untung Bersih · Aplikasi usaha sekali beli, data aman di HP',beranda:'index.html'};/*/MEREK*/
+/*MEREK*/const MEREK={nama:'Untung Bersih',warna:'#0f766e',wa:'6285166662517',logo:'',kaki:'Untung Bersih · Aplikasi usaha sekali beli, data aman di HP',beranda:'index.html'};/*/MEREK*/
 const APP_WARNA={"kasir": ["#4338ca", "#6366f1"], "nota": ["#047857", "#10b981"], "buku-kas": ["#c2410c", "#fb923c"], "stok": ["#be185d", "#ec4899"], "pesanan": ["#0369a1", "#38bdf8"], "utang": ["#6d28d9", "#a78bfa"], "pelanggan": ["#0f766e", "#2dd4bf"], "katalog": ["#b91c1c", "#f87171"], "prompt-ai": ["#b45309", "#fbbf24"], "hpp": ["#1d4ed8", "#60a5fa"], "harga-online": ["#a21caf", "#e879f9"], "cek-promo": ["#15803d", "#4ade80"], "balik-modal": ["#be123c", "#fb7185"], "gaji": ["#0e7490", "#22d3ee"], "laundry": ["#7e22ce", "#c084fc"], "antrean": ["#4d7c0f", "#a3e635"], "servis": ["#4338ca", "#6366f1"], "olshop": ["#047857", "#10b981"], "kos": ["#c2410c", "#fb923c"], "penawaran": ["#be185d", "#ec4899"], "kalender-promo": ["#0369a1", "#38bdf8"], "skala-resep": ["#6d28d9", "#a78bfa"], "belanja": ["#0f766e", "#2dd4bf"], "catering": ["#b91c1c", "#f87171"], "tarif-laundry": ["#b45309", "#fbbf24"], "titip-jual": ["#1d4ed8", "#60a5fa"], "reseller": ["#a21caf", "#e879f9"], "arisan": ["#15803d", "#4ade80"], "ternak": ["#be123c", "#fb7185"], "grosir": ["#0e7490", "#22d3ee"], "stempel": ["#7e22ce", "#c084fc"], "label-harga": ["#4d7c0f", "#a3e635"], "pajak": ["#4338ca", "#6366f1"], "shift": ["#047857", "#10b981"], "jahit": ["#c2410c", "#fb923c"], "percetakan": ["#be185d", "#ec4899"], "konter": ["#0369a1", "#38bdf8"], "rental": ["#6d28d9", "#a78bfa"], "target": ["#0f766e", "#2dd4bf"], "cicilan": ["#b91c1c", "#f87171"], "repack": ["#b45309", "#fbbf24"], "bagi-hasil": ["#1d4ed8", "#60a5fa"], "supplier": ["#a21caf", "#e879f9"], "tagihan": ["#15803d", "#4ade80"], "nama-usaha": ["#be123c", "#fb7185"]};
 // ===== ikon garis (SVG), dipakai aplikasi & halaman daftar =====
 const IKON={
@@ -574,6 +574,7 @@ document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closes
 function mulai(){
   document.title=APP.judul+' · '+MEREK.nama;
   const mt=$('meta[name=theme-color]');if(mt)mt.content=WARNA;
+  if(MEREK.logo){const l=document.createElement('link');l.rel='icon';l.href=MEREK.logo;document.head.append(l)}
   muat();
   const h=location.hash.slice(1);TAB=(h&&((JUDUL_KHUSUS[h]&&(h!=='_ai'||adaAI()))||tabs().some(t=>t[0]===h)))?h:tabs()[0][0];
   render();

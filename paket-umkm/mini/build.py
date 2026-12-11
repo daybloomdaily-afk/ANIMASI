@@ -67,6 +67,12 @@ berkas = ['./', 'index.html'] + [f"{a['slug']}.html" for a in apps]
 versi = hashlib.sha1(''.join((DIST / b).read_text() for b in berkas[1:]).encode()).hexdigest()[:10]
 sw = (SRC / 'sw.js').read_text().replace('/*VERSI*/', versi).replace('/*BERKAS*/', json.dumps(berkas))
 (DIST / 'sw.js').write_text(sw)
+
+# alat Ganti Merek (khusus pembeli paket resell, tidak ikut masuk ZIP)
+isi_zip = berkas[1:] + ['sw.js'] + sorted(f'img/{f.name}' for f in (DIST / 'img').glob('*.jpg'))
+gm = (SRC / 'ganti-merek.html').read_text()
+gm = gm.replace('/*CSS*/', css).replace('/*IKON*/', ikon).replace('/*BERKAS*/', json.dumps(isi_zip))
+(DIST / 'ganti-merek.html').write_text(gm)
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:
     print(f"  {a['slug']:<14} {(DIST / (a['slug'] + '.html')).stat().st_size // 1024} KB  {a['judul']}")

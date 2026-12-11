@@ -831,4 +831,15 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 ## F24 — Keputusan bos sebelum alat Ganti Merek (11 Des)
 - **Warna:** tetap warna khas tiap app. Reseller cuma ganti **nama, logo, WA** (+ kalimat kaki).
 - **Checkout: Scalev.**
-- Langkah berikutnya: konsep alat Ganti Merek + ZIP dikirim ke bos → tunggu oke → kerjakan.
+- Konsep alat Ganti Merek disetujui bos ("kerjain aja semua").
+
+**✅ Alat Ganti Merek SUDAH JADI** (`paket-umkm/mini/src/ganti-merek.html` → `dist/ganti-merek.html`):
+- Reseller isi nama merek, WA (08… otomatis jadi 62…), logo (dikecilkan jadi PNG 256px), kalimat kaki (kosong = otomatis). Pratinjau langsung (halaman depan / contoh app). Isian tersimpan di HP.
+- Tombol **Unduh ZIP**: dibuat di browser (tanpa server, tanpa pustaka). Isi 1 folder `<nama-merek>/`: 46 html + sw.js + 45 gambar + logo.png. ±2,7 MB. Alat sendiri TIDAK ikut ZIP.
+- Cara kerja: ganti blok `/*MEREK*/…/*/MEREK*/` di tiap html; sw.js dapat versi baru (+ logo.png ikut disimpan offline).
+- `MEREK.logo` baru: logo tampil di bilah atas halaman depan + jadi ikon tab (halaman depan & app). Ubin ikon di dalam app tetap ikon app.
+- Screenshot halaman depan diambil ulang dengan merek netral **"Toko Contoh"** tanpa kalimat kaki (`foto.js`) → cocok untuk merek siapa pun.
+- Tes `node tes-merek.js` ✅ semua: ZIP valid, tidak ada sisa "Untung Bersih"/WA lama, nama+WA+logo baru tampil, offline jalan. `tes.js` & `tes-alur.js` ✅.
+- ⚠️ Sekarang alat bisa dibuka siapa saja yang tahu link-nya (`/ganti-merek.html`, tidak tercantum di halaman depan, noindex). Nanti dikunci lewat halaman member Scalev.
+
+**Berikutnya:** panduan online-kan app gratis (hosting) → halaman member (akses dari Scalev) → landing page jualan + panduan pakai + lisensi + materi promosi.
