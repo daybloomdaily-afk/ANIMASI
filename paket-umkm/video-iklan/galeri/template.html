@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video tutorial aplikasi</title>
+<meta name="claude:search" content="Galeri 48 video tutorial pendek berformat vertikal: 45 video cara pakai aplikasi usaha (kasir, nota, stok, dan lainnya) dan 3 panduan untuk reseller. Setiap video bisa diputar langsung dan diunduh sebagai MP4. Mirip rak video atau playlist yang dikelompokkan per kategori.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: praktis dan ramah, seperti rak video untuk pemilik usaha.
+   IDEA: playlist HP: kartu tegak 9:16 berjajar, sama seperti videonya.
+   PICTURE: poster tiap video (layar aplikasi asli) jadi gambar utama halaman.
+   COLOUR and TYPE: dasar tinta gelap seperti latar video, aksen teal; Plus Jakarta Sans.
+   LAYOUT: judul + saring kategori di atas, lalu rak per kategori, kartu mengalir. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0e1118);--card:light-dark(#fff,#171c28);--ink:light-dark(#141821,#eef1f6);--mute:light-dark(#5b6473,#9aa4b5);--line:light-dark(#e3e6ec,#263041);--ac:light-dark(#0f766e,#2dd4bf);--acx:light-dark(#fff,#062723)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 22px}
+.angka{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px}.angka b{font-size:26px;display:block;line-height:1.1}.angka span{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h2{font-size:22px;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}h2 small{color:var(--mute);font-size:15px;font-weight:500}
+.rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lay{position:relative;aspect-ratio:9/16;background:#0e1118;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.lay img,.lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lay .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:99px;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.lay:hover .pl{transform:scale(1.08)}
+.lay .no{position:absolute;left:10px;top:10px;background:rgba(14,17,24,.78);color:#fff;font-size:13px;font-weight:800;border-radius:8px;padding:3px 8px}
+.isi{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.isi b{font-size:16px;line-height:1.25}.isi p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.4;flex:1}
+.bw{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.bw span{color:var(--mute);font-size:13px;white-space:nowrap}
+.un{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ac);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer}
+.un[hidden]{display:none}
+.catat{margin-top:40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px;max-width:80ch}
+@media(prefers-reduced-motion:reduce){.lay .pl{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Video tutorial: 45 aplikasi + 3 panduan reseller</h1>
+<p class="lead">Video pendek berformat tegak (9:16) dengan teks langkah dan musik latar. Merek di video netral ("Toko Contoh"), jadi bisa dipakai reseller dengan merek apa pun. Ketuk video untuk memutar.</p>
+<div class="angka" id="angka"></div>
+<div class="chips" id="chips" role="toolbar" aria-label="Saring kategori"></div>
+<div id="rak"></div>
+<p class="catat">Musik latar dibuat sendiri (bebas lisensi). Tampilan menu browser di video "Pasang di Layar HP" adalah ilustrasi, jadi bisa sedikit beda di tiap HP. Screenshot Cloudflare dan Netlify diambil Desember 2026.</p>
+</main>
+<script>
+{
+const V=/*DATA*/[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urutKat=['Panduan reseller',...[...new Set(V.filter(v=>v.kategori!=='Panduan reseller').map(v=>v.kategori))]];
+let pilih='Semua',unduh=null;
+const total=V.reduce((a,v)=>a+v.dur,0);
+document.getElementById('angka').innerHTML=`<div><b>${V.length}</b><span>video</span></div><div><b>${Math.round(total/60)} menit</b><span>total durasi</span></div><div><b>${Math.round(V.reduce((a,v)=>a+v.mb,0))} MB</b><span>semua file MP4</span></div>`;
+const chips=document.getElementById('chips');
+const gambarChips=()=>{chips.innerHTML=['Semua',...urutKat].map(k=>`<button type="button" class="${k===pilih?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')};
+const kartu=v=>`<article class="k"><button type="button" class="lay" data-f="${esc(v.file)}" aria-label="Putar video ${esc(v.judul)}"><img src="poster/${esc(v.file.replace('.mp4','.jpg'))}" alt="" loading="lazy"><span class="no">${esc(v.no)}</span><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#0e1118"/></svg></span></button>
+  <div class="isi"><b>${esc(v.judul)}</b><p>${esc(v.ringkas)}</p><div class="bw"><span>${v.dur} detik · ${v.mb} MB</span><button type="button" class="un" data-f="${esc(v.file)}" ${unduh?'':'hidden'}>Unduh</button></div></div></article>`;
+const gambar=()=>{gambarChips();document.getElementById('rak').innerHTML=urutKat.filter(k=>pilih==='Semua'||k===pilih).map(k=>{const L=V.filter(v=>v.kategori===k);return `<h2>${esc(k)} <small>${L.length} video</small></h2><div class="rak">${L.map(kartu).join('')}</div>`}).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pilih=b.dataset.k;gambar()});
+document.getElementById('rak').addEventListener('click',async e=>{
+  const l=e.target.closest('.lay');
+  if(l){document.querySelectorAll('.lay video').forEach(x=>{const p=x.parentElement;x.remove();p.querySelector('.pl').hidden=false});
+    const vd=document.createElement('video');vd.src='video/'+l.dataset.f;vd.controls=true;vd.playsInline=true;l.querySelector('.pl').hidden=true;l.append(vd);vd.play().catch(()=>{});return}
+  const u=e.target.closest('.un');if(!u||!unduh)return;
+  const t=u.textContent;u.textContent='Menyiapkan…';u.disabled=true;
+  try{const r=await fetch('video/'+u.dataset.f);const blob=await r.blob();await unduh.save({filename:u.dataset.f,data:blob});u.textContent='Tersimpan ✓'}
+  catch(err){u.textContent=err&&err.code==='declined'?t:'Gagal, coba lagi'}finally{u.disabled=false;setTimeout(()=>{u.textContent=t},2500)}
+});
+gambar();
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{if(d){unduh=d;document.querySelectorAll('.un').forEach(b=>b.hidden=false)}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

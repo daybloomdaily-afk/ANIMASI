@@ -859,3 +859,13 @@ Kesimpulan: usulan F22 (resell Rp79rb, pakai sendiri Rp39rb, satuan Rp15rb) **te
 - ✅ Keputusan bos: iklan pertama untuk **paket Resell Rp199rb**.
 - Draf konsep 30 detik: `paket-umkm/video-iklan/KONSEP-IKLAN-RESELL.md`. Menunggu bos ❓: harga coret, nama merek, pilihan suara AI (Edge TTS gratis / ElevenLabs), musik.
 - TTS belum terpasang di sandbox (cuma ffmpeg).
+
+## F27 — Video tutorial 48 video (11 Des)
+- **Keputusan bos:** video iklan ditunda sampai akhir (bos akan kirim iklan kompetitor sebagai contoh, lalu kita buat versi kita + suara AI). Sekarang: **video tutorial semua** = 45 video cara pakai app + 3 video reseller (Ganti Merek, Online-kan, Pasang di HP). Isi: **teks di layar + musik**, tanpa suara.
+- Alur buat ulang:
+  1. `cd paket-umkm/mini && node rekam-tutorial.js [slug…]` → rekam layar app (merek netral "Toko Contoh", 390×844 @2x, tanggal format Indonesia) mengikuti 4–5 langkah `bantu` tiap app. Aksi khusus per langkah di `tutorial-aksi.js` (ketuk/sorot/isi/gulir/tab).
+  2. `node rekam-reseller.js` → bahan 3 video reseller (alat Ganti Merek asli; screenshot panduan Cloudflare/Netlify; ilustrasi menu Chrome/Safari).
+  3. `cd ../video-iklan && node render-tutorial.mjs [slug…]` → `out/tutorial/NN-slug.mp4` (R1–R3 untuk reseller). ±40 detik render per video.
+  4. `python3 galeri/buat.py` → halaman galeri.
+- Komposisi: `video-iklan/src/Tutorial.tsx` (1080×1920, intro ikon+judul, HP dengan layar app, teks langkah dengan kata tebal berwarna, animasi jari ketuk / sorot, penutup). Musik buatan sendiri `video-iklan/musik/buat-musik.py` → `public/latar.mp3` (bebas lisensi).
+- Bahan rekaman (`public/tutorial/`) dan video (`out/`) TIDAK di-git (besar, bisa dibuat ulang).
