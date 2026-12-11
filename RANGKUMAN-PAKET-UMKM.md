@@ -1047,3 +1047,10 @@ Berikutnya:
   → Bos: buat API key Scalev baru (scope order:list + order:read), lalu ganti secret `SCALEV_KEY` di Cloudflare (Workers → mini-apps → Settings → Variables).
 - Meta: akun iklan 2602070450000698 (IDR, aktif) **belum ada metode pembayaran** dan **belum ada pixel**. Membuat pixel ditolak: Pixel Terms of Service belum disetujui → bos setujui di Events Manager.
 - Pesanan tes 261211KVKTNWW masih belum lunas (QRIS).
+
+## F41 — Tes aktivasi tanpa bayar (11 Des 2026)
+- Bank Transfer & No Payment di Scalev berstatus "Unavailable", jadi pesanan tes tidak bisa ditandai lunas. Bos tidak mau bayar QRIS.
+- Jalan pintas: record KV `o:261211kvktnww` ditulis langsung (paket resell, `tes:true`). Worker melewati cek Scalev kalau record sudah ada.
+- Tes live ✅: aktivasi → "Berhasil diaktifkan" → `/m/r-avrpxdzxw52s/`. Tanpa cookie /kasir.html, member, ganti-merek, promosi = 401; dengan cookie = 200. Slot perangkat terpakai 1/2 ("tes-claude").
+- Logika paket dicek dengan pesanan asli: orderlines varian 682375 → resell ✅. Yang BELUM teruji: cek "lunas" pada pembayaran sungguhan (baru terjadi di penjualan pertama).
+- Setelah tes selesai, hapus record: `npx wrangler@4 kv key delete "o:261211kvktnww" --namespace-id 1949c654b8fe45f79d8fe6645e9cc468 --remote`.
