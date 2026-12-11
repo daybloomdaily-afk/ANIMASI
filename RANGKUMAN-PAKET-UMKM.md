@@ -1066,7 +1066,7 @@ Berikutnya:
 ## F43 — Persiapan iklan Meta (11 Des 2026) ⭐ BACA INI UNTUK SESI BARU
 - Pixel 1486442350310288 sudah menyala (last_fired 06:51 PST, dari halaman promo).
 - Akun iklan 2602070450000698: saldo prabayar Rp300rb sudah diisi bos. Budget yang diputuskan: **Rp50rb/hari** (±6 hari).
-- Halaman FB yang ada hanya "Radja Farm Digital" (1472222419305561, IG radjafarm517) → kurang cocok. Bos memilih **buat halaman baru dengan nama umum** (supaya bisa dipakai untuk produk lain nanti). Claude sudah mengusulkan 5 nama, menunggu pilihan bos.
+- Halaman FB yang ada hanya "Radja Farm Digital" (1472222419305561, IG radjafarm517) → kurang cocok. Bos memilih **buat halaman baru dengan nama umum** (supaya bisa dipakai untuk produk lain nanti). Claude mengusulkan 5 nama. **Bos memilih "Usaha Digital" (username @usahadigital.id, tersedia)**.
 - Konsep iklan (menunggu persetujuan bos):
   - 3 gambar 4:5 dari tampilan app asli: "45 Aplikasi Siap Jual Atas Namamu" / sebelum-sesudah Ganti Merek / harga Rp99rb coret Rp199rb s.d. 31 Des
   - 3 variasi teks
