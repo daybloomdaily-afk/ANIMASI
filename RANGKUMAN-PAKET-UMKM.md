@@ -1212,3 +1212,26 @@ Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
 **✅ Keputusan bos (12 Des):** halaman Satuan **dibiarkan apa adanya** (45 app tampil, 1 yang terbuka) sebagai pembanding untuk pembeli + uji pasar murah vs mahal. Rencana 1–3 di atas batal kecuali bos minta lagi.
 
 **Berikutnya:** besok bos cek hasil iklan Meta (kampanye 120251216550400069, lihat F46–F47).
+
+## F50 — Hasil iklan hari pertama + penempatan dikunci FB & IG (12 Des 2026) ⭐ BACA INI UNTUK SESI BARU
+
+**Hasil kampanye `120251216550400069` (mulai tayang 12 Des 02.33 WITA s/d ±23.30):**
+- Biaya Rp42.510 · 152 tayangan · 141 orang · 77 klik link · 61 buka landing · **0 checkout dari iklan · 0 pembelian**.
+- Pixel 1486442350310288 (hari itu): PageView 140, ViewContent 120, InitiateCheckout 1 (kemungkinan tes bos), Purchase 0.
+- Per iklan: Gambar 2 Rp18.232 (34 buka landing) · V4 Rp8.658 (8) · Gambar 1 Rp4.866 (11) · V1 Rp4.810 (5) · V2 Rp3.869 (2) · V3 Rp2.075 (1).
+- **Masalah ditemukan:** 125 dari 152 tayangan dan 73 dari 77 klik dari **Audience Network** (iklan di app/game lain). CTR tidak wajar (Gambar 2: 50 tayang, 41 klik), CPM ±Rp280rb, 73 klik dari 53 orang → banyak klik tidak sengaja. FB cuma 17 tayang, IG 10.
+
+**Perubahan (bos minta, sudah diterapkan & dibaca ulang dari Meta):**
+- Ad set `120251216552310069` (nama sekarang "UD - Indonesia 18+ - Advantage+ - InitiateCheckout") → penempatan manual:
+  - `publisher_platforms` = facebook, instagram (**tanpa Audience Network, tanpa Threads, tanpa Messenger**).
+  - Facebook: feed, right_hand_column, instream_video, story, facebook_reels, facebook_reels_overlay, profile_feed, notification (**Marketplace & search dihapus**, karena search berisi iklan pencarian Marketplace).
+  - Instagram: stream, story, reels, explore_home, profile_feed, ig_search.
+  - Lainnya tetap: Indonesia, 18–65+, Advantage+ audiens, anggaran kampanye Rp50rb/hari, 6 iklan.
+- Berlaku untuk keenam iklan (semua di ad set yang sama). Setelah diubah: 5 iklan IN_PROCESS, V1 PENDING_REVIEW (normal, review ulang).
+- Bos sempat membuka "Kontrol penempatan untuk akun iklan" (level akun) tapi tertutup sebelum disimpan → **pengecualian level akun belum dipasang**. Catatan: di dialog itu yang dicentang = boleh tayang, hapus centang = dikecualikan. Kalau bikin kampanye baru, atur ulang penempatan di ad set barunya (atau pasang kontrol akun ini).
+- Ada draf perubahan di iklan Gambar 1 (bukan dari Claude, kemungkinan dari Ads Manager) → **tidak diterbitkan**, boleh dibuang.
+
+**Berikutnya:**
+1. Cek iklan sudah ACTIVE lagi, tayangan hanya dari facebook/instagram (breakdown `publisher_platform`), CPM turun, ada InitiateCheckout?
+2. Nilai per iklan setelah 2–3 hari tayang di FB/IG saja (data hari pertama tercampur Audience Network, jangan dipakai untuk memutuskan iklan mana yang dimatikan).
+3. Bos mau bahas & buat **iklan baru** → mulai dari konsep dulu (target, pesan, format), konfirmasi bos, baru buat. Bahan lama: `paket-umkm/iklan/ads-pack-usaha-digital.md`, video `paket-umkm/video-iklan/` (naskah `src/naskah.ts`), ID kampanye/creative di F46–F47.
