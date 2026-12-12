@@ -3,20 +3,20 @@
 
   #root { position:absolute; inset:0; overflow:visible; }
   .card { position:absolute; inset:0; }
-  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
-  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
-  .t7 { font-family:Inter, sans-serif; font-weight:700; }
-  .blk { position:absolute; border-radius:10px; }
+  .disp { font-family:Poppins, sans-serif; font-weight:700; line-height:1.0; letter-spacing:-.01em; }
+  .t9 { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:0; }
+  .t7 { font-family:Poppins, sans-serif; font-weight:600; }
+  .blk { position:absolute; border-radius:22px; }
   .lay { position:absolute; opacity:0; visibility:hidden; }
 
 
   #hk-head { position:absolute; left:0; right:0; top:900px; text-align:center; }
-  .hk-l { display:inline-block; padding:14px 30px 18px; border-radius:12px; }
-  #hk-l1 { background:#090a08; color:#ffffff; font-size:96px; }
-  #hk-l2 { background:#c9ed3a; color:#090a08; font-size:86px; margin-top:12px; }
+  .hk-l { display:inline-block; padding:14px 30px 18px; border-radius:26px; }
+  #hk-l1 { background:#3d1834; color:#fff4ea; font-size:96px; }
+  #hk-l2 { background:#f6b3c4; color:#3d1834; font-size:86px; margin-top:12px; }
   .xc { position:absolute; left:130px; height:66px; display:flex; align-items:center; gap:14px; }
-  .xi { width:58px; height:58px; border-radius:29px; background:#ff4d4f; display:flex; align-items:center; justify-content:center; flex:none; }
-  .xt { background:#090a08; color:#ffffff; font-size:42px; padding:6px 18px; border-radius:10px; white-space:nowrap; }
+  .xi { width:58px; height:58px; border-radius:29px; background:#c43d5a; display:flex; align-items:center; justify-content:center; flex:none; }
+  .xt { background:#3d1834; color:#fff4ea; font-size:42px; padding:6px 18px; border-radius:22px; white-space:nowrap; }
 
 </style>
 <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="9.0">
@@ -32,8 +32,8 @@
   function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
   function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
   function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
-  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
-  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(1.5)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:0.7, y:30}, {scale:1, y:0, duration:0.45, ease:'back.out(1.6)'}, t); }
 
   tl.fromTo('#hk-l1', {scale:1}, {scale:1.08, duration:0.12, yoyo:true, repeat:1}, 0.45);
   tl.fromTo('#hk-l2', {scale:1, rotation:0}, {scale:1.06, rotation:-2, duration:0.14, ease:'power2.out'}, 1.10);

@@ -3,25 +3,25 @@
 
   #root { position:absolute; inset:0; overflow:visible; }
   .card { position:absolute; inset:0; }
-  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
-  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
-  .t7 { font-family:Inter, sans-serif; font-weight:700; }
-  .blk { position:absolute; border-radius:10px; }
+  .disp { font-family:Poppins, sans-serif; font-weight:700; line-height:1.0; letter-spacing:-.01em; }
+  .t9 { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:0; }
+  .t7 { font-family:Poppins, sans-serif; font-weight:600; }
+  .blk { position:absolute; border-radius:22px; }
   .lay { position:absolute; opacity:0; visibility:hidden; }
 
 
-  #pk-45 { background:#c9ed3a; }
-  #pk-num { position:absolute; left:0; right:0; top:318px; text-align:center; color:#090a08; font-size:300px; }
-  #pk-sub { position:absolute; left:0; right:0; top:612px; text-align:center; color:#090a08; font-size:58px; }
+  #pk-45 { background:#f6b3c4; }
+  #pk-num { position:absolute; left:0; right:0; top:318px; text-align:center; color:#3d1834; font-size:300px; }
+  #pk-sub { position:absolute; left:0; right:0; top:612px; text-align:center; color:#3d1834; font-size:58px; }
   #pk-grid { position:absolute; left:198px; top:706px; width:684px; height:376px; }
-  .gi { position:absolute; width:68px; height:68px; border-radius:18px; display:flex; align-items:center; justify-content:center; }
+  .gi { position:absolute; width:68px; height:68px; border-radius:32px; display:flex; align-items:center; justify-content:center; }
   .gi img { width:40px; height:40px; }
-  #pk-mon { background:#090a08; overflow:hidden; }
-  #pk-ph { position:absolute; left:290px; top:300px; width:500px; height:700px; border-radius:60px; background:#1b1d18;
-     border:14px solid #2a2d24; overflow:hidden; }
+  #pk-mon { background:#3d1834; overflow:hidden; }
+  #pk-ph { position:absolute; left:290px; top:300px; width:500px; height:700px; border-radius:60px; background:#2b1226;
+     border:14px solid #57304d; overflow:hidden; }
   .scr { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }
   #pk-jadi { position:absolute; left:0; right:0; top:1020px; text-align:center; }
-  #pk-jadi span { display:inline-block; background:#c9ed3a; color:#090a08; font-size:52px; padding:8px 24px 10px; border-radius:10px; }
+  #pk-jadi span { display:inline-block; background:#f6b3c4; color:#3d1834; font-size:52px; padding:8px 24px 10px; border-radius:22px; }
 
 </style>
 <div id="root" data-composition-id="paket" data-width="1080" data-height="1920" data-duration="4.3">
@@ -44,8 +44,8 @@
   function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
   function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
   function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
-  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
-  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(1.5)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:0.7, y:30}, {scale:1, y:0, duration:0.45, ease:'back.out(1.6)'}, t); }
 
   wipeIn('#pk-45', 0);
   tl.fromTo('#pk-grid .gi', {scale:0, rotation:-30}, {scale:1, rotation:0, duration:0.3, ease:'back.out(2)', stagger:{each:0.016, from:'center', grid:[5,9]}}, 0.1);

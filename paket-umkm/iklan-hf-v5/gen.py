@@ -144,14 +144,15 @@ scenes["ebook"] = (h - 0.24, 0.24 + 9.1, scene("ebook", 9.1, f"""
   hide(['#eb-besok','#eb-c1','#eb-c2','#eb-c3','#eb-ulang'], 8.9, 0.15);
 """, pre=0.24))
 
-# ---------------- KASIR 19.0 - 28.5 ----------------
+# ---------------- APLIKASI (sosmed) 19.0 - 28.5 ----------------
 h = 19.0
-tKasir, tDibuka, tDari, tTutup = wt("kasir", 19), wt("dibuka"), wt("dari", 23), wt("tutup")
-tSatu, tTawar = wt("satu", 25), wt("tawarin")
-tiles_pos = [(305, 770), (465, 770), (625, 770), (385, 914), (545, 914)]
-tiles = [("kasir", "Warung"), ("laundry", "Laundry"), ("kos", "Kos"), ("grosir", "Toko"), ("servis", "Bengkel")]
-tiles_html = "".join(tile(s, l, "tile lay").replace('class="tile lay"', f'id="ks-t{i}" class="tile lay" style="left:{x}px;top:{y}px"')
-                     for i, ((s, l), (x, y)) in enumerate(zip(tiles, tiles_pos)))
+tAp1, tDipakai, tKonten = wt("aplikasi", 19), wt("dipakai", 21), wt("konten", 23)
+tPosting, tSatu, tBisa, tOrang = wt("posting", 23), wt("satu", 26), wt("bisa", 27), wt("orang", 27.5)
+PERSON = ('<svg width="44" height="44" viewBox="0 0 24 24" fill="{c}"><circle cx="12" cy="8" r="4.2"/>'
+          '<path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg>')
+buyer_pos = [(640, 760), (800, 720), (940, 790), (660, 920), (820, 880), (950, 960)]
+buyers_html = "".join(f'<div id="ks-b{i}" class="byr lay" style="left:{x}px;top:{y}px">{PERSON.format(c=INK)}</div>'
+                      for i, (x, y) in enumerate(buyer_pos))
 scenes["kasir"] = (h - 0.24, 0.24 + 9.5, scene("kasir", 9.5, f"""
   #ks-card {{ background:{INK}; overflow:hidden; }}
   #ks-stripe {{ position:absolute; left:-200px; top:760px; width:1500px; height:260px; background:{LIME}; transform:rotate(-12deg); }}
@@ -159,46 +160,60 @@ scenes["kasir"] = (h - 0.24, 0.24 + 9.5, scene("kasir", 9.5, f"""
   #ks-phone {{ position:absolute; left:300px; top:400px; width:480px; height:690px; border-radius:58px; background:#1b1d18;
      border:14px solid #2a2d24; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }}
   #ks-phone img {{ width:100%; height:100%; object-fit:cover; object-position:top; }}
-  #ks-warung {{ left:150px; top:960px; background:{WHITE}; color:{INK}; font-size:46px; padding:10px 22px; }}
-  #ks-jam {{ position:absolute; left:125px; top:790px; width:650px; height:230px; background:rgba(9,10,8,.88); border-radius:16px; }}
-  .jm {{ position:absolute; top:28px; color:{WHITE}; font-size:74px; }}
-  .jl {{ position:absolute; top:118px; font-size:32px; color:{LIME}; }}
-  #ks-bar {{ position:absolute; left:40px; right:40px; top:178px; height:18px; border-radius:9px; background:#2a2d24; overflow:hidden; }}
-  #ks-fill {{ width:100%; height:100%; background:{LIME}; transform-origin:0% 50%; }}
-  .tile {{ position:absolute; width:150px; height:128px; text-align:center; }}
-  .tico {{ width:84px; height:84px; margin:0 auto; border-radius:22px; display:flex; align-items:center; justify-content:center;
-     box-shadow:0 8px 18px rgba(0,0,0,.35); }}
-  .tico img {{ width:50px; height:50px; }}
-  .tlab {{ margin-top:6px; display:inline-block; background:{INK}; color:{WHITE}; font-size:28px; padding:3px 10px; border-radius:6px; }}
+  #ks-pdf {{ left:130px; top:960px; background:{WHITE}; color:{INK}; font-size:46px; padding:10px 22px; }}
+  #ks-pdf s {{ text-decoration:none; position:relative; }}
+  #ks-pdf s::after {{ content:''; position:absolute; left:-6px; right:-6px; top:50%; height:7px; background:{RED}; border-radius:4px; transform:rotate(-8deg); }}
+  #ks-c1 {{ left:125px; top:800px; background:{LIME}; color:{INK}; font-size:54px; padding:12px 26px; }}
+  #ks-c2 {{ left:125px; top:910px; background:{INK}; color:{WHITE}; font-size:54px; padding:12px 26px; display:flex; align-items:center; gap:16px; }}
+  #ks-c2 i {{ width:46px; height:46px; border-radius:23px; background:{RED}; display:flex; align-items:center; justify-content:center; }}
+  #ks-post {{ position:absolute; left:70px; top:740px; width:380px; height:350px; border-radius:26px; background:{WHITE};
+     box-shadow:0 24px 50px rgba(0,0,0,.35); overflow:hidden; }}
+  #ks-ph {{ display:flex; align-items:center; gap:12px; padding:14px 18px; }}
+  #ks-av {{ width:48px; height:48px; border-radius:24px; background:{LIME}; color:{INK}; font-size:26px; display:flex; align-items:center; justify-content:center; }}
+  #ks-nm {{ color:{INK}; font-size:26px; }}
+  #ks-fl {{ margin-left:auto; color:{WHITE}; background:{INK}; font-size:20px; padding:5px 12px; border-radius:8px; }}
+  #ks-media {{ position:relative; height:196px; background:#e9ebe4; overflow:hidden; }}
+  #ks-media img {{ width:100%; position:absolute; top:-150px; }}
+  #ks-play {{ position:absolute; left:150px; top:58px; width:80px; height:80px; border-radius:40px; background:rgba(9,10,8,.72);
+     display:flex; align-items:center; justify-content:center; }}
+  #ks-bio {{ margin:14px auto 0; width:fit-content; background:{LIME}; color:{INK}; font-size:30px; padding:8px 20px; border-radius:10px; }}
+  .byr {{ position:absolute; width:100px; height:100px; border-radius:50px; background:{LIME}; border:6px solid {INK};
+     display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.35); }}
 """, f"""
   <div id="ks-card" class="card lay">
     <div id="ks-stripe"></div>
-    <div id="ks-lbl" class="disp">APLIKASI KASIR</div>
+    <div id="ks-lbl" class="disp">JUAL APLIKASI</div>
     <div id="ks-phone"><img id="ks-img" src="assets/app/hari-kasir.png" alt=""></div>
-    <div id="ks-warung" class="blk t9 lay">→ ke warung</div>
+    <div id="ks-pdf" class="blk t9 lay">bukan <s>PDF</s></div>
   </div>
-  <div id="ks-jam" class="lay">
-    <div class="jm disp" style="left:40px">07.00</div><div class="jl t9" style="left:44px">buka toko</div>
-    <div class="jm disp" style="right:40px">21.00</div><div class="jl t9" style="right:44px">tutup</div>
-    <div id="ks-bar"><div id="ks-fill"></div></div>
+  <div id="ks-c1" class="blk t9 lay">Dipakai tiap hari</div>
+  <div id="ks-c2" class="blk t9 lay"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="{WHITE}"><path d="M7 4.5v15l12-7.5z"/></svg></i>Jadi konten</div>
+  <div id="ks-post" class="lay">
+    <div id="ks-ph"><div id="ks-av" class="disp">M</div><div id="ks-nm" class="t7">merekkamu</div><div id="ks-fl" class="t9">Ikuti</div></div>
+    <div id="ks-media"><img src="assets/app/hari-kasir.png" alt="">
+      <div id="ks-play"><svg width="38" height="38" viewBox="0 0 24 24" fill="{WHITE}"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+    <div id="ks-bio" class="t9">🔗 link di bio</div>
   </div>
-  {tiles_html}
+  {buyers_html}
 """, f"""
   wipeIn('#ks-card', 0);
   tl.fromTo('#ks-phone', {{y:220, rotation:6}}, {{y:0, rotation:0, duration:0.45, ease:'power3.out'}}, 0.05);
-  tl.fromTo('#ks-img', {{scale:1}}, {{scale:1.08, duration:3.4, ease:'none'}}, 0);
-  pop('#ks-warung', {L(tKasir,h):.2f});
-  wipeOut('#ks-card', 3.45);
-  tl.fromTo('#ks-jam', {{autoAlpha:0, y:60}}, {{autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}}, 3.55);
-  tl.fromTo('#ks-fill', {{scaleX:0}}, {{scaleX:1, duration:{L(tTutup,h)-L(tDari,h)+0.3:.2f}, ease:'none'}}, {L(tDari,h):.2f});
-  hide('#ks-jam', 5.95, 0.2);
-  pop('#ks-t0', {L(tSatu,h):.2f});
-  ['#ks-t1','#ks-t2','#ks-t3','#ks-t4'].forEach(function(s,i){{
-    show(s, {L(tTawar,h):.2f} + i*0.09);
-    tl.fromTo(s, {{x:-160+ (i>1?80:0), scale:0.3}}, {{x:0, scale:1, duration:0.35, ease:'back.out(1.8)'}}, {L(tTawar,h):.2f} + i*0.09);
+  tl.fromTo('#ks-img', {{scale:1}}, {{scale:1.08, duration:2.9, ease:'none'}}, 0);
+  pop('#ks-pdf', {L(tAp1,h):.2f});
+  wipeOut('#ks-card', 2.9);
+  tl.fromTo('#ks-c1', {{autoAlpha:0, x:-90}}, {{autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}}, 3.0);
+  tl.fromTo('#ks-c2', {{autoAlpha:0, x:-90}}, {{autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}}, {L(tKonten,h)-0.1:.2f});
+  tl.fromTo('#ks-c2 i', {{scale:0.4}}, {{scale:1, duration:0.35, ease:'back.out(2.6)'}}, {L(tKonten,h):.2f});
+  hide(['#ks-c1','#ks-c2'], 5.8, 0.15);
+  tl.fromTo('#ks-post', {{autoAlpha:0, y:120, rotation:-4}}, {{autoAlpha:1, y:0, rotation:0, duration:0.4, ease:'power3.out'}}, {L(tPosting,h):.2f});
+  tl.fromTo('#ks-bio', {{scale:0.5}}, {{scale:1, duration:0.32, ease:'back.out(2.2)'}}, {L(tPosting,h)+0.5:.2f});
+  tl.fromTo('#ks-post', {{scale:1}}, {{scale:1.06, duration:0.14, yoyo:true, repeat:1}}, {L(tSatu,h):.2f});
+  ['#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'].forEach(function(s,i){{
+    var t={L(tBisa,h):.2f} + i*0.09, dx=-300-(i%3)*80;
+    show(s, t);
+    tl.fromTo(s, {{x:dx, scale:0.2}}, {{x:0, scale:1, duration:0.38, ease:'back.out(1.7)'}}, t);
   }});
-  tl.fromTo('#ks-t0', {{x:0}}, {{x:-160, duration:0.3, ease:'power3.out'}}, {L(tTawar,h)-0.05:.2f});
-  hide(['#ks-t0','#ks-t1','#ks-t2','#ks-t3','#ks-t4'], 9.3, 0.15);
+  hide(['#ks-post','#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'], 9.3, 0.15);
 """, pre=0.24))
 
 # ---------------- PAKET 28.55 - 37.55 ----------------
@@ -390,9 +405,9 @@ WH = ["W1", "W10", "W4"]
 sfx = []
 def add(n, t, v, lane):
     sfx.append((n, max(0.0, t - SD[n][1]), SD[n][0], v, lane))
-for i, t in enumerate([1.70, 3.18, 9.61, 12.45, 18.76, 22.45, 28.31, 31.70, 33.70, 37.36, 40.25]):
+for i, t in enumerate([1.70, 3.18, 9.61, 12.45, 18.76, 21.9, 28.31, 31.70, 33.70, 37.36, 40.25]):
     add(WH[i % 3], t + 0.08, 0.45, 5)
-for i, t in enumerate([tCari, tBikin, tMulai, tNol, 22.55, tSatu, tTawar, tKasir, wt("logo"), tTgl, tSeratus]):
+for i, t in enumerate([tCari, tBikin, tMulai, tNol, 22.0, tKonten, tPosting + 0.5, tBisa, tAp1, wt("logo"), tTgl, tSeratus]):
     add("P6" if i % 2 == 0 else "P4", t, 0.5, 6)
 for (_, t, _) in swaps:
     add("P2", t - 0.04, 0.3, 6)
@@ -417,7 +432,7 @@ auds = "\n".join(
 
 # camera punch-ins on the untimed wrapper (scale, origin at the face)
 punch = [(wt("nah") - 0.02, 1.14), (9.85, 1.0), (12.45, 1.06), (wt("lagi", 15.5) - 0.02, 1.12), (19.0, 1.0),
-         (22.45, 1.05), (wt("dan", 25) - 0.02, 1.0), (33.70, 1.08), (37.6, 1.0), (40.25, 1.06), (wt("naik") - 0.02, 1.13), (44.1, 1.0)]
+         (21.9, 1.05), (tPosting - 0.02, 1.0), (33.70, 1.08), (37.6, 1.0), (40.25, 1.06), (wt("naik") - 0.02, 1.13), (44.1, 1.0)]
 pj = "\n".join(f"      tl.to('#cam', {{scale:{s}, duration:{0.01 if s==1.0 else 0.18}, ease:'power3.out'}}, {t:.2f});" for t, s in punch)
 
 index = f"""<!doctype html>

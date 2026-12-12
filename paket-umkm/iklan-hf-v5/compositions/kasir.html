@@ -16,33 +16,44 @@
   #ks-phone { position:absolute; left:300px; top:400px; width:480px; height:690px; border-radius:58px; background:#1b1d18;
      border:14px solid #2a2d24; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }
   #ks-phone img { width:100%; height:100%; object-fit:cover; object-position:top; }
-  #ks-warung { left:150px; top:960px; background:#ffffff; color:#090a08; font-size:46px; padding:10px 22px; }
-  #ks-jam { position:absolute; left:125px; top:790px; width:650px; height:230px; background:rgba(9,10,8,.88); border-radius:16px; }
-  .jm { position:absolute; top:28px; color:#ffffff; font-size:74px; }
-  .jl { position:absolute; top:118px; font-size:32px; color:#c9ed3a; }
-  #ks-bar { position:absolute; left:40px; right:40px; top:178px; height:18px; border-radius:9px; background:#2a2d24; overflow:hidden; }
-  #ks-fill { width:100%; height:100%; background:#c9ed3a; transform-origin:0% 50%; }
-  .tile { position:absolute; width:150px; height:128px; text-align:center; }
-  .tico { width:84px; height:84px; margin:0 auto; border-radius:22px; display:flex; align-items:center; justify-content:center;
-     box-shadow:0 8px 18px rgba(0,0,0,.35); }
-  .tico img { width:50px; height:50px; }
-  .tlab { margin-top:6px; display:inline-block; background:#090a08; color:#ffffff; font-size:28px; padding:3px 10px; border-radius:6px; }
+  #ks-pdf { left:130px; top:960px; background:#ffffff; color:#090a08; font-size:46px; padding:10px 22px; }
+  #ks-pdf s { text-decoration:none; position:relative; }
+  #ks-pdf s::after { content:''; position:absolute; left:-6px; right:-6px; top:50%; height:7px; background:#ff4d4f; border-radius:4px; transform:rotate(-8deg); }
+  #ks-c1 { left:125px; top:800px; background:#c9ed3a; color:#090a08; font-size:54px; padding:12px 26px; }
+  #ks-c2 { left:125px; top:910px; background:#090a08; color:#ffffff; font-size:54px; padding:12px 26px; display:flex; align-items:center; gap:16px; }
+  #ks-c2 i { width:46px; height:46px; border-radius:23px; background:#ff4d4f; display:flex; align-items:center; justify-content:center; }
+  #ks-post { position:absolute; left:70px; top:740px; width:380px; height:350px; border-radius:26px; background:#ffffff;
+     box-shadow:0 24px 50px rgba(0,0,0,.35); overflow:hidden; }
+  #ks-ph { display:flex; align-items:center; gap:12px; padding:14px 18px; }
+  #ks-av { width:48px; height:48px; border-radius:24px; background:#c9ed3a; color:#090a08; font-size:26px; display:flex; align-items:center; justify-content:center; }
+  #ks-nm { color:#090a08; font-size:26px; }
+  #ks-fl { margin-left:auto; color:#ffffff; background:#090a08; font-size:20px; padding:5px 12px; border-radius:8px; }
+  #ks-media { position:relative; height:196px; background:#e9ebe4; overflow:hidden; }
+  #ks-media img { width:100%; position:absolute; top:-150px; }
+  #ks-play { position:absolute; left:150px; top:58px; width:80px; height:80px; border-radius:40px; background:rgba(9,10,8,.72);
+     display:flex; align-items:center; justify-content:center; }
+  #ks-bio { margin:14px auto 0; width:fit-content; background:#c9ed3a; color:#090a08; font-size:30px; padding:8px 20px; border-radius:10px; }
+  .byr { position:absolute; width:100px; height:100px; border-radius:50px; background:#c9ed3a; border:6px solid #090a08;
+     display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.35); }
 
 </style>
 <div id="root" data-composition-id="kasir" data-width="1080" data-height="1920" data-duration="9.74">
 
   <div id="ks-card" class="card lay">
     <div id="ks-stripe"></div>
-    <div id="ks-lbl" class="disp">APLIKASI KASIR</div>
+    <div id="ks-lbl" class="disp">JUAL APLIKASI</div>
     <div id="ks-phone"><img id="ks-img" src="assets/app/hari-kasir.png" alt=""></div>
-    <div id="ks-warung" class="blk t9 lay">→ ke warung</div>
+    <div id="ks-pdf" class="blk t9 lay">bukan <s>PDF</s></div>
   </div>
-  <div id="ks-jam" class="lay">
-    <div class="jm disp" style="left:40px">07.00</div><div class="jl t9" style="left:44px">buka toko</div>
-    <div class="jm disp" style="right:40px">21.00</div><div class="jl t9" style="right:44px">tutup</div>
-    <div id="ks-bar"><div id="ks-fill"></div></div>
+  <div id="ks-c1" class="blk t9 lay">Dipakai tiap hari</div>
+  <div id="ks-c2" class="blk t9 lay"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M7 4.5v15l12-7.5z"/></svg></i>Jadi konten</div>
+  <div id="ks-post" class="lay">
+    <div id="ks-ph"><div id="ks-av" class="disp">M</div><div id="ks-nm" class="t7">merekkamu</div><div id="ks-fl" class="t9">Ikuti</div></div>
+    <div id="ks-media"><img src="assets/app/hari-kasir.png" alt="">
+      <div id="ks-play"><svg width="38" height="38" viewBox="0 0 24 24" fill="#ffffff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+    <div id="ks-bio" class="t9">🔗 link di bio</div>
   </div>
-  <div id="ks-t0" class="tile lay" style="left:305px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#4338ca,#6366f1)"><img src="assets/ikon/kasir.svg" alt=""></div><div class="tlab t9">Warung</div></div><div id="ks-t1" class="tile lay" style="left:465px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#7e22ce,#c084fc)"><img src="assets/ikon/laundry.svg" alt=""></div><div class="tlab t9">Laundry</div></div><div id="ks-t2" class="tile lay" style="left:625px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#c2410c,#fb923c)"><img src="assets/ikon/kos.svg" alt=""></div><div class="tlab t9">Kos</div></div><div id="ks-t3" class="tile lay" style="left:385px;top:914px"><div class="tico" style="background:linear-gradient(140deg,#0e7490,#22d3ee)"><img src="assets/ikon/grosir.svg" alt=""></div><div class="tlab t9">Toko</div></div><div id="ks-t4" class="tile lay" style="left:545px;top:914px"><div class="tico" style="background:linear-gradient(140deg,#4338ca,#6366f1)"><img src="assets/ikon/servis.svg" alt=""></div><div class="tlab t9">Bengkel</div></div>
+  <div id="ks-b0" class="byr lay" style="left:640px;top:760px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b1" class="byr lay" style="left:800px;top:720px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b2" class="byr lay" style="left:940px;top:790px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b3" class="byr lay" style="left:660px;top:920px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b4" class="byr lay" style="left:820px;top:880px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b5" class="byr lay" style="left:950px;top:960px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div>
 
 </div>
 <script>
@@ -57,19 +68,22 @@
 
   wipeIn('#ks-card', 0);
   tl.fromTo('#ks-phone', {y:220, rotation:6}, {y:0, rotation:0, duration:0.45, ease:'power3.out'}, 0.05);
-  tl.fromTo('#ks-img', {scale:1}, {scale:1.08, duration:3.4, ease:'none'}, 0);
-  pop('#ks-warung', 2.17);
-  wipeOut('#ks-card', 3.45);
-  tl.fromTo('#ks-jam', {autoAlpha:0, y:60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, 3.55);
-  tl.fromTo('#ks-fill', {scaleX:0}, {scaleX:1, duration:1.57, ease:'none'}, 4.32);
-  hide('#ks-jam', 5.95, 0.2);
-  pop('#ks-t0', 6.57);
-  ['#ks-t1','#ks-t2','#ks-t3','#ks-t4'].forEach(function(s,i){
-    show(s, 8.16 + i*0.09);
-    tl.fromTo(s, {x:-160+ (i>1?80:0), scale:0.3}, {x:0, scale:1, duration:0.35, ease:'back.out(1.8)'}, 8.16 + i*0.09);
+  tl.fromTo('#ks-img', {scale:1}, {scale:1.08, duration:2.9, ease:'none'}, 0);
+  pop('#ks-pdf', 1.75);
+  wipeOut('#ks-card', 2.9);
+  tl.fromTo('#ks-c1', {autoAlpha:0, x:-90}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}, 3.0);
+  tl.fromTo('#ks-c2', {autoAlpha:0, x:-90}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}, 4.97);
+  tl.fromTo('#ks-c2 i', {scale:0.4}, {scale:1, duration:0.35, ease:'back.out(2.6)'}, 5.07);
+  hide(['#ks-c1','#ks-c2'], 5.8, 0.15);
+  tl.fromTo('#ks-post', {autoAlpha:0, y:120, rotation:-4}, {autoAlpha:1, y:0, rotation:0, duration:0.4, ease:'power3.out'}, 5.94);
+  tl.fromTo('#ks-bio', {scale:0.5}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, 6.44);
+  tl.fromTo('#ks-post', {scale:1}, {scale:1.06, duration:0.14, yoyo:true, repeat:1}, 7.42);
+  ['#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'].forEach(function(s,i){
+    var t=8.22 + i*0.09, dx=-300-(i%3)*80;
+    show(s, t);
+    tl.fromTo(s, {x:dx, scale:0.2}, {x:0, scale:1, duration:0.38, ease:'back.out(1.7)'}, t);
   });
-  tl.fromTo('#ks-t0', {x:0}, {x:-160, duration:0.3, ease:'power3.out'}, 8.11);
-  hide(['#ks-t0','#ks-t1','#ks-t2','#ks-t3','#ks-t4'], 9.3, 0.15);
+  hide(['#ks-post','#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'], 9.3, 0.15);
 
   window.__timelines["kasir"] = root;
 })();

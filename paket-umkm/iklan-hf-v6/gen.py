@@ -4,7 +4,7 @@ import json, os
 
 P = "/home/user/ANIMASI/paket-umkm/iklan-hf-v6"
 W, H, DUR = 1080, 1920, 46.5
-LIME, INK, RED, WHITE = "#c9ed3a", "#090a08", "#ff4d4f", "#ffffff"
+LIME, INK, RED, WHITE = "#f6b3c4", "#3d1834", "#c43d5a", "#fff4ea"  # V6: pink dusty, plum, coral, krem
 
 # clip trims: (media in, duration, global start)
 CLIPS = [("01", 0.55, 9.30, 0.00), ("02", 1.05, 8.80, 9.30), ("03", 0.30, 9.65, 18.10),
@@ -27,10 +27,10 @@ def wt(text, after=0.0):
 COMMON_CSS = f"""
   #root {{ position:absolute; inset:0; overflow:visible; }}
   .card {{ position:absolute; inset:0; }}
-  .disp {{ font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }}
-  .t9 {{ font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }}
-  .t7 {{ font-family:Inter, sans-serif; font-weight:700; }}
-  .blk {{ position:absolute; border-radius:10px; }}
+  .disp {{ font-family:Poppins, sans-serif; font-weight:700; line-height:1.0; letter-spacing:-.01em; }}
+  .t9 {{ font-family:Poppins, sans-serif; font-weight:700; letter-spacing:0; }}
+  .t7 {{ font-family:Poppins, sans-serif; font-weight:600; }}
+  .blk {{ position:absolute; border-radius:22px; }}
   .lay {{ position:absolute; opacity:0; visibility:hidden; }}
 """
 
@@ -50,8 +50,8 @@ def scene(sid, dur, css, body, js, pre=0.0):
   function hide(sel, t, d){{ tl.to(sel, {{autoAlpha:0, duration:d||0.01}}, t); }}
   function wipeIn(sel, t){{ var T=t+{pre}-{pre}*(t===0?1:0); root.fromTo(sel, {{autoAlpha:0}}, {{autoAlpha:1, duration:0.01}}, T); root.fromTo(sel, {{clipPath:'inset(100% 0% 0% 0%)'}}, {{clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}}, T); }}
   function wipeOut(sel, t){{ tl.to(sel, {{clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}}, t); hide(sel, t+0.22); }}
-  function pop(sel, t, s){{ show(sel, t); tl.fromTo(sel, {{scale:s||0.6}}, {{scale:1, duration:0.32, ease:'back.out(2.2)'}}, t); }}
-  function slam(sel, t){{ show(sel, t); tl.fromTo(sel, {{scale:1.9}}, {{scale:1, duration:0.2, ease:'power4.in'}}, t); }}
+  function pop(sel, t, s){{ show(sel, t); tl.fromTo(sel, {{scale:s||0.6}}, {{scale:1, duration:0.32, ease:'back.out(1.5)'}}, t); }}
+  function slam(sel, t){{ show(sel, t); tl.fromTo(sel, {{scale:0.7, y:30}}, {{scale:1, y:0, duration:0.45, ease:'back.out(1.6)'}}, t); }}
 {js}
   window.__timelines["{sid}"] = root;
 }})();
@@ -80,12 +80,12 @@ def xchip(i, text, top):
             f'</span><span class="xt t9">{text}</span></div>')
 scenes["hook"] = (0.0, 9.0, scene("hook", 9.0, f"""
   #hk-head {{ position:absolute; left:0; right:0; top:900px; text-align:center; }}
-  .hk-l {{ display:inline-block; padding:14px 30px 18px; border-radius:12px; }}
+  .hk-l {{ display:inline-block; padding:14px 30px 18px; border-radius:26px; }}
   #hk-l1 {{ background:{INK}; color:{WHITE}; font-size:96px; }}
   #hk-l2 {{ background:{LIME}; color:{INK}; font-size:86px; margin-top:12px; }}
   .xc {{ position:absolute; left:130px; height:66px; display:flex; align-items:center; gap:14px; }}
   .xi {{ width:58px; height:58px; border-radius:29px; background:{RED}; display:flex; align-items:center; justify-content:center; flex:none; }}
-  .xt {{ background:{INK}; color:{WHITE}; font-size:42px; padding:6px 18px; border-radius:10px; white-space:nowrap; }}
+  .xt {{ background:{INK}; color:{WHITE}; font-size:42px; padding:6px 18px; border-radius:22px; white-space:nowrap; }}
 """, f"""
   <div id="hk-head"><div><div id="hk-l1" class="hk-l disp">CAPEK</div></div><div><div id="hk-l2" class="hk-l disp">JUALAN ONLINE?</div></div></div>
   {xchip(0, "Stok numpuk", BAND)}{xchip(1, "Ongkir naik", BAND+80)}{xchip(2, "Retur", BAND+160)}
@@ -114,9 +114,9 @@ scenes["usaha"] = (h - 0.24, 0.24 + 8.6, scene("usaha", 8.6, f"""
   #us-t {{ position:absolute; left:0; right:0; top:650px; text-align:center; color:{INK}; font-size:128px; }}
   .ok {{ position:absolute; left:130px; height:66px; display:flex; align-items:center; gap:14px; }}
   .oi {{ width:58px; height:58px; border-radius:29px; background:{LIME}; display:flex; align-items:center; justify-content:center; flex:none; }}
-  .ot {{ background:{INK}; color:{WHITE}; font-size:42px; padding:6px 18px; border-radius:10px; white-space:nowrap; }}
+  .ot {{ background:{INK}; color:{WHITE}; font-size:42px; padding:6px 18px; border-radius:22px; white-space:nowrap; }}
   #us-inf {{ position:absolute; left:130px; top:{BAND+20}px; height:140px; display:flex; align-items:center; gap:18px;
-     background:{INK}; border-radius:18px; padding:0 30px 0 22px; }}
+     background:{INK}; border-radius:32px; padding:0 30px 0 22px; }}
   #us-inf .il {{ color:{WHITE}; font-size:40px; line-height:1.1; }}
   #us-inf .il b {{ color:{LIME}; font-weight:900; }}
 """, f"""
@@ -156,14 +156,14 @@ scenes["aplikasi"] = (h - 0.24, 0.24 + 5.85, scene("aplikasi", 5.85, f"""
   #ap-card {{ background:{INK}; overflow:hidden; }}
   #ap-k {{ position:absolute; left:0; right:0; top:310px; text-align:center; color:{WHITE}; font-size:46px; }}
   #ap-t {{ position:absolute; left:0; right:0; top:380px; text-align:center; color:{LIME}; font-size:92px; }}
-  #ap-ph {{ position:absolute; left:385px; top:690px; width:310px; height:400px; border-radius:44px; background:#1b1d18;
-     border:12px solid #2a2d24; overflow:hidden; }}
+  #ap-ph {{ position:absolute; left:385px; top:690px; width:310px; height:400px; border-radius:44px; background:#2b1226;
+     border:12px solid #57304d; overflow:hidden; }}
   #ap-ph img {{ width:100%; height:100%; object-fit:cover; object-position:top; }}
   .tile {{ position:absolute; width:120px; height:150px; text-align:center; }}
   .tico {{ width:92px; height:92px; margin:0 auto; border-radius:24px; display:flex; align-items:center; justify-content:center;
      box-shadow:0 8px 18px rgba(0,0,0,.35); }}
   .tico img {{ width:54px; height:54px; }}
-  .tlab {{ margin-top:8px; display:inline-block; background:{INK}; color:{WHITE}; font-size:28px; padding:2px 10px; border-radius:6px; }}
+  .tlab {{ margin-top:8px; display:inline-block; background:{INK}; color:{WHITE}; font-size:28px; padding:2px 10px; border-radius:28px; }}
 """, f"""
   <div id="ap-card" class="card lay">
     <div id="ap-k" class="t9">namanya</div>
@@ -197,14 +197,14 @@ scenes["paket"] = (h, 4.3, scene("paket", 4.3, f"""
   #pk-num {{ position:absolute; left:0; right:0; top:318px; text-align:center; color:{INK}; font-size:300px; }}
   #pk-sub {{ position:absolute; left:0; right:0; top:612px; text-align:center; color:{INK}; font-size:58px; }}
   #pk-grid {{ position:absolute; left:198px; top:706px; width:684px; height:376px; }}
-  .gi {{ position:absolute; width:68px; height:68px; border-radius:18px; display:flex; align-items:center; justify-content:center; }}
+  .gi {{ position:absolute; width:68px; height:68px; border-radius:32px; display:flex; align-items:center; justify-content:center; }}
   .gi img {{ width:40px; height:40px; }}
   #pk-mon {{ background:{INK}; overflow:hidden; }}
-  #pk-ph {{ position:absolute; left:290px; top:300px; width:500px; height:700px; border-radius:60px; background:#1b1d18;
-     border:14px solid #2a2d24; overflow:hidden; }}
+  #pk-ph {{ position:absolute; left:290px; top:300px; width:500px; height:700px; border-radius:60px; background:#2b1226;
+     border:14px solid #57304d; overflow:hidden; }}
   .scr {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }}
   #pk-jadi {{ position:absolute; left:0; right:0; top:1020px; text-align:center; }}
-  #pk-jadi span {{ display:inline-block; background:{LIME}; color:{INK}; font-size:52px; padding:8px 24px 10px; border-radius:10px; }}
+  #pk-jadi span {{ display:inline-block; background:{LIME}; color:{INK}; font-size:52px; padding:8px 24px 10px; border-radius:22px; }}
 """, f"""
   <div id="pk-45" class="card lay">
     <div id="pk-num" class="disp">0</div>
@@ -232,7 +232,7 @@ scenes["paket"] = (h, 4.3, scene("paket", 4.3, f"""
 
 # ---- LANGKAH 28.3 - 37.0 ----
 h = 28.3
-tS1, tS2, tS3, tMerek, tTawar = wt("satu", 29), wt("dua"), wt("tiga", 33), wt("merekmu"), wt("tawarin")
+tS1, tS2, tS3, tMerek, tBio = wt("satu", 29), wt("dua"), wt("tiga", 33), wt("merekmu"), wt("bio")
 def step(i, num, text, top):
     return (f'<div id="lk-r{i}" class="st lay" style="top:{top}px"><span class="sn disp">{num}</span>'
             f'<span class="sx t9">{text}</span></div>')
@@ -240,21 +240,23 @@ scenes["langkah"] = (h, 8.75, scene("langkah", 8.75, f"""
   .st {{ position:absolute; left:124px; height:70px; display:flex; align-items:center; gap:14px; }}
   .sn {{ width:66px; height:66px; border-radius:33px; background:{LIME}; color:{INK}; font-size:40px; display:flex;
      align-items:center; justify-content:center; flex:none; }}
-  .sx {{ background:{INK}; color:{WHITE}; font-size:40px; padding:7px 18px; border-radius:10px; white-space:nowrap; }}
+  .sx {{ background:{INK}; color:{WHITE}; font-size:40px; padding:7px 18px; border-radius:22px; white-space:nowrap; }}
   #lk-ok {{ position:absolute; left:690px; top:{BAND+68}px; width:66px; height:66px; border-radius:33px; background:{LIME};
      display:flex; align-items:center; justify-content:center; }}
-  #lk-sub {{ position:absolute; left:204px; top:{BAND+228}px; color:{LIME}; font-size:34px; background:rgba(9,10,8,.85); padding:2px 12px; border-radius:8px; }}
+  #lk-sub {{ position:absolute; left:204px; top:{BAND+228}px; color:{LIME}; font-size:34px; background:rgba(61,24,52,.85); padding:2px 12px; border-radius:16px; }}
 """, f"""
-  {step(0, "1", "Ambil paketnya", BAND - 10)}{step(1, "2", "Ganti nama &amp; logo", BAND + 70)}{step(2, "3", "Online-kan gratis", BAND + 150)}
+  {step(0, "1", "Ambil paketnya", BAND - 10)}{step(1, "2", "Ganti nama &amp; logo", BAND + 70)}{step(2, "3", "Posting di sosmed", BAND + 150)}
+  <div id="lk-sub" class="t9 lay">🔗 link di bio</div>
   <div id="lk-ok" class="lay"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
 """, f"""
   ['#lk-r0','#lk-r1','#lk-r2'].forEach(function(s,i){{
     var t=[{L(tS1,h):.2f},{L(tS2,h):.2f},{L(tS3,h):.2f}][i];
     tl.fromTo(s, {{autoAlpha:0, x:-70}}, {{autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}}, t);
-    tl.fromTo(s+' .sn', {{scale:0.3}}, {{scale:1, duration:0.35, ease:'back.out(2.4)'}}, t);
+    tl.fromTo(s+' .sn', {{scale:0.3}}, {{scale:1, duration:0.35, ease:'back.out(1.6)'}}, t);
   }});
   pop('#lk-ok', {L(tMerek,h):.2f}, 0.2);
-  hide(['#lk-r0','#lk-r1','#lk-r2','#lk-ok'], 8.6, 0.12);
+  pop('#lk-sub', {L(tS3,h)+0.9:.2f});
+  hide(['#lk-r0','#lk-r1','#lk-r2','#lk-ok','#lk-sub'], 8.6, 0.12);
 """))
 
 # ---- HARGA (boundary 37.30) ----
@@ -265,17 +267,17 @@ scenes["harga"] = (h - 0.24, 0.24 + 9.2, scene("harga", 9.2, f"""
   #hg-k {{ position:absolute; left:0; right:0; top:440px; text-align:center; color:{INK}; font-size:54px; }}
   #hg-p {{ position:absolute; left:0; right:0; top:520px; text-align:center; color:{INK}; font-size:176px; }}
   .hc {{ position:absolute; left:0; right:0; text-align:center; }}
-  .hc span {{ display:inline-block; background:{INK}; color:{LIME}; font-size:44px; padding:10px 26px; border-radius:12px; }}
-  #hg-dl {{ position:absolute; left:120px; top:{BAND}px; width:660px; height:236px; background:{RED}; border-radius:18px;
+  .hc span {{ display:inline-block; background:{INK}; color:{LIME}; font-size:44px; padding:10px 26px; border-radius:26px; }}
+  #hg-dl {{ position:absolute; left:120px; top:{BAND}px; width:660px; height:236px; background:{RED}; border-radius:32px;
      text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.35); }}
   #hg-dk {{ position:absolute; left:0; right:0; top:20px; color:{WHITE}; font-size:34px; }}
   #hg-dd {{ position:absolute; left:0; right:0; top:74px; color:{WHITE}; font-size:74px; }}
   #hg-dn {{ position:absolute; left:0; right:0; top:178px; color:{WHITE}; font-size:30px; opacity:.92; }}
-  #hg-cta {{ position:absolute; left:120px; top:{BAND}px; width:660px; height:236px; background:rgba(9,10,8,.92); border-radius:18px; }}
+  #hg-cta {{ position:absolute; left:120px; top:{BAND}px; width:660px; height:236px; background:rgba(61,24,52,.92); border-radius:32px; }}
   #hg-cold {{ position:absolute; left:30px; top:44px; color:#9a9f8c; font-size:38px; }}
   #hg-strike {{ position:absolute; left:24px; top:64px; width:210px; height:8px; background:{RED}; border-radius:4px; transform-origin:0% 50%; }}
   #hg-cnew {{ position:absolute; right:30px; top:22px; color:{LIME}; font-size:78px; }}
-  #hg-btn {{ position:absolute; left:30px; right:30px; top:132px; height:84px; border-radius:14px; background:{LIME}; color:{INK};
+  #hg-btn {{ position:absolute; left:30px; right:30px; top:132px; height:84px; border-radius:28px; background:{LIME}; color:{INK};
      font-size:44px; display:flex; align-items:center; justify-content:center; gap:14px; }}
 """, f"""
   <div id="hg-card" class="card lay">
@@ -329,7 +331,7 @@ for gi, g in enumerate(groups):
     ge = round(min(nxt_s, g[-1]["end"] + 0.35), 3)
     chars = sum(len(x["text"]) for x in g) + len(g) - 1
     fs = int(min(66, 600 / (chars * 0.72)))
-    spans = "".join(f'<span id="cw{gi}_{j}" class="cwd">{x["text"].upper()}</span>' + (" " if j < len(g) - 1 else "")
+    spans = "".join(f'<span id="cw{gi}_{j}" class="cwd">{x["text"]}</span>' + (" " if j < len(g) - 1 else "")
                     for j, x in enumerate(g))
     cap_html.append(f'<div id="cg{gi}" class="cg"><span class="cgb" style="font-size:{fs}px">{spans}</span></div>')
     cap_js.append(f"  grp('#cg{gi}', {gs:.3f}, {ge:.3f});")
@@ -342,8 +344,8 @@ scenes["caps"] = (0.0, DUR, f"""<template>
   #root {{ position:absolute; inset:0; overflow:visible; pointer-events:none; }}
   .cg {{ position:absolute; left:120px; width:660px; top:1110px; height:130px; display:flex; align-items:center; justify-content:center;
      text-align:center; opacity:0; visibility:hidden; overflow:visible; }}
-  .cgb {{ display:inline-block; background:rgba(9,10,8,.86); border-radius:14px; padding:10px 26px 14px;
-     font-family:Inter, sans-serif; font-weight:900; color:{WHITE}; line-height:1.05; letter-spacing:.01em; white-space:nowrap; }}
+  .cgb {{ display:inline-block; background:rgba(61,24,52,.96); border-radius:28px; padding:10px 26px 14px;
+     font-family:Poppins, sans-serif; font-weight:700; color:{WHITE}; line-height:1.1; letter-spacing:0; white-space:nowrap; }}
 </style>
 <div id="root" data-composition-id="caps" data-width="{W}" data-height="{H}" data-duration="{DUR}">
 {chr(10).join(cap_html)}
