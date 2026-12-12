@@ -1235,3 +1235,14 @@ Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
 1. Cek iklan sudah ACTIVE lagi, tayangan hanya dari facebook/instagram (breakdown `publisher_platform`), CPM turun, ada InitiateCheckout?
 2. Nilai per iklan setelah 2–3 hari tayang di FB/IG saja (data hari pertama tercampur Audience Network, jangan dipakai untuk memutuskan iklan mana yang dimatikan).
 3. Bos mau bahas & buat **iklan baru** → mulai dari konsep dulu (target, pesan, format), konfirmasi bos, baru buat. Bahan lama: `paket-umkm/iklan/ads-pack-usaha-digital.md`, video `paket-umkm/video-iklan/` (naskah `src/naskah.ts`), ID kampanye/creative di F46–F47.
+
+## F51 — Iklan baru V5 & V6 pakai karakter (Flow → Remotion) (12 Des 2026)
+- Bos minta 2 iklan baru: video digenerate bos di **Google Flow**, lalu Claude edit di Remotion + motion graphic. Durasi 45 dtk. Karakter: cewek chindo muda, berisi (bohai), pakaian sopan. Hook harus kuat, dan harus bikin orang merasa rugi kalau nggak checkout.
+- Draf: `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`. Isinya:
+  - prompt gambar G1–G6 (karakter "Mei", lembar karakter, frame awal tiap lokasi, cover)
+  - prompt video 6 klip × 8 dtk + 2 hook cadangan per iklan, dialog bahasa Indonesia (lip-sync Flow)
+  - rencana edit Remotion
+- V5 "Jangan Checkout Dulu" (pattern interrupt + 3 syarat cek + "habis 31 Des naik dua kali lipat"). V6 "Atas Nama Aku" (demo Ganti Merek "Mei Store" + jangkar biaya programmer).
+- Mei = presenter brand, bukan testimoni. Tanpa angka profit, tanpa singgung kompetitor, tanpa WA admin. Semua teks/harga/layar app ditambah di Remotion (layar asli).
+- ❓ Menunggu bos: setuju naskah, hook V6 pakai "aku" atau cadangan, suara (Flow langsung / ElevenLabs Voice Changer), nama Mei/Mei Store.
+- Berikutnya: bos generate → kirim `V5-C1..C6, V5-HB, V5-HC, V6-…` mp4 → Claude edit (komposisi baru di `video-iklan/`) → pratinjau → iklan PAUSED di ad set 120251216552310069.
