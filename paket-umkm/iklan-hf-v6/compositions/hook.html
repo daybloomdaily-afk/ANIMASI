@@ -1,0 +1,51 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #hk-head { position:absolute; left:0; right:0; top:900px; text-align:center; }
+  .hk-l { display:inline-block; padding:14px 30px 18px; border-radius:12px; }
+  #hk-l1 { background:#090a08; color:#ffffff; font-size:96px; }
+  #hk-l2 { background:#c9ed3a; color:#090a08; font-size:86px; margin-top:12px; }
+  .xc { position:absolute; left:130px; height:66px; display:flex; align-items:center; gap:14px; }
+  .xi { width:58px; height:58px; border-radius:29px; background:#ff4d4f; display:flex; align-items:center; justify-content:center; flex:none; }
+  .xt { background:#090a08; color:#ffffff; font-size:42px; padding:6px 18px; border-radius:10px; white-space:nowrap; }
+
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="9.0">
+
+  <div id="hk-head"><div><div id="hk-l1" class="hk-l disp">CAPEK</div></div><div><div id="hk-l2" class="hk-l disp">JUALAN ONLINE?</div></div></div>
+  <div id="hk-c0" class="xc lay" style="top:850px"><span class="xi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="xt t9">Stok numpuk</span></div><div id="hk-c1" class="xc lay" style="top:930px"><span class="xi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="xt t9">Ongkir naik</span></div><div id="hk-c2" class="xc lay" style="top:1010px"><span class="xi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="xt t9">Retur</span></div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.0);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  tl.fromTo('#hk-l1', {scale:1}, {scale:1.08, duration:0.12, yoyo:true, repeat:1}, 0.45);
+  tl.fromTo('#hk-l2', {scale:1, rotation:0}, {scale:1.06, rotation:-2, duration:0.14, ease:'power2.out'}, 1.10);
+  tl.to('#hk-head', {y:160, opacity:0, duration:0.2, ease:'power2.in'}, 1.81);
+  ['#hk-c0','#hk-c1','#hk-c2'].forEach(function(s,i){
+    var t=[2.06,2.97,5.72][i];
+    tl.fromTo(s, {autoAlpha:0, x:-60}, {autoAlpha:1, x:0, duration:0.28, ease:'back.out(1.8)'}, t);
+  });
+  tl.fromTo(['#hk-c0','#hk-c1','#hk-c2'], {x:0}, {x:8, duration:0.05, yoyo:true, repeat:5}, 6.02);
+  hide(['#hk-c0','#hk-c1','#hk-c2'], 7.13, 0.15);
+
+  window.__timelines["hook"] = root;
+})();
+</script>
+</template>

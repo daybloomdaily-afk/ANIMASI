@@ -20,8 +20,10 @@
     - HP pindah tangan ternyata ada di SEMUA 5 klip (01: 2,0–2,7 s, 02: 1,3–1,9, 03: 3,0–3,7, 04: 4,0–4,4, 05: 2,0–2,7) plus lompatan HP di tiap sambungan klip. Semua ditutup kartu motion grafik (panel "COBA JUJUR", kartu ebook DISIMPAN, mockup kasir, kartu 45 + montase layar, kartu harga). Kartu masuk 0,24 s sebelum sambungan.
     - Komposisi dibuat oleh `gen.py` (jalankan ulang setelah ubah waktu/teks). Klip mp4 tidak di-commit (assets/klip di .gitignore, transcode 1080×1920 24fps -g 12 loudnorm −16).
     - Subtitle dari naskah (whisper & Gemini diblokir), jadi kalau Veo bilang kata lain, subtitle bisa beda.
-    - Status: preview draft dikirim ke bos, menunggu persetujuan sebelum render final.
-  - V6 (Nisa): klip belum diterima.
+    - Revisi SFX (bos): ganti ke yang lembut dari pack bos. SFX dipilih Claude sendiri (bos minta "sesuaikan aja"): whoosh rotasi Swoosh 1/Swoosh 3/Swoosh 21, pop Bubble + UI pop-up, montase Pop spreen, harga = koin kecil + Plin, centang/CTA = Strum reward. File di `assets/sfx-pack/` (kode W1/W10/W4/P6/P4/P2/P8/K1/K2/K5).
+  - ✅ V6 (Nisa) dirakit: `paket-umkm/iklan-hf-v6/` (46,5 detik), generator `gen.py`. Trim awal klip 01 (0,55 s) dan 02 (1,05 s, buang kardus yang hilang). Kartu penutup di semua sambungan (pindah ruangan, HP di tangan → di meja). Kartu 45 menutup adegan ambil HP di klip 03.
+  - Render final V5 & V6 (`renders/V5-final.mp4`, `renders/V6-final.mp4`, tidak di-commit). Setelah itu: upload ke Meta sebagai iklan PAUSED.
+- **Pack SFX bos (135 file, 7,5 MB)** disimpan di `aset-umum/sfx/` (branch ini). Belum di branch default `claude/tender-euler-1cvtrj`, jadi sesi baru belum otomatis dapat. Catatan: repo ANIMASI publik.
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
   - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.

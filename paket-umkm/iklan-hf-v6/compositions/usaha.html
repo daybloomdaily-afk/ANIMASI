@@ -1,0 +1,63 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #us-card { background:#c9ed3a; }
+  #us-k { position:absolute; left:0; right:0; top:560px; text-align:center; color:#090a08; font-size:60px; }
+  #us-t { position:absolute; left:0; right:0; top:650px; text-align:center; color:#090a08; font-size:128px; }
+  .ok { position:absolute; left:130px; height:66px; display:flex; align-items:center; gap:14px; }
+  .oi { width:58px; height:58px; border-radius:29px; background:#c9ed3a; display:flex; align-items:center; justify-content:center; flex:none; }
+  .ot { background:#090a08; color:#ffffff; font-size:42px; padding:6px 18px; border-radius:10px; white-space:nowrap; }
+  #us-inf { position:absolute; left:130px; top:870px; height:140px; display:flex; align-items:center; gap:18px;
+     background:#090a08; border-radius:18px; padding:0 30px 0 22px; }
+  #us-inf .il { color:#ffffff; font-size:40px; line-height:1.1; }
+  #us-inf .il b { color:#c9ed3a; font-weight:900; }
+
+</style>
+<div id="root" data-composition-id="usaha" data-width="1080" data-height="1920" data-duration="8.6">
+
+  <div id="us-card" class="card lay">
+    <div id="us-k" class="t9">ada usaha</div>
+    <div id="us-t" class="disp">TANPA<br>STOK</div>
+  </div>
+  <div id="us-r0" class="ok lay" style="top:850px"><span class="oi"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#090a08" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="ot t9">Tanpa gudang</span></div><div id="us-r1" class="ok lay" style="top:930px"><span class="oi"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#090a08" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="ot t9">Tanpa kirim paket</span></div><div id="us-r2" class="ok lay" style="top:1010px"><span class="oi"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#090a08" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="ot t9">Tanpa retur</span></div>
+  <div id="us-inf" class="lay">
+    <svg id="us-infs" width="120" height="70" viewBox="0 0 120 70"><path d="M60 35c-12-16-22-24-34-24a24 24 0 0 0 0 48c12 0 22-8 34-24s22-24 34-24a24 24 0 0 1 0 48c-12 0-22-8-34-24z" fill="none" stroke="#c9ed3a" stroke-width="11" stroke-linecap="round"/></svg>
+    <div class="il t9">nggak pernah habis<br><b>dijual berkali-kali</b></div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.0);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  wipeIn('#us-card', 0);
+  tl.fromTo('#us-t', {scale:1.4, autoAlpha:0}, {scale:1, autoAlpha:1, duration:0.25, ease:'power4.in'}, 0.12);
+  wipeOut('#us-card', 1.30);
+  ['#us-r0','#us-r1','#us-r2'].forEach(function(s,i){
+    var t=[1.56,2.64,4.41][i];
+    tl.fromTo(s, {autoAlpha:0, x:-60}, {autoAlpha:1, x:0, duration:0.28, ease:'back.out(1.8)'}, t);
+  });
+  hide(['#us-r0','#us-r1','#us-r2'], 5.58, 0.15);
+  tl.fromTo('#us-inf', {autoAlpha:0, scale:0.6}, {autoAlpha:1, scale:1, duration:0.35, ease:'back.out(1.8)'}, 5.78);
+  tl.fromTo('#us-infs', {scale:1}, {scale:1.18, duration:0.18, yoyo:true, repeat:1, ease:'sine.inOut'}, 7.94);
+  hide('#us-inf', 8.45, 0.12);
+
+  window.__timelines["usaha"] = root;
+})();
+</script>
+</template>

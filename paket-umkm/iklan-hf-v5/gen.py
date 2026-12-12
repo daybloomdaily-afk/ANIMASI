@@ -383,18 +383,22 @@ scenes["caps"] = (0.0, DUR, f"""<template>
 """)
 
 # ---------------- SFX ----------------
-WH = ["whoosh1", "whoosh2", "whoosh3"]
-WHD = {"whoosh1": 0.34, "whoosh2": 0.42, "whoosh3": 0.30}
+# SFX dari pack bos (aset-umum/sfx), dipilih yang lembut: assets/sfx-pack/*.mp3
+SD = {"W1": (0.50, 0.12), "W10": (1.10, 0.18), "W4": (0.64, 0.09), "P6": (0.58, 0.03), "P4": (0.76, 0.01),
+      "P2": (0.30, 0.0), "P8": (1.35, 0.0), "K1": (0.31, 0.0), "K2": (0.79, 0.08), "K5": (0.72, 0.02)}  # (durasi, attack)
+WH = ["W1", "W10", "W4"]
 sfx = []
-for i, t in enumerate([1.70, 3.18, 9.85, 12.45, 19.0, 22.45, 28.55, 31.70, 33.70, 37.6, 40.25]):
-    n = WH[i % 3]; sfx.append((n, max(0, t - 0.10), WHD[n], 0.5))
-pops = [wt("ebook"), tCari, tBikin, tMulai, tNol, 22.55, tSatu, tTawar, tKasir, wt("logo"), tMerek, tSekali, tTgl, 44.55, 45.15]
-for i, t in enumerate(pops):
-    sfx.append(("pop1" if i % 2 == 0 else "pop2", t, 0.07, 0.6))
-for i, (_, t, _) in enumerate(swaps):
-    sfx.append(("pop2" if i % 2 else "pop1", t - 0.04, 0.07, 0.35))
-for t in [tDisimpan, tSemb, tSeratus]:
-    sfx.append(("impact", t, 0.5, 0.7))
+def add(n, t, v, lane):
+    sfx.append((n, max(0.0, t - SD[n][1]), SD[n][0], v, lane))
+for i, t in enumerate([1.70, 3.18, 9.61, 12.45, 18.76, 22.45, 28.31, 31.70, 33.70, 37.36, 40.25]):
+    add(WH[i % 3], t + 0.08, 0.45, 5)
+for i, t in enumerate([tCari, tBikin, tMulai, tNol, 22.55, tSatu, tTawar, tKasir, wt("logo"), tTgl, tSeratus]):
+    add("P6" if i % 2 == 0 else "P4", t, 0.5, 6)
+for (_, t, _) in swaps:
+    add("P2", t - 0.04, 0.3, 6)
+add("P8", tDisimpan, 0.45, 6)
+add("K1", tSemb, 0.6, 7); add("K2", tSekali, 0.45, 7)
+add("K5", tMerek, 0.5, 7); add("K5", 45.15, 0.45, 7)
 sfx.sort(key=lambda x: x[1])
 
 # ---------------- INDEX ----------------
@@ -408,8 +412,8 @@ hosts = "\n".join(
     f'data-width="{W}" data-height="{H}" style="z-index:{20 if sid=="caps" else 10}"></div>'
     for sid, (st, du, _) in scenes.items())
 auds = "\n".join(
-    f'      <audio id="sfx{i}" class="clip" src="assets/sfx/{n}.wav" data-start="{t:.3f}" data-duration="{d}" data-volume="{v}" data-track-index="{5 if n.startswith('whoosh') else 6}"></audio>'
-    for i, (n, t, d, v) in enumerate(sfx))
+    f'      <audio id="sfx{i}" class="clip" src="assets/sfx-pack/{n}.mp3" data-start="{t:.3f}" data-duration="{d}" data-volume="{v}" data-track-index="{ln}"></audio>'
+    for i, (n, t, d, v, ln) in enumerate(sfx))
 
 # camera punch-ins on the untimed wrapper (scale, origin at the face)
 punch = [(wt("nah") - 0.02, 1.14), (9.85, 1.0), (12.45, 1.06), (wt("lagi", 15.5) - 0.02, 1.12), (19.0, 1.0),
