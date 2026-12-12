@@ -8,20 +8,17 @@
 
 ## Status terbaru (12 Des 2026)
 - Iklan Meta tayang: kampanye `120251216550400069`, 6 iklan (2 gambar + V1–V4), penempatan dikunci FB+IG (F50).
-- **Iklan baru V5 & V6 (karakter "Mei", video dari Flow)**: draf naskah + prompt gambar/video ada di `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`.
-  ❓ Menunggu bos:
-  - setuju naskah
-  - hook V6 pakai "aku" atau versi cadangan
-  - suara (langsung dari Flow / ElevenLabs Voice Changer)
-  - nama Mei / Mei Store
+- **Iklan baru V5 & V6 (karakter "Mei", video dari Flow)**: versi 2 di `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`, berupa 23 langkah berurutan, tiap langkah ada prompt dan nama file (G01–G07 png, V5-01..06, V6-01..06, hook cadangan V5/V6-H2/H3 mp4).
+  - Keputusan bos: suara tetap dari Flow. Edit pakai HyperFrames (bukan Remotion), proyek nanti di `paket-umkm/video-iklan-hf/`.
+  - Keputusan Claude (boleh diubah bos): nama Mei / Mei Store. Hook V6 = "pakai nama tokoku, nggak nulis satu baris kode pun". Naskah dirapikan pakai humanizer. Wajah di setengah atas layar, subtitle di area aman (tepi bawah ≤ y 1248).
+  - Menunggu: bos generate di Flow, lalu upload file sesuai nama.
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
   - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.
   - Container sesi bersifat sementara: skill di `~/.claude/skills` hilang di sesi baru kecuali bos pasang setup script di Settings (masih ⏳ dari rangkuman tools).
-  - ⚠️ Keputusan bos "HyperFrames (bukan Remotion)" bentrok dengan permintaan edit V5/V6 pakai Remotion. Semua video lama (V1–V4, 50 tutorial) dibuat di Remotion. Perlu ditanya: V5/V6 tetap Remotion atau pindah HyperFrames?
 - Hyper MCP (plugin hyper-marketing) gagal nyambung: host `app.hyperfx.ai` diblokir jaringan environment.
 
 ## Langkah berikutnya
-1. Bos jawab ❓ V5/V6, lalu generate klip di Flow dan kirim `V5-C1..C6, V5-HB, V5-HC, V6-…` (mp4).
-2. Edit → pratinjau → iklan PAUSED di ad set `120251216552310069`.
+1. Bos generate langkah 1–19 (+ opsional 20–23) di Flow, lalu upload dengan nama file sesuai dokumen.
+2. Edit di HyperFrames (Bagian E dokumen) → pratinjau → iklan PAUSED di ad set `120251216552310069`.
 3. Nilai iklan lama setelah 2–3 hari tayang FB/IG saja (F50).

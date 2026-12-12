@@ -1246,3 +1246,5 @@ Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
 - Mei = presenter brand, bukan testimoni. Tanpa angka profit, tanpa singgung kompetitor, tanpa WA admin. Semua teks/harga/layar app ditambah di Remotion (layar asli).
 - ❓ Menunggu bos: setuju naskah, hook V6 pakai "aku" atau cadangan, suara (Flow langsung / ElevenLabs Voice Changer), nama Mei/Mei Store.
 - Berikutnya: bos generate → kirim `V5-C1..C6, V5-HB, V5-HC, V6-…` mp4 → Claude edit (komposisi baru di `video-iklan/`) → pratinjau → iklan PAUSED di ad set 120251216552310069.
+
+- **Update F51 (versi 2):** dokumen ditulis ulang jadi 23 langkah berurutan (prompt + nama file). Suara dari Flow, edit pakai **HyperFrames**. Naskah dirapikan pakai humanizer, framing mengikuti safe zone vertikal HyperFrames, struktur prompt mengikuti panduan Veo (hyper-marketing video-generation).

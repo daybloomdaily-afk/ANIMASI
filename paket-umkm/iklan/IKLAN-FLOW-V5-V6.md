@@ -1,151 +1,257 @@
-# Iklan V5 & V6: Karakter "Mei" (Flow → edit Remotion)
+# Iklan V5 dan V6: karakter Mei (generate di Flow, edit di HyperFrames)
 
-**Status: DRAF, tunggu bos cek dulu sebelum generate di Flow.**
+Versi 2, 12 Des 2026. Ganti total versi 1.
 
-- Produk: Paket Resell 45 Mini Apps UMKM, Rp99rb (normal Rp199rb, naik 1 Jan 2027).
-- Link: https://miniapps.myscalev.com/promo
-- Halaman: Usaha Digital Id
-- Durasi: 45 detik, format 9:16.
-- Sumber konteks: RANGKUMAN F36–F50, `ads-pack-usaha-digital.md`, `landing/offer.md`.
+Produk: Paket Resell 45 Mini Apps UMKM, Rp99rb (normal Rp199rb, naik 1 Januari 2027). Link: https://miniapps.myscalev.com/promo
 
----
+Cara pakai file ini: kerjakan langkah 1 sampai 19 berurutan (20 sampai 23 opsional). Tiap langkah punya satu kotak prompt untuk di-copy dan satu nama file untuk menyimpan hasilnya. Jangan ganti nama filenya, karena gua merakit video berdasarkan nama itu.
 
-## 0. Ringkasan cepat
+## Yang berubah dari versi 1
 
-| | V5 "Jangan Checkout Dulu" | V6 "Atas Nama Aku" |
-|---|---|---|
-| Angle | Pattern interrupt: iklan yang nyuruh *jangan beli*, lalu 3 syarat cek → paket ini lolos semua | Demo + harga jangkar: aplikasi atas nama sendiri, bandingin sama biaya programmer |
-| Hook 0–3 dtk | Tangan "STOP" ke kamera + "Jangan checkout dulu…" | Nunjukin HP: "Ini aplikasi kasir atas nama aku sendiri…" |
-| Rasa rugi | "Habis 31 Des naik **dua kali lipat**" (Rp99rb → Rp199rb, nyata) | "Programmer bisa jutaan, di sini 45 cuma Rp99rb" + "sampai 31 Des, jangan nyesel" |
-| Lokasi | Kamar/studio rumahan terang (gaya UGC) | Meja kerja kafe/ruko + 1 adegan depan warung |
-| Beda dari V1–V4 | V1–V4 tanpa wajah (faceless) + suara ElevenLabs. V5–V6 pakai wajah dan suara langsung dari Flow (lip-sync), jadi lebih personal dan lebih susah di-skip. | |
+- Prompt per klip sudah lengkap. Tinggal copy satu kotak, tidak perlu tempel "gaya tetap" lagi.
+- Wajah Mei diminta ada di setengah atas layar. Teks dan subtitle gua taruh di bawahnya, di area aman Reels/TikTok (dari aturan video vertikal HyperFrames), jadi tidak ketutup tombol aplikasi dan tidak nutup muka.
+- Struktur prompt video mengikuti urutan Veo: shot, tempat, karakter, gerakan, cahaya, gaya, lalu dialog. Dialog ditulis tanpa tanda kutip, sesuai panduan Veo.
+- Naskah dirapikan pakai skill humanizer. Kalimat model "bukan X tapi Y" dibuang, supaya Mei terdengar seperti orang ngobrol, bukan iklan robot.
+- Suara tetap dari Flow (keputusan bos).
+- Edit pakai HyperFrames (keputusan bos di rangkuman tools), bukan Remotion.
 
-**Kenapa angle ini:** V1–V4 semuanya narasi tanpa wajah. Hari pertama, iklan dengan hook masalah (Gambar 2: "ujungnya nggak kepake?") paling banyak buka landing. Datanya masih tercampur Audience Network, jadi belum bisa dijadikan kesimpulan. V5 bawa pola masalah itu ke video berwajah. V6 menguji pola demo + jangkar harga.
+## Keputusan yang gua ambil (bilang kalau mau diubah)
 
-### Aturan yang tetap dipegang
-- **Tanpa janji penghasilan**: nggak ada angka profit, testimoni, atau jumlah pembeli.
-- **Nggak nyinggung kompetitor, iklan lain, atau komentar.**
-- **Tanpa WA admin.**
-- Harga dan tanggal sesuai yang beneran berlaku: Rp99rb sampai 31 Des, 1 Jan naik ke Rp199rb.
-- **Mei = presenter brand**, bukan pembeli yang ngaku dapat untung. Di V6 dia *mendemokan* Ganti Merek. Layar aplikasi yang tampil adalah hasil asli Ganti Merek dengan nama "Mei Store" yang gua render sendiri, jadi demonya jujur.
-
-### ❓ Yang perlu bos putuskan
-1. **Hook V6 pakai "aku"** ("atas nama aku… aku nggak bisa coding"). Ini persona presenter, bukan klaim hasil. Kalau bos mau 100% aman, pakai hook cadangan H6-B / H6-C.
-2. **Suara.** Usul gua: suara langsung dari Flow (lip-sync). Kalau suara Mei beda-beda antar klip, bos masukin audio tiap klip ke **ElevenLabs Voice Changer** (speech-to-speech) pakai 1 suara yang sama. Timing dan gerak bibir tetap pas.
-3. **Nama karakter "Mei"** dan **nama toko demo "Mei Store"**. Boleh diganti.
+- Nama karakter Mei, nama toko demo Mei Store.
+- Hook V6 diubah biar jujur. Mei bilang aplikasinya pakai nama tokonya dan dia tidak menulis kode sama sekali. Itu memang benar untuk alat Ganti Merek, dan layar Mei Store yang tampil adalah hasil asli Ganti Merek. Klaim "aku nggak bisa coding" dibuang.
+- Mei adalah presenter brand, bukan pembeli yang cerita untung. Tidak ada angka penghasilan, tidak menyinggung kompetitor, tidak ada WA admin.
 
 ---
 
-## 1. Cara kerja di Flow (urutan)
+## Bagian A. Gambar (langkah 1 sampai 7)
 
-1. **Bikin karakter dulu** (prompt G1). Generate 4 variasi, pilih 1 wajah favorit. Ini jadi **referensi tetap**.
-2. Pakai G1 sebagai *ingredient*/referensi buat bikin **G2 (lembar karakter)**, lalu **frame awal** tiap lokasi (G3–G5).
-3. Generate video pakai **Frames to Video** (frame awal = G3/G4/G5) atau **Ingredients to Video** (G1 + G2). Rasio **9:16**, model **Veo terbaru (Quality)** kalau kredit cukup.
-4. Tiap iklan = **6 klip × 8 detik** (C1–C6), plus **2 hook cadangan** (H-B, H-C) buat A/B test. Total 8 klip per iklan.
-5. Kalau ada klip yang mulutnya aneh, tangannya rusak, atau muncul teks/subtitle, generate ulang klip itu aja (biasanya 2–3x sampai dapat).
-6. **Kirim ke gua:** `V5-C1.mp4 … V5-C6.mp4`, `V5-HB.mp4`, `V5-HC.mp4`, dan seterusnya untuk V6. Semua teks, harga, ikon, dan layar aplikasi gua tambah di Remotion. **Jangan minta Flow nulis teks**, hasilnya pasti berantakan.
+Buat di Flow pakai pembuat gambar (Nano Banana / Imagen), rasio 9:16. Generate 4 variasi, pilih yang paling bagus, simpan dengan nama yang tertulis.
 
-> Naskah tiap klip sengaja dibuat ±12–16 kata supaya muat 8 detik dengan tempo santai-cepat. Angka ditulis huruf biar dibacanya benar.
+### Langkah 1. Wajah Mei (referensi utama)
+Upload: tidak ada.
+Simpan sebagai: `G01-mei-wajah.png`
 
----
-
-## 2. Prompt GAMBAR (karakter + frame awal)
-
-### G1 — Karakter utama "Mei" (referensi wajah)
 ```
-Photorealistic portrait photo, 9:16 vertical. A 24-year-old Chinese-Indonesian woman with fair warm-toned skin, soft oval face, natural double eyelids, warm friendly smile showing a little teeth, straight glossy black hair just past the shoulders with soft face-framing layers, natural "no-makeup" makeup with soft rosy lips, small simple silver stud earrings. She has a curvy, full-figured hourglass body, dressed modestly and elegantly: a cream-colored fitted ribbed knit top with long sleeves and a high crew neckline, tucked into high-waisted wide-leg beige trousers, thin brown belt. Medium shot from the waist up, facing the camera, relaxed confident posture. Bright, airy, minimalist room background with a white wall, a green potted plant and soft window daylight from the left, gentle bokeh. Shot on a 50mm lens, f/2.0, natural skin texture, true-to-life colors, social-media creator aesthetic. No text, no logo, no watermark.
+Photorealistic portrait photo, 9:16 vertical. A 24-year-old Chinese-Indonesian woman with fair warm-toned skin, soft oval face, natural double eyelids, warm friendly smile showing a little teeth, straight glossy black hair just past the shoulders with soft face-framing layers, natural light makeup with soft rosy lips, small silver stud earrings. She has a curvy, full-figured hourglass body and is dressed modestly: a cream fitted ribbed knit top with long sleeves and a high crew neckline, tucked into high-waisted wide-leg beige trousers with a thin brown belt. Medium shot from the waist up, facing the camera, relaxed confident posture, her face in the upper half of the frame. Bright minimalist room, white wall, green potted plant, soft window daylight from the left, gentle bokeh. 50mm lens, f/2.0, natural skin texture, true-to-life colors. No text, no logo, no watermark.
 ```
 
-### G2 — Lembar karakter (konsistensi)
-Upload G1 sebagai referensi:
+### Langkah 2. Lembar karakter
+Upload: `G01-mei-wajah.png`
+Simpan sebagai: `G02-mei-lembar.png`
+
 ```
-Character reference sheet of the exact same woman from the reference image, same face, same hair, same curvy hourglass figure, same modest outfit (cream long-sleeve high-neck ribbed knit top, high-waisted wide-leg beige trousers, thin brown belt, small silver stud earrings). Three views side by side on a plain light-gray studio background: front view full body, three-quarter view from waist up, side profile from waist up. Plus a row of four small head shots with expressions: friendly smile, surprised with raised eyebrows, serious "listen to me" look, playful wink. Even soft studio lighting, photorealistic, consistent identity across all views. No text, no labels.
+Character reference sheet of the exact same woman from the reference image: same face, same hair, same curvy hourglass figure, same modest outfit (cream long-sleeve high-neck ribbed knit top, high-waisted wide-leg beige trousers, thin brown belt, small silver stud earrings). Three views side by side on a plain light-gray studio background: front view full body, three-quarter view from the waist up, side profile from the waist up. Below them a row of four head shots: friendly smile, surprised with raised eyebrows, serious "listen to me" look, playful wink. Even soft studio lighting, photorealistic, identical identity in every view. No text, no labels.
 ```
 
-### G3 — Frame awal V5 (studio rumahan)
-Upload G1 sebagai referensi:
+### Langkah 3. Frame awal V5 (studio rumahan)
+Upload: `G01-mei-wajah.png`
+Simpan sebagai: `G03-v5-studio.png`
+
 ```
-Photorealistic 9:16 vertical frame. The same woman from the reference image (same face, hair, curvy figure and modest cream long-sleeve high-neck knit top with beige wide-leg trousers) stands in a bright cozy home studio: white wall, a tall green monstera plant, a wooden shelf with a few books and a small warm lamp, soft window daylight from the left. Medium shot from the waist up, centered, she looks straight into the camera with a confident, slightly playful expression, holding a smartphone in her right hand with the screen facing her body (screen not visible). Shot like a high-quality creator video on a 35mm lens, shallow depth of field, clean natural colors. No text, no logo.
+Photorealistic 9:16 vertical frame. The same woman from the reference image (same face, hair, curvy figure, cream long-sleeve high-neck knit top, beige wide-leg trousers) stands in a bright cozy home studio: white wall, tall green monstera plant, wooden shelf with a few books and a small warm lamp, soft window daylight from the left. Medium shot from the waist up, centered, her face in the upper half of the frame, looking straight into the camera with a confident, slightly playful expression. She holds a smartphone in her right hand at waist height with the screen facing her body, screen not visible. 35mm lens, shallow depth of field, clean natural colors, high-quality creator video look. No text, no logo.
 ```
 
-### G4 — Frame awal V6 (meja kerja kafe/ruko)
-Upload G1 sebagai referensi. Outfit beda supaya V6 terasa iklan lain, tapi tetap sopan:
+### Langkah 4. Frame awal V6 (meja kafe)
+Upload: `G01-mei-wajah.png`
+Simpan sebagai: `G04-v6-kafe.png`
+
 ```
-Photorealistic 9:16 vertical frame. The same woman from the reference image (same face and hair, same curvy hourglass figure), now wearing a modest sage-green button-up shirt with long sleeves rolled to the forearms, buttoned up to the collar, tucked into high-waisted straight dark-blue jeans, small silver stud earrings. She sits at a light wooden table in a small modern Indonesian cafe-shop (ruko) with warm afternoon light, a laptop closed beside her, a glass of iced coffee, blurred shelves in the background. Medium shot from the chest up, she holds a smartphone up near her face with the screen facing away from the camera toward herself, smiling proudly at the camera. 35mm lens, shallow depth of field, warm natural tones. No text, no logo.
+Photorealistic 9:16 vertical frame. The same woman from the reference image (same face and hair, same curvy hourglass figure), now wearing a modest sage-green button-up shirt with long sleeves rolled to the forearms, buttoned up to the collar, tucked into high-waisted straight dark-blue jeans, small silver stud earrings. She sits at a light wooden table in a small modern Indonesian cafe with warm afternoon light, a closed laptop beside her, a glass of iced coffee, blurred shelves behind her. Medium shot from the chest up, her face in the upper half of the frame. She holds a smartphone near her chest with the screen facing herself, away from the camera, smiling proudly at the camera. 35mm lens, shallow depth of field, warm natural tones. No text, no logo.
 ```
 
-### G5 — Frame awal V6 klip 5 (depan warung)
-Upload G4 sebagai referensi:
+### Langkah 5. Frame awal V6 klip 5 (depan warung)
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `G05-v6-warung.png`
+
 ```
-Photorealistic 9:16 vertical frame. The same woman (same face, hair, sage-green long-sleeve buttoned shirt and dark-blue jeans) stands in front of a small, tidy Indonesian neighborhood warung (kiosk) in the daytime: shelves of snacks and drinks, hanging coffee sachets, a small glass display counter. She stands at the left of frame holding her smartphone at chest height with the screen facing away from camera, turned toward the camera, friendly smile. Soft daylight, slightly warm, realistic street-level everyday atmosphere, shallow depth of field. No readable text on signs, no logos.
+Photorealistic 9:16 vertical frame. The same woman (same face, hair, sage-green long-sleeve buttoned shirt, dark-blue jeans) stands in front of a small tidy Indonesian neighborhood warung in daytime: shelves of snacks and drinks, hanging coffee sachets, a small glass display counter. She stands slightly left of center, her face in the upper half of the frame, holding her smartphone at chest height with the screen facing away from the camera, turned toward the camera with a friendly smile. Soft warm daylight, realistic everyday street atmosphere, shallow depth of field. No readable text on signs, no logos.
 ```
 
-### G6 — Cover Reels (opsional, 2 buah)
-Upload G1/G4 sebagai referensi, ruang kosong di atas untuk judul dari gua:
+### Langkah 6. Cover V5
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `G06-v5-cover.png`
+
 ```
-Photorealistic 9:16 vertical photo of the same woman from the reference image, [V5: cream high-neck long-sleeve knit top, holding her open palm toward the camera in a "stop" gesture with a playful serious face] / [V6: sage-green long-sleeve buttoned shirt, holding a smartphone toward the camera with the screen facing away, excited surprised smile]. Placed in the lower two thirds of the frame, the upper third is clean empty soft-blurred background (space for a headline). Bright, high-contrast, eye-catching creator thumbnail look. No text.
+Photorealistic 9:16 vertical photo of the same woman from the reference image in the same cream high-neck long-sleeve knit top and the same home studio. She holds her open palm toward the camera in a firm "stop" gesture, eyebrows raised, half-serious half-playful face. She fills the lower two thirds of the frame; the upper third is clean, softly blurred white wall for a headline. Bright, high contrast, eye-catching. No text.
+```
+
+### Langkah 7. Cover V6
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `G07-v6-cover.png`
+
+```
+Photorealistic 9:16 vertical photo of the same woman from the reference image in the same sage-green long-sleeve buttoned shirt and the same cafe. She holds a smartphone toward the camera with the screen facing away, excited surprised smile. She fills the lower two thirds of the frame; the upper third is clean, softly blurred cafe background for a headline. Bright, warm, eye-catching. No text.
 ```
 
 ---
 
-## 3. Prompt VIDEO — V5 "Jangan Checkout Dulu" (45 dtk)
+## Bagian B. Video V5 "Jangan checkout dulu" (langkah 8 sampai 13)
 
-**Template yang sama untuk semua klip V5.** Tempel blok "Gaya tetap" di akhir tiap prompt:
+Di Flow pilih Frames to Video, model Veo terbaru (Quality kalau kredit cukup), rasio 9:16, 8 detik. Semua klip V5 pakai frame awal yang sama: `G03-v5-studio.png`. Kalau ada klip yang mulutnya aneh, tangannya rusak, atau muncul tulisan/subtitle, generate ulang klip itu saja.
+
+### Langkah 8. V5 klip 1 (hook)
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-01.mp4`
+
 ```
-Gaya tetap: Photorealistic 9:16 vertical, the same young Chinese-Indonesian woman from the reference (same face, black shoulder-length hair, curvy hourglass figure, modest cream long-sleeve high-neck knit top, beige wide-leg trousers), bright cozy home studio with white wall and monstera plant, soft window daylight. She speaks Indonesian in a warm, bright, confident young female voice, casual Jakarta accent, natural fast-paced creator delivery, accurate lip-sync. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible to camera.
+Medium shot, slight handheld push-in. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. A 24-year-old Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, wearing a modest cream long-sleeve high-neck knit top and beige wide-leg trousers, her face in the upper half of the frame. In the first second she pushes her open palm toward the lens in a firm stop gesture, eyebrows raised, half-serious half-playful, then lowers her hand and leans in slightly. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Stop. Jangan checkout paket aplikasi siap jual dulu sebelum kamu cek tiga hal ini. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
 ```
 
-| Klip | Detik | Prompt video (+ Gaya tetap) | Dialog (Indonesia) | Edit Remotion |
-|---|---|---|---|---|
-| **C1 Hook** | 0–7 | She steps quickly into frame from the right, stops in a medium shot and pushes her open palm toward the lens in a firm "stop" gesture, eyebrows raised, half-serious half-playful. Slight handheld push-in. | "Stop. Jangan checkout paket aplikasi siap jual dulu, sebelum kamu cek tiga hal ini." | Freeze 3 frame + flash putih. Teks besar "✋ JANGAN CHECKOUT DULU" (huruf per huruf, getar). Subtitle karaoke kuning. Bunyi *rem*/stop. |
-| **C2** | 7–15 | Medium close-up, she holds up one finger, tilts head, slightly skeptical look, then a small shrug on the second sentence. Static camera, subtle zoom-in. | "Satu. Aplikasinya dipakai tiap hari, nggak? Kalau cuma dicoba sekali, susah dijual lagi." | Kartu checklist muncul di samping: "① Dipakai tiap hari?" Ikon tong sampah buat "dicoba sekali". Bunyi *pop*. |
-| **C3** | 15–22 | She holds up two fingers, then mimics writing a name in the air with her finger and points at herself on "merekmu". Camera slowly orbits a few degrees to the left. | "Dua. Bisa ganti nama dan logo sendiri? Biar dijual atas merekmu, bukan merek orang." | "② Ganti merek sendiri?" + mini-animasi logo "Toko Contoh" berubah jadi "MEREKMU". |
-| **C4** | 22–30 | She holds up three fingers, then rubs her thumb and fingers together (money gesture) and makes a slightly annoyed face on "nombok". Static medium shot. | "Tiga. Ada biaya bulanan atau API? Kalau ada, ujung-ujungnya kamu yang nombok." | "③ Ada biaya bulanan/API?" Tagihan bulanan berjatuhan lalu dicoret merah. |
-| **C5 Reveal** | 30–37 | She smiles broadly, turns the phone in her hand toward herself and taps it, then looks back at the camera nodding confidently. Gentle push-in. | "Paket ini lolos tiga-tiganya. Empat puluh lima aplikasi kasir, stok, utang, buku kas. Atas namamu." | 3 centang hijau *stamp* berurutan ✅✅✅. Layar HP asli (rekaman app) + grid 45 ikon meledak keluar. Bunyi *ding* ×3. |
-| **C6 CTA** | 37–45 | She leans slightly closer to the camera, raises her eyebrows with urgency, then points down toward the bottom of the screen on the last words. Static, slight push-in. | "Sembilan puluh sembilan ribu, cuma sampai akhir Desember. Habis itu naik dua kali lipat. Cek sekarang." | Label harga: ~~Rp199rb~~ → **Rp99rb** (coret beranimasi). Chip "s.d. 31 Des · 1 Jan naik". Panah besar ke bawah + tombol "Pesan Sekarang" berdenyut. Bunyi *ka-ching*. |
+### Langkah 9. V5 klip 2
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-02.mp4`
 
-**Hook cadangan V5 (ganti C1, 0–7 dtk):**
-- **H5-B**: She looks up from her phone as if just noticing the viewer, raises one finger "wait". → "Mau jualan aplikasi? Tahan dulu jempolmu. Tonton ini sampai habis, biar nggak salah beli."
-- **H5-C**: She sits on the edge of the table, arms crossed, serious face, then a small smile. → "Jangan beli aplikasi buat dijual lagi, kalau kamu belum tahu tiga hal ini."
+```
+Medium close-up, static camera with a subtle zoom-in. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She holds up one finger, tilts her head with a slightly skeptical look, then gives a small shrug. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Pertama, aplikasinya kepake tiap hari, nggak? Kalau cuma dicoba sekali, susah dijual lagi. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 10. V5 klip 3
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-03.mp4`
+
+```
+Medium shot, the camera slowly orbits a few degrees to the left. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She holds up two fingers, then traces a name in the air with her index finger and points at the viewer at the end. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Kedua, bisa ganti nama sama logo sendiri? Jadi yang kamu jual itu merek kamu. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 11. V5 klip 4
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-04.mp4`
+
+```
+Medium shot, static camera. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She holds up three fingers, then rubs her thumb against her fingers in a money gesture and pulls a slightly annoyed face. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Ketiga, ada biaya bulanan atau API? Kalau ada, ujung-ujungnya kamu yang nombok tiap bulan. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 12. V5 klip 5 (jawaban)
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-05.mp4`
+
+```
+Medium shot, gentle push-in. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She breaks into a wide smile, glances down and taps her phone (screen facing her body), then looks back at the camera nodding confidently. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Nah, paket ini lolos tiga-tiganya. Isinya empat puluh lima aplikasi, ada kasir, stok, utang, buku kas. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 13. V5 klip 6 (ajakan beli)
+Upload: `G03-v5-studio.png`
+Simpan sebagai: `V5-06.mp4`
+
+```
+Medium close-up, slight push-in. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She leans a little closer to the camera with raised eyebrows and an urgent friendly look, then points down toward the bottom of the frame on her last words. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Harganya sembilan puluh sembilan ribu sampai akhir Desember. Habis itu naik dua kali lipat. Cek sekarang, ya. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
 
 ---
 
-## 4. Prompt VIDEO — V6 "Atas Nama Aku" (45 dtk)
+## Bagian C. Video V6 "Pakai nama tokoku" (langkah 14 sampai 19)
 
-**Gaya tetap V6** (tempel di akhir prompt C1–C4 dan C6):
+Pengaturan sama: Frames to Video, Veo terbaru, 9:16, 8 detik. Klip 1 sampai 4 dan klip 6 pakai `G04-v6-kafe.png`. Klip 5 pakai `G05-v6-warung.png`.
+
+### Langkah 14. V6 klip 1 (hook)
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `V6-01.mp4`
+
 ```
-Gaya tetap: Photorealistic 9:16 vertical, the same young Chinese-Indonesian woman from the reference (same face, black shoulder-length hair, curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, dark-blue high-waisted jeans), small modern Indonesian cafe-shop with warm afternoon light, wooden table, iced coffee. She speaks Indonesian in a warm, bright, confident young female voice, casual Jakarta accent, natural fast-paced creator delivery, accurate lip-sync. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible to camera.
+Close-up, handheld feel. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. A 24-year-old Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, wearing a modest sage-green long-sleeve shirt buttoned to the collar and dark-blue jeans, her face in the upper half of the frame. In the first second she brings her phone quickly toward the lens as if showing it off, screen facing away from the camera, with an excited proud grin, then pulls it back and laughs softly. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Ini aplikasi kasir pakai nama tokoku sendiri. Dan aku nggak nulis satu baris kode pun. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
 ```
-C5 pakai lokasi warung (frame G5). Ganti kalimat lokasi di "Gaya tetap" jadi: *in front of a small tidy Indonesian neighborhood warung in daylight, soft street ambience*.
 
-| Klip | Detik | Prompt video (+ Gaya tetap) | Dialog (Indonesia) | Edit Remotion |
-|---|---|---|---|---|
-| **C1 Hook** | 0–7 | Close-up, she quickly brings the phone toward the lens as if showing it off (screen facing away), excited proud grin, then pulls it back and laughs softly, shaking her head in disbelief. Handheld feel. | "Ini aplikasi kasir atas nama aku sendiri. Padahal aku nggak bisa coding sama sekali." | Potong ke **layar asli** app Kasir bertuliskan "Mei Store" (hasil Ganti Merek), zoom cepat. Teks "Atas nama AKU SENDIRI 😳". Subtitle karaoke. |
-| **C2** | 7–15 | Medium shot, she counts on her fingers with a skeptical "can you believe it" face, then holds up both hands with spread fingers on "empat puluh lima". Static camera. | "Minta programmer bikin satu aplikasi kasir aja, biayanya bisa jutaan. Di sini ada empat puluh lima." | Kiri: "1 aplikasi = Rp jutaan" (kartu abu-abu). Kanan: "45 aplikasi = Rp99rb" (kartu hijau menyala). Penghitung 1 → 45 berputar cepat. |
-| **C3** | 15–22 | She ticks items off on her fingers one by one while listing, energetic nods, slight camera drift right. | "Kasir, stok, nota, catatan utang, buku kas, laundry, kos. Semua yang dibuka UMKM tiap hari." | Ikon app asli (ikon.json) muncul satu per satu ikut tiap kata. Teks "dibuka TIAP HARI". |
-| **C4 Demo** | 22–30 | She looks down at the phone, types quickly with her thumb, then turns her face to the camera with a wide-eyed "wow" expression on "langsung jadi merekmu". Over-the-shoulder-ish medium close-up, screen not visible. | "Caranya, isi nama, logo, sama nomor WhatsApp sekali. Empat puluh lima aplikasi langsung jadi merekmu." | Rekaman **asli** alat Ganti Merek: isi "Mei Store" + logo → 45 ikon berganti merek berurutan (efek *domino flip*). Bunyi *swoosh*. |
-| **C5** | 30–37 | (frame G5, depan warung) She walks two steps toward the camera in front of the warung, gestures back at the shop with an open hand, then smiles at the camera. Smooth handheld tracking. | "Online-kan gratis, jalan tanpa internet, nggak ada biaya bulanan. Tinggal tawarin ke UMKM sekitarmu." | 3 chip centang: "Hosting gratis" · "Jalan offline" · "Tanpa bulanan". Ikon wifi dicoret. |
-| **C6 CTA** | 37–45 | Back at the cafe table, close-up, she taps the table lightly for emphasis, serious-but-friendly face, then points down toward the bottom of the screen. Slight push-in. | "Sembilan puluh sembilan ribu, sekali bayar, cuma sampai tiga puluh satu Desember. Jangan sampai nyesel." | ~~Rp199rb~~ → **Rp99rb**. "Hemat Rp100rb" + "Naik lagi 1 Januari". Tombol "Pesan Sekarang" + panah. Bunyi *ka-ching*. |
+### Langkah 15. V6 klip 2
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `V6-02.mp4`
 
-**Hook cadangan V6 (ganti C1):**
-- **H6-B** (tanpa "aku"): She holds up the phone with the screen facing away, raises an eyebrow, slight smirk. → "Empat puluh lima aplikasi atas nama kamu, harganya kurang dari sekali nongkrong berdua."
-- **H6-C**: She leans in close to the lens, whispering tone, conspiratorial smile. → "Kamu bisa punya toko aplikasi sendiri malam ini. Tanpa coding, tanpa server."
+```
+Medium shot, static camera. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She counts on her fingers with a "can you believe it" face, then opens both hands wide with all fingers spread at the end. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Minta programmer bikin satu aplikasi kasir aja, biayanya bisa jutaan. Di sini ada empat puluh lima. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 16. V6 klip 3
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `V6-03.mp4`
+
+```
+Medium shot, the camera drifts slowly to the right. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She ticks items off on her fingers one by one with energetic nods. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Ada kasir, stok, nota, catatan utang, buku kas, laundry, sampai kos. Semuanya dipakai UMKM tiap hari. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 17. V6 klip 4 (demo)
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `V6-04.mp4`
+
+```
+Medium close-up, static camera. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She looks down at her phone (screen facing her, not visible) and types quickly with her thumb, then lifts her face to the camera with a wide-eyed impressed expression. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Tinggal isi nama, logo, sama nomor WhatsApp sekali. Empat puluh lima aplikasinya langsung pakai merekmu. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 18. V6 klip 5 (depan warung)
+Upload: `G05-v6-warung.png`
+Simpan sebagai: `V6-05.mp4`
+
+```
+Medium shot, smooth handheld tracking backward as she walks. In front of a small tidy Indonesian neighborhood warung in daylight, snacks and drinks on shelves, hanging coffee sachets. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar and dark-blue jeans, her face in the upper half of the frame. She walks two steps toward the camera, gestures back at the warung with an open hand, then smiles at the camera. Soft warm daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Hostingnya gratis, jalan tanpa internet, nggak ada biaya bulanan. Tinggal tawarin ke UMKM dekat rumah. Audio: only her voice and soft street ambience, no music. No subtitles, no captions, no readable signs, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 19. V6 klip 6 (ajakan beli)
+Upload: `G04-v6-kafe.png`
+Simpan sebagai: `V6-06.mp4`
+
+```
+Close-up, slight push-in. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She taps the table lightly for emphasis with a serious but friendly face, then points down toward the bottom of the frame on her last words. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Sembilan puluh sembilan ribu sekali bayar, cuma sampai tiga puluh satu Desember. Jangan sampai nyesel, ya. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
 
 ---
 
-## 5. Rencana edit Remotion (dua-duanya)
+## Bagian D. Hook cadangan untuk A/B test (langkah 20 sampai 23, opsional)
 
-Dibuat di `paket-umkm/video-iklan/` (komposisi baru `V5-JanganCheckout`, `V6-AtasNamaAku`).
+Kerjakan setelah langkah 1 sampai 19 beres. Tiap klip ini menggantikan klip 01, jadi tiap iklan punya 3 versi pembuka.
 
-- **Potong cepat:** buang jeda di awal/akhir tiap klip, target total ≤45 dtk. Setiap ±2 dtk ada gerakan (zoom-in 105–110%, *punch-in* di kata penting) supaya mata nggak bosan.
-- **Subtitle karaoke**: kata aktif kuning/lime, 2–4 kata per baris, posisi tengah-bawah. Waktu kata diambil dari Whisper (sama seperti V1–V4).
-- **Bar progres tipis di atas** layar. Bikin orang mau nunggu sampai habis.
-- **Motion graphic** pakai tema gelap-lime landing (#090a08 / #c9ed3a), font tebal kondensed.
-- **Layar aplikasi selalu ASLI**: diambil dari rekaman tutorial dan hasil Ganti Merek "Mei Store", ditampilkan di bingkai HP melayang (komponen HP dari `Tutorial.tsx`).
-- **Harga**: coret Rp199rb → Rp99rb + "s.d. 31 Des". Teks statis, bukan hitung mundur (video tayang berhari-hari, angka harinya bakal salah).
-- **Audio**: suara Flow (atau hasil ElevenLabs Voice Changer) + musik latar bebas lisensi `latar.mp3` di volume ±0,12. SFX (stop, pop, ding, swoosh, ka-ching) dibuat sendiri dari sintesis Python supaya bebas lisensi.
-- **Ekspor:** 1080×1920, ±45 dtk. Tiap iklan ada 3 versi hook (C1 / H-B / H-C). Totalnya 6 video untuk A/B test di ad set.
+### Langkah 20. V5 hook cadangan 2
+Upload: `G03-v5-studio.png` · Simpan sebagai: `V5-H2.mp4`
 
-## 6. Setelah jadi
-1. Gua kirim pratinjau (link artifact) → bos cek → revisi.
-2. Upload ke Meta sebagai iklan baru di ad set yang sama (penempatan FB+IG saja, F50), status **PAUSED** sampai bos bilang terbit.
+```
+Medium shot, static camera. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She looks up from her phone as if she just noticed the viewer and raises one finger to say wait. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Mau jualan aplikasi? Tahan dulu jempolmu, tonton ini sampai habis biar nggak salah beli. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 21. V5 hook cadangan 3
+Upload: `G03-v5-studio.png` · Simpan sebagai: `V5-H3.mp4`
+
+```
+Medium shot, static camera. Bright cozy home studio with white wall, monstera plant and soft window daylight from the left. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest cream long-sleeve high-neck knit top, her face in the upper half of the frame. She stands with arms crossed and a serious face, then breaks into a small knowing smile. Soft natural daylight, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Jangan beli aplikasi buat dijual lagi kalau kamu belum tahu tiga hal ini. Audio: only her voice and quiet room tone, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 22. V6 hook cadangan 2
+Upload: `G04-v6-kafe.png` · Simpan sebagai: `V6-H2.mp4`
+
+```
+Close-up, static camera. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She holds up her phone with the screen facing away, raises one eyebrow with a small smirk. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright, confident young female voice with a casual Jakarta accent, fast natural delivery, accurate lip-sync: Empat puluh lima aplikasi pakai nama kamu, harganya lebih murah dari nongkrong berdua. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+### Langkah 23. V6 hook cadangan 3
+Upload: `G04-v6-kafe.png` · Simpan sebagai: `V6-H3.mp4`
+
+```
+Close-up, static camera. Small modern Indonesian cafe with warm afternoon light, wooden table, iced coffee. The same young Chinese-Indonesian woman with straight black shoulder-length hair and a curvy hourglass figure, modest sage-green long-sleeve shirt buttoned to the collar, her face in the upper half of the frame. She leans in close to the lens with a conspiratorial smile, speaking in a low half-whisper. Warm natural light, photorealistic creator video. She speaks Indonesian in a warm, bright young female voice with a casual Jakarta accent, half-whispering, accurate lip-sync: Kamu bisa punya toko aplikasi sendiri malam ini, tanpa coding dan tanpa sewa server. Audio: only her voice and soft cafe ambience, no music. No subtitles, no captions, no on-screen text, no logos, phone screen never visible.
+```
+
+---
+
+## Daftar kirim (centang sebelum upload ke gua)
+
+| Nama file | Isi |
+|---|---|
+| G01 sampai G07 (.png) | 7 gambar |
+| V5-01 sampai V5-06 (.mp4) | V5 utama |
+| V6-01 sampai V6-06 (.mp4) | V6 utama |
+| V5-H2, V5-H3, V6-H2, V6-H3 (.mp4) | hook cadangan, opsional |
+
+Kalau suara Mei terdengar beda di salah satu klip (lebih berat atau lebih cempreng), generate ulang klip itu saja. Jangan dicampur dengan suara dari tempat lain, karena bos mau suara tetap dari Flow.
+
+## Bagian E. Yang gua kerjakan setelah file datang (HyperFrames)
+
+Proyek baru `paket-umkm/video-iklan-hf/`, 1080×1920, 30 fps, satu iklan satu komposisi utama dengan satu scene per klip.
+
+1. Cek tiap klip: lihat kontak sheet per detik untuk cari tangan rusak, tulisan muncul, atau mulut tidak pas. Klip yang bermasalah gua minta generate ulang beserta nomor langkahnya.
+2. Transkrip suara Mei pakai `npx hyperframes transcribe --model small --language id`. Bahasa harus diset ke Indonesia, karena model bawaannya menerjemahkan ke Inggris. Hasilnya dipakai untuk subtitle per kata.
+3. Potong jeda di awal dan akhir tiap klip, sambung jadi ±45 detik. Detik pertama langsung wajah Mei dan gerakan hook, tanpa logo dan tanpa layar hitam.
+4. Subtitle 2 sampai 3 kata per kelompok (gaya energik), kata aktif warna lime #c9ed3a. Posisinya di bawah wajah, tepi bawahnya tidak lewat y 1248, jadi aman dari tombol Reels/TikTok.
+5. Tiap 2 sampai 4 detik ada perubahan: punch-in ke wajah di kata penting, kartu teks masuk, atau potongan ke layar aplikasi.
+6. Layar aplikasi selalu asli: rekaman tutorial dan hasil Ganti Merek bernama Mei Store, tampil di bingkai HP. Karena Flow tidak pernah menampilkan layar HP, sisipan ini tidak bentrok dengan gambar Mei.
+7. Kartu dan efek:
+   - V5: "Jangan checkout dulu" bergetar di klip 1, checklist nomor 1 sampai 3, tiga centang hijau di klip 5, harga Rp199rb dicoret jadi Rp99rb plus "s.d. 31 Des" di klip 6.
+   - V6: layar Mei Store di klip 1, kartu "1 aplikasi = jutaan" vs "45 aplikasi = Rp99rb" di klip 2, ikon aplikasi asli muncul per kata di klip 3, demo Ganti Merek di klip 4, tiga keterangan (hosting gratis, jalan offline, tanpa bulanan) di klip 5, harga coret di klip 6.
+   - Harga ditulis statis, tanpa hitung mundur jumlah hari, karena iklan tayang berhari-hari dan angka harinya bakal salah.
+8. Suara: suara Mei dari Flow, musik latar bebas lisensi volume rendah, efek suara di tiap gerakan yang kelihatan (stop, pop, ding, swoosh, ka-ching).
+9. Pemeriksaan wajib HyperFrames (`check`, `snapshot --review`), lalu pratinjau ke bos. Render setelah bos setuju: 2 iklan × 3 versi hook = 6 video.
+10. Upload ke Meta sebagai iklan baru di ad set `120251216552310069` (penempatan FB dan IG saja), status PAUSED sampai bos bilang terbit.
