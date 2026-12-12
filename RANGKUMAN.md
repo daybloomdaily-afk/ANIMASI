@@ -8,10 +8,15 @@
 
 ## Status terbaru (12 Des 2026)
 - Iklan Meta tayang: kampanye `120251216550400069`, 6 iklan (2 gambar + V1–V4), penempatan dikunci FB+IG (F50).
-- **Iklan baru V5 & V6 (versi 3, pengganti iklan jelek)**: `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`, 23 langkah berurutan (prompt + nama file G01–G07, V5-01..06, V6-01..06, hook cadangan H2/H3).
-  - Permintaan bos: 1 iklan 1 karakter, topik baru (contoh: iklan "Masih jualan ebook?" + 3 langkah), beda dari 6 iklan yang tayang. Suara dari Flow, edit pakai HyperFrames.
-  - V5 "Masih jualan ebook?" = Mei (chindo, baju sopan), studio rumahan. V6 "Usaha tanpa stok" = Nisa (Sunda, hijab pink), ruang tamu penuh paket lalu meja rapi + 3 langkah.
-  - Tanpa angka profit (iklan contoh pakai "Profit Rp2,9jt", kita tidak). Menunggu bos generate di Flow.
+- **Iklan baru V5 & V6 (versi 4, pengganti iklan jelek)**: `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`, 19 langkah berurutan (G01–G07 png, V5-01..05, V6-01..05, hook cadangan V5-H2/V6-H2).
+  - Revisi bos: tiap klip 10 detik, total maksimal 50 detik. Hasil generate sebelumnya ada benda muncul tiba-tiba dan banyak adegan diam.
+  - Perbaikan:
+    - tidak ada gerakan pura-pura memegang benda
+    - tiap prompt punya daftar isi ruangan ("Scene inventory"), sama persis dengan gambar awal
+    - timestamp gerakan + dialog tiap 2–3 detik, kamera push-in terus
+  - Pola 5 babak: hook, masalah, solusi, bukti/cara, penawaran.
+  - V5 = Mei "Masih jualan ebook?", V6 = Nisa (hijab) "Usaha tanpa stok". Suara dari Flow, edit pakai HyperFrames. Tanpa angka profit.
+  - Menunggu bos generate di Flow (kalau model hanya 8 detik, naskah perlu dipendekkan).
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
   - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.
