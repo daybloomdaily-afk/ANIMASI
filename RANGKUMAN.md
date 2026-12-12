@@ -19,8 +19,10 @@
 - Setup tools: skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli hilang di sesi baru kecuali bos pasang setup script di Settings.
 - Jaringan: Hyper MCP (`app.hyperfx.ai`), freesound/pixabay, jsdelivr, model whisper diblokir. Gemini key 401.
 
+- **Revisi 13 Des (bos):** iklan jangan arahkan jual ke warung. Produk digital dijual lewat konten sosmed + link di bio. Riset (Lynk.id, PLR, Meta Ads Library "40 Aplikasi AI Siap Jual", "PDF ke mini apps") ada di chat sesi ini. Bos pilih **perbaiki yang lama** (bukan naskah baru): hanya V5 klip 3 dan V6 klip 4 di-generate ulang. Prompt: `paket-umkm/iklan/REVISI-V5-V6-SOSMED.md` (berisi juga rencana ubah motion grafik).
+
 ## Langkah berikutnya
-1. Baca catatan revisi bos untuk V5/V6 → ubah `gen.py` → check → snapshot → render → kirim.
+1. Tunggu bos kirim `V5-03.mp4` & `V6-04.mp4` baru → transcode ke `assets/klip/` (1080×1920, 24fps) → hitung ulang waktu kata di `words-naskah.json` → ubah adegan "kasir" V5 & "langkah" V6 di `gen.py` sesuai REVISI → check → snapshot → render → kirim.
 2. Setelah bos oke: upload V5 & V6 sebagai 2 iklan PAUSED di ad set `120251216552310069` (Page Usaha Digital Id 1477575028774205, link https://miniapps.myscalev.com/promo, tombol Pesan Sekarang, teks Copy A/B lihat F46 di `RANGKUMAN-PAKET-UMKM.md`). Tanya dulu teksnya.
 3. Tanya bos: pack SFX dipindah ke branch default ANIMASI atau repo privat.
 4. Nilai iklan lama setelah 2–3 hari tayang FB/IG (F50), ganti yang jelek dengan V5/V6.
