@@ -1248,3 +1248,4 @@ Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
 - Berikutnya: bos generate → kirim `V5-C1..C6, V5-HB, V5-HC, V6-…` mp4 → Claude edit (komposisi baru di `video-iklan/`) → pratinjau → iklan PAUSED di ad set 120251216552310069.
 
 - **Update F51 (versi 2):** dokumen ditulis ulang jadi 23 langkah berurutan (prompt + nama file). Suara dari Flow, edit pakai **HyperFrames**. Naskah dirapikan pakai humanizer, framing mengikuti safe zone vertikal HyperFrames, struktur prompt mengikuti panduan Veo (hyper-marketing video-generation).
+- **Update F51 (versi 3):** bos minta 1 iklan 1 karakter + topik baru seperti iklan contoh "Masih jualan ebook? Siap-siap kalah sama yang jual tools AI". V5 = Mei "Masih jualan ebook?" (ebook dibaca sekali vs aplikasi kasir dibuka tiap hari, satu aplikasi bisa ditawarkan ke banyak UMKM). V6 = Nisa berhijab "Usaha tanpa stok" (tanpa gudang/kirim paket/retur + 3 langkah). Untuk mengganti iklan lama yang performanya jelek.

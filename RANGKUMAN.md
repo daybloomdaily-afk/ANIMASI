@@ -8,10 +8,10 @@
 
 ## Status terbaru (12 Des 2026)
 - Iklan Meta tayang: kampanye `120251216550400069`, 6 iklan (2 gambar + V1–V4), penempatan dikunci FB+IG (F50).
-- **Iklan baru V5 & V6 (karakter "Mei", video dari Flow)**: versi 2 di `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`, berupa 23 langkah berurutan, tiap langkah ada prompt dan nama file (G01–G07 png, V5-01..06, V6-01..06, hook cadangan V5/V6-H2/H3 mp4).
-  - Keputusan bos: suara tetap dari Flow. Edit pakai HyperFrames (bukan Remotion), proyek nanti di `paket-umkm/video-iklan-hf/`.
-  - Keputusan Claude (boleh diubah bos): nama Mei / Mei Store. Hook V6 = "pakai nama tokoku, nggak nulis satu baris kode pun". Naskah dirapikan pakai humanizer. Wajah di setengah atas layar, subtitle di area aman (tepi bawah ≤ y 1248).
-  - Menunggu: bos generate di Flow, lalu upload file sesuai nama.
+- **Iklan baru V5 & V6 (versi 3, pengganti iklan jelek)**: `paket-umkm/iklan/IKLAN-FLOW-V5-V6.md`, 23 langkah berurutan (prompt + nama file G01–G07, V5-01..06, V6-01..06, hook cadangan H2/H3).
+  - Permintaan bos: 1 iklan 1 karakter, topik baru (contoh: iklan "Masih jualan ebook?" + 3 langkah), beda dari 6 iklan yang tayang. Suara dari Flow, edit pakai HyperFrames.
+  - V5 "Masih jualan ebook?" = Mei (chindo, baju sopan), studio rumahan. V6 "Usaha tanpa stok" = Nisa (Sunda, hijab pink), ruang tamu penuh paket lalu meja rapi + 3 langkah.
+  - Tanpa angka profit (iklan contoh pakai "Profit Rp2,9jt", kita tidak). Menunggu bos generate di Flow.
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
   - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.
