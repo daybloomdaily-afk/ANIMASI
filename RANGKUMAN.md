@@ -16,7 +16,12 @@
     - timestamp gerakan + dialog tiap 2–3 detik, kamera push-in terus
   - Pola 5 babak: hook, masalah, solusi, bukti/cara, penawaran.
   - V5 = Mei "Masih jualan ebook?", V6 = Nisa (hijab) "Usaha tanpa stok". Suara dari Flow, edit pakai HyperFrames. Tanpa angka profit.
-  - Menunggu bos generate di Flow (kalau model hanya 8 detik, naskah perlu dipendekkan).
+  - ✅ Klip V5-01..05 sudah diterima dan dirakit di HyperFrames: `paket-umkm/iklan-hf-v5/` (47,1 detik, 1080×1920).
+    - HP pindah tangan ternyata ada di SEMUA 5 klip (01: 2,0–2,7 s, 02: 1,3–1,9, 03: 3,0–3,7, 04: 4,0–4,4, 05: 2,0–2,7) plus lompatan HP di tiap sambungan klip. Semua ditutup kartu motion grafik (panel "COBA JUJUR", kartu ebook DISIMPAN, mockup kasir, kartu 45 + montase layar, kartu harga). Kartu masuk 0,24 s sebelum sambungan.
+    - Komposisi dibuat oleh `gen.py` (jalankan ulang setelah ubah waktu/teks). Klip mp4 tidak di-commit (assets/klip di .gitignore, transcode 1080×1920 24fps -g 12 loudnorm −16).
+    - Subtitle dari naskah (whisper & Gemini diblokir), jadi kalau Veo bilang kata lain, subtitle bisa beda.
+    - Status: preview draft dikirim ke bos, menunggu persetujuan sebelum render final.
+  - V6 (Nisa): klip belum diterima.
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
   - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.
@@ -25,5 +30,5 @@
 
 ## Langkah berikutnya
 1. Bos generate langkah 1–19 (+ opsional 20–23) di Flow, lalu upload dengan nama file sesuai dokumen.
-2. Edit di HyperFrames (Bagian E dokumen) → pratinjau → iklan PAUSED di ad set `120251216552310069`.
+2. V5: tunggu persetujuan preview → render final (`render -q delivery`) → iklan PAUSED di ad set `120251216552310069`. V6: tunggu klip.
 3. Nilai iklan lama setelah 2–3 hari tayang FB/IG saja (F50).

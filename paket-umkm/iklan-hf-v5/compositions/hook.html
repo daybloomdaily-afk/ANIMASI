@@ -1,0 +1,51 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #hk-head { position:absolute; left:0; right:0; top:930px; text-align:center; }
+  .hk-l { display:inline-block; padding:14px 30px 18px; border-radius:12px; }
+  #hk-l1 { background:#090a08; color:#ffffff; font-size:84px; transform-origin:50% 100%; }
+  #hk-l2 { background:#c9ed3a; color:#090a08; font-size:150px; margin-top:12px; transform-origin:50% 0%; }
+  #hk-panel { position:absolute; left:0; right:0; top:800px; bottom:0; background:#090a08;
+     border-top:10px solid #c9ed3a; }
+  #hk-q { position:absolute; left:130px; top:70px; color:#c9ed3a; font-size:124px; }
+  #hk-q2 { position:absolute; left:136px; top:330px; color:#ffffff; font-size:44px; opacity:.85; }
+
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.5">
+
+  <div id="hk-head"><div><div id="hk-l1" class="hk-l disp">MASIH JUALAN</div></div><div><div id="hk-l2" class="hk-l disp">EBOOK?</div></div></div>
+  <div id="hk-panel" class="lay"><div id="hk-q" class="disp">COBA<br>JUJUR…</div><div id="hk-q2" class="t9">1 pertanyaan aja</div></div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.0);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  tl.fromTo('#hk-l1', {scale:1}, {scale:1.06, duration:0.12, yoyo:true, repeat:1}, 1.08);
+  tl.fromTo('#hk-l2', {scale:1, rotation:0}, {scale:1.1, rotation:-3, duration:0.14, ease:'power2.out'}, 1.43);
+  tl.to('#hk-head', {y:180, opacity:0, duration:0.2, ease:'power2.in'}, 1.62);
+  show('#hk-panel', 1.70);
+  tl.fromTo('#hk-panel', {yPercent:100}, {yPercent:0, duration:0.22, ease:'power3.out'}, 1.70);
+  tl.fromTo('#hk-q', {scale:0.7}, {scale:1, duration:0.3, ease:'back.out(2)'}, 1.82);
+  tl.to('#hk-panel', {yPercent:100, duration:0.22, ease:'power3.in'}, 3.18);
+  hide('#hk-panel', 3.42);
+
+  window.__timelines["hook"] = root;
+})();
+</script>
+</template>

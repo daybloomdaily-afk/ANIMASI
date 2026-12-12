@@ -1,0 +1,77 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #ks-card { background:#090a08; overflow:hidden; }
+  #ks-stripe { position:absolute; left:-200px; top:760px; width:1500px; height:260px; background:#c9ed3a; transform:rotate(-12deg); }
+  #ks-lbl { position:absolute; left:0; right:0; top:296px; text-align:center; color:#c9ed3a; font-size:84px; }
+  #ks-phone { position:absolute; left:300px; top:400px; width:480px; height:690px; border-radius:58px; background:#1b1d18;
+     border:14px solid #2a2d24; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+  #ks-phone img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  #ks-warung { left:150px; top:960px; background:#ffffff; color:#090a08; font-size:46px; padding:10px 22px; }
+  #ks-jam { position:absolute; left:125px; top:790px; width:650px; height:230px; background:rgba(9,10,8,.88); border-radius:16px; }
+  .jm { position:absolute; top:28px; color:#ffffff; font-size:74px; }
+  .jl { position:absolute; top:118px; font-size:32px; color:#c9ed3a; }
+  #ks-bar { position:absolute; left:40px; right:40px; top:178px; height:18px; border-radius:9px; background:#2a2d24; overflow:hidden; }
+  #ks-fill { width:100%; height:100%; background:#c9ed3a; transform-origin:0% 50%; }
+  .tile { position:absolute; width:150px; height:128px; text-align:center; }
+  .tico { width:84px; height:84px; margin:0 auto; border-radius:22px; display:flex; align-items:center; justify-content:center;
+     box-shadow:0 8px 18px rgba(0,0,0,.35); }
+  .tico img { width:50px; height:50px; }
+  .tlab { margin-top:6px; display:inline-block; background:#090a08; color:#ffffff; font-size:28px; padding:3px 10px; border-radius:6px; }
+
+</style>
+<div id="root" data-composition-id="kasir" data-width="1080" data-height="1920" data-duration="9.74">
+
+  <div id="ks-card" class="card lay">
+    <div id="ks-stripe"></div>
+    <div id="ks-lbl" class="disp">APLIKASI KASIR</div>
+    <div id="ks-phone"><img id="ks-img" src="assets/app/hari-kasir.png" alt=""></div>
+    <div id="ks-warung" class="blk t9 lay">→ ke warung</div>
+  </div>
+  <div id="ks-jam" class="lay">
+    <div class="jm disp" style="left:40px">07.00</div><div class="jl t9" style="left:44px">buka toko</div>
+    <div class="jm disp" style="right:40px">21.00</div><div class="jl t9" style="right:44px">tutup</div>
+    <div id="ks-bar"><div id="ks-fill"></div></div>
+  </div>
+  <div id="ks-t0" class="tile lay" style="left:305px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#4338ca,#6366f1)"><img src="assets/ikon/kasir.svg" alt=""></div><div class="tlab t9">Warung</div></div><div id="ks-t1" class="tile lay" style="left:465px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#7e22ce,#c084fc)"><img src="assets/ikon/laundry.svg" alt=""></div><div class="tlab t9">Laundry</div></div><div id="ks-t2" class="tile lay" style="left:625px;top:770px"><div class="tico" style="background:linear-gradient(140deg,#c2410c,#fb923c)"><img src="assets/ikon/kos.svg" alt=""></div><div class="tlab t9">Kos</div></div><div id="ks-t3" class="tile lay" style="left:385px;top:914px"><div class="tico" style="background:linear-gradient(140deg,#0e7490,#22d3ee)"><img src="assets/ikon/grosir.svg" alt=""></div><div class="tlab t9">Toko</div></div><div id="ks-t4" class="tile lay" style="left:545px;top:914px"><div class="tico" style="background:linear-gradient(140deg,#4338ca,#6366f1)"><img src="assets/ikon/servis.svg" alt=""></div><div class="tlab t9">Bengkel</div></div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.24);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.24-0.24*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  wipeIn('#ks-card', 0);
+  tl.fromTo('#ks-phone', {y:220, rotation:6}, {y:0, rotation:0, duration:0.45, ease:'power3.out'}, 0.05);
+  tl.fromTo('#ks-img', {scale:1}, {scale:1.08, duration:3.4, ease:'none'}, 0);
+  pop('#ks-warung', 2.17);
+  wipeOut('#ks-card', 3.45);
+  tl.fromTo('#ks-jam', {autoAlpha:0, y:60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, 3.55);
+  tl.fromTo('#ks-fill', {scaleX:0}, {scaleX:1, duration:1.57, ease:'none'}, 4.32);
+  hide('#ks-jam', 5.95, 0.2);
+  pop('#ks-t0', 6.57);
+  ['#ks-t1','#ks-t2','#ks-t3','#ks-t4'].forEach(function(s,i){
+    show(s, 8.16 + i*0.09);
+    tl.fromTo(s, {x:-160+ (i>1?80:0), scale:0.3}, {x:0, scale:1, duration:0.35, ease:'back.out(1.8)'}, 8.16 + i*0.09);
+  });
+  tl.fromTo('#ks-t0', {x:0}, {x:-160, duration:0.3, ease:'power3.out'}, 8.11);
+  hide(['#ks-t0','#ks-t1','#ks-t2','#ks-t3','#ks-t4'], 9.3, 0.15);
+
+  window.__timelines["kasir"] = root;
+})();
+</script>
+</template>
