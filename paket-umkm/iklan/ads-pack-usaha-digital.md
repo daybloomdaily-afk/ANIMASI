@@ -76,3 +76,35 @@ Instagram feed ad, 4:5 ratio (1080x1350). Clean light-gray background, no people
 - Tidak ada janji penghasilan, testimoni, atau jumlah pembeli. Komentar yang dikutip di Copy B adalah contoh keraguan umum, bukan testimoni produk kita.
 - "Harga naik 1 Januari 2027" harus benar-benar dijalankan (ubah harga varian Resell di Scalev ke Rp199.000 tanggal 1 Jan).
 - Pixel: InitiateCheckout & Purchase belum pernah menyala → tes 1 klik checkout dulu.
+
+---
+
+## Copy C & D — V5/V6 versi sosmed (tayang 12 Des 2026)
+
+**Copy C (V5 Mei, ad 120251232450620069, creative 1450941377115125, video 1764033118615441)**
+Headline: Jual Aplikasi, Bukan PDF · Deskripsi: 45 aplikasi berlisensi jual ulang · Rp99rb
+
+> Masih jualan ebook atau PDF di sosmed?
+> Masalahnya, PDF dibaca sekali lalu disimpan. File yang sama juga dijual ribuan orang lain.
+> Coba jual aplikasi. Kasir, stok, nota, catatan utang, buku kas: dipakai UMKM tiap hari, dan gampang dijadikan konten. Tinggal rekam layar pas dipakai, posting, taruh link di bio.
+> Di paket ini ada 45 aplikasi berlisensi jual ulang:
+> ✅ Ganti nama, logo, dan nomor WA sekali, semua jadi merekmu
+> ✅ Boleh dijual lagi dengan harga bebas, ke pembeli tanpa batas
+> ✅ Tanpa coding, tanpa server, tanpa biaya bulanan
+> ✅ 48 video tutorial + panduan PDF untuk kamu dan pembelimu
+> Promo akhir tahun Rp99.000 sekali bayar (normal Rp199.000, naik lagi 1 Januari).
+> Tap "Pesan Sekarang" untuk cek daftar 45 aplikasinya.
+
+**Copy D (V6 Nisa, ad 120251232450840069, creative 1909428413383691, video 1087190227729697)**
+Headline: Usaha Tanpa Stok, Jual dari HP · Deskripsi: 45 aplikasi siap jual atas namamu
+
+> Capek jualan online yang ngurus stok, packing, dan ongkir?
+> Produk digital nggak butuh gudang, nggak perlu kirim paket, dan nggak ada retur. Satu produk bisa dijual berkali-kali.
+> Paket ini isinya 45 aplikasi usaha untuk UMKM yang boleh kamu jual lagi atas nama merekmu:
+> 1. Ambil paketnya 2. Ganti nama dan logo jadi merekmu 3. Posting demonya di sosmed, taruh link di bio
+> ✅ Lisensi jual ulang tertulis, harga jual kamu yang tentukan
+> ✅ Tanpa coding, bisa dikerjakan dari HP
+> ✅ Hosting gratis, tanpa biaya bulanan
+> ✅ Materi promosi + 48 video tutorial siap pakai
+> Rp99.000 sekali bayar, harga ini cuma sampai 31 Desember. Mulai 1 Januari naik jadi Rp199.000.
+> Tap "Pesan Sekarang" dan lihat isi paketnya.

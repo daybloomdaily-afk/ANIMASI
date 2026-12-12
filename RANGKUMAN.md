@@ -33,3 +33,12 @@
 3. Setelah bos oke: upload V5-sosmed & V6-sosmed sebagai 2 iklan PAUSED di ad set `120251216552310069` (Page Usaha Digital Id 1477575028774205, link https://miniapps.myscalev.com/promo, tombol Pesan Sekarang, teks Copy A/B lihat F46 di `RANGKUMAN-PAKET-UMKM.md`). Tanya dulu teksnya.
 4. Tanya bos: pack SFX dipindah ke branch default ANIMASI atau repo privat.
 5. Nilai iklan lama setelah 2–3 hari tayang FB/IG (F50), ganti yang jelek dengan V5/V6.
+
+### Update 12 Des 2026 — V5/V6 sosmed tayang
+- Landing (bagian "Produk Digital Berlisensi Jual Ulang") sudah dikirim ke Scalev page 418914, dicek via API.
+- Iklan baru di ad set 120251216552310069 (ACTIVE, sedang review Meta):
+  - UD - V5 Mei Jual di Sosmed: ad 120251232450620069 (Copy C)
+  - UD - V6 Nisa Tanpa Stok: ad 120251232450840069 (Copy D)
+  - Teks lengkap di paket-umkm/iklan/ads-pack-usaha-digital.md.
+- Worker sementara tmp-iklan-ud sudah dihapus.
+- Berikutnya: (1) konsep gambar iklan baru pengganti Gambar 1 (120251216567210069) & Gambar 2 (120251216567240069), tunggu ACC bos; (2) besok cek performa, pause iklan yang jelek.
