@@ -16,7 +16,8 @@
   - nama Mei / Mei Store
 - **Setup tools (rangkuman bos 12 Des):**
   - Pilihan bos: humanizer, impeccable, find-skills, graphify, HyperFrames, Vercel CLI, ffmpeg.
-  - Pemasangan skill di sesi ini **diblokir pengaman otomatis Claude Code**, jadi butuh izin bos.
+  - ✅ Terpasang di sesi ini (setelah izin bos): skill humanizer, impeccable, find-skills, graphify, hyperframes, hyperframes-cli + CLI vercel, graphify, ffmpeg. Aturan no. 6 masuk `~/.claude/CLAUDE.md`.
+  - Container sesi bersifat sementara: skill di `~/.claude/skills` hilang di sesi baru kecuali bos pasang setup script di Settings (masih ⏳ dari rangkuman tools).
   - ⚠️ Keputusan bos "HyperFrames (bukan Remotion)" bentrok dengan permintaan edit V5/V6 pakai Remotion. Semua video lama (V1–V4, 50 tutorial) dibuat di Remotion. Perlu ditanya: V5/V6 tetap Remotion atau pindah HyperFrames?
 - Hyper MCP (plugin hyper-marketing) gagal nyambung: host `app.hyperfx.ai` diblokir jaringan environment.
 
