@@ -1250,3 +1250,9 @@ Lalu tes-worker, deploy, tes live dengan pesanan bos `261212LFQLUFU`.
 - **Update F51 (versi 2):** dokumen ditulis ulang jadi 23 langkah berurutan (prompt + nama file). Suara dari Flow, edit pakai **HyperFrames**. Naskah dirapikan pakai humanizer, framing mengikuti safe zone vertikal HyperFrames, struktur prompt mengikuti panduan Veo (hyper-marketing video-generation).
 - **Update F51 (versi 3):** bos minta 1 iklan 1 karakter + topik baru seperti iklan contoh "Masih jualan ebook? Siap-siap kalah sama yang jual tools AI". V5 = Mei "Masih jualan ebook?" (ebook dibaca sekali vs aplikasi kasir dibuka tiap hari, satu aplikasi bisa ditawarkan ke banyak UMKM). V6 = Nisa berhijab "Usaha tanpa stok" (tanpa gudang/kirim paket/retur + 3 langkah). Untuk mengganti iklan lama yang performanya jelek.
 - **Update F51 (versi 4):** klip jadi 5 × 10 detik (maks 50 detik). Prompt video pakai timestamp per 2–3 detik, daftar isi ruangan, dan larangan benda baru/mime, karena hasil generate bos ada benda muncul dan adegan diam. Pola 5 babak hook, masalah, solusi, bukti, penawaran.
+
+## F52 — V5 & V6 dirakit di HyperFrames dan dirender final (12 Des 2026)
+- Bos generate klip di Flow. V5 = Mei, 5 klip; V6 = Nisa, 5 klip. Diedit di HyperFrames: `paket-umkm/iklan-hf-v5/`, `paket-umkm/iklan-hf-v6/`. Generator ada di `gen.py`.
+- HP pindah tangan ada di semua klip V5. Semua sambungan + kesalahan Veo ditutup kartu motion grafik.
+- SFX diganti ke yang lembut dari pack bos (`aset-umum/sfx/`). Detail lengkap ada di RANGKUMAN.md.
+- Render final dikirim. Bos masih mau revisi, lalu upload PAUSED.
