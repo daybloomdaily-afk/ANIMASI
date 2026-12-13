@@ -32,8 +32,12 @@ def pasang_pixel(page_id):
     # tracking baru Scalev: ambil config + revisi terbaru, pasang pixel Meta + event (Purchase diatur di toko)
     pd = kirim('GET', f'/pages/{page_id}', None); pd = pd.get('data', pd)['page_display']
     tc = pd['tracking_config']; tc['assets']['fb'] = [PIXEL]
-    mau = {'page_open': ['PageView', 'ViewContent'], 'form_submit': ['InitiateCheckout']}
+    # form kita pakai Scalev.checkout.createOrder -> yang terbukti terpicu: form_submit.
+    # InitiateCheckout HANYA di form_submit (jangan juga di checkout_start, supaya tidak dobel).
+    mau = {'page_open': ['PageView', 'ViewContent'], 'form_submit': ['InitiateCheckout', 'AddPaymentInfo']}
     for t in tc['triggers']:
+        if t['trigger'] == 'checkout_start':
+            t['events'] = [e for e in t['events'] if not (e['provider'] == 'fb' and e['name'] == 'InitiateCheckout')]
         for n in mau.get(t['trigger'], []):
             if not any(e['provider'] == 'fb' and e['name'] == n for e in t['events']):
                 t['events'].append({'provider': 'fb', 'name': n, 'channels': ['browser'], 'parameters': {}})

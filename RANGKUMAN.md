@@ -59,4 +59,6 @@
 - Landing (page 418914) diperbaiki & terkirim: cek salah ketik email (saran "Maksudnya @gmail.com?", konfirmasi sekali), tampil ulang "link akses dikirim ke: …", email dikecilkan/tanpa spasi, dan kalau data toko Scalev belum siap tombol bayar tidak diam (pesan + muat ulang). Dites pakai mock Scalev: semua lolos.
 - **Pixel Purchase belum terpasang** di pengaturan toko Scalev (purchase_tracking tanpa fb; tidak bisa lewat API) → bos pasang di dashboard Scalev: Toko "Apps's Store" → Tracking/Pixel pembelian → pilih pixel Meta 1486442350310288.
 - Pengaturan toko Scalev diubah & dicek: max_per_ip 2→10 (IP seluler dipakai bersama), max_per_phone 2→5, pesan blokir bahasa Indonesia.
+- Cek ulang (13 Des siang, setelah bos ubah lewat Claude chat): IC dua pesanan pagi tercatat di pixel (cuma telat). Claude chat memindah InitiateCheckout ke trigger checkout_start + tambah AddPaymentInfo → dikembalikan: IC di form_submit (terbukti terpicu oleh form createOrder), AddPaymentInfo tetap, checkout_start kosong (anti dobel). `kirim.py` sekarang memaksa susunan ini.
+- Masih belum: Purchase di pengaturan toko Scalev (purchase_tracking tetap tanpa fb) dan email pesanan Thomas (#261213IKPBFCT) masih yang salah.
 
