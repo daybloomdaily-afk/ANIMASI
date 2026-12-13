@@ -77,3 +77,9 @@
 - **Admin**: `/aktivasi?admin` → "Lihat testimoni & bukti closing" → kartu testimoni 1080×1350 siap upload (tombol Unduh) + screenshot closing.
 - Worker: `/saya`, `/cerita`, `/closing`, `/admin/cerita`; nama pembeli dari Scalev disimpan saat aktivasi baru (`rec.nama`). tes-worker 50/50 ✅.
 - **Video tutorial** tidak ada di repo: sudah ditarik dari KV Workers Sites ke `video-iklan/out/tutorial/` (di-ignore). Sesi baru yang mau deploy harus tarik lagi (KV namespace c7df8cd7838e48bca940959c61505f87, key `m/v-…/<nama>.<hash>.mp4`), kalau tidak `build.py` membuat dist tanpa video dan deploy menghapusnya.
+
+### Update 13 Des: notifikasi pesanan ke email bos (deploy c092d6ba)
+- Scalev cuma kirim email ke pembeli (dicek via `/v3/orders/{id}/emails`), tidak ada notif ke penjual. Webhook Scalev butuh setting dashboard + paket Basic → tidak dipakai.
+- Worker `mini-apps` sekarang punya **cron tiap 5 menit** (`cekPesananBaru`): ambil 25 pesanan terbaru Scalev, kirim email "🛒 Order baru" (pending) dan "💰 LUNAS" (confirmed/completed) lewat **Resend**. Status terakhir per pesanan di KV `nt:<order_id>`; run pertama hanya menandai pesanan lama (tidak di-spam). Batal/expired tidak dikirim.
+- Secret `NOTIF_EMAIL` sudah dipasang. **`RESEND_KEY` BELUM** → sampai bos pasang, cron diam. Langkah bos: daftar resend.com pakai email tujuan → API Keys → buat key → Cloudflare dashboard → Workers → mini-apps → Settings → Variables and Secrets → Add → Secret, nama `RESEND_KEY`. (Tanpa domain, Resend hanya bisa kirim ke email akun Resend itu sendiri, jadi daftar pakai email tujuan.)
+- Tes lokal (Scalev + Resend tiruan) 6/6 ✅, tes-worker 50/50 ✅.

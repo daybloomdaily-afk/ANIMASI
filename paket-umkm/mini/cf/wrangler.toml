@@ -17,3 +17,7 @@ id = "1949c654b8fe45f79d8fe6645e9cc468"
 # Asisten AI di halaman member (Workers AI, kuota gratis harian akun Cloudflare).
 [ai]
 binding = "AI"
+
+# Cek pesanan Scalev tiap 5 menit → email ke pemilik (secret RESEND_KEY + NOTIF_EMAIL).
+[triggers]
+crons = ["*/5 * * * *"]

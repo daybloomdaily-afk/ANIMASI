@@ -309,11 +309,58 @@ async function tanya(req, env) {
   return balas({ pesan: 'Asisten AI sedang sibuk. Coba lagi sebentar, atau cari di FAQ dan Panduan PDF.' }, 502);
 }
 
+// ---- notifikasi pesanan ke email pemilik (cron tiap 5 menit): order baru & order lunas ----
+// Secret: RESEND_KEY (resend.com), NOTIF_EMAIL (tujuan). Tanpa RESEND_KEY: tidak melakukan apa-apa.
+const rupiah = n => 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+const BAYAR = { qris: 'QRIS', va_mandiri: 'VA Mandiri', va_bca: 'VA BCA', va_bni: 'VA BNI', va_bri: 'VA BRI', va_permata: 'VA Permata' };
+const tahap = o => (o.status === 'completed' || o.status === 'confirmed' || ['paid', 'settled'].includes(o.payment_status)) ? 'lunas'
+  : ['canceled', 'cancelled', 'expired', 'rejected'].includes(o.status) ? null : 'baru';
+async function kirimEmail(env, subject, html) {
+  const r = await fetch((env.RESEND_API || 'https://api.resend.com') + '/emails', { method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: env.NOTIF_DARI || 'Notif Mini Apps <onboarding@resend.dev>', to: [env.NOTIF_EMAIL], subject, html }) });
+  if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()).slice(0, 200));
+}
+function emailPesanan(o, t) {
+  const c = o.customer || {}, produk = (o.orderlines || []).map(l => l.product_name + (l.variant && l.variant.name ? ' (' + l.variant.name + ')' : '')).join(', ') || 'Mini Apps UMKM';
+  const hp = normHp(c.phone), e = s => String(s == null ? '' : s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[x]);
+  const baris = [['Pesanan', '#' + o.order_id], ['Produk', produk], ['Total', rupiah(o.gross_revenue)], ['Bayar', BAYAR[o.payment_method] || o.payment_method || '-'],
+    ['Status', t === 'lunas' ? 'LUNAS ✅' : 'Menunggu dibayar ⏳'], ['Nama', c.name], ['WA', hp ? `<a href="https://wa.me/${hp}">+${hp}</a>` : '-'], ['Email', c.email],
+    ['Waktu', new Date(o.created_at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB']];
+  const subject = t === 'lunas' ? `💰 LUNAS ${rupiah(o.gross_revenue)} · ${c.name || ''} · #${o.order_id}` : `🛒 Order baru ${rupiah(o.gross_revenue)} · ${c.name || ''} · #${o.order_id}`;
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:520px"><h2 style="color:#0f766e">${t === 'lunas' ? 'Pesanan LUNAS 💰' : 'Ada order baru 🛒'}</h2>
+<table style="border-collapse:collapse;width:100%">${baris.map(([k, v]) => `<tr><td style="padding:6px 10px;color:#6b7280;border-bottom:1px solid #eee">${k}</td><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>${k === 'WA' ? v : e(v)}</b></td></tr>`).join('')}</table>
+${t === 'baru' ? '<p style="color:#6b7280;font-size:14px">Belum dibayar. Kalau sampai batas waktu belum lunas, bisa disapa lewat WA di atas.</p>' : ''}
+<p><a href="https://app.scalev.id/orders" style="color:#0f766e">Buka di Scalev</a></p></div>`;
+  return { subject, html };
+}
+async function cekPesananBaru(env) {
+  if (!env.RESEND_KEY || !env.NOTIF_EMAIL || !env.SCALEV_KEY) return;
+  const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' };
+  const r = await fetch(`${api}/v3/orders?page_size=25`, { headers: h });
+  if (!r.ok) throw new Error('scalev ' + r.status);
+  const daftar = (await r.json()).data || [], awal = !(await env.AKTIVASI.get('nt:mulai'));
+  for (const o of daftar.reverse()) {
+    const t = tahap(o), k = 'nt:' + o.order_id, lama = await env.AKTIVASI.get(k);
+    if (!t || lama === t || lama === 'lunas') continue;
+    if (!awal) {
+      // pesanan lunas yang belum pernah dikabari sebagai "baru": cukup 1 email lunas
+      const r2 = await fetch(`${api}/v3/orders/${o.id}`, { headers: h }), d = r2.ok ? await r2.json() : {}, od = { ...o, ...(d.data || d) };
+      if (!od.customer) od.customer = o.customer;
+      const m = emailPesanan(od, tahap(od) || t);
+      await kirimEmail(env, m.subject, m.html);
+    }
+    await env.AKTIVASI.put(k, t, { expirationTtl: 60 * 86400 });
+  }
+  if (awal) await env.AKTIVASI.put('nt:mulai', new Date().toISOString());
+}
+
 const TIPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json', txt: 'text/plain; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml',
   webp: 'image/webp', ico: 'image/x-icon', mp4: 'video/mp4', webmanifest: 'application/manifest+json' };
 
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(cekPesananBaru(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'POST' && url.pathname === '/aktivasi') return aktivasi(req, env);
