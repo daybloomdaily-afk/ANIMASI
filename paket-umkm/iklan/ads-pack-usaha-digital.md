@@ -108,3 +108,34 @@ Headline: Usaha Tanpa Stok, Jual dari HP · Deskripsi: 45 aplikasi siap jual ata
 > ✅ Materi promosi + 48 video tutorial siap pakai
 > Rp99.000 sekali bayar, harga ini cuma sampai 31 Desember. Mulai 1 Januari naik jadi Rp199.000.
 > Tap "Pesan Sekarang" dan lihat isi paketnya.
+
+---
+
+## Offer v7 — "Tren 2027: Mini Apps" (gambar-5, gambar-6) — 13 Des 2026, menunggu ACC bos
+
+**Belief shift:** jual PDF/ebook itu cara lama (dibaca sekali, dijual ribuan orang). Produk digital yang lagi naik adalah **mini apps siap pakai**: dipakai tiap hari, banyak fitur dalam 1 aplikasi, ada AI-nya.
+**Mekanisme:** "Paket Siap Jual" — aplikasinya sudah jadi, sudah dipilih yang paling dibutuhkan UMKM, tinggal ganti merek lalu posting.
+**Hilangkan 3 hambatan:** tanpa coding · tanpa riset produk · tanpa ribet server.
+**Tumpukan isi (semua asli):** 45 mini apps UMKM + AI · lisensi jual ulang tertulis · alat Ganti Merek otomatis · materi promosi siap posting · 48 video tutorial + panduan · hosting gratis.
+**Harga & tenggat (asli):** Rp99rb sekali bayar, normal Rp199rb, naik 1 Januari 2027.
+**Kepatuhan:** "cuan" tanpa angka penghasilan; tidak klaim "terlaris/nomor 1" (tak ada data) — pakai "tren 2027".
+
+**Copy E (gambar-5)** — Headline: Jual PDF Itu Cara Lama · Deskripsi: 45 mini apps UMKM + AI · Rp99rb
+> Masih jual PDF? Itu cara lama.
+> Produk digital yang lagi naik sekarang: mini apps siap pakai. Dipakai UMKM tiap hari, banyak fitur dalam 1 aplikasi, dan sudah ada AI-nya.
+> Di paket ini ada 45 mini apps yang sudah jadi dan sudah dipilih yang paling dibutuhkan UMKM. Kamu tinggal ganti nama & logo jadi merekmu, posting di sosmed, lalu jual.
+> ✅ Tanpa coding ✅ Tanpa riset produk ✅ Tanpa server & biaya bulanan ✅ Lisensi jual ulang tertulis
+> Rp99.000 sekali bayar (normal Rp199.000). Harga naik 1 Januari 2027.
+> Tap "Pesan Sekarang" sebelum harganya naik.
+
+**Copy F (gambar-6)** — Headline: Semua Sudah Jadi, Tinggal Jual · Deskripsi: Rp99rb, naik 1 Januari 2027
+> Mau cuan dari produk digital tapi nggak bisa bikin produknya?
+> Semua sudah disiapin di satu paket:
+> 📱 45 mini apps UMKM + AI (kasir, stok, nota, utang, buku kas, dll)
+> 📜 Lisensi jual ulang tertulis, harga jual kamu yang tentukan
+> 🏷️ Alat Ganti Merek otomatis, jadi produk atas namamu
+> 📣 Materi promosi siap posting
+> 🎬 48 video tutorial + panduan untuk kamu dan pembelimu
+> ☁️ Hosting gratis, tanpa server
+> Semua ini Rp99.000 sekali bayar. Mulai 1 Januari 2027 naik jadi Rp199.000.
+> Tap "Pesan Sekarang" dan ambil paketnya hari ini.
