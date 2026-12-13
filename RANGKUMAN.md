@@ -89,3 +89,4 @@
 - Iklan sejak 12 Des: Rp72.050, 97 klik, 78 buka landing, 2 InitiateCheckout (V3, V4), Purchase pixel masih 0 (pembelian Winda sebelum trigger completed).
 - Gambar 1 & 2 ternyata ACTIVE lagi (diubah 13 Des 13.45/14.11, bukan oleh Claude) → di-PAUSE lagi atas permintaan bos (status PAUSED, dicek).
 - Gambar 7–8 & V5–V6 baru 30–70 tayangan → nilai lagi 2–3 hari ke depan.
+- V1 (120251216567280069) & V2 (120251216567290069) di-PAUSE (bos: "pause yang gak ngasilin"; 0 checkout, V2 termahal per buka landing). Aktif sekarang 6: V3, V4, V5, V6, Gambar 7, Gambar 8 (anggaran kampanye tetap Rp50rb/hari). Nilai ulang ±16 Des.
