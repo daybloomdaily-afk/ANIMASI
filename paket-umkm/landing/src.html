@@ -251,7 +251,10 @@ footer a{color:var(--f)}
 .cek .ck{width:22px;height:22px;font-size:.75rem;margin-top:1px}
 .cek b{display:block;font-size:.98rem;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;word-break:break-all}.cekemail b{color:#fff}
+.emsaran[hidden]{display:none}.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;word-break:break-all}.cekemail b{color:#fff}
+.simpanlink{text-align:left}.simpanlink h3{color:#fff;margin:0 0 6px}.simpanlink p{margin:0 0 12px;line-height:1.5}
+.simpanlink .lk{display:block;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;word-break:break-all;margin:0 0 12px;color:#ffd84a}
+.btn-wa{display:block;text-align:center;padding:14px;border-radius:14px;background:#25d366;color:#06301a;font-weight:800;text-decoration:none;margin:0 0 10px;border:0;width:100%;font-size:16px;cursor:pointer}
 </style>
 </head><body>
 
@@ -470,6 +473,7 @@ footer a{color:var(--f)}
   <label class="f"><span>Nama lengkap</span><input name="nama" required autocomplete="name"></label>
   <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
   <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link akses dikirim ke sini. Email & nomor WA ini dipakai untuk aktivasi, pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
+  <label class="f"><span>Ketik ulang email</span><input name="email2" type="email" required autocomplete="off" inputmode="email"><em id="emcocok" class="emsaran" hidden></em></label>
   <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select></label>
   <div class="total"><span>Total</span><b id="tot">-</b></div>
   <div id="cekemail" class="cekemail" hidden></div>
@@ -576,8 +580,14 @@ function saranEmail(e){const i=e.lastIndexOf('@');if(i<1)return'';const d=e.slic
 function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('#cekemail');
  const upd=()=>{const e=inp.value.trim().toLowerCase().replace(/\s+/g,'');const sg=saranEmail(e);
   if(sg){sr.hidden=false;sr.innerHTML='Maksudnya <b>'+esc(sg)+'</b>? <button type="button">Ya, ganti</button>';sr.querySelector('button').onclick=()=>{inp.value=sg;upd()}}else sr.hidden=true;
-  if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link akses akan dikirim ke: <b>'+esc(e)+'</b><br>Pastikan ejaannya benar sebelum bayar.'}else ck.hidden=true};
- inp.addEventListener('input',upd);inp.addEventListener('blur',upd)}
+  const e2=f.email2.value.trim().toLowerCase().replace(/\s+/g,''),mc=$('#emcocok');
+  if(e2&&e2!==e){mc.hidden=false;mc.textContent='Email belum sama dengan yang di atas.'}else mc.hidden=true;
+  const w=normWa(f.wa.value);
+  if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link akses & pembayaran dikirim ke: <b>'+esc(e)+'</b>'+(w?'<br>📲 WhatsApp: <b>'+esc(tampilWa(w))+'</b>':'')+'<br>Pastikan dua-duanya benar sebelum bayar.'}else ck.hidden=true};
+ inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.email2.addEventListener('input',upd);f.email2.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
+// nomor WA: 08xx / +62 / 62 / 8xx -> 62xxxxxxxxx
+function normWa(x){let d=String(x||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
+const tampilWa=d=>'0'+d.slice(2).replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3');
 function mulaiCheckout(){
  const S=window.Scalev,data=S&&S.data&&S.data.get&&S.data.get(),store=data&&data.store;
  const sel=$('#bayar');
@@ -595,16 +605,28 @@ function mulaiCheckout(){
   e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
   const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
   if(nama.length<3)return galat('Isi nama lengkap dulu.');
-  if(wa.length<9)return galat('Nomor WhatsApp belum benar.');
+  const waN=normWa(wa);
+  if(!/^628\d{8,11}$/.test(waN))return galat('Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
   if(!/^\S+@\S+\.\S+$/.test(email))return galat('Email belum benar. Link akses dikirim ke email ini.');
   {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return galat('Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
+  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return galat('Email yang diketik ulang belum sama. Cek lagi ya, link akses dikirim ke email ini.')}
   if(!sel.value)return galat('Pilih cara bayar.');
   b.disabled=true;b.style.opacity=.7;
   try{
    const order=await S.checkout.createOrder({customer:{name:nama,phone:wa,email},items:[{type:'product',variantUniqueId:PAKET[pilih].varian,quantity:1}],paymentMethod:sel.value});
    const ke=typeof order.redirectUrl==='string'?order.redirectUrl.trim():'';
-   if(ke){window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)}
-   else{galat('');f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>'+(order.publicOrderUrl?'<a class="btn btn-v btn-b" href="'+esc(order.publicOrderUrl)+'">Lihat cara bayar</a>':'')}
+   const link=ke||(typeof order.publicOrderUrl==='string'?order.publicOrderUrl:'');
+   const lanjut=()=>{if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
+   galat('');
+   if(!link){f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>';return}
+   const teks='Link pembayaran Mini Apps UMKM'+(order.orderId?' (pesanan #'+order.orderId+')':'')+':\n'+link+'\n\nBuka link ini kalau halaman bayar ketutup.';
+   f.innerHTML='<div class="simpanlink"><h3>Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b><br><b>Simpan dulu link pembayaranmu</b>, biar bisa dibuka lagi kalau halaman bayar ketutup (misalnya waktu pindah ke aplikasi bank/e-wallet).</p>'
+    +'<span class="lk">'+esc(link)+'</span>'
+    +'<a class="btn-wa" id="kirimWa" target="_blank" rel="noopener" href="https://wa.me/'+waN+'?text='+encodeURIComponent(teks)+'">📲 Kirim link ini ke WhatsApp-ku</a>'
+    +'<button type="button" class="btn btn-v btn-b" id="lanjutBayar">LANJUT KE PEMBAYARAN →<small>Scan QRIS / bayar virtual account</small></button></div>';
+   $('#lanjutBayar').onclick=lanjut;
+   $('#kirimWa').addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText(link)}catch(e){}});
+   f.scrollIntoView({block:'start'})
   }catch(err){galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
  });
 }

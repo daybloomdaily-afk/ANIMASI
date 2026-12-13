@@ -90,3 +90,8 @@
 - Gambar 1 & 2 ternyata ACTIVE lagi (diubah 13 Des 13.45/14.11, bukan oleh Claude) → di-PAUSE lagi atas permintaan bos (status PAUSED, dicek).
 - Gambar 7–8 & V5–V6 baru 30–70 tayangan → nilai lagi 2–3 hari ke depan.
 - V1 (120251216567280069) & V2 (120251216567290069) di-PAUSE (bos: "pause yang gak ngasilin"; 0 checkout, V2 termahal per buka landing). Aktif sekarang 6: V3, V4, V5, V6, Gambar 7, Gambar 8 (anggaran kampanye tetap Rp50rb/hari). Nilai ulang ±16 Des.
+
+### Update 13 Des malam: pesanan gagal bayar + landing anti-salah-email
+- Pesanan baru #261213KZOZQVY (Ard, Resell Rp99rb, QRIS, utm fb, 18.32 WIB) belum bayar; email ard876f@gmail.com **gagal terkirim (permanent_fail)**, WA 0812635842 (10 digit, janggal). Thomas juga email gagal. Pola: yang tidak bayar = email salah → tidak ada jalan balik ke kode bayar. Tidak ada keluhan (KV `l:` kosong, checkout intent cuma 1 = Ard).
+- Landing (page 418914, terkirim + dicek via API): kolom **Ketik ulang email** (wajib sama), validasi WA `628` + 8–11 digit, kotak cek tampilkan email + WA, setelah createOrder muncul **"Simpan link pembayaranmu"** + tombol hijau **Kirim link ini ke WhatsApp-ku** (wa.me ke nomor pembeli sendiri, teks berisi link bayar) + tombol LANJUT KE PEMBAYARAN (redirect seperti dulu). Bug lama diperbaiki: `.emsaran{display:block}` menimpa `[hidden]`. Tes Playwright (Scalev tiruan) lolos.
+- Follow-up otomatis Scalev: store punya `is_whatsapp_payment_d1_fu/_d2_fu/_last_fu` (semua false), `is_use_waba` false, `waba_account` null → butuh nomor WA pengirim tersambung di dashboard Scalev dulu. Menunggu bos.
