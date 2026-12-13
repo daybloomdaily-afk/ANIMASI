@@ -62,3 +62,9 @@
 - Cek ulang (13 Des siang, setelah bos ubah lewat Claude chat): IC dua pesanan pagi tercatat di pixel (cuma telat). Claude chat memindah InitiateCheckout ke trigger checkout_start + tambah AddPaymentInfo → dikembalikan: IC di form_submit (terbukti terpicu oleh form createOrder), AddPaymentInfo tetap, checkout_start kosong (anti dobel). `kirim.py` sekarang memaksa susunan ini.
 - Masih belum: Purchase di pengaturan toko Scalev (purchase_tracking tetap tanpa fb) dan email pesanan Thomas (#261213IKPBFCT) masih yang salah.
 
+
+### Update 13 Des: Trigger Purchase Scalev
+- Bos nyimpen "Trigger Event Purchase" di Toko Apps's Store (Settings, kolom kanan). Dicek via API store 107725:
+  non_cod_purchase_triggers = public_upload, internal_upload, confirmed, **completed** (completed baru ditambah). Nilai = gross_revenue.
+- Dugaan kenapa Purchase belum pernah kecatat: pesanan QRIS/VA digital langsung loncat ke completed, sedangkan dulu cuma "confirmed" yang dicentang.
+- Event Meta "Purchase" dikunci Scalev (nggak bisa diubah, normal). Bukti final nunggu pembayaran lunas berikutnya → cek ads_get_dataset_stats pixel 1486442350310288, event Purchase.
