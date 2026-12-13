@@ -83,3 +83,9 @@
 - Worker `mini-apps` sekarang punya **cron tiap 5 menit** (`cekPesananBaru`): ambil 25 pesanan terbaru Scalev, kirim email "🛒 Order baru" (pending) dan "💰 LUNAS" (confirmed/completed) lewat **Resend**. Status terakhir per pesanan di KV `nt:<order_id>`; run pertama hanya menandai pesanan lama (tidak di-spam). Batal/expired tidak dikirim.
 - Secret `NOTIF_EMAIL` sudah dipasang. **`RESEND_KEY` BELUM** → sampai bos pasang, cron diam. Langkah bos: daftar resend.com pakai email tujuan → API Keys → buat key → Cloudflare dashboard → Workers → mini-apps → Settings → Variables and Secrets → Add → Secret, nama `RESEND_KEY`. (Tanpa domain, Resend hanya bisa kirim ke email akun Resend itu sendiri, jadi daftar pakai email tujuan.)
 - Tes lokal (Scalev + Resend tiruan) 6/6 ✅, tes-worker 50/50 ✅.
+
+### Update 13 Des sore: cek performa + pause ulang Gambar 1 & 2
+- Penjualan asli: 1 (Winda, Resell Rp99rb). Thomas #261213IKPBFCT belum bayar (batas 14 Des 12.17 WIB, email salah). Lainnya pesanan tes.
+- Iklan sejak 12 Des: Rp72.050, 97 klik, 78 buka landing, 2 InitiateCheckout (V3, V4), Purchase pixel masih 0 (pembelian Winda sebelum trigger completed).
+- Gambar 1 & 2 ternyata ACTIVE lagi (diubah 13 Des 13.45/14.11, bukan oleh Claude) → di-PAUSE lagi atas permintaan bos (status PAUSED, dicek).
+- Gambar 7–8 & V5–V6 baru 30–70 tayangan → nilai lagi 2–3 hari ke depan.
