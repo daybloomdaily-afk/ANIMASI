@@ -251,6 +251,7 @@ footer a{color:var(--f)}
 .cek .ck{width:22px;height:22px;font-size:.75rem;margin-top:1px}
 .cek b{display:block;font-size:.98rem;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;word-break:break-all}.cekemail b{color:#fff}
 </style>
 </head><body>
 
@@ -468,9 +469,10 @@ footer a{color:var(--f)}
   <div class="pil" id="pil"></div>
   <label class="f"><span>Nama lengkap</span><input name="nama" required autocomplete="name"></label>
   <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
-  <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link akses dikirim ke sini. Email & nomor WA ini dipakai untuk aktivasi, pastikan benar.</small></label>
+  <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link akses dikirim ke sini. Email & nomor WA ini dipakai untuk aktivasi, pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
   <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select></label>
   <div class="total"><span>Total</span><b id="tot">-</b></div>
+  <div id="cekemail" class="cekemail" hidden></div>
   <div id="galat" role="alert"></div>
   <button class="btn btn-v btn-b" id="kirim" type="submit">BAYAR SEKARANG<small>Pembayaran aman & dicek otomatis</small></button>
   <div class="aman">🔒 QRIS & virtual account semua bank · Garansi Berfungsi</div>
@@ -565,10 +567,25 @@ setInterval(()=>{ri=(ri+1)%RB.length;$('#rb').textContent=RB[ri]},2800);
 
 // checkout Scalev
 const galat=t=>{const g=$('#galat');g.style.display=t?'block':'none';g.textContent=t||''};
+// cek salah ketik domain email yang umum
+const DOM={'gmail.com':['gmial.com','gmai.com','gmail.co','gmail.con','gmail.cm','gmail.om','gmal.com','gmaill.com','gamil.com','gnail.com','gmail.cpm','gmail.comm','gmail.cim','gmail.vom','gmail.xom','gmail.id','gmail.co.id','gemail.com','gmil.com','gimail.com','gmaik.com','gmsil.com'],
+ 'yahoo.com':['yaho.com','yahoo.co','yahoo.con','yahooo.com','yhoo.com','yahoo.cm'],'yahoo.co.id':['yahoo.co.od','yaho.co.id','yahoo.coid'],
+ 'hotmail.com':['hotmai.com','hotmail.co','hotmail.con','hotmial.com','hotmal.com'],'outlook.com':['outlok.com','outlook.co','outlook.con','outloo.com'],'icloud.com':['iclod.com','icloud.co','icloud.con','icoud.com']};
+function saranEmail(e){const i=e.lastIndexOf('@');if(i<1)return'';const d=e.slice(i+1);for(const k in DOM)if(DOM[k].includes(d))return e.slice(0,i+1)+k;
+ if(/\.(con|cmo|cpm|vom|xom|comm|om|cm)$/.test(d))return e.slice(0,i+1)+d.replace(/\.[a-z]+$/,'.com');return''}
+function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('#cekemail');
+ const upd=()=>{const e=inp.value.trim().toLowerCase().replace(/\s+/g,'');const sg=saranEmail(e);
+  if(sg){sr.hidden=false;sr.innerHTML='Maksudnya <b>'+esc(sg)+'</b>? <button type="button">Ya, ganti</button>';sr.querySelector('button').onclick=()=>{inp.value=sg;upd()}}else sr.hidden=true;
+  if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link akses akan dikirim ke: <b>'+esc(e)+'</b><br>Pastikan ejaannya benar sebelum bayar.'}else ck.hidden=true};
+ inp.addEventListener('input',upd);inp.addEventListener('blur',upd)}
 function mulaiCheckout(){
  const S=window.Scalev,data=S&&S.data&&S.data.get&&S.data.get(),store=data&&data.store;
  const sel=$('#bayar');
- if(!store){sel.innerHTML='<option value="">QRIS / Virtual Account</option>';return}
+ pasangCekEmail();
+ if(!store){sel.innerHTML='<option value="">QRIS / Virtual Account</option>';
+  // data toko belum siap: jangan biarkan tombol diam / halaman reload
+  $('#form').addEventListener('submit',e=>{e.preventDefault();galat('Halaman belum siap memuat pembayaran. Muat ulang halaman ini, lalu coba lagi.');setTimeout(()=>location.reload(),2500)});
+  return}
  // harga asli dari Scalev (kalau beda dengan halaman, ikut Scalev)
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{for(const k in PAKET)if(PAKET[k].varian===v.uniqueId)HARGA[k]=Number(v.price)}));
  gambarPilihan();
@@ -576,10 +593,11 @@ function mulaiCheckout(){
  sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('');
  $('#form').addEventListener('submit',async e=>{
   e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
-  const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim();
+  const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
   if(nama.length<3)return galat('Isi nama lengkap dulu.');
   if(wa.length<9)return galat('Nomor WhatsApp belum benar.');
   if(!/^\S+@\S+\.\S+$/.test(email))return galat('Email belum benar. Link akses dikirim ke email ini.');
+  {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return galat('Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
   if(!sel.value)return galat('Pilih cara bayar.');
   b.disabled=true;b.style.opacity=.7;
   try{
