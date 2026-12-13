@@ -95,3 +95,21 @@
 - Pesanan baru #261213KZOZQVY (Ard, Resell Rp99rb, QRIS, utm fb, 18.32 WIB) belum bayar; email ard876f@gmail.com **gagal terkirim (permanent_fail)**, WA 0812635842 (10 digit, janggal). Thomas juga email gagal. Pola: yang tidak bayar = email salah → tidak ada jalan balik ke kode bayar. Tidak ada keluhan (KV `l:` kosong, checkout intent cuma 1 = Ard).
 - Landing (page 418914, terkirim + dicek via API): kolom **Ketik ulang email** (wajib sama), validasi WA `628` + 8–11 digit, kotak cek tampilkan email + WA, setelah createOrder muncul **"Simpan link pembayaranmu"** + tombol hijau **Kirim link ini ke WhatsApp-ku** (wa.me ke nomor pembeli sendiri, teks berisi link bayar) + tombol LANJUT KE PEMBAYARAN (redirect seperti dulu). Bug lama diperbaiki: `.emsaran{display:block}` menimpa `[hidden]`. Tes Playwright (Scalev tiruan) lolos.
 - Follow-up otomatis Scalev: store punya `is_whatsapp_payment_d1_fu/_d2_fu/_last_fu` (semua false), `is_use_waba` false, `waba_account` null → butuh nomor WA pengirim tersambung di dashboard Scalev dulu. Menunggu bos.
+
+### STATUS AKHIR SESI 13 Des (baca ini dulu)
+**Selesai & live:**
+- Fitur testimoni di halaman member (kartu pamer, cerita 1 ketukan, tantangan closing, 3 PDF bonus, admin `/aktivasi?admin` → kartu testimoni siap upload). Deploy Worker c092d6ba.
+- Landing page 418914: ketik ulang email, validasi WA, kotak "Simpan link pembayaran" + kirim ke WA sendiri.
+- Iklan aktif 6: V3, V4, V5, V6, Gambar 7, Gambar 8. Di-pause: V1, V2, Gambar 1, Gambar 2.
+
+**Menunggu bos:**
+1. **Notif order ke email**: kode cron sudah jalan, tinggal bos daftar resend.com pakai daybloomdaily@gmail.com → API key → Cloudflare Workers → mini-apps → Settings → Variables and Secrets → Secret `RESEND_KEY`. Bos sempat tanya kenapa perlu jasa lain; dijelaskan: Scalev hanya punya notif penjual via **Telegram** (Profil → Akun Telegram → Notifikasi Order, gratis) tapi bos tidak pakai Telegram.
+2. **Follow-up WA otomatis pembeli telat bayar** (Scalev `is_whatsapp_payment_d1/d2/last_fu`): WA di Scalev = WhatsApp Business API Meta, otomatis nyambung ke nomor **Radja Farm Palu** (satu-satunya nomor WA di Meta bos) → tidak dipakai. Butuh nomor baru didaftarkan di WhatsApp Manager (business.facebook.com) di bisnis Usaha Digital, ada biaya per pesan Meta. Saran Claude: tunda, follow-up manual dulu.
+3. WA manual ke pembeli belum bayar: **Ard #261213KZOZQVY** (QRIS, link bayar https://miniapps.myscalev.com/o/06H6YB8M73FVQP4CKN58ZH0RSVT4KZAJRRVREYES/success, email salah) & **Thomas #261213IKPBFCT** (batas 14 Des 12.17 WIB, email salah). Template pesan ada di chat.
+4. Bos cek landing /promo di HP (form baru) — dari sesi tidak bisa buka myscalev.com.
+
+**Langkah berikutnya (Claude):**
+- ±16 Des: cek performa 6 iklan aktif (biaya per buka landing, checkout, Purchase), pause yang masih nol.
+- Cek event Purchase pixel 1486442350310288 setelah pembelian lunas berikutnya (trigger completed sudah ditambah).
+- Kalau bos pasang RESEND_KEY: cek email notif masuk saat order berikutnya.
+- Deploy Worker butuh video tutorial di `paket-umkm/video-iklan/out/tutorial/` (tidak di repo) → tarik dulu dari KV (lihat catatan "Update 13 Des: fitur pancing testimoni").
