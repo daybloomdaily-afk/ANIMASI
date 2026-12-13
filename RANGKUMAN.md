@@ -54,3 +54,9 @@
 - Worker sementara tmp-iklan-ud dihapus lagi.
 - Berikutnya: cek performa (V1–V6, Gambar 7–8), pause yang jelek. Catatan: gambar 7 ada teks "penghasilan makin maksimal" (klaim penghasilan tanpa angka) — pantau kalau Meta menolak.
 
+### Update 13 Des 2026 — cek alur beli
+- Pesanan asli pertama dari iklan: #261213NTFZEKD (IG, QRIS, LUNAS, email download terkirim, sudah aktivasi ✅). #261213IKPBFCT (FB, VA Mandiri, belum bayar, berlaku s.d. 14 Des 12.17 WIB) — email pembeli salah ketik (thpmmydef121212@gmail.com, email gagal terkirim) → **bos perlu WA pembeli** minta email yang benar.
+- Landing (page 418914) diperbaiki & terkirim: cek salah ketik email (saran "Maksudnya @gmail.com?", konfirmasi sekali), tampil ulang "link akses dikirim ke: …", email dikecilkan/tanpa spasi, dan kalau data toko Scalev belum siap tombol bayar tidak diam (pesan + muat ulang). Dites pakai mock Scalev: semua lolos.
+- **Pixel Purchase belum terpasang** di pengaturan toko Scalev (purchase_tracking tanpa fb; tidak bisa lewat API) → bos pasang di dashboard Scalev: Toko "Apps's Store" → Tracking/Pixel pembelian → pilih pixel Meta 1486442350310288.
+- Usulan pengaturan toko (menunggu izin): max_per_ip 2→10 (IP seluler dipakai bersama), max_per_phone 2→5, pesan blokir ke bahasa Indonesia.
+
