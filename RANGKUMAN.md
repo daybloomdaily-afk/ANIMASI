@@ -113,3 +113,9 @@
 - Cek event Purchase pixel 1486442350310288 setelah pembelian lunas berikutnya (trigger completed sudah ditambah).
 - Kalau bos pasang RESEND_KEY: cek email notif masuk saat order berikutnya.
 - Deploy Worker butuh video tutorial di `paket-umkm/video-iklan/out/tutorial/` (tidak di repo) → tarik dulu dari KV (lihat catatan "Update 13 Des: fitur pancing testimoni").
+
+### Update 13 Des malam: WA follow-up
+- Bos mau Claude nyambung ke WA (+62 851-6666-2517, WA Business di HP, sudah jadi contact_phone toko Scalev). Dicek: API WhatsApp resmi butuh daftar nomor (coexistence/Embedded Signup) + token WA sendiri (token Meta di proxy cuma `ads_read`), Composio juga butuh WABA ID, jadi tidak lebih gampang. Jalur tidak resmi (Fonnte/WAHA) berisiko blokir → tidak dipakai.
+- Keputusan bos: **follow-up manual gratis**. Ternyata Scalev sudah punya template follow-up chat manual per toko (Follow Up 1–4 dll, belum WABA) → tidak perlu bikin halaman baru. Draf 3 teks di `paket-umkm/FOLLOWUP-WA.md`, tunggu ACC bos lalu bos tempel di dashboard Scalev (teks template tidak bisa diubah via API).
+- Pertanyaan pembeli: bos jawab di HP; yang susah di-paste ke Claude.
+- Saran: nama profil WA Business = "Usaha Digital Id" + logo sama dengan IG, biar pembeli percaya.
