@@ -34,6 +34,7 @@ textarea{width:100%}
    <button class="btn main besar" id="kirim">Aktifkan</button>
    <button class="btn besar" type="button" id="lepas" hidden style="margin-top:8px">Ya, lepas perangkat terlama & aktifkan di sini</button>
    <button class="btn besar" type="button" id="lihatLap" hidden style="margin-top:8px">Lihat laporan gangguan</button>
+   <button class="btn besar" type="button" id="lihatCerita" hidden style="margin-top:8px">Lihat testimoni & bukti closing</button>
   </form>
   <p class="hint" id="catatan">Bisa dipakai di 2 perangkat. <b>Ganti HP?</b> Aktifkan saja di HP baru: kalau 2 slot penuh, kamu bisa melepas perangkat terlama sendiri (1x tiap 30 hari). Pakai email & nomor WA yang sama seperti di formulir pembelian.</p>
  </div>
@@ -54,7 +55,7 @@ $('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Mini Apps U
 $('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
 if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
  $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#f-wa').hidden=true;$('#wa').required=false;$('#f-nomor').hidden=false;$('#kirim').textContent='Reset perangkat';
- $('#lihatLap').hidden=false;$('#catatan').hidden=true;$('#kartuLapor').hidden=true}
+ $('#lihatLap').hidden=false;$('#lihatCerita').hidden=false;$('#catatan').hidden=true;$('#kartuLapor').hidden=true}
 // id perangkat: dibuat sekali, disimpan di HP ini
 let dev=localStorage.getItem('mini:perangkat');
 if(!dev){dev=crypto.getRandomValues(new Uint32Array(4)).join('-');localStorage.setItem('mini:perangkat',dev)}
@@ -91,4 +92,28 @@ $('#lihatLap').onclick=async()=>{
 App: ${esc(l.app||'-')}
 Masalah: ${esc(l.masalah)}${l.langkah?'\nLangkah: '+esc(l.langkah):''}${l.perangkat?'\nPerangkat: '+esc(l.perangkat):''}
 <small class="hint">${esc(l.ua||'')}</small>${l.gambar?`<img src="${esc(l.gambar)}" alt="screenshot">`:''}</div>`).join('')||'<p class="hint">Belum ada laporan.</p>'}</div>`};
+
+// admin: testimoni (cerita 1 ketukan) + bukti closing → kartu gambar siap upload
+const singkat=n=>{const [nm,...kota]=String(n||'').split(',');const k=nm.trim().split(/\s+/).filter(Boolean);return k.length?k[0]+(k[1]?' '+k[1][0]+'.':'')+(kota.join(',').trim()?', '+kota.join(',').trim():''):''};
+const PK={resell:'Paket Resell',pakai:'Paket Pakai Sendiri',satuan:'Paket Satuan'};
+function bungkus(g,t,x,y,lebar,tinggi){const kata=t.split(' ');let baris='',n=0;for(const k of kata){const c=baris?baris+' '+k:k;if(g.measureText(c).width>lebar&&baris){g.fillText(baris,x,y+n*tinggi);n++;baris=k}else baris=c}g.fillText(baris,x,y+n*tinggi);return n+1}
+function kartuTesti(c){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const g=cv.getContext('2d');
+ g.fillStyle='#f0fdfa';g.fillRect(0,0,1080,1350);g.fillStyle='#0f766e';g.fillRect(0,0,1080,16);
+ g.fillStyle='#0f766e';g.font='900 220px Georgia,serif';g.fillText('“',80,290);
+ g.fillStyle='#134e4a';g.font='800 64px system-ui,sans-serif';const kal=c.teks||c.pilihan.replace(/\s*\p{Extended_Pictographic}+\s*$/u,'');
+ const n=bungkus(g,kal,90,360,900,86);
+ if(c.teks){g.font='600 42px system-ui,sans-serif';g.fillStyle='#0f766e';bungkus(g,c.pilihan,90,360+n*86+40,900,56)}
+ g.fillStyle='#134e4a';g.font='700 48px system-ui,sans-serif';g.fillText('— '+(singkat(c.nama)||'Pembeli')+(c.kota?', '+c.kota:''),90,1130);
+ g.font='500 38px system-ui,sans-serif';g.fillStyle='#0f766e';g.fillText(PK[c.paket]+(c.app?' · paling sering: '+c.app:''),90,1190);
+ g.font='700 40px system-ui,sans-serif';g.fillStyle='#134e4a';g.fillText('Mini Apps UMKM · @usahadigitalid517',90,1290);
+ return cv.toDataURL('image/jpeg',.9)}
+$('#lihatCerita').onclick=async()=>{
+ const r=await fetch('/admin/cerita',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kunci:$('#kunci').value})});const d=await r.json();
+ if(!r.ok)return tampil(d.pesan);
+ const ce=d.cerita.map(c=>{const img=c.positif&&c.izin?kartuTesti(c):null;return `<div class="lap"><b>${esc(new Date(c.waktu).toLocaleString('id-ID'))} · ${esc(c.nomor)} · ${esc(PK[c.paket]||'')}</b>
+${esc(c.pilihan)}${c.teks?'\n“'+esc(c.teks)+'”':''}${c.app?'\nApp: '+esc(c.app):''}
+Nama: ${esc(c.nama||'-')}${c.kota?', '+esc(c.kota):''} · ${c.izin?'✅ boleh ditampilkan':'⛔ jangan ditampilkan'}${img?`<img src="${img}" alt="kartu testimoni"><a class="btn" download="testimoni-${esc(c.nomor)}.jpg" href="${img}">Unduh kartu</a>`:''}</div>`}).join('')||'<p class="hint">Belum ada.</p>';
+ const kl=d.closing.map(c=>`<div class="lap"><b>${esc(new Date(c.waktu).toLocaleString('id-ID'))} · ${esc(c.nomor)} · ${esc(c.nama||'-')}</b>
+${c.app?'App: '+esc(c.app)+'\n':''}${c.teks?'“'+esc(c.teks)+'”\n':''}${c.izin?'✅ boleh ditampilkan (samarkan nama/nominal pembeli)':'⛔ jangan ditampilkan'}${c.gambar?`<img src="${esc(c.gambar)}" alt="bukti"><a class="btn" download="closing-${esc(c.nomor)}.jpg" href="${esc(c.gambar)}">Unduh screenshot</a>`:''}</div>`).join('')||'<p class="hint">Belum ada.</p>';
+ $('#daftarLap').innerHTML=`<div class="card"><h2>Testimoni (${d.cerita.length})</h2>${ce}</div><div class="card"><h2>Bukti closing (${d.closing.length})</h2>${kl}</div>`};
 </script></body></html>

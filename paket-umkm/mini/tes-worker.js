@@ -7,7 +7,7 @@ const KODE = require('./src/member.json');
 
 // ---- Scalev tiruan: 1 pesanan resell lunas, 1 belum lunas ----
 const PESANAN = {
-  'tesa1': { id: 1, order_id: 'TESA1', payment_status: 'paid', customer: { email: 'a@contoh.id', phone: '6281234567890' }, orderlines: [{ variant: 682375, product_name: 'Mini Apps UMKM - Resell' }] },
+  'tesa1': { id: 1, order_id: 'TESA1', payment_status: 'paid', customer: { email: 'a@contoh.id', phone: '6281234567890', name: 'Budi Santoso' }, orderlines: [{ variant: 682375, product_name: 'Mini Apps UMKM - Resell' }] },
   'tesb2': { id: 2, order_id: 'TESB2', payment_status: 'unpaid', customer: { email: 'b@contoh.id', phone: '6281111111111' }, orderlines: [{ variant: 682375 }] },
   'tesc3': { id: 3, order_id: 'TESC3', status: 'completed', customer: { email: 'c@contoh.id', phone: '6282222222222' }, orderlines: [{ variant: 682373, product_name: 'Mini Apps UMKM - Satuan' }] },
   'tesc4': { id: 4, order_id: 'TESC4', status: 'completed', customer: { email: 'c@contoh.id', phone: '6282222222222' }, orderlines: [{ variant: 682373, product_name: 'Mini Apps UMKM - Satuan' }] },
@@ -102,6 +102,29 @@ const cek = (nama, ok, info = '') => { ok ? lulus++ : gagal++; console.log((ok ?
       cek('AI: tidak memberi WA admin', !/08\d{6,}|62\d{8,}|wa\.me/.test(w.d.jawab || ''), w.d.jawab);
       for (const x of [k, u, w]) console.log('   •', (x.d.jawab || x.d.pesan || '').slice(0, 260).replace(/\n/g, ' '));
     }
+
+    // testimoni + bonus
+    cek('bonus tanpa cookie = 401', await get('/bonus/caption.pdf') === 401);
+    cek('bonus sebelum cerita = 401', await get('/bonus/caption.pdf', a3.c) === 401);
+    const sy = await post('/saya', {}, a3.c);
+    cek('/saya: paket resell, belum ada bonus, nama dari Scalev', sy.s === 200 && sy.d.paket === 'resell' && sy.d.bonus.length === 0 && sy.d.nama === 'Budi Santoso', JSON.stringify(sy.d));
+    cek('cerita tanpa cookie = 401', (await post('/cerita', { pilihan: 'Gampang dipakai' })).s === 401);
+    cek('cerita tanpa pilihan = 400', (await post('/cerita', {}, a3.c)).s === 400);
+    const c1 = await post('/cerita', { pilihan: 'Gampang dipakai, langsung jalan 👍', positif: true }, a3.c);
+    cek('cerita 1 ketukan = 200 + bonus caption', c1.s === 200 && c1.d.bonus.includes('caption'), JSON.stringify(c1.d));
+    cek('bonus caption kebuka, skrip-wa masih terkunci', await get('/bonus/caption.pdf', a3.c) === 200 && await get('/bonus/skrip-wa.pdf', a3.c) === 401);
+    const c2 = await post('/cerita', { pilihan: 'Gampang dipakai, langsung jalan 👍', positif: true, teks: 'Dulu nyatet di buku', nama: 'Budi, Palu', app: 'Kasir Simpel' }, a3.c);
+    cek('cerita kedua menimpa (1 per pesanan)', c2.s === 200);
+    cek('closing tanpa gambar = 400', (await post('/closing', { teks: 'x' }, a3.c)).s === 400);
+    const k1 = await post('/closing', { gambar: 'data:image/jpeg;base64,AAAA', app: 'Kasir Simpel', teks: 'warung sebelah' }, a3.c);
+    cek('closing = 200 + bonus skrip-wa & checklist', k1.s === 200 && ['skrip-wa', 'checklist'].every(x => k1.d.bonus.includes(x)), JSON.stringify(k1.d));
+    cek('bonus skrip-wa & checklist kebuka', await get('/bonus/skrip-wa.pdf', a3.c) === 200 && await get('/bonus/checklist.pdf', a3.c) === 200);
+    cek('satuan: closing ditolak = 403', (await post('/closing', { gambar: 'data:image/jpeg;base64,AAAA' }, s2.c)).s === 403);
+    const cs = await post('/cerita', { pilihan: 'Belum sempat dicoba', positif: false }, s2.c);
+    cek('satuan: cerita negatif tetap buka checklist', cs.s === 200 && cs.d.bonus.includes('checklist') && await get('/bonus/checklist.pdf', s2.c) === 200 && await get('/bonus/caption.pdf', s2.c) === 401, JSON.stringify(cs.d));
+    cek('admin cerita: kunci salah = 403', (await post('/admin/cerita', { kunci: 'salah' })).s === 403);
+    const ac = await post('/admin/cerita', { kunci: VARS.ADMIN_KUNCI });
+    cek('admin cerita: 2 cerita (resell tertimpa) + 1 closing', ac.s === 200 && ac.d.cerita.length === 2 && ac.d.closing.length === 1 && ac.d.cerita.some(c => c.teks === 'Dulu nyatet di buku' && c.nama === 'Budi, Palu') && ac.d.closing[0].gambar, JSON.stringify(ac.d).slice(0, 400));
 
     // admin reset menghapus resetTerakhir
     const ar = await post('/admin/reset', { kunci: VARS.ADMIN_KUNCI, nomor: 'TESA1' });

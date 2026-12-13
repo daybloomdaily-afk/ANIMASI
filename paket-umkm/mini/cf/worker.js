@@ -8,7 +8,9 @@ const MANIFEST = JSON.parse(manifestJSON);
 const PUBLIK = ['index.html', 'aktivasi.html', 'sw.js', 'robots.txt'];
 const VARIAN = { 682373: 'satuan', 682374: 'pakai', 682375: 'resell' }; // varian produk Scalev
 const NILAI = { satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2, JEDA_RESET = 30 * 864e5;
-const MAKS_TANYA = 20, MAKS_LAPOR = 5; // per pesanan per hari
+const MAKS_TANYA = 20, MAKS_LAPOR = 5, MAKS_CERITA = 5; // per pesanan per hari
+// bonus PDF (dist/bonus/<nama>.pdf): kebuka setelah kirim cerita (semua paket) / bukti closing pertama (Resell)
+const BONUS_CERITA = { resell: 'caption', pakai: 'checklist', satuan: 'checklist' }, BONUS_CLOSING = ['skrip-wa', 'checklist'];
 const MODEL_AI = ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 const JSONH = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const balas = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { ...JSONH, ...h } });
@@ -53,9 +55,10 @@ async function kuota(env, kunci, maks) {
   return true;
 }
 // boleh membuka file p (path tanpa "/" depan)?
-function boleh(tok, p) {
+function boleh(tok, p, rec) {
   if (PUBLIK.includes(p) || p.startsWith('img/')) return true;
   if (!tok) return false;
+  if (p.startsWith('bonus/')) return !!(rec && (rec.bonus || []).includes(p.slice(6).replace(/\.pdf$/, '')));
   if (p.startsWith('m/')) {
     const k = p.split('/')[1];
     return k === KODE.video || (k === KODE.satuan && tok.p === 'satuan') || (k === KODE.pakai && tok.p !== 'satuan') || (k === KODE.resell && tok.p === 'resell');
@@ -146,7 +149,7 @@ async function aktivasi(req, env) {
       return balas({ pesan: 'Pesanan belum lunas. Kalau sudah bayar, tunggu beberapa menit lalu coba lagi.' }, 402);
     const paket = paketDari(od);
     if (!paket) return balas({ pesan: 'Pesanan ini bukan pembelian Mini Apps UMKM.' }, 403);
-    rec = { email, paket, app: null, perangkat: [] };
+    rec = { email, paket, app: null, perangkat: [], nama: potong(od.customer && (od.customer.name || od.customer.full_name), 60) };
   }
   if (rec.paket === 'satuan' && !rec.app) {
     if (!URUT.includes(b.app)) { await env.AKTIVASI.put(kunci, JSON.stringify(rec)); return balas({ pilihApp: true, pesan: 'Pesanan ditemukan ✅ Sekarang pilih 1 aplikasi kamu, lalu tekan Aktifkan.' }); }
@@ -215,6 +218,57 @@ async function laporanAdmin(req, env) {
   return balas({ laporan: isi.filter(Boolean) });
 }
 
+// ---- testimoni: cerita 1 ketukan (semua paket) + bukti closing pertama (Resell) → buka bonus PDF ----
+const tambahBonus = (rec, daftar) => { rec.bonus = [...new Set([...(rec.bonus || []), ...daftar])]; };
+async function simpanRec(env, nomor, rec) { await env.AKTIVASI.put('o:' + nomor, JSON.stringify(rec)); CACHE.delete(nomor); }
+async function saya(req, env) {
+  const tok = await tokenSah(env, req);
+  if (!tok) return balas({ pesan: 'Aktivasi dulu.' }, 401);
+  const rec = await bacaRec(env, tok.o);
+  return balas({ paket: rec.paket, nama: rec.nama || '', bonus: rec.bonus || [], cerita: !!rec.cerita, closing: !!rec.closing });
+}
+async function cerita(req, env) {
+  const tok = await tokenSah(env, req);
+  if (!tok) return balas({ pesan: 'Aktivasi dulu.' }, 401);
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  const pilihan = potong(b.pilihan, 80);
+  if (pilihan.length < 3) return balas({ pesan: 'Pilih salah satu jawaban dulu.' }, 400);
+  if (!(await kuota(env, 'c:' + tok.o, MAKS_CERITA))) return balas({ pesan: 'Ceritamu sudah kami terima. Terima kasih!' }, 429);
+  const rec = { ...(await env.AKTIVASI.get('o:' + tok.o, 'json')) };
+  const nama = potong(b.nama, 40) || rec.nama || '';
+  const isi = { waktu: new Date().toISOString(), nomor: tok.o, paket: tok.p, nama, kota: potong(b.kota, 40), pilihan, positif: b.positif !== false,
+    app: potong(b.app, 60), teks: potong(b.teks, 600), izin: b.izin !== false };
+  // 1 cerita per pesanan: kirim ulang (mis. tambah kalimat) menimpa yang lama
+  const kunci = rec.cerita ? `c:${rec.cerita}:${tok.o}` : `c:${isi.waktu}:${tok.o}`;
+  if (rec.cerita) isi.waktu = rec.cerita;
+  await env.AKTIVASI.put(kunci, JSON.stringify(isi));
+  rec.cerita = isi.waktu; tambahBonus(rec, [BONUS_CERITA[tok.p]]);
+  await simpanRec(env, tok.o, rec);
+  return balas({ pesan: 'Makasih banyak! Bonusmu sudah kebuka 🎁', bonus: rec.bonus });
+}
+async function closing(req, env) {
+  const tok = await tokenSah(env, req);
+  if (!tok) return balas({ pesan: 'Aktivasi dulu.' }, 401);
+  if (tok.p !== 'resell') return balas({ pesan: 'Tantangan closing khusus Paket Resell.' }, 403);
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  const gambar = typeof b.gambar === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(b.gambar) && b.gambar.length < 400e3 ? b.gambar : null;
+  if (!gambar) return balas({ pesan: 'Pilih screenshot bukti closing dulu (foto chat / transfer).' }, 400);
+  if (!(await kuota(env, 'k:' + tok.o, 3))) return balas({ pesan: 'Batas 3 kiriman per hari. Coba lagi besok.' }, 429);
+  const rec = { ...(await env.AKTIVASI.get('o:' + tok.o, 'json')) };
+  const isi = { waktu: new Date().toISOString(), nomor: tok.o, nama: potong(b.nama, 40) || rec.nama || '', app: potong(b.app, 60), teks: potong(b.teks, 600), izin: b.izin !== false, gambar };
+  await env.AKTIVASI.put(`k:${isi.waktu}:${tok.o}`, JSON.stringify(isi));
+  rec.closing = rec.closing || isi.waktu; tambahBonus(rec, BONUS_CLOSING);
+  await simpanRec(env, tok.o, rec);
+  return balas({ pesan: 'Selamat closing pertama! 🎉 2 bonus baru sudah kebuka.', bonus: rec.bonus });
+}
+async function ceritaAdmin(req, env) {
+  let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  if (!env.ADMIN_KUNCI || b.kunci !== env.ADMIN_KUNCI) return balas({ pesan: 'Kunci admin salah.' }, 403);
+  const ambil = async pre => { const d = await env.AKTIVASI.list({ prefix: pre, limit: 1000 });
+    return (await Promise.all(d.keys.map(k => k.name).sort().reverse().slice(0, 60).map(k => env.AKTIVASI.get(k, 'json')))).filter(Boolean); };
+  return balas({ cerita: await ambil('c:'), closing: await ambil('k:') });
+}
+
 // ---- Asisten AI (Workers AI): jawab dari isi panduan/FAQ saja ----
 const SISTEM = `${BANTU.ai}
 
@@ -267,6 +321,10 @@ export default {
     if (req.method === 'POST' && url.pathname === '/admin/laporan') return laporanAdmin(req, env);
     if (req.method === 'POST' && url.pathname === '/lapor') return lapor(req, env);
     if (req.method === 'POST' && url.pathname === '/tanya') return tanya(req, env);
+    if (req.method === 'POST' && url.pathname === '/saya') return saya(req, env);
+    if (req.method === 'POST' && url.pathname === '/cerita') return cerita(req, env);
+    if (req.method === 'POST' && url.pathname === '/closing') return closing(req, env);
+    if (req.method === 'POST' && url.pathname === '/admin/cerita') return ceritaAdmin(req, env);
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405 });
     let p = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (p === '' || p.endsWith('/')) p += 'index.html';
@@ -275,7 +333,8 @@ export default {
     if (!key && MANIFEST[p + '.html']) key = MANIFEST[(p += '.html')];
     if (!key) return new Response('Halaman tidak ditemukan', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 
-    if (!boleh(PUBLIK.includes(p) || p.startsWith('img/') ? null : await tokenSah(env, req), p)) {
+    const tokP = PUBLIK.includes(p) || p.startsWith('img/') ? null : await tokenSah(env, req);
+    if (!boleh(tokP, p, tokP && p.startsWith('bonus/') ? await bacaRec(env, tokP.o) : null)) {
       const akt = await env.__STATIC_CONTENT.get(MANIFEST['aktivasi.html'], 'text');
       return new Response(req.method === 'HEAD' ? null : akt, { status: 401, headers: { 'content-type': TIPE.html, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     }

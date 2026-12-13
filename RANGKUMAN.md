@@ -68,3 +68,12 @@
   non_cod_purchase_triggers = public_upload, internal_upload, confirmed, **completed** (completed baru ditambah). Nilai = gross_revenue.
 - Dugaan kenapa Purchase belum pernah kecatat: pesanan QRIS/VA digital langsung loncat ke completed, sedangkan dulu cuma "confirmed" yang dicentang.
 - Event Meta "Purchase" dikunci Scalev (nggak bisa diubah, normal). Bukti final nunggu pembayaran lunas berikutnya → cek ads_get_dataset_stats pixel 1486442350310288, event Purchase.
+
+### Update 13 Des: fitur pancing testimoni (deploy 56e0d4d2)
+- **Kartu pamer**: pertama kali masuk halaman member, muncul kartu "Resmi punya 45 Mini Apps UMKM" (Satuan: 1) + tombol Bagikan ke Story/WA (share gambar + caption tag @usahadigitalid517). Muncul sekali (localStorage `mini:pamer`).
+- **Cerita 1 ketukan** (kartu "🎁 Bonus gratis" di member): ketuk 1 jawaban = langsung terkirim + izin testimoni (bisa dicabut lewat centang). Opsional: app paling kepake, cerita, nama & kota. Jawaban negatif tetap dapat bonus (bukan beli ulasan bagus). 1 cerita per pesanan (kirim ulang menimpa).
+- **Tantangan closing pertama** (Resell): upload screenshot → buka 2 bonus.
+- **3 PDF bonus** (`mini/panduan-pdf/bonus.js` → `dist/bonus/`, dikunci Worker per pesanan `rec.bonus`): cerita → Resell `caption` (30 Caption), Satuan/Pakai `checklist` (Checklist 7 Hari); closing → `skrip-wa` + `checklist`.
+- **Admin**: `/aktivasi?admin` → "Lihat testimoni & bukti closing" → kartu testimoni 1080×1350 siap upload (tombol Unduh) + screenshot closing.
+- Worker: `/saya`, `/cerita`, `/closing`, `/admin/cerita`; nama pembeli dari Scalev disimpan saat aktivasi baru (`rec.nama`). tes-worker 50/50 ✅.
+- **Video tutorial** tidak ada di repo: sudah ditarik dari KV Workers Sites ke `video-iklan/out/tutorial/` (di-ignore). Sesi baru yang mau deploy harus tarik lagi (KV namespace c7df8cd7838e48bca940959c61505f87, key `m/v-…/<nama>.<hash>.mp4`), kalau tidak `build.py` membuat dist tanpa video dan deploy menghapusnya.

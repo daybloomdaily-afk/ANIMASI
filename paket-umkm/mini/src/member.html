@@ -39,6 +39,16 @@ dialog .bar .btn{flex:1}
 .info.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}.info.salah{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .batas li{margin:6px 0;font-size:15px}
 [hidden]{display:none!important}
+.bonus{border:2px solid color-mix(in srgb,var(--b) 40%,var(--line))}
+.pil{display:grid;gap:8px;margin:10px 0}
+.pil button{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font:inherit;font-weight:650;color:inherit;cursor:pointer}
+.pil button:active{transform:scale(.98)}.pil button.dipilih{border-color:var(--b);background:color-mix(in srgb,var(--b) 14%,var(--card))}
+.bon{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin:6px 0;background:var(--card2);color:var(--ink);text-decoration:none;font-weight:650}
+.bon.kunci{opacity:.55}.bon small{display:block;font-weight:500;color:var(--mute)}
+#formCerita input,#formCerita select,#formCerita textarea,#formClosing input,#formClosing textarea{width:100%}
+#dPamer{background:transparent;max-width:min(380px,94vw)}#dPamer .kotak{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+#dPamer .kotak{max-height:92vh;overflow:auto}#dPamer h2{font-size:19px}
+#dPamer img{height:min(48vh,420px);width:auto;max-width:100%;border-radius:12px;display:block;margin:0 auto 10px}
 </style></head>
 <body>
 <header class="top" id="top"></header>
@@ -50,6 +60,37 @@ dialog .bar .btn{flex:1}
   <ol class="langkah" id="mulai"></ol>
   <a class="btn main wide" id="pdf" target="_blank" rel="noopener">Buka Panduan PDF lengkap</a>
   <p class="hint" style="margin-top:8px">Semua jawaban ada di video, Panduan PDF, dan <a href="#faq">FAQ</a>. Masih bingung? Tanya <a href="#asisten">Asisten AI</a>. Aplikasi error? <a href="#lapor">Lapor Gangguan</a>.</p>
+ </div>
+
+ <div class="card bonus" id="bonus"><h2>🎁 Bonus gratis buat kamu</h2>
+  <p class="hint" id="bonusKet"></p>
+  <div id="bonusDaftar"></div>
+  <div id="kotakCerita">
+   <h3 style="margin:14px 0 4px">Sejauh ini gimana? Ketuk 1 jawaban</h3>
+   <div class="pil" id="pilCerita"></div>
+   <p class="hint" style="font-size:13px">Dengan mengetuk, kamu setuju jawabanmu boleh kami tampilkan sebagai testimoni (nama disingkat, tanpa nomor/email). Nggak mau ditampilkan? Hapus centang di bawah setelah mengetuk.</p>
+   <form id="formCerita" hidden>
+    <div id="cInfo" class="info ok"></div>
+    <p class="hint">Opsional, biar ceritamu makin lengkap:</p>
+    <label class="f"><span>Aplikasi yang paling kepake</span><select id="cApp"></select></label>
+    <label class="f"><span>Cerita singkat (1–2 kalimat)</span><textarea id="cTeks" rows="2" maxlength="600" placeholder="Contoh: Dulu nyatet di buku, sekarang cukup dari HP"></textarea></label>
+    <label class="f"><span>Nama panggilan & kota</span><input id="cNama" maxlength="40" placeholder="Contoh: Rina, Makassar"></label>
+    <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="cIzin" checked style="width:auto"> Boleh ditampilkan sebagai testimoni</label>
+    <button class="btn main wide" id="cKirim">Simpan</button>
+   </form>
+  </div>
+  <div id="kotakClosing" hidden>
+   <h3 style="margin:16px 0 4px">🏆 Tantangan closing pertama</h3>
+   <p class="hint">Udah ada yang beli aplikasimu? Upload screenshot chat atau bukti transfernya (boleh coret nominal/nama pembeli). Langsung buka <b>2 bonus lagi</b>, dan ceritamu bisa kami tampilkan di IG @usahadigitalid517.</p>
+   <form id="formClosing">
+    <label class="f"><span>Screenshot bukti closing</span><input id="kGbr" type="file" accept="image/*" required></label>
+    <label class="f"><span>Aplikasi yang laku</span><select id="kApp"></select></label>
+    <label class="f"><span>Cerita singkat (opsional)</span><textarea id="kTeks" rows="2" maxlength="600" placeholder="Contoh: Ditawarin ke warung sebelah, langsung ambil Kasir"></textarea></label>
+    <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="kIzin" checked style="width:auto"> Boleh ditampilkan (nama pembeli & nominal disamarkan)</label>
+    <div id="kInfo" class="info" hidden></div>
+    <button class="btn main wide" id="kKirim">Kirim & buka bonus</button>
+   </form>
+  </div>
  </div>
 
  <div class="card isi"><h2>Isi paket kamu</h2><div id="isi"></div></div>
@@ -107,6 +148,14 @@ dialog .bar .btn{flex:1}
   <p class="hint">Kalau aplikasi tidak jalan seperti di panduan/video, laporkan lewat <a href="#lapor">Lapor Gangguan</a>. Kami perbaiki dan kirim versi perbaikan lewat update (dikabari lewat email). Garansi ini berupa perbaikan, bukan uang kembali, dan tidak termasuk permintaan fitur baru.</p>
  </div>
 </main>
+
+<dialog id="dPamer"><div class="kotak">
+ <h2 style="margin:4px 0 8px">Selamat, aplikasimu sudah aktif! 🎉</h2>
+ <img id="pamerImg" alt="Kartu pamer">
+ <p class="hint">Bagikan ke Story/WA biar teman tahu, dan tag <b>@usahadigitalid517</b>.</p>
+ <button class="btn main wide" type="button" id="pamerShare">Bagikan ke Story / WA</button>
+ <button class="btn wide" type="button" id="pamerTutup" style="margin-top:8px">Nanti aja</button>
+</div></dialog>
 
 <dialog id="dlg"><video id="vplay" controls playsinline preload="none"></video><div class="bar"><a class="btn sm" id="vunduh" download>Unduh</a><button class="btn sm" type="button" id="vtutup">Tutup</button></div></dialog>
 
@@ -185,4 +234,64 @@ $('#formLapor').onsubmit=async e=>{e.preventDefault();const b=$('#lKirim'),info=
   const d=await r.json();info.hidden=false;info.className='info '+(r.ok?'ok':'salah');info.textContent=d.pesan;if(r.ok)$('#formLapor').reset()
  }catch(err){info.hidden=false;info.className='info salah';info.textContent='Tidak tersambung ke internet. Coba lagi.'}
  finally{b.disabled=false}};
+
+// ---- Kartu pamer (sekali, pertama masuk) ----
+const IG='@usahadigitalid517',JML=PAKET.satuan?1:APPS.length;
+function kartuPamer(){const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,'#0f766e');gr.addColorStop(1,'#134e4a');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ g.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<9;i++){g.beginPath();g.arc(120+i*130,260+(i%3)*90,40+i*6,0,7);g.fill()}
+ g.fillStyle='#fff';g.textAlign='center';g.font='800 64px system-ui,sans-serif';g.fillText('Resmi punya 🎉',540,620);
+ g.font='900 300px system-ui,sans-serif';g.fillStyle='#fde047';g.fillText(String(JML),540,950);
+ g.fillStyle='#fff';g.font='800 92px system-ui,sans-serif';g.fillText(JML>1?'Mini Apps UMKM':'Mini App UMKM',540,1090);
+ g.font='600 50px system-ui,sans-serif';g.fillStyle='rgba(255,255,255,.85)';
+ (PAKET.resell?['Siap dipakai & dijual ulang','atas nama usahaku sendiri']:['Kasir, stok, catatan usaha','sekarang cukup dari HP']).forEach((t,i)=>g.fillText(t,540,1230+i*70));
+ g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.roundRect(240,1560,600,110,55);g.fill();g.fillStyle='#fff';g.font='700 52px system-ui,sans-serif';g.fillText(IG,540,1633);
+ return c}
+const capPamer=()=>`Akhirnya punya ${JML>1?JML+' Mini Apps UMKM':'Mini App UMKM'} 🎉 ${PAKET.resell?'Siap dipakai sendiri & dijual ulang atas nama usahaku.':'Catatan usaha sekarang rapi dari HP.'} Makasih ${IG}!`;
+if(!localStorage.getItem('mini:pamer')){
+ const cv=kartuPamer(),dp=$('#dPamer');$('#pamerImg').src=cv.toDataURL('image/jpeg',.85);
+ const selesai=()=>{localStorage.setItem('mini:pamer','1');dp.close()};
+ $('#pamerTutup').onclick=selesai;
+ $('#pamerShare').onclick=()=>cv.toBlob(async bl=>{const f=new File([bl],'mini-apps-umkm.jpg',{type:'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:capPamer()});
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click();try{await navigator.clipboard.writeText(capPamer())}catch(e){}alert('Gambar tersimpan. Teks caption sudah disalin, tinggal tempel di Story/WA.')}
+   selesai()}catch(e){/* batal share: biarkan dialog terbuka */}},'image/jpeg',.9);
+ setTimeout(()=>dp.showModal(),600)}
+
+// ---- Bonus: cerita 1 ketukan + tantangan closing ----
+const BONUS={caption:['30 Caption & Ide Konten Jualan Aplikasi','Tinggal salin-tempel buat posting'],
+ 'skrip-wa':['Skrip Chat WA: dari Tanya sampai Repeat Order','Balasan siap pakai buat calon pembeli'],
+ checklist:['Checklist 7 Hari Usaha Lebih Rapi',PAKET.resell?'Boleh kamu bagikan ke pembelimu':'Langkah harian pakai Mini Apps']};
+const BON_CERITA=PAKET.resell?'caption':'checklist',BON_CLOSING=['skrip-wa','checklist'];
+let punya=[];
+function tampilBonus(){const daftar=[BON_CERITA,...(PAKET.resell?BON_CLOSING.filter(x=>x!==BON_CERITA):[])];
+ $('#bonusDaftar').innerHTML=daftar.map(k=>{const ok=punya.includes(k),syarat=k===BON_CERITA?'Ketuk 1 jawaban di bawah':'Kirim bukti closing pertama';
+  return ok?`<a class="bon" href="../../bonus/${k}.pdf" target="_blank" rel="noopener">${ubin('clipboard','Keuangan')}<span>${esc(BONUS[k][0])}<small>${esc(BONUS[k][1])} · ketuk untuk buka PDF</small></span></a>`
+   :`<div class="bon kunci">🔒<span>${esc(BONUS[k][0])}<small>${syarat}</small></span></div>`}).join('');
+ $('#bonusKet').textContent=PAKET.resell?'Ada 3 PDF bonus. Satu kebuka cukup dengan 1 ketukan, dua lagi kebuka waktu kamu closing pertama.':'Ketuk 1 jawaban di bawah, PDF bonusnya langsung kebuka.'}
+const PILIHAN=[['Gampang dipakai, langsung jalan 👍',1],['Catatan usaha jadi lebih rapi 📒',1],['Murah banget buat isi sebanyak ini 💰',1],
+ ...(PAKET.resell?[['Udah mulai saya tawarkan ke UMKM 🚀',1]]:[]),['Belum sempat dicoba / masih bingung 😅',0]];
+$('#pilCerita').innerHTML=PILIHAN.map(([t],i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('');
+const opsApp='<option value="">— pilih —</option>'+APPS.map(a=>`<option>${esc(a.judul)}</option>`).join('');$('#cApp').innerHTML=opsApp;$('#kApp').innerHTML=opsApp;
+let pilihanCerita=null;
+const kirimCerita=async()=>{const [t,pos]=PILIHAN[pilihanCerita];
+ const r=await fetch('/cerita',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pilihan:t,positif:!!pos,app:$('#cApp').value,teks:$('#cTeks').value,nama:$('#cNama').value,izin:$('#cIzin').checked})});
+ const d=await r.json();if(d.bonus){punya=d.bonus;tampilBonus()}return {ok:r.ok,d}};
+$('#pilCerita').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ pilihanCerita=+b.dataset.i;[...$('#pilCerita').children].forEach(x=>x.classList.toggle('dipilih',x===b));
+ try{const {d}=await kirimCerita();$('#formCerita').hidden=false;
+  $('#cInfo').textContent=PILIHAN[pilihanCerita][1]?(d.pesan||'Terkirim ✅'):'Makasih udah jujur 🙏 Bonusmu tetap kebuka. Coba mulai dari video "Mulai dari sini", atau tanya Asisten AI di bawah.'}
+ catch(err){alert('Tidak tersambung ke internet. Coba lagi.')}};
+$('#formCerita').onsubmit=async e=>{e.preventDefault();const b=$('#cKirim');b.disabled=true;
+ try{const {ok,d}=await kirimCerita();$('#cInfo').textContent=ok?'Tersimpan ✅ Makasih ceritanya!':(d.pesan||'Gagal, coba lagi.')}catch(err){$('#cInfo').textContent='Tidak tersambung ke internet.'}finally{b.disabled=false}};
+if(PAKET.resell)$('#kotakClosing').hidden=false;
+$('#formClosing').onsubmit=async e=>{e.preventDefault();const b=$('#kKirim'),info=$('#kInfo');b.disabled=true;
+ try{const gambar=await kecilkan($('#kGbr').files[0]);
+  const r=await fetch('/closing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({gambar,app:$('#kApp').value,teks:$('#kTeks').value,nama:$('#cNama').value,izin:$('#kIzin').checked})});
+  const d=await r.json();info.hidden=false;info.className='info '+(r.ok?'ok':'salah');info.textContent=d.pesan;if(d.bonus){punya=d.bonus;tampilBonus()}if(r.ok)$('#formClosing').reset()}
+ catch(err){info.hidden=false;info.className='info salah';info.textContent='Tidak tersambung ke internet. Coba lagi.'}finally{b.disabled=false}};
+tampilBonus();
+fetch('/saya',{method:'POST'}).then(r=>r.json()).then(d=>{if(!d.bonus)return;punya=d.bonus;tampilBonus();
+ if(d.nama&&!$('#cNama').value)$('#cNama').value=d.nama.split(' ')[0];
+ if(d.cerita)$('#kotakCerita').querySelector('h3').textContent='Makasih udah cerita! Mau ubah jawabanmu?'}).catch(()=>{});
 </script></body></html>

@@ -129,6 +129,12 @@ shutil.copytree(SRC / 'panduan', R / 'panduan')
 for nama, ke in (('panduan.pdf', vdir / 'panduan.pdf'), ('panduan-lengkap.pdf', R / 'panduan-lengkap.pdf')):
     if (PDF / nama).exists(): shutil.copy(PDF / nama, ke)
     else: print('  !! PDF belum ada:', nama)
+# bonus testimoni (dibuat oleh panduan-pdf/bonus.js), dikunci Worker per pesanan
+BON = DIST / 'bonus'; shutil.rmtree(BON, ignore_errors=True); BON.mkdir()
+for nama in ('caption', 'skrip-wa', 'checklist'):
+    f = PDF / f'bonus-{nama}.pdf'
+    if f.exists(): shutil.copy(f, BON / f'{nama}.pdf')
+    else: print('  !! bonus belum ada:', f.name)
 # halaman aktivasi (Worker menampilkannya kalau perangkat belum aktif)
 akt = (SRC / 'aktivasi.html').read_text().replace('/*CSS*/', css).replace('/*IKON*/', ikon)
 akt = akt.replace('/*APPS*/[]', json.dumps([{'slug': a['slug'], 'judul': a['judul']} for a in apps], ensure_ascii=False).replace('</', '<\\/'))
