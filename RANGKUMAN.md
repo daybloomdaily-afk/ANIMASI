@@ -42,3 +42,15 @@
   - Teks lengkap di paket-umkm/iklan/ads-pack-usaha-digital.md.
 - Worker sementara tmp-iklan-ud sudah dihapus.
 - Berikutnya: (1) konsep gambar iklan baru pengganti Gambar 1 (120251216567210069) & Gambar 2 (120251216567240069), tunggu ACC bos; (2) besok cek performa, pause iklan yang jelek.
+
+### Update 13 Des 2026 — gambar iklan baru (desain bos) tayang
+- Bos bikin sendiri 2 gambar dari konsep v7 (hijau neon): `paket-umkm/iklan/gambar-7-bos.png` (Eranya Mini Apps) & `gambar-8-bos.png` (Semua Sudah Jadi + harga).
+- Iklan baru ACTIVE (review Meta) di ad set 120251216552310069:
+  - UD - Gambar 7 Eranya Mini Apps: ad 120251234543810069, creative 4736949999871407 (Copy E)
+  - UD - Gambar 8 Semua Sudah Jadi: ad 120251234543850069, creative 994556263396919 (Copy F)
+- Gambar 1 (120251216567210069) & Gambar 2 (120251216567240069) di-PAUSE, tidak dihapus.
+- V5/V6 sosmed sudah lolos review (ACTIVE).
+- Draf gambar Claude yang tidak dipakai: gambar-3..6 (generator buat-gambar-v6.py / v7.py).
+- Worker sementara tmp-iklan-ud dihapus lagi.
+- Berikutnya: cek performa (V1–V6, Gambar 7–8), pause yang jelek. Catatan: gambar 7 ada teks "penghasilan makin maksimal" (klaim penghasilan tanpa angka) — pantau kalau Meta menolak.
+
