@@ -193,3 +193,12 @@
 - **Usulan landing (BELUM dikerjakan, tunggu ACC bos):** (1) semua tombol beli langsung ke `#beli`; (2) event pixel custom saat form terlihat + saat mulai isi (tahu bocor di mana: sebelum form atau di form). Lalu `build.py` + `kirim.py` ke page 418914.
 - **Follow-up WA:** template di `paket-umkm/FOLLOWUP-WA.md` masih tunggu ACC bos lalu bos tempel di dashboard Scalev (tidak bisa lewat API).
 - **Pengingat terjadwal:** 16 Des 09.00 WITA (trig_01WD7jFnnwhX2WWwYumrTdnr) → cek iklan, aturan ≥Rp15rb tanpa IC → usul pause + nyalakan V10.
+
+### Update 14 Des malam: landing diperbaiki & terkirim (bos: "eksekusi semua, perbaiki yang bikin gagal checkout")
+- Follow-up WA pembeli lama: **tidak dilakukan** (bos).
+- `landing/src.html` → build → `kirim.py 418914` (display 4486265, terbit, dicek via API):
+  1. Tombol "Beli Sekarang" (header) & tombol hero langsung ke form `#beli` (sebelumnya ke `#harga`, harus klik 2x).
+  2. **Bug race diperbaiki:** dulu kalau data toko Scalev belum siap saat halaman selesai dimuat, tombol BAYAR selalu menampilkan "Halaman belum siap…" lalu reload (pembeli di sinyal lemah tidak bisa checkout). Sekarang halaman menunggu data Scalev sampai 20 dtk di latar + 10 dtk lagi saat tombol ditekan; kalau tetap gagal, pesan jelas tanpa reload paksa.
+  3. Event Pixel custom (lewat `window.fbq` kalau ada): `LihatForm`, `MulaiIsiForm`, `KlikBayar`, `GagalValidasi {alasan}`, `ErrorCheckout {alasan}`, `PesananDibuat`, `LanjutBayar`, `SimpanLinkWA`. Belum terbukti Scalev menyediakan `fbq` di halaman → cek `ads_get_dataset_stats` pixel 1486442350310288 setelah ada pengunjung.
+- Tes Playwright (Scalev tiruan): toko siap langsung ✅, telat 3 dtk ✅ (versi lama gagal di kasus ini), tidak pernah siap → pesan jelas ✅, validasi email2 ✅, 0 error JS.
+- Tracking Scalev tetap: page_open PageView+ViewContent, form_submit InitiateCheckout+AddPaymentInfo.

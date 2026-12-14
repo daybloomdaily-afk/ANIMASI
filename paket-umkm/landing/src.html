@@ -261,7 +261,7 @@ footer a{color:var(--f)}
 <nav class="nav"><div class="nav-in">
  <a class="logo" href="#"><i>✓</i>45 Apps Siap Jual</a>
  <ul><li><a href="#demo">Cara Kerja</a></li><li><a href="#masalah">Masalah</a></li><li><a href="#bonus">Bonus</a></li><li><a href="#harga">Harga</a></li></ul>
- <a class="btn btn-v btn-sm" href="#harga">Beli Sekarang</a>
+ <a class="btn btn-v btn-sm" href="#beli">Beli Sekarang</a>
 </div></nav>
 
 <header class="hero"><div class="w">
@@ -276,7 +276,7 @@ footer a{color:var(--f)}
  </div>
  <p class="lead"><b>45 aplikasi usaha untuk UMKM</b> — kasir, stok, nota, catatan utang, buku kas, HPP, laundry, kos, dan lainnya. Isi <b>nama + logo + nomor WA kamu</b>, unduh, online-kan gratis. Jadi produk digitalmu sendiri, <b>siap kamu jual lagi.</b></p>
  <div class="cta-w">
-  <a class="btn btn-v" href="#harga">Ambil 45 Aplikasinya — Rp99.000 →</a>
+  <a class="btn btn-v" href="#beli">Ambil 45 Aplikasinya — Rp99.000 →</a>
   <div class="harga-h">Harga normal <s>Rp199.000</s> · <b>naik lagi 1 Januari</b></div>
   <a class="btn btn-g" href="#demo">Lihat Cara Kerjanya</a>
  </div>
@@ -588,35 +588,49 @@ function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('
 // nomor WA: 08xx / +62 / 62 / 8xx -> 62xxxxxxxxx
 function normWa(x){let d=String(x||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
 const tampilWa=d=>'0'+d.slice(2).replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3');
-function mulaiCheckout(){
- const S=window.Scalev,data=S&&S.data&&S.data.get&&S.data.get(),store=data&&data.store;
- const sel=$('#bayar');
- pasangCekEmail();
- if(!store){sel.innerHTML='<option value="">QRIS / Virtual Account</option>';
-  // data toko belum siap: jangan biarkan tombol diam / halaman reload
-  $('#form').addEventListener('submit',e=>{e.preventDefault();galat('Halaman belum siap memuat pembayaran. Muat ulang halaman ini, lalu coba lagi.');setTimeout(()=>location.reload(),2500)});
-  return}
+// catat titik bocor ke Pixel (event custom, tidak mengganggu event Scalev)
+const lacak=(n,p)=>{try{window.fbq&&window.fbq('trackCustom',n,p||{})}catch(e){}};
+const sudah={};const sekali=(n,p)=>{if(!sudah[n]){sudah[n]=1;lacak(n,p)}};
+function ambilStore(){const S=window.Scalev,d=S&&S.data&&S.data.get&&S.data.get();return d&&d.store}
+// data toko Scalev kadang belum siap saat halaman baru terbuka: tunggu dulu, jangan langsung menyerah
+function tungguStore(ms){return new Promise(res=>{const t0=Date.now();(function c(){const s=ambilStore();if(s)return res(s);if(Date.now()-t0>ms)return res(null);setTimeout(c,300)})()})}
+let siap=false;
+function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
  // harga asli dari Scalev (kalau beda dengan halaman, ikut Scalev)
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{for(const k in PAKET)if(PAKET[k].varian===v.uniqueId)HARGA[k]=Number(v.price)}));
  gambarPilihan();
  const ops=store.paymentMethodOptions||[];
- sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('');
- $('#form').addEventListener('submit',async e=>{
+ if(ops.length)sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('')}
+function mulaiCheckout(){
+ const sel=$('#bayar'),fm=$('#form');
+ pasangCekEmail();
+ sel.innerHTML='<option value="">QRIS / Virtual Account</option>';
+ tungguStore(20000).then(s=>{if(s)siapkan(s)});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sekali('LihatForm');io.disconnect()}});io.observe(fm)}
+ fm.addEventListener('focusin',()=>sekali('MulaiIsiForm'));
+ const gagal=(alasan,t)=>{lacak('GagalValidasi',{alasan});return galat(t)};
+ fm.addEventListener('submit',async e=>{
   e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
+  lacak('KlikBayar',{paket:pilih});
   const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
-  if(nama.length<3)return galat('Isi nama lengkap dulu.');
+  if(nama.length<3)return gagal('nama','Isi nama lengkap dulu.');
   const waN=normWa(wa);
-  if(!/^628\d{8,11}$/.test(waN))return galat('Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
-  if(!/^\S+@\S+\.\S+$/.test(email))return galat('Email belum benar. Link akses dikirim ke email ini.');
-  {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return galat('Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
-  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return galat('Email yang diketik ulang belum sama. Cek lagi ya, link akses dikirim ke email ini.')}
-  if(!sel.value)return galat('Pilih cara bayar.');
+  if(!/^628\d{8,11}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
+  if(!/^\S+@\S+\.\S+$/.test(email))return gagal('email','Email belum benar. Link akses dikirim ke email ini.');
+  {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return gagal('email_saran','Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
+  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return gagal('email2','Email yang diketik ulang belum sama. Cek lagi ya, link akses dikirim ke email ini.')}
   b.disabled=true;b.style.opacity=.7;
+  const S=window.Scalev;
+  if(!siap){galat('Menyiapkan pembayaran, tunggu sebentar…');const s=await tungguStore(10000);
+   if(!s){lacak('ErrorCheckout',{alasan:'toko_belum_siap'});b.disabled=false;b.style.opacity=1;return galat('Halaman pembayaran belum termuat (sinyal lemah?). Muat ulang halaman ini lalu tekan BAYAR SEKARANG lagi. Isianmu perlu diisi ulang.')}
+   siapkan(s);galat('')}
+  if(!$('#bayar').value){b.disabled=false;b.style.opacity=1;return gagal('cara_bayar','Pilih cara bayar.')}
   try{
-   const order=await S.checkout.createOrder({customer:{name:nama,phone:wa,email},items:[{type:'product',variantUniqueId:PAKET[pilih].varian,quantity:1}],paymentMethod:sel.value});
+   const order=await S.checkout.createOrder({customer:{name:nama,phone:wa,email},items:[{type:'product',variantUniqueId:PAKET[pilih].varian,quantity:1}],paymentMethod:$('#bayar').value});
+   lacak('PesananDibuat',{paket:pilih});
    const ke=typeof order.redirectUrl==='string'?order.redirectUrl.trim():'';
    const link=ke||(typeof order.publicOrderUrl==='string'?order.publicOrderUrl:'');
-   const lanjut=()=>{if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
+   const lanjut=()=>{lacak('LanjutBayar');if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
    galat('');
    if(!link){f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>';return}
    const teks='Link pembayaran Mini Apps UMKM'+(order.orderId?' (pesanan #'+order.orderId+')':'')+':\n'+link+'\n\nBuka link ini kalau halaman bayar ketutup.';
@@ -625,9 +639,9 @@ function mulaiCheckout(){
     +'<a class="btn-wa" id="kirimWa" target="_blank" rel="noopener" href="https://wa.me/'+waN+'?text='+encodeURIComponent(teks)+'">📲 Kirim link ini ke WhatsApp-ku</a>'
     +'<button type="button" class="btn btn-v btn-b" id="lanjutBayar">LANJUT KE PEMBAYARAN →<small>Scan QRIS / bayar virtual account</small></button></div>';
    $('#lanjutBayar').onclick=lanjut;
-   $('#kirimWa').addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText(link)}catch(e){}});
+   $('#kirimWa').addEventListener('click',()=>{lacak('SimpanLinkWA');try{navigator.clipboard&&navigator.clipboard.writeText(link)}catch(e){}});
    f.scrollIntoView({block:'start'})
-  }catch(err){galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
+  }catch(err){lacak('ErrorCheckout',{alasan:String((err&&err.message)||'gagal').slice(0,80)});galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
  });
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mulaiCheckout,{once:true}):mulaiCheckout();
