@@ -458,7 +458,7 @@ footer a{color:var(--f)}
   <div class="ex"><b>EKSKLUSIF PEMBELI</b><p>Panduan PDF lengkap + Asisten AI 24 jam + Garansi Berfungsi: kalau aplikasinya nggak jalan, lapor lewat form, kami perbaiki.</p></div>
   <a class="btn btn-v btn-b" href="#beli">Ya, Saya Ambil Paketnya — Rp99.000<small>Akses dikirim ke email setelah bayar</small></a>
   <p class="nt" style="margin-top:12px">Cuma butuh 1 aplikasi untuk usaha sendiri? Pilih <b>Satuan Rp25.000</b> di formulir bawah (tanpa hak jual ulang).</p>
-  <p class="tr">🔒 QRIS & virtual account semua bank · Dicek otomatis</p>
+  <p class="tr">🔒 QRIS, DANA, OVO, ShopeePay & virtual account · Dicek otomatis</p>
  </div>
  <div class="gar"><div class="sh">🛡️</div><div><b>Garansi Berfungsi.</b> Kalau aplikasinya nggak jalan di HP atau laptop kamu, lapor lewat form Lapor Gangguan, kami perbaiki sampai bisa dipakai.</div></div>
 </div></section>
@@ -477,7 +477,7 @@ footer a{color:var(--f)}
   <div id="cekemail" class="cekemail" hidden></div>
   <div id="galat" role="alert"></div>
   <button class="btn btn-v btn-b" id="kirim" type="submit">BAYAR SEKARANG<small>Pembayaran aman & dicek otomatis</small></button>
-  <div class="aman">🔒 QRIS & virtual account semua bank · Garansi Berfungsi</div>
+  <div class="aman">🔒 QRIS, DANA, OVO, ShopeePay & virtual account · Garansi Berfungsi</div>
  </form>
 </div></section>
 
@@ -597,13 +597,14 @@ function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
  // harga asli dari Scalev (kalau beda dengan halaman, ikut Scalev)
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{for(const k in PAKET)if(PAKET[k].varian===v.uniqueId)HARGA[k]=Number(v.price)}));
  gambarPilihan();
- const ops=store.paymentMethodOptions||[];
+ const urut=v=>v==='qris'?0:EWALLET.test(v)?1:2;
+ const ops=(store.paymentMethodOptions||[]).slice().sort((a,b)=>urut(a.value)-urut(b.value));
  if(ops.length)sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('');
  tipBayar()}
 const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
 function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
- t.textContent=EWALLET.test(v)?'Aplikasi e-wallet terbuka otomatis, tinggal konfirmasi bayar.'
-  :v==='qris'?'Bayar di HP ini? Screenshot kode QR → buka GoPay/DANA/OVO/ShopeePay/m-banking → Scan → pilih gambar dari Galeri.'
+ t.textContent=EWALLET.test(v)?'Tanpa scan: ikuti petunjuk di halaman bayar, lalu konfirmasi di aplikasi e-wallet kamu.'
+  :v==='qris'?'Punya DANA/OVO/ShopeePay? Pilih langsung di daftar ini, tanpa scan. Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri.'
   :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
 function mulaiCheckout(){
  const sel=$('#bayar'),fm=$('#form');
