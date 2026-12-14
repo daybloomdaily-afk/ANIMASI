@@ -119,3 +119,9 @@
 - Keputusan bos: **follow-up manual gratis**. Ternyata Scalev sudah punya template follow-up chat manual per toko (Follow Up 1–4 dll, belum WABA) → tidak perlu bikin halaman baru. Draf 3 teks di `paket-umkm/FOLLOWUP-WA.md`, tunggu ACC bos lalu bos tempel di dashboard Scalev (teks template tidak bisa diubah via API).
 - Pertanyaan pembeli: bos jawab di HP; yang susah di-paste ke Claude.
 - Saran: nama profil WA Business = "Usaha Digital Id" + logo sama dengan IG, biar pembeli percaya.
+
+### Update 14 Des pagi: cek iklan (12–14 Des)
+- Total Rp111rb, 116 buka landing (±Rp960/buka), 3 InitiateCheckout (G8, V4, V3), 3 pesanan asli, 1 lunas (Winda Rp99rb). Purchase pixel masih 0 (belum ada lunas baru sejak trigger completed).
+- Ad set optimasi InitiateCheckout (bukan Purchase) — tepat untuk volume kecil.
+- Per iklan aktif: G7 Rp25,6rb/17 buka/0 IC; G8 Rp13,4rb/17/1 IC (terbaik); V4 Rp11,6rb/11/1; V3 Rp8,4rb/5/1; V6 Rp7,9rb/1/0 (Meta hampir tidak menayangkan); V5 Rp5,4rb/7/0.
+- Saran ke bos (belum dieksekusi): data masih kecil, jangan banyak pause; opsi pause V6. Kebocoran terbesar = pembeli tidak bayar (1 dari 3) → follow-up WA.
