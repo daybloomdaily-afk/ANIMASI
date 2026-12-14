@@ -213,3 +213,9 @@
 - 2 pesanan baru setelah landing diperbaiki (22.57 & 23.02 WIB, utm fb & ig, QRIS, Rp99rb): masih pending, email akses **terkirim** (delivered).
 - 1 pesanan lama (10.37 WIB, VA BRI) dari pembeli yang emailnya salah lagi (permanent_fail). Bos: tidak follow-up pesanan lama.
 - Total pesanan asli: 6, lunas 1. Pixel per jam belum menampilkan event jam 23.00 WITA (telat) → dicek 16 Des.
+
+### Update 15 Des: kenapa pesanan belum dibayar (diagnosa, BELUM ada perubahan)
+- Pesanan asli pending: Thomas **3x** (VA Mandiri 13 Des, VA BRI 14 Des, QRIS 15 Des 02.29 WIB, email sudah benar), David (QRIS), Nano (QRIS), Ard (lama). QRIS David/Nano/Thomas masih berlaku s.d. 16-17 Des. Nomor WA ada di Scalev (jangan tulis data pembeli di repo publik). Lunas tetap cuma Winda (sebelum ada langkah "Simpan link").
+- Pixel 14 Des: LihatForm 6 > MulaiIsiForm 3 > KlikBayar 3 > PesananDibuat 2 > **LanjutBayar 1**, SimpanLinkWA 1. Ada pembeli yang berhenti di kotak "Simpan link pembayaran" (langkah tambahan kita) dan tidak pernah lihat QR.
+- Semua pembeli pakai HP Android di browser dalam app FB/IG: QRIS tampil di HP yang sama, tidak bisa di-scan langsung (harus screenshot > e-wallet > upload dari galeri). VA harus buka app bank.
+- Usulan (tunggu ACC bos): (1) hapus kotak "Simpan link", langsung ke halaman bayar; (2) petunjuk singkat bayar QRIS di HP yang sama dekat tombol bayar; (3) bos WA Thomas, David, Nano (QRIS masih berlaku); (4) ACC template FOLLOWUP-WA.md.
