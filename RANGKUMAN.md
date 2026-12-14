@@ -207,3 +207,9 @@
 - Bos: landing di HP sudah dicoba, tombol Beli Sekarang langsung ke form ✅.
 - **V10 Buka Isinya (120251243744830069) dinyalakan** (bos: kerjakan sampai beres) → ACTIVE, sedang review Meta. Aktif sekarang 6: V3, V4, V5, V9, V10, Gambar 8.
 - Pixel sampai ±23.58 WITA 14 Des belum menampilkan event custom landing (data Pixel telat ±30–60 mnt) → dicek lagi 16 Des.
+
+### Update 15 Des 00.10 WITA: 2 pesanan baru + error dashboard Scalev
+- Error di dashboard Scalev ("System under maintenance", panel saldo/Withdraw "status code 400") = maintenance di sisi Scalev. API Scalev tetap jalan dan checkout landing jalan (pesanan masuk). Tidak ada yang perlu diubah di pihak kita.
+- 2 pesanan baru setelah landing diperbaiki (22.57 & 23.02 WIB, utm fb & ig, QRIS, Rp99rb): masih pending, email akses **terkirim** (delivered).
+- 1 pesanan lama (10.37 WIB, VA BRI) dari pembeli yang emailnya salah lagi (permanent_fail). Bos: tidak follow-up pesanan lama.
+- Total pesanan asli: 6, lunas 1. Pixel per jam belum menampilkan event jam 23.00 WITA (telat) → dicek 16 Des.
