@@ -137,3 +137,18 @@
 - Modul bersama `paket-umkm/hf_umum.py` (scene, subtitle karaoke, tulis index). Regenerasi: `python3 gen.py` di folder masing-masing, lalu render.
 - Worker sementara `tmp-transkrip` + KV-nya sudah dihapus.
 - Langkah berikut: bos cek video → kalau oke, upload ke ad set 120251216552310069 sebagai iklan baru, pause V6 (dan G7 kalau masih 0 checkout). Tanya dulu sebelum ubah iklan.
+
+### Update 14 Des sore: V7/V8 ditolak → bikin V9 & V10 pendek (BACA INI DULU)
+**Status:** bos nolak V7/V8: kepanjangan (36–39 dtk) dan SFX asal tempel, nggak nyambung cerita. V7/V8 JANGAN diupload.
+**Berikutnya:** bos kirim 2 MP3 ElevenLabs (V9 & V10) dari naskah di `paket-umkm/iklan/KONSEP-V9-V10.md`. Target 18–20 dtk.
+
+**Cara kerja (sudah terbukti di V7/V8, ulangi):**
+1. Folder baru `paket-umkm/iklan-hf-v9` & `-v10`: salin scaffold dari `iklan-hf-v8` (assets/vendor, ikon, app, musik, sfx-pack, hyperframes.json, package.json, meta.json → ganti id). Generator pola `gen.py` + modul `paket-umkm/hf_umum.py` (scene, captions karaoke top=1120, tulis).
+2. Transkrip kata per kata: Gemini 401 (diblokir), Cloudflare AI REST nggak bisa, *.workers.dev diblokir proxy. Caranya: worker sementara + binding AI + KV + cron `* * * * *` (whisper-large-v3-turbo, bahasa id), upload audio 16k mp3 sebagai base64 ke KV `in:a`, baca `out:a` lewat API Cloudflare. Akun bd7048aeab1ded4355d47b75596e3488. **Hapus worker + KV setelah selesai.**
+3. Padatkan jeda: silencedetect, lalu potong jeda antar-kata >0,28 dtk jadi ±0,2 dtk, loudnorm -16 LUFS. Transkrip ulang audio final buat cek nggak ada kata kepotong.
+4. Layout aman Reels: teks di y 288–1248, x 120–888. `check --json --safe-zone reels`, snapshot, lihat frame, render `render -q delivery -o renders/V9.mp4`, kirim MP4 ke bos.
+5. Jebakan: `Kata.t()` cocokkan kata tanpa huruf besar/tanda baca dan ambil yang PERTAMA. Untuk kata yang muncul lebih dari sekali, pakai `t("kata", setelah_detik)`. Elemen class `lay` awalnya tersembunyi.
+
+**Aturan SFX baru (wajib):** paling banyak 5–6 bunyi per video, cuma untuk kejadian yang kelihatan di layar (spidol coret harga, kasir menyala "kring", ketikan nama brand, kardus dibuka, klik tombol). Pindah layar cukup musik, tanpa whoosh. Bunyi yang belum ada di pack: cari yang bebas lisensi (skill media-use).
+
+**Masih nunggu bos:** ACC teks FOLLOWUP-WA.md; WA Thomas & Ard; RESEND_KEY; pause V6 (belum di-pause); upload iklan baru setelah video disetujui (tanya dulu).
