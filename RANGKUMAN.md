@@ -168,3 +168,7 @@
 - Advantage+ creative enhancement dimatikan (sama seperti iklan lain). Tombol Pesan Sekarang → https://miniapps.myscalev.com/promo.
 - Upload: `ads_create_upload_url` belum aktif untuk akun ini → pakai worker sementara `tmp-iklan-ud` (KV) + `ads_creative_upload_media` URL. Worker + KV sudah dihapus (dicek: tinggal `mini-apps`).
 - Berikutnya: ±16 Des cek performa semua iklan aktif (V3, V4, V5, V6, G7, G8, V9); yang lesu di-pause dan V10 dinyalakan.
+
+### Update 14 Des: bungkus data Untung Bersih Kuliner (1 aplikasi, BUKAN paket 45)
+- Branch `claude/eloquent-brown-ygte1n` sudah digabung (fast-forward) ke `claude/pensive-clarke-yvhmzh`.
+- Bos mau konsep jualan aplikasi kuliner di Claude chat sampai siap jual. Bungkusan: `paket-umkm/untung-bersih-kuliner/` → `BRIEF-UNTUNG-BERSIH-KULINER.md` (ringkasan + yang kurang sebelum jual), `riset-lengkap.md` (kutipan asli rangkuman A–F20), `screenshot/01–17`. Kode tetap di `paket-umkm/app/` + `paket-umkm/supabase/`. ZIP lengkap dikirim ke bos lewat chat.
