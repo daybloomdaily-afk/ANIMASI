@@ -1,0 +1,407 @@
+[
+{
+"text": "Sembilan",
+"start": 0.0,
+"end": 0.5
+},
+{
+"text": "puluh",
+"start": 0.5,
+"end": 0.8
+},
+{
+"text": "sembilan",
+"start": 0.8,
+"end": 1.1
+},
+{
+"text": "ribu",
+"start": 1.1,
+"end": 1.54
+},
+{
+"text": "biasanya",
+"start": 1.54,
+"end": 2.42
+},
+{
+"text": "dapat",
+"start": 2.42,
+"end": 2.72
+},
+{
+"text": "apa?",
+"start": 2.72,
+"end": 3.12
+},
+{
+"text": "Dua",
+"start": 3.32,
+"end": 3.66
+},
+{
+"text": "kali",
+"start": 3.66,
+"end": 3.9
+},
+{
+"text": "ngopi",
+"start": 3.9,
+"end": 4.22
+},
+{
+"text": "di",
+"start": 4.22,
+"end": 4.32
+},
+{
+"text": "kafe",
+"start": 4.32,
+"end": 4.74
+},
+{
+"text": "atau",
+"start": 4.74,
+"end": 5.42
+},
+{
+"text": "kuota",
+"start": 5.42,
+"end": 6.02
+},
+{
+"text": "internet",
+"start": 6.02,
+"end": 6.38
+},
+{
+"text": "sebulan?",
+"start": 6.38,
+"end": 6.9
+},
+{
+"text": "Di",
+"start": 7.1,
+"end": 7.46
+},
+{
+"text": "sini",
+"start": 7.46,
+"end": 7.88
+},
+{
+"text": "kamu",
+"start": 7.88,
+"end": 8.42
+},
+{
+"text": "dapat",
+"start": 8.42,
+"end": 8.72
+},
+{
+"text": "empat",
+"start": 8.72,
+"end": 9.22
+},
+{
+"text": "puluh",
+"start": 9.22,
+"end": 9.48
+},
+{
+"text": "lima",
+"start": 9.48,
+"end": 9.72
+},
+{
+"text": "aplikasi",
+"start": 9.72,
+"end": 10.4
+},
+{
+"text": "usaha,",
+"start": 10.4,
+"end": 10.86
+},
+{
+"text": "kasir,",
+"start": 11.06,
+"end": 11.56
+},
+{
+"text": "stok,",
+"start": 11.8,
+"end": 12.14
+},
+{
+"text": "nota,",
+"start": 12.38,
+"end": 12.7
+},
+{
+"text": "utang,",
+"start": 13.04,
+"end": 13.4
+},
+{
+"text": "buku",
+"start": 13.58,
+"end": 13.86
+},
+{
+"text": "kas,",
+"start": 13.86,
+"end": 14.14
+},
+{
+"text": "sampai",
+"start": 14.36,
+"end": 14.9
+},
+{
+"text": "laundry",
+"start": 14.9,
+"end": 15.32
+},
+{
+"text": "dan",
+"start": 15.32,
+"end": 15.58
+},
+{
+"text": "kos.",
+"start": 15.58,
+"end": 15.92
+},
+{
+"text": "Bukan",
+"start": 16.14,
+"end": 16.62
+},
+{
+"text": "cuma",
+"start": 16.62,
+"end": 16.84
+},
+{
+"text": "buat",
+"start": 16.84,
+"end": 17.04
+},
+{
+"text": "dipakai",
+"start": 17.04,
+"end": 17.36
+},
+{
+"text": "sendiri",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "buat",
+"start": 17.68,
+"end": 17.96
+},
+{
+"text": "usahamu,",
+"start": 17.96,
+"end": 18.58
+},
+{
+"text": "tapi",
+"start": 18.78,
+"end": 19.06
+},
+{
+"text": "boleh",
+"start": 19.06,
+"end": 19.46
+},
+{
+"text": "kamu",
+"start": 19.46,
+"end": 19.82
+},
+{
+"text": "jual",
+"start": 19.82,
+"end": 20.1
+},
+{
+"text": "lagi",
+"start": 20.1,
+"end": 20.4
+},
+{
+"text": "jadi",
+"start": 20.4,
+"end": 20.72
+},
+{
+"text": "produk",
+"start": 20.72,
+"end": 21.18
+},
+{
+"text": "digitalmu.",
+"start": 21.18,
+"end": 21.84
+},
+{
+"text": "Ganti",
+"start": 22.1,
+"end": 22.4
+},
+{
+"text": "namanya",
+"start": 22.4,
+"end": 22.76
+},
+{
+"text": "jadi",
+"start": 22.76,
+"end": 22.96
+},
+{
+"text": "brand",
+"start": 22.96,
+"end": 23.24
+},
+{
+"text": "kamu,",
+"start": 23.24,
+"end": 23.62
+},
+{
+"text": "pasang",
+"start": 23.86,
+"end": 24.16
+},
+{
+"text": "logo,",
+"start": 24.16,
+"end": 24.54
+},
+{
+"text": "selesai.",
+"start": 24.82,
+"end": 25.24
+},
+{
+"text": "Video",
+"start": 25.24,
+"end": 25.7
+},
+{
+"text": "tutorial",
+"start": 25.7,
+"end": 26.16
+},
+{
+"text": "sama",
+"start": 26.16,
+"end": 26.56
+},
+{
+"text": "halaman",
+"start": 26.56,
+"end": 26.92
+},
+{
+"text": "jualannya",
+"start": 26.92,
+"end": 27.44
+},
+{
+"text": "juga",
+"start": 27.44,
+"end": 27.74
+},
+{
+"text": "udah",
+"start": 27.74,
+"end": 27.96
+},
+{
+"text": "disiapin.",
+"start": 27.96,
+"end": 28.58
+},
+{
+"text": "Sekali",
+"start": 28.82,
+"end": 29.26
+},
+{
+"text": "bayar,",
+"start": 29.26,
+"end": 29.74
+},
+{
+"text": "nggak",
+"start": 29.98,
+"end": 30.12
+},
+{
+"text": "ada",
+"start": 30.12,
+"end": 30.52
+},
+{
+"text": "biaya",
+"start": 30.52,
+"end": 30.86
+},
+{
+"text": "bulanan.",
+"start": 30.86,
+"end": 31.3
+},
+{
+"text": "Harga",
+"start": 31.5,
+"end": 31.94
+},
+{
+"text": "ini",
+"start": 31.94,
+"end": 32.16
+},
+{
+"text": "cuma",
+"start": 32.16,
+"end": 32.46
+},
+{
+"text": "sampai",
+"start": 32.46,
+"end": 32.82
+},
+{
+"text": "31",
+"start": 32.82,
+"end": 33.38
+},
+{
+"text": "Desember.",
+"start": 33.38,
+"end": 34.12
+},
+{
+"text": "Ketup",
+"start": 34.34,
+"end": 34.64
+},
+{
+"text": "pesan",
+"start": 34.64,
+"end": 34.96
+},
+{
+"text": "sekarang.",
+"start": 34.96,
+"end": 35.34
+}
+]

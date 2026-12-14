@@ -1,0 +1,82 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+.ico { display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+  #b-lbl { position:absolute; top:310px; color:#fdf8ec; font-size:64px; }
+  #b-beam { position:absolute; left:240px; top:600px; width:600px; height:0; transform-origin:50% 50%; }
+  #b-bar { position:absolute; left:0; top:-9px; width:600px; height:18px; border-radius:9px; background:#fdf8ec; }
+  #b-post { position:absolute; left:528px; top:600px; width:24px; height:440px; background:#fdf8ec; border-radius:12px; }
+  #b-base { position:absolute; left:380px; top:1030px; width:320px; height:30px; background:#fdf8ec; border-radius:15px; }
+  .pan { position:absolute; top:0; width:280px; height:0; }
+  .pan .rope { position:absolute; left:138px; top:0; width:4px; height:210px; background:#fdf8ec; opacity:.6; }
+  .pan .dish { position:absolute; left:0; top:210px; width:280px; height:34px; border-radius:0 0 140px 140px; background:#f2b632; }
+  #b-pl { left:-140px; } #b-pr { left:460px; }
+  .stack { position:absolute; left:0; width:340px; bottom:-210px; height:300px; }
+  #b-cups { position:absolute; left:10px; top:60px; display:flex; gap:20px; }
+  #b-sig { position:absolute; left:35px; top:40px; width:210px; height:150px; }
+  #b-sigt { position:absolute; left:0; width:210px; top:222px; text-align:center; color:#f2b632; font-size:40px; }
+  .bi { position:absolute; }
+  #b-icons { position:absolute; left:2px; top:150px; width:276px; height:60px; }
+  #b-cnt { position:absolute; top:285px; color:#f2b632; font-size:190px; }
+  #b-cntl { position:absolute; top:478px; font-size:54px !important; color:#fdf8ec; font-size:62px; }
+  #b-yy { position:absolute; left:0; right:0; top:1280px; text-align:center; color:#fdf8ec; font-size:46px; opacity:.85; }
+
+</style>
+<div id="root" data-composition-id="timbang" data-width="1080" data-height="1920" data-duration="7.79">
+
+  <div id="b-lbl" class="fm c">biasanya…</div>
+  <div id="b-post"></div><div id="b-base"></div>
+  <div id="b-beam"><div id="b-bar"></div>
+    <div id="b-pl" class="pan"><div class="rope"></div><div class="dish"></div>
+      <div id="b-cups" class="lay"><svg width="120" height="130" viewBox="0 0 120 130"><path d="M14 30h76l-8 92H22z" fill="#fdf8ec"/><path d="M88 48h10a16 16 0 0 1 0 32h-12" fill="none" stroke="#fdf8ec" stroke-width="9"/>
+<path d="M14 30h76v14H14z" fill="#8b5a2b"/><path d="M40 4c-6 8 6 12 0 20M62 4c-6 8 6 12 0 20" stroke="#fdf8ec" stroke-width="5" fill="none" opacity=".6"/></svg><svg width="120" height="130" viewBox="0 0 120 130"><path d="M14 30h76l-8 92H22z" fill="#fdf8ec"/><path d="M88 48h10a16 16 0 0 1 0 32h-12" fill="none" stroke="#fdf8ec" stroke-width="9"/>
+<path d="M14 30h76v14H14z" fill="#8b5a2b"/><path d="M40 4c-6 8 6 12 0 20M62 4c-6 8 6 12 0 20" stroke="#fdf8ec" stroke-width="5" fill="none" opacity=".6"/></svg></div>
+      <div id="b-sig" class="lay"><svg width="210" height="150" viewBox="0 0 210 150"><rect x="10" y="100" width="32" height="40" rx="6" fill="#fdf8ec"/><rect x="60" y="70" width="32" height="70" rx="6" fill="#fdf8ec"/>
+<rect x="110" y="40" width="32" height="100" rx="6" fill="#fdf8ec"/><rect x="160" y="10" width="32" height="130" rx="6" fill="#fdf8ec"/></svg><div id="b-sigt" class="f">1 BULAN</div></div></div>
+    <div id="b-pr" class="pan"><div class="rope"></div><div class="dish"></div><div id="b-icons" data-layout-allow-overflow><div id="b-i0" class="bi lay" style="left:0px;top:0px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#4d7c0f,#a3e635);"><img src="assets/ikon/antrean.svg" style="width:32px;height:32px"></div></div><div id="b-i1" class="bi lay" style="left:55px;top:0px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0f766e,#2dd4bf);"><img src="assets/ikon/belanja.svg" style="width:32px;height:32px"></div></div><div id="b-i2" class="bi lay" style="left:110px;top:0px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#b91c1c,#f87171);"><img src="assets/ikon/cicilan.svg" style="width:32px;height:32px"></div></div><div id="b-i3" class="bi lay" style="left:165px;top:0px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#1d4ed8,#60a5fa);"><img src="assets/ikon/hpp.svg" style="width:32px;height:32px"></div></div><div id="b-i4" class="bi lay" style="left:220px;top:0px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#b91c1c,#f87171);"><img src="assets/ikon/katalog.svg" style="width:32px;height:32px"></div></div><div id="b-i5" class="bi lay" style="left:0px;top:-52px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#7e22ce,#c084fc);"><img src="assets/ikon/laundry.svg" style="width:32px;height:32px"></div></div><div id="b-i6" class="bi lay" style="left:55px;top:-52px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#4338ca,#6366f1);"><img src="assets/ikon/pajak.svg" style="width:32px;height:32px"></div></div><div id="b-i7" class="bi lay" style="left:110px;top:-52px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0369a1,#38bdf8);"><img src="assets/ikon/pesanan.svg" style="width:32px;height:32px"></div></div><div id="b-i8" class="bi lay" style="left:165px;top:-52px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#a21caf,#e879f9);"><img src="assets/ikon/reseller.svg" style="width:32px;height:32px"></div></div><div id="b-i9" class="bi lay" style="left:220px;top:-52px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#7e22ce,#c084fc);"><img src="assets/ikon/stempel.svg" style="width:32px;height:32px"></div></div><div id="b-i10" class="bi lay" style="left:0px;top:-104px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0f766e,#2dd4bf);"><img src="assets/ikon/target.svg" style="width:32px;height:32px"></div></div><div id="b-i11" class="bi lay" style="left:55px;top:-104px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#6d28d9,#a78bfa);"><img src="assets/ikon/utang.svg" style="width:32px;height:32px"></div></div><div id="b-i12" class="bi lay" style="left:110px;top:-104px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#be123c,#fb7185);"><img src="assets/ikon/balik-modal.svg" style="width:32px;height:32px"></div></div><div id="b-i13" class="bi lay" style="left:165px;top:-104px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#15803d,#4ade80);"><img src="assets/ikon/cek-promo.svg" style="width:32px;height:32px"></div></div><div id="b-i14" class="bi lay" style="left:220px;top:-104px"><div class="ico" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#a21caf,#e879f9);"><img src="assets/ikon/harga-online.svg" style="width:32px;height:32px"></div></div></div></div>
+  </div>
+  <div id="b-cnt" class="f c lay"><span id="b-num">0</span></div>
+  <div id="b-cntl" class="f c lay">APLIKASI USAHA</div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  up('#b-lbl', 0.1, 30);
+  tl.fromTo(['#b-post','#b-base','#b-beam'], {autoAlpha:0, y:80}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out', stagger:0.04}, 0);
+  tl.set('#b-beam', {rotation:-12}, 0);
+  tl.set(['#b-pl','#b-pr'], {rotation:12}, 0);
+  pop('#b-cups', 0.63, 0.5);
+  tl.to('#b-cups', {autoAlpha:0, scale:0.5, duration:0.18}, 2.05);
+  pop('#b-sig', 2.25, 0.5);
+  // "Di sini": timbangan miring ke kanan, aplikasi berjatuhan
+  out('#b-lbl', 3.83);
+  tl.to('#b-beam', {rotation:14, duration:0.9, ease:'elastic.out(1,0.5)'}, 4.71);
+  tl.to(['#b-pl','#b-pr'], {rotation:-14, duration:0.9, ease:'elastic.out(1,0.5)'}, 4.71);
+  for (var i=0;i<15;i++) tl.fromTo('#b-i'+i, {autoAlpha:0, y:-500}, {autoAlpha:1, y:0, duration:0.35, ease:'bounce.out'}, 3.93 + i*0.09);
+  pop('#b-cnt', 5.40, 0.5);
+  var o={n:0}; tl.to(o, {n:45, duration:1.06, ease:'power1.out', onUpdate:function(){ document.getElementById('b-num').textContent=Math.round(o.n); }}, 5.55);
+  up('#b-cntl', 6.55, 30);
+  tl.to(['#b-cnt','#b-cntl','#b-post','#b-base','#b-beam'], {autoAlpha:0, y:-60, duration:0.2, ease:'power2.in'}, 7.57);
+
+  window.__timelines["timbang"] = tl;
+})();
+</script>
+</template>

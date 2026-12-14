@@ -1,0 +1,49 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+.ico { display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+  #b-1 { position:absolute; top:400px; color:#fdf8ec; font-size:170px; }
+  #b-2 { position:absolute; top:640px; left:0; right:0; margin:auto; width:max-content; display:flex; align-items:center; gap:24px; }
+  #b-2 .ck { width:110px; height:110px; border-radius:55px; background:#f2b632; display:flex; align-items:center; justify-content:center; }
+  #b-2 span { color:#f2b632; font-size:90px; }
+  .us { position:absolute; width:260px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .us span { color:#fdf8ec; font-size:44px; }
+
+</style>
+<div id="root" data-composition-id="beres" data-width="1080" data-height="1920" data-duration="4.9">
+
+  <div id="b-1" class="f c lay">1 HP.</div>
+  <div id="b-2" class="lay"><div class="ck"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#0b1a33" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div><span class="f">Semua beres.</span></div>
+  <div id="u-0" class="us lay" style="left:130px;top:380px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#4338ca,#6366f1);"><img src="assets/ikon/kasir.svg" style="width:105px;height:105px"></div><span class="f">Warung</span></div><div id="u-1" class="us lay" style="left:410px;top:380px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#7e22ce,#c084fc);"><img src="assets/ikon/laundry.svg" style="width:105px;height:105px"></div><span class="f">Laundry</span></div><div id="u-2" class="us lay" style="left:690px;top:380px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#c2410c,#fb923c);"><img src="assets/ikon/kos.svg" style="width:105px;height:105px"></div><span class="f">Kos</span></div><div id="u-3" class="us lay" style="left:130px;top:710px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#b91c1c,#f87171);"><img src="assets/ikon/catering.svg" style="width:105px;height:105px"></div><span class="f">Catering</span></div><div id="u-4" class="us lay" style="left:410px;top:710px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#4338ca,#6366f1);"><img src="assets/ikon/servis.svg" style="width:105px;height:105px"></div><span class="f">Servis</span></div><div id="u-5" class="us lay" style="left:690px;top:710px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#c2410c,#fb923c);"><img src="assets/ikon/jahit.svg" style="width:105px;height:105px"></div><span class="f">Jahit</span></div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  slam('#b-1', 0.05);
+  pop('#b-2', 0.85, 0.5);
+  tl.to(['#b-1','#b-2'], {autoAlpha:0, y:-60, duration:0.2, ease:'power2.in'}, 1.62);
+  for (var i=0;i<6;i++) pop('#u-'+i, 1.84 + i*0.38, 0.4);
+  tl.to(['#u-0', '#u-1', '#u-2', '#u-3', '#u-4', '#u-5'], {autoAlpha:0, scale:0.8, duration:0.2, ease:'power2.in'}, 4.68);
+
+  window.__timelines["beres"] = tl;
+})();
+</script>
+</template>

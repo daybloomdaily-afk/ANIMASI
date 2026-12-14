@@ -129,3 +129,11 @@
 ### Update 14 Des: konsep V7 & V8 dari iklan kompetitor
 - Bos kirim rekaman 3 iklan kompetitor (Imron Ads gelap & krem, MaximaLabs). Konsep + naskah VO di `paket-umkm/iklan/KONSEP-V7-V8.md`: REVISI 2 (bos: jangan tiru hook/pola, takut plagiat): V7 "Rp99rb Dapet Apa?" (hook harga, perbandingan), V8 "Satu Hari di Toko" (alur jam pagi→malam, rekaman app asli).
 - VO dibuat bos di ElevenLabs dari naskah. Menunggu ACC naskah + file MP3, lalu Claude buat video (HyperFrames) → ganti V6 (dan Gambar 7 kalau tetap 0 checkout).
+
+### Update 14 Des siang: video V7 & V8 jadi
+- VO ElevenLabs dari bos (Riri = V7, Aya = V8) dipadatkan: jeda panjang dipotong ke ±0,2 dtk, loudness -16 LUFS. V7 39,7→35,5 dtk, V8 57,3→38,5 dtk. Transkrip ulang audio final: semua kata utuh.
+- V7 "Rp99rb Dapet Apa?" (`paket-umkm/iklan-hf-v7/gen.py`): label harga, timbangan kopi/kuota vs 45 aplikasi, 5 layar app asli, "boleh dijual lagi", ganti merek (Kasir Juragan), bonus, harga + Pesan Sekarang. Hijau tua + mustard.
+- V8 "Satu Hari di Toko" (`paket-umkm/iklan-hf-v8/gen.py`): jam 07.00→12.00→16.00→21.00, langit berubah, rolling door toko, layar kasir/nota/stok/utang/buku kas dengan sorotan, "1 HP semua beres", 6 jenis usaha, grid 45 app, pakai sendiri / jual, harga + CTA. Navy + mustard.
+- Modul bersama `paket-umkm/hf_umum.py` (scene, subtitle karaoke, tulis index). Regenerasi: `python3 gen.py` di folder masing-masing, lalu render.
+- Worker sementara `tmp-transkrip` + KV-nya sudah dihapus.
+- Langkah berikut: bos cek video → kalau oke, upload ke ad set 120251216552310069 sebagai iklan baru, pause V6 (dan G7 kalau masih 0 checkout). Tanya dulu sebelum ubah iklan.

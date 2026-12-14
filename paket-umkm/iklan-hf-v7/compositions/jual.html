@@ -1,0 +1,57 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .tag { position:absolute; width:600px; height:290px; background:#f2b632; border-radius:36px 36px 36px 36px; box-shadow:0 30px 60px rgba(0,0,0,.35);
+     display:flex; align-items:center; justify-content:center; }
+  .tag .hole { position:absolute; left:40px; top:50%; width:46px; height:46px; margin-top:-23px; border-radius:50%; background:#0f3d2e; }
+  .tag .tp { color:#0b2219; font-size:108px; margin-left:56px; white-space:nowrap; }
+
+  #j-a { position:absolute; left:140px; top:300px; width:800px; height:150px; background:#1f6b4f; border-radius:40px; display:flex; align-items:center; gap:26px; padding:0 34px; }
+  #j-a .ck { width:90px; height:90px; border-radius:45px; background:#f2b632; display:flex; align-items:center; justify-content:center; flex:none; }
+  #j-a span { color:#fdf8ec; font-size:42px; white-space:nowrap; }
+  #j-tag { left:240px; top:510px; }
+  #j-st { position:absolute; left:240px; top:730px; width:600px; padding:16px 0 22px; text-align:center; background:#d93a2b; color:#fff; font-size:64px;
+     border:8px solid #fff; border-radius:24px; transform:rotate(-8deg); box-shadow:0 20px 40px rgba(0,0,0,.35); }
+  #j-pd { position:absolute; top:990px; color:#fdf8ec; font-size:70px; }
+  #j-pd b { color:#f2b632; }
+
+</style>
+<div id="root" data-composition-id="jual" data-width="1080" data-height="1920" data-duration="5.96">
+
+  <div id="j-a" class="lay"><div class="ck"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0b2219" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div><span class="f">Dipakai sendiri buat usahamu</span></div>
+  <div id="j-tag" class="tag lay"><div class="hole"></div><div class="tp f">Rp99.000</div></div>
+  <div id="j-st" class="f lay">BOLEH DIJUAL LAGI</div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  tl.fromTo('#j-tag', {autoAlpha:0, y:200}, {autoAlpha:1, y:0, duration:0.35, ease:'power3.out'}, 0);
+  tl.fromTo('#j-a', {autoAlpha:0, x:-120}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.6)'}, 0.90);
+  tl.to('#j-a', {autoAlpha:0.35, scale:0.94, duration:0.25}, 2.74);
+  tl.fromTo('#j-st', {autoAlpha:0, scale:2.4, rotation:-20}, {autoAlpha:1, scale:1, rotation:-8, duration:0.22, ease:'power4.in'}, 3.68);
+  tl.fromTo('#j-tag', {x:0}, {x:10, duration:0.04, yoyo:true, repeat:5}, 3.90);
+  tl.to(['#j-a','#j-tag','#j-st'], {autoAlpha:0, y:-60, duration:0.2, ease:'power2.in'}, 5.74);
+
+  window.__timelines["jual"] = tl;
+})();
+</script>
+</template>

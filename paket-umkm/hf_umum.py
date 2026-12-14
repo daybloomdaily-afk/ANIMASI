@@ -15,7 +15,7 @@ class Kata:
 
     def t(self, text, after=0.0, end=False):
         """waktu kata pertama yang cocok (tanpa tanda baca, huruf kecil) setelah `after`."""
-        k = text.lower()
+        k = text.strip(",.?!:…").lower()
         for x in self.w:
             if x["start"] >= after - 1e-6 and x["text"].strip(",.?!:…").lower() == k:
                 return x["end"] if end else x["start"]
@@ -79,7 +79,7 @@ def captions(words, dur, hl, fg="#ffffff", bg="rgba(0,0,0,.82)", top=1500, maxw=
         nxt = groups[gi + 1][0]["start"] - 0.05 if gi + 1 < len(groups) else dur - 0.05
         ge = round(min(nxt, g[-1]["end"] + 0.4), 3)
         chars = sum(len(x["text"]) for x in g) + len(g) - 1
-        fs = int(min(74, 820 / (chars * 0.62)))
+        fs = int(min(66, 700 / (chars * 0.62)))
         spans = " ".join(f'<span id="cw{gi}_{j}">{x["text"]}</span>' for j, x in enumerate(g))
         html.append(f'<div id="cg{gi}" class="cg"><span class="cgb" style="font-size:{fs}px">{spans}</span></div>')
         js.append(f"  grp('#cg{gi}', {gs:.3f}, {ge:.3f});")
@@ -90,7 +90,7 @@ def captions(words, dur, hl, fg="#ffffff", bg="rgba(0,0,0,.82)", top=1500, maxw=
     return f"""<template>
 <style>
   #root {{ position:absolute; inset:0; overflow:visible; pointer-events:none; }}
-  .cg {{ position:absolute; left:110px; width:860px; top:{top}px; height:140px; display:flex; align-items:center; justify-content:center;
+  .cg {{ position:absolute; left:130px; width:740px; top:{top}px; height:120px; display:flex; align-items:center; justify-content:center;
      text-align:center; opacity:0; visibility:hidden; }}
   .cgb {{ display:inline-block; background:{bg}; border-radius:26px; padding:10px 28px 16px;
      font-family:Poppins, sans-serif; font-weight:700; color:{fg}; line-height:1.1; white-space:nowrap; }}
@@ -119,7 +119,7 @@ SD = {"W1": (0.50, 0.12), "W10": (1.10, 0.18), "W4": (0.64, 0.09), "P6": (0.58, 
       "P2": (0.30, 0.0), "P8": (1.35, 0.0), "K1": (0.31, 0.0), "K2": (0.79, 0.08), "K5": (0.72, 0.02)}
 
 
-def tulis(P, scenes, dur, bg, sfx, vo="assets/vo.wav", musik_vol=0.10):
+def tulis(P, scenes, dur, bg, sfx, vo="assets/vo.wav", musik_vol=0.10, vo_dur=None):
     """scenes: {sid: (start, dur, html)}; 'caps' jadi track captions. sfx: [(nama, t_pukul, volume)]."""
     hosts = "\n".join(
         f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st:.3f}" '
@@ -146,7 +146,7 @@ def tulis(P, scenes, dur, bg, sfx, vo="assets/vo.wav", musik_vol=0.10):
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{W}" data-height="{H}">
 {hosts}
-      <audio id="vo" class="clip" src="{vo}" data-start="0" data-duration="{dur}" data-volume="1" data-track-index="4"></audio>
+      <audio id="vo" class="clip" src="{vo}" data-start="0" data-duration="{vo_dur or dur}" data-volume="1" data-track-index="4"></audio>
       <audio id="musik" class="clip" src="assets/musik.mp3" data-start="0" data-duration="{dur}" data-volume="{musik_vol}" data-fade-in="0.3" data-fade-out="1.0" data-track-index="5"></audio>
 {chr(10).join(rows)}
     </div>
