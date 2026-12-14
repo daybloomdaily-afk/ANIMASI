@@ -1,0 +1,71 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  #r-shelf { position:absolute; left:110px; top:900px; width:860px; height:30px; border-radius:10px; background:#6b4a33; box-shadow:0 14px 30px rgba(0,0,0,.5); }
+  #r-doc { position:absolute; left:170px; top:420px; width:380px; height:480px; border-radius:22px; background:#e9e1d6; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+  #r-doc .fold { position:absolute; right:0; top:0; width:90px; height:90px; background:linear-gradient(225deg,#1c1917 50%,#c9bfb2 50%); border-top-right-radius:22px; }
+  #r-doc .pdf { position:absolute; left:34px; top:40px; background:#d64545; color:#fff; font-size:40px; padding:4px 20px 10px; border-radius:12px; }
+  #r-doc .ln { position:absolute; left:34px; height:18px; border-radius:9px; background:#c9bfb2; }
+  #r-doc .ttl { position:absolute; left:34px; right:34px; top:150px; color:#5b5047; font-size:44px; line-height:1.1; }
+  .dust { position:absolute; border-radius:50%; background:rgba(255,255,255,.18); }
+  #r-tag { position:absolute; left:600px; top:470px; width:330px; height:400px; }
+  .pr { position:absolute; left:0; width:330px; text-align:center; font-size:76px; white-space:nowrap; }
+  #r-p0 { top:0; color:#fdf3e7; } #r-p1 { top:130px; color:#ffb199; } #r-p2 { top:260px; color:#ff6b4a; }
+  .strike { position:absolute; left:10px; width:310px; height:12px; border-radius:6px; background:#ff6b4a; transform-origin:0 50%; }
+  #r-k0 { top:46px; } #r-k1 { top:176px; }
+  #r-arw { position:absolute; left:860px; top:350px; }
+
+</style>
+<div id="root" data-composition-id="seret" data-width="1080" data-height="1920" data-duration="2.74">
+
+  <div id="r-doc"><div class="fold"></div><div class="pdf f">PDF</div>
+    <div class="ttl f">Ebook &amp; Template Bisnis</div>
+    <div class="ln" style="top:330px;width:300px"></div><div class="ln" style="top:370px;width:250px"></div><div class="ln" style="top:410px;width:280px"></div></div>
+  <div class="dust" style="left:210px;top:440px;width:14px;height:14px"></div><div class="dust" style="left:470px;top:560px;width:10px;height:10px"></div>
+  <div class="dust" style="left:300px;top:820px;width:18px;height:18px"></div><div class="dust" style="left:520px;top:760px;width:12px;height:12px"></div>
+  <div id="r-shelf"></div>
+  <div id="r-tag">
+    <div id="r-p0" class="pr f">Rp50rb</div><div id="r-k0" class="strike lay"></div>
+    <div id="r-p1" class="pr f lay">Rp25rb</div><div id="r-k1" class="strike lay"></div>
+    <div id="r-p2" class="pr f lay">Rp10rb</div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  tl.fromTo('#r-doc', {y:40, rotation:-3}, {y:0, rotation:0, duration:0.45, ease:'power3.out'}, 0);
+  tl.fromTo('#r-shelf', {scaleX:0.6}, {scaleX:1, duration:0.4, ease:'power3.out'}, 0);
+  tl.fromTo('.dust', {y:-30, opacity:0}, {y:0, opacity:1, duration:1.6, ease:'sine.out', stagger:0.15}, 0.2);
+  tl.fromTo('#r-p0', {autoAlpha:0, scale:0.7}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(1.7)'}, 0.15);
+  tl.fromTo('#r-k0', {autoAlpha:1, scaleX:0}, {autoAlpha:1, scaleX:1, duration:0.3, ease:'power2.out'}, 1.28);
+  tl.to('#r-p0', {opacity:0.45, duration:0.2}, 1.58);
+  up('#r-p1', 1.48, 30);
+  tl.fromTo('#r-k1', {autoAlpha:1, scaleX:0}, {autoAlpha:1, scaleX:1, duration:0.15, ease:'power2.out'}, 1.96);
+  tl.to('#r-p1', {opacity:0.45, duration:0.2}, 2.34);
+  up('#r-p2', 2.16, 30);
+  tl.to('#r-doc', {rotation:-4, y:12, duration:0.6, ease:'power2.inOut'}, 2.04);
+  tl.to('#root > *', {autoAlpha:0, y:-50, duration:0.2, ease:'power2.in'}, 2.52);
+
+  window.__timelines["seret"] = tl;
+})();
+</script>
+</template>

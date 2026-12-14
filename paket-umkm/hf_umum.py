@@ -116,7 +116,9 @@ def captions(words, dur, hl, fg="#ffffff", bg="rgba(0,0,0,.82)", top=1500, maxw=
 
 # durasi & offset (detik sebelum titik pukul) SFX dari pack bos
 SD = {"W1": (0.50, 0.12), "W10": (1.10, 0.18), "W4": (0.64, 0.09), "P6": (0.58, 0.03), "P4": (0.76, 0.01),
-      "P2": (0.30, 0.0), "P8": (1.35, 0.0), "K1": (0.31, 0.0), "K2": (0.79, 0.08), "K5": (0.72, 0.02)}
+      "P2": (0.30, 0.0), "P8": (1.35, 0.0), "K1": (0.31, 0.0), "K2": (0.79, 0.08), "K5": (0.72, 0.02),
+      # V9/V10: bunyi benda di layar (klik/ting/kardus dari pack bos, kasir/ketik/spidol disintesis)
+      "klik": (0.34, 0.03), "ting": (1.20, 0.08), "kardus": (0.50, 0.02), "kasir": (1.15, 0.16), "ketik": (0.78, 0.0), "spidol": (0.50, 0.03)}
 
 
 def tulis(P, scenes, dur, bg, sfx, vo="assets/vo.wav", musik_vol=0.10, vo_dur=None):

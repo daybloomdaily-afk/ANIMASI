@@ -152,3 +152,11 @@
 **Aturan SFX baru (wajib):** paling banyak 5–6 bunyi per video, cuma untuk kejadian yang kelihatan di layar (spidol coret harga, kasir menyala "kring", ketikan nama brand, kardus dibuka, klik tombol). Pindah layar cukup musik, tanpa whoosh. Bunyi yang belum ada di pack: cari yang bebas lisensi (skill media-use).
 
 **Masih nunggu bos:** ACC teks FOLLOWUP-WA.md; WA Thomas & Ard; RESEND_KEY; pause V6 (belum di-pause); upload iklan baru setelah video disetujui (tanya dulu).
+
+### Update 14 Des: V9 & V10 dirender (tunggu cek bos)
+- MP3 ElevenLabs bos (Riri) masuk. Naskah final bos lebih panjang dari konsep (tambah "versi 2026", "fitur AI", "pakai/jual") jadi jeda sudah rapat; dipadatkan + **dipercepat 10%** (atempo 1.1, nada tetap). V9 25,7 dtk VO → video 27 dtk; V10 23,8 → 25 dtk. Transkrip ulang audio final: semua kata utuh. Worker `tmp-transkrip` + KV sudah dihapus (dicek: tinggal `mini-apps`).
+- V9 "Udah Nggak Laku" (`paket-umkm/iklan-hf-v9/gen.py`, coklat gelap + coral): ebook di rak, harga dicoret 50→25→10rb, cari "ebook template bisnis" → hasil GRATIS, "Yang dicari sekarang?" + layar kasir asli, 45 ikon + badge AI + "Versi terbaru 2026", pakai/jual, ketik "Kasir Juragan" → layar depan berubah + stiker Tutorial/Halaman jualan, harga + Pesan Sekarang.
+- V10 "Buka Isinya" (`paket-umkm/iklan-hf-v10/gen.py`, teal + mint): kardus dibuka, 5 layar app asli (kasir/stok/nota/utang/buku kas) + hitungan "aplikasi ke-n", 45 ikon + badge AI, sinyal dicoret "Tetap jalan tanpa internet", ketik brand → layar berubah, pakai sendiri / jual lagi pakai brandmu, harga + Pesan Sekarang.
+- **SFX aturan baru** (cuma bunyi benda di layar): V9 6 bunyi (spidol ×2, ting, kasir, ketik, klik), V10 4 bunyi (kardus, ting, ketik, klik). Tanpa whoosh pindah layar. Klik/ting/kardus dari pack bos; kasir/ketik/spidol **disintesis sendiri** (situs SFX diblokir), skrip ada di chat. Daftar durasi di `hf_umum.SD`.
+- Render: `iklan-hf-v9/renders/V9.mp4`, `iklan-hf-v10/renders/V10.mp4` (1080×1920, 24fps, ±-13 LUFS).
+- Berikutnya: bos cek → revisi; kalau oke upload sebagai iklan baru di ad set 120251216552310069 (tanya teks + iklan mana yang di-pause).

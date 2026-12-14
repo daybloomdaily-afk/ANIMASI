@@ -1,0 +1,49 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .jl { position:absolute; left:150px; width:780px; height:300px; border-radius:40px; padding:40px 46px; }
+  .jl .k { font-size:34px; opacity:.75; }
+  .jl .b { font-size:66px; margin-top:12px; line-height:1.08; }
+  #j-1 { top:360px; background:#fdf3e7; color:#1c1917; }
+  #j-2 { top:700px; background:#ff6b4a; color:#1c1917; }
+  #j-or { position:absolute; left:0; right:0; margin:auto; top:664px; width:110px; height:72px; border-radius:36px; background:#1c1917; color:#fdf3e7; font-size:36px;
+     display:flex; align-items:center; justify-content:center; z-index:2; }
+
+</style>
+<div id="root" data-composition-id="jalur" data-width="1080" data-height="1920" data-duration="3.74">
+
+  <div id="j-1" class="jl lay"><div class="k fm">Pilihan 1</div><div class="b f">Pakai buat<br>usahamu</div></div>
+  <div id="j-or" class="f lay">atau</div>
+  <div id="j-2" class="jl lay"><div class="k fm">Pilihan 2</div><div class="b f">Jual jadi produk<br>digitalmu</div></div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  tl.fromTo('#j-1', {autoAlpha:0, x:-260}, {autoAlpha:1, x:0, duration:0.35, ease:'back.out(1.4)'}, 0.57);
+  pop('#j-or', 1.81, 0.5);
+  tl.fromTo('#j-2', {autoAlpha:0, x:260}, {autoAlpha:1, x:0, duration:0.35, ease:'back.out(1.4)'}, 2.12);
+  tl.to('#root > *', {autoAlpha:0, y:-50, duration:0.2, ease:'power2.in'}, 3.52);
+
+  window.__timelines["jalur"] = tl;
+})();
+</script>
+</template>
