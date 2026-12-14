@@ -172,3 +172,17 @@
 ### Update 14 Des: bungkus data Untung Bersih Kuliner (1 aplikasi, BUKAN paket 45)
 - Branch `claude/eloquent-brown-ygte1n` sudah digabung (fast-forward) ke `claude/pensive-clarke-yvhmzh`.
 - Bos mau konsep jualan aplikasi kuliner di Claude chat sampai siap jual. Bungkusan: `paket-umkm/untung-bersih-kuliner/` → `BRIEF-UNTUNG-BERSIH-KULINER.md` (ringkasan + yang kurang sebelum jual), `riset-lengkap.md` (kutipan asli rangkuman A–F20), `screenshot/01–17`. Kode tetap di `paket-umkm/app/` + `paket-umkm/supabase/`. ZIP lengkap dikirim ke bos lewat chat.
+
+### Update 14 Des malam: analisa iklan + rencana 15 Des (BACA INI DULU)
+**Total 12–14 Des:** Rp114,7rb · 120 buka landing · 4 InitiateCheckout · 2 AddPaymentInfo · 3 pesanan · **1 lunas (Rp99rb)** · Purchase pixel 0.
+**Per hari:** 12 Des Rp43rb (Audience Network, CPM Rp269rb) · 13 Des Rp53,8rb, CPM Rp68,6rb, 3 IC · 14 Des Rp17,9rb sampai ±23.40 WITA (di bawah anggaran Rp50rb, ada iklan baru V9 direview).
+**Per iklan aktif (sejak tayang):** G8 Rp13,4rb/17 buka/1 IC · G7 Rp25,6rb/18/0 · V3 Rp11,2rb/6/2 IC (termurah per IC) · V4 Rp12,1rb/11/1 · V5 Rp5,6rb/7/0 · V6 Rp7,9rb/1/0 · V9 baru (data belum masuk). Pause: V1, V2, G1, G2, V10 (cadangan).
+**Penempatan 13–14 Des:** FB Reels Rp16,3rb → 2 IC (terbaik); FB Feed Rp23,2rb → 0 IC (terboros); IG Feed Rp14,1rb → 1; IG Reels Rp12,3rb → 0. Threads masih Rp1rb walau dikunci FB+IG (sisa kecil).
+**Umur/gender 13–14 Des:** 87% biaya ke laki-laki; 18–24 L Rp15rb tanpa IC; IC datang dari 35–64 (1 P 35–44, 1 L 45–54, 2 L 55–64). Data masih kecil.
+**Kekurangan:**
+1. Landing → checkout bocor besar: 120 buka landing, 4 IC (±3%).
+2. Checkout → bayar: 1 dari 3 (email salah, tidak bayar).
+3. Terlalu banyak iklan (7 aktif) untuk Rp50rb/hari → tiap iklan ±Rp7rb/hari, Meta susah belajar (optimasi IC ±2/hari).
+4. CPM masih mahal (Rp68–106rb).
+5. G7 boros tanpa IC; V6 hampir tidak ditayangkan.
+**Rencana 15 Des (USULAN, belum dieksekusi, tunggu ACC bos):** pause G7 + V6; anggaran/target jangan diubah dulu; cek landing (layar pertama, harga, tombol, demo) → usulan perbaikan; ACC template follow-up WA; nilai lagi 16 Des (aturan: ≥Rp15rb tanpa IC → pause, nyalakan V10).
