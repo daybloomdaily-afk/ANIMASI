@@ -202,3 +202,8 @@
   3. Event Pixel custom (lewat `window.fbq` kalau ada): `LihatForm`, `MulaiIsiForm`, `KlikBayar`, `GagalValidasi {alasan}`, `ErrorCheckout {alasan}`, `PesananDibuat`, `LanjutBayar`, `SimpanLinkWA`. Belum terbukti Scalev menyediakan `fbq` di halaman → cek `ads_get_dataset_stats` pixel 1486442350310288 setelah ada pengunjung.
 - Tes Playwright (Scalev tiruan): toko siap langsung ✅, telat 3 dtk ✅ (versi lama gagal di kasus ini), tidak pernah siap → pesan jelas ✅, validasi email2 ✅, 0 error JS.
 - Tracking Scalev tetap: page_open PageView+ViewContent, form_submit InitiateCheckout+AddPaymentInfo.
+
+### Update 15 Des dini hari: V10 dinyalakan
+- Bos: landing di HP sudah dicoba, tombol Beli Sekarang langsung ke form ✅.
+- **V10 Buka Isinya (120251243744830069) dinyalakan** (bos: kerjakan sampai beres) → ACTIVE, sedang review Meta. Aktif sekarang 6: V3, V4, V5, V9, V10, Gambar 8.
+- Pixel sampai ±23.58 WITA 14 Des belum menampilkan event custom landing (data Pixel telat ±30–60 mnt) → dicek lagi 16 Des.
