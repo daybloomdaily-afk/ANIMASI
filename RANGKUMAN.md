@@ -127,5 +127,5 @@
 - Saran ke bos (belum dieksekusi): data masih kecil, jangan banyak pause; opsi pause V6. Kebocoran terbesar = pembeli tidak bayar (1 dari 3) → follow-up WA.
 
 ### Update 14 Des: konsep V7 & V8 dari iklan kompetitor
-- Bos kirim rekaman 3 iklan kompetitor (Imron Ads gelap & krem, MaximaLabs). Konsep + naskah VO di `paket-umkm/iklan/KONSEP-V7-V8.md`: V7 "Ebook Pasaran" (masalah → ganti stok), V8 "Lihat Isinya" (demo app asli: kasir, stok, buku kas, ganti merek).
+- Bos kirim rekaman 3 iklan kompetitor (Imron Ads gelap & krem, MaximaLabs). Konsep + naskah VO di `paket-umkm/iklan/KONSEP-V7-V8.md`: REVISI 2 (bos: jangan tiru hook/pola, takut plagiat): V7 "Rp99rb Dapet Apa?" (hook harga, perbandingan), V8 "Satu Hari di Toko" (alur jam pagi→malam, rekaman app asli).
 - VO dibuat bos di ElevenLabs dari naskah. Menunggu ACC naskah + file MP3, lalu Claude buat video (HyperFrames) → ganti V6 (dan Gambar 7 kalau tetap 0 checkout).
