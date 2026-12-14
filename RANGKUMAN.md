@@ -186,3 +186,10 @@
 4. CPM masih mahal (Rp68–106rb).
 5. G7 boros tanpa IC; V6 hampir tidak ditayangkan.
 **Rencana 15 Des (USULAN, belum dieksekusi, tunggu ACC bos):** pause G7 + V6; anggaran/target jangan diubah dulu; cek landing (layar pertama, harga, tombol, demo) → usulan perbaikan; ACC template follow-up WA; nilai lagi 16 Des (aturan: ≥Rp15rb tanpa IC → pause, nyalakan V10).
+
+### Update 14 Des malam: rencana dieksekusi (bos: "eksekusi semua")
+- **Pause:** Gambar 7 (120251234543810069) & V6 (120251232450840069), dicek status PAUSED. Aktif sekarang 5: V3, V4, V5, V9, Gambar 8. Cadangan V10 PAUSED. Anggaran/target/penempatan tidak diubah.
+- **Cek landing** (`landing/dist/landing.html`, 390 px): tinggi ±20.000 px (±24 layar HP). Harga & tombol sudah ada di layar pertama, form bersih (paket, nama, WA, email ×2, cara bayar). Temuan: tombol "Beli Sekarang" (atas & sticky) lompat ke `#harga` (±15.300 px), bukan langsung ke form `#beli` (±16.700 px) → pembeli harus klik 2x + scroll. Tidak ada data seberapa banyak orang sampai ke form.
+- **Usulan landing (BELUM dikerjakan, tunggu ACC bos):** (1) semua tombol beli langsung ke `#beli`; (2) event pixel custom saat form terlihat + saat mulai isi (tahu bocor di mana: sebelum form atau di form). Lalu `build.py` + `kirim.py` ke page 418914.
+- **Follow-up WA:** template di `paket-umkm/FOLLOWUP-WA.md` masih tunggu ACC bos lalu bos tempel di dashboard Scalev (tidak bisa lewat API).
+- **Pengingat terjadwal:** 16 Des 09.00 WITA (trig_01WD7jFnnwhX2WWwYumrTdnr) → cek iklan, aturan ≥Rp15rb tanpa IC → usul pause + nyalakan V10.
