@@ -125,3 +125,7 @@
 - Ad set optimasi InitiateCheckout (bukan Purchase) — tepat untuk volume kecil.
 - Per iklan aktif: G7 Rp25,6rb/17 buka/0 IC; G8 Rp13,4rb/17/1 IC (terbaik); V4 Rp11,6rb/11/1; V3 Rp8,4rb/5/1; V6 Rp7,9rb/1/0 (Meta hampir tidak menayangkan); V5 Rp5,4rb/7/0.
 - Saran ke bos (belum dieksekusi): data masih kecil, jangan banyak pause; opsi pause V6. Kebocoran terbesar = pembeli tidak bayar (1 dari 3) → follow-up WA.
+
+### Update 14 Des: konsep V7 & V8 dari iklan kompetitor
+- Bos kirim rekaman 3 iklan kompetitor (Imron Ads gelap & krem, MaximaLabs). Konsep + naskah VO di `paket-umkm/iklan/KONSEP-V7-V8.md`: V7 "Ebook Pasaran" (masalah → ganti stok), V8 "Lihat Isinya" (demo app asli: kasir, stok, buku kas, ganti merek).
+- VO dibuat bos di ElevenLabs dari naskah. Menunggu ACC naskah + file MP3, lalu Claude buat video (HyperFrames) → ganti V6 (dan Gambar 7 kalau tetap 0 checkout).
