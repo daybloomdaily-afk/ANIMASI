@@ -160,3 +160,11 @@
 - **SFX aturan baru** (cuma bunyi benda di layar): V9 6 bunyi (spidol ×2, ting, kasir, ketik, klik), V10 4 bunyi (kardus, ting, ketik, klik). Tanpa whoosh pindah layar. Klik/ting/kardus dari pack bos; kasir/ketik/spidol **disintesis sendiri** (situs SFX diblokir), skrip ada di chat. Daftar durasi di `hf_umum.SD`.
 - Render: `iklan-hf-v9/renders/V9.mp4`, `iklan-hf-v10/renders/V10.mp4` (1080×1920, 24fps, ±-13 LUFS).
 - Berikutnya: bos cek → revisi; kalau oke upload sebagai iklan baru di ad set 120251216552310069 (tanya teks + iklan mana yang di-pause).
+
+### Update 14 Des: V9 tayang, V10 cadangan (PAUSED)
+- Ad set 120251216552310069 (kampanye 120251216550400069):
+  - **UD - V9 Udah Nggak Laku**: ad 120251243744610069, creative 1889691948700231, video 1554460603402723. Status ACTIVE (review Meta). Teks Copy C ("Masih jualan ebook atau PDF di sosmed?", judul "Jual Aplikasi, Bukan PDF").
+  - **UD - V10 Buka Isinya (cadangan)**: ad 120251243744830069, creative 1410738614284090, video 1515112180517697. Status **PAUSED**. Teks Copy A (judul "Jual Aplikasi yang Dipakai UMKM Tiap Hari"). Nyalakan saat ada iklan lain yang lesu.
+- Advantage+ creative enhancement dimatikan (sama seperti iklan lain). Tombol Pesan Sekarang → https://miniapps.myscalev.com/promo.
+- Upload: `ads_create_upload_url` belum aktif untuk akun ini → pakai worker sementara `tmp-iklan-ud` (KV) + `ads_creative_upload_media` URL. Worker + KV sudah dihapus (dicek: tinggal `mini-apps`).
+- Berikutnya: ±16 Des cek performa semua iklan aktif (V3, V4, V5, V6, G7, G8, V9); yang lesu di-pause dan V10 dinyalakan.
