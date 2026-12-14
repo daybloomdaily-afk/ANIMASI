@@ -219,3 +219,9 @@
 - Pixel 14 Des: LihatForm 6 > MulaiIsiForm 3 > KlikBayar 3 > PesananDibuat 2 > **LanjutBayar 1**, SimpanLinkWA 1. Ada pembeli yang berhenti di kotak "Simpan link pembayaran" (langkah tambahan kita) dan tidak pernah lihat QR.
 - Semua pembeli pakai HP Android di browser dalam app FB/IG: QRIS tampil di HP yang sama, tidak bisa di-scan langsung (harus screenshot > e-wallet > upload dari galeri). VA harus buka app bank.
 - Usulan (tunggu ACC bos): (1) hapus kotak "Simpan link", langsung ke halaman bayar; (2) petunjuk singkat bayar QRIS di HP yang sama dekat tombol bayar; (3) bos WA Thomas, David, Nano (QRIS masih berlaku); (4) ACC template FOLLOWUP-WA.md.
+
+### Update 15 Des: perbaikan pembayaran (bos: "gas aja semua")
+- Landing page 418914 terkirim & dicek via API: kotak "Simpan link pembayaran" DIHAPUS (setelah pesan langsung ke halaman bayar, link bayar tetap dikirim email Scalev); petunjuk di bawah "Cara bayar" berubah sesuai pilihan (QRIS: screenshot > e-wallet > scan dari galeri; e-wallet: app terbuka otomatis; VA: salin nomor > m-banking). Tes Playwright (Scalev tiruan, dengan/tanpa e-wallet) lolos, 0 error JS.
+- **E-wallet di checkout BELUM aktif**: toko punya GoPay/DANA/OVO/ShopeePay/LinkAja di PayLink, tapi `payment_methods` checkout cuma QRIS+VA. Tidak bisa diubah lewat API (PATCH store diabaikan, endpoint payment-methods cuma GET; docs.scalev.dev diblokir). **Bos centang di dashboard Scalev** → Toko Apps's Store → Metode Pembayaran. Landing otomatis menampilkan opsi baru (diambil dari data toko).
+- Teks "🔒 QRIS & virtual account semua bank" di landing belum menyebut e-wallet → ganti setelah bos aktifkan.
+- Skill `pasang-gerbang-bayar-scalev` (kiriman bos) tidak dipakai: untuk login app AI (Supabase+OpenRouter+webhook, butuh paket Basic), bukan masalah orang tidak bayar.

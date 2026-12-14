@@ -252,9 +252,7 @@ footer a{color:var(--f)}
 .cek b{display:block;font-size:.98rem;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .emsaran[hidden]{display:none}.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;word-break:break-all}.cekemail b{color:#fff}
-.simpanlink{text-align:left}.simpanlink h3{color:#fff;margin:0 0 6px}.simpanlink p{margin:0 0 12px;line-height:1.5}
-.simpanlink .lk{display:block;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;word-break:break-all;margin:0 0 12px;color:#ffd84a}
-.btn-wa{display:block;text-align:center;padding:14px;border-radius:14px;background:#25d366;color:#06301a;font-weight:800;text-decoration:none;margin:0 0 10px;border:0;width:100%;font-size:16px;cursor:pointer}
+.tipbayar{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:#ffd84a}
 </style>
 </head><body>
 
@@ -474,7 +472,7 @@ footer a{color:var(--f)}
   <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
   <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link akses dikirim ke sini. Email & nomor WA ini dipakai untuk aktivasi, pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
   <label class="f"><span>Ketik ulang email</span><input name="email2" type="email" required autocomplete="off" inputmode="email"><em id="emcocok" class="emsaran" hidden></em></label>
-  <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select></label>
+  <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select><small id="tipbayar" class="tipbayar"></small></label>
   <div class="total"><span>Total</span><b id="tot">-</b></div>
   <div id="cekemail" class="cekemail" hidden></div>
   <div id="galat" role="alert"></div>
@@ -600,9 +598,16 @@ function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{for(const k in PAKET)if(PAKET[k].varian===v.uniqueId)HARGA[k]=Number(v.price)}));
  gambarPilihan();
  const ops=store.paymentMethodOptions||[];
- if(ops.length)sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('')}
+ if(ops.length)sel.innerHTML=ops.map(o=>`<option value="${esc(o.value)}"${o.value==='qris'?' selected':''}>${esc(o.display)}</option>`).join('');
+ tipBayar()}
+const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
+function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
+ t.textContent=EWALLET.test(v)?'Aplikasi e-wallet terbuka otomatis, tinggal konfirmasi bayar.'
+  :v==='qris'?'Bayar di HP ini? Screenshot kode QR → buka GoPay/DANA/OVO/ShopeePay/m-banking → Scan → pilih gambar dari Galeri.'
+  :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
 function mulaiCheckout(){
  const sel=$('#bayar'),fm=$('#form');
+ sel.addEventListener('change',tipBayar);
  pasangCekEmail();
  sel.innerHTML='<option value="">QRIS / Virtual Account</option>';
  tungguStore(20000).then(s=>{if(s)siapkan(s)});
@@ -633,14 +638,8 @@ function mulaiCheckout(){
    const lanjut=()=>{lacak('LanjutBayar');if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
    galat('');
    if(!link){f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>';return}
-   const teks='Link pembayaran Mini Apps UMKM'+(order.orderId?' (pesanan #'+order.orderId+')':'')+':\n'+link+'\n\nBuka link ini kalau halaman bayar ketutup.';
-   f.innerHTML='<div class="simpanlink"><h3>Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b><br><b>Simpan dulu link pembayaranmu</b>, biar bisa dibuka lagi kalau halaman bayar ketutup (misalnya waktu pindah ke aplikasi bank/e-wallet).</p>'
-    +'<span class="lk">'+esc(link)+'</span>'
-    +'<a class="btn-wa" id="kirimWa" target="_blank" rel="noopener" href="https://wa.me/'+waN+'?text='+encodeURIComponent(teks)+'">📲 Kirim link ini ke WhatsApp-ku</a>'
-    +'<button type="button" class="btn btn-v btn-b" id="lanjutBayar">LANJUT KE PEMBAYARAN →<small>Scan QRIS / bayar virtual account</small></button></div>';
-   $('#lanjutBayar').onclick=lanjut;
-   $('#kirimWa').addEventListener('click',()=>{lacak('SimpanLinkWA');try{navigator.clipboard&&navigator.clipboard.writeText(link)}catch(e){}});
-   f.scrollIntoView({block:'start'})
+   f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Membuka halaman pembayaran… Link bayar juga dikirim ke email kamu.</p>';
+   lanjut()
   }catch(err){lacak('ErrorCheckout',{alasan:String((err&&err.message)||'gagal').slice(0,80)});galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
  });
 }
