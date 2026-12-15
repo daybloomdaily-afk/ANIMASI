@@ -243,3 +243,12 @@
 **Langkah berikutnya (Claude):**
 - 16 Des 09.00 WITA (pengingat terjadwal): cek iklan, aturan ≥Rp15rb tanpa IC → pause; cek event Pixel landing (PesananDibuat vs LanjutBayar) dan apakah ada yang lunas setelah perbaikan.
 - Cek event Purchase pixel 1486442350310288 setelah ada yang lunas.
+
+### Update 15 Des siang: analisa "checkout tapi nggak bayar" (BELUM ada perubahan)
+- Pesanan asli 12–15 Des: 7, lunas 1. Pesanan terbaru 15 Des 06.58 WIB (QRIS, Rp99rb) pending, email terkirim. Belum ada pesanan setelah e-wallet aktif.
+- Pixel hari 14 Des (waktu Pasifik ≈ 14 Des 15.00 – 15 Des 15.00 WIB): LihatForm 21 → MulaiIsiForm 9 → KlikBayar 6 → PesananDibuat 4 → LanjutBayar 3. Jadi pembeli SAMPAI ke halaman bayar; berhentinya di halaman bayar Scalev.
+- Halaman bayar Scalev dicek langsung (HP Android tiruan, browser FB): normal, QR tampil, timer jalan, 0 error. Tapi QRIS di HP yang sama = download/screenshot → buka e-wallet → upload dari galeri. Penjual tampil sebagai "Apps's Store" (beda dengan Page iklan "Usaha Digital Id") + kalimat "Curiga ada penipuan? Laporkan…".
+- Satu pembeli pesan 3x (VA Mandiri, VA BRI, QRIS) dan tidak bayar sama sekali → niat ada, cara bayar yang mentok.
+- Iklan 12–15 Des: ±Rp165rb, 8 InitiateCheckout, 7 pesanan asli (±Rp23rb/pesanan). Iklan sudah cukup bagus; bocornya di bayar (1 dari 7).
+- Host miniapps.myscalev.com & assets.scalev.com sudah diizinkan di environment (bisa cek halaman bayar).
+- Usulan (tunggu ACC bos): (1) WA pembeli pending yang QRIS-nya masih berlaku, terutama yang pesan 3x, tanya mentok di mana; (2) ganti nama toko Scalev "Apps's Store" → "Usaha Digital Id" (dashboard); (3) e-wallet (DANA/ShopeePay) jadi pilihan pertama di landing, QRIS turun; (4) pasang template FOLLOWUP-WA.md.
