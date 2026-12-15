@@ -226,3 +226,20 @@
 - Teks "🔒 QRIS & virtual account semua bank" di landing belum menyebut e-wallet → ganti setelah bos aktifkan.
 - Skill `pasang-gerbang-bayar-scalev` (kiriman bos) tidak dipakai: untuk login app AI (Supabase+OpenRouter+webhook, butuh paket Basic), bukan masalah orang tidak bayar.
 - **15 Des pagi: e-wallet AKTIF.** Bos centang di dashboard: store `payment_methods` = dana, ovo, qris, shopeepay, va_bca/bni/bri/danamon/mandiri (VA lain dibuang bos; GoPay tidak tersedia). Biaya ditanggung penjual (charge_payment_fee false). Landing terkirim & dicek live: urutan QRIS → e-wallet → VA, teks "🔒 QRIS, DANA, OVO, ShopeePay & virtual account", petunjuk e-wallet netral (OVO pakai nomor HP + notifikasi). Belum ada tes bayar asli lewat e-wallet.
+
+### STATUS AKHIR SESI 15 Des (baca ini dulu)
+**Selesai:**
+- Diagnosa pesanan tidak dibayar: kotak "Simpan link pembayaran" bikin pembeli berhenti sebelum lihat QR; pembeli semua di HP (browser FB/IG) jadi QRIS susah di-scan.
+- Landing 418914 live: langsung ke halaman bayar, petunjuk per cara bayar, urutan QRIS → DANA/OVO/ShopeePay → VA, teks 🔒 menyebut e-wallet.
+- E-wallet DANA, OVO, ShopeePay aktif di toko (bos centang di dashboard). GoPay memang tidak tersedia di Scalev.
+- Zip lengkap 45 Mini Apps (152 MB, 391 file: dist, src, 50 video, PDF, member, Worker, landing, BACA-DULU.md) dikirim ke bos untuk dimodif & dijual di akun lain. Kode member live diganti `GANTIKODE` di zip. Zip tidak di-commit (cuma di scratchpad sesi, bisa dibuat ulang).
+
+**Menunggu bos:**
+1. Tes bayar sendiri pakai DANA dari HP (belum ada pembayaran e-wallet asli).
+2. WA pembeli pending yang QRIS-nya masih berlaku (Thomas 3x pesan, David, Nano; nomor di dashboard Scalev).
+3. ACC template `paket-umkm/FOLLOWUP-WA.md`, RESEND_KEY (notif email).
+4. Mungkin: ganti kode member live (`mini/src/member.json`) karena ada di repo publik.
+
+**Langkah berikutnya (Claude):**
+- 16 Des 09.00 WITA (pengingat terjadwal): cek iklan, aturan ≥Rp15rb tanpa IC → pause; cek event Pixel landing (PesananDibuat vs LanjutBayar) dan apakah ada yang lunas setelah perbaikan.
+- Cek event Purchase pixel 1486442350310288 setelah ada yang lunas.
