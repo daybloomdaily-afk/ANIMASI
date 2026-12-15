@@ -258,3 +258,12 @@
 - Keputusan bos: tidak WA pembeli (WA pribadi). Nama toko tidak diganti.
 - Follow-up otomatis Scalev: cuma lewat WhatsApp (WABA, butuh nomor WA baru di Meta + biaya per pesan). Email Scalev ke pembeli cuma 1x saat pesan (tidak ada email pengingat). Opsi lain: Worker cron kirim email pengingat via Resend → butuh domain sendiri (Resend tanpa domain cuma bisa kirim ke email akun sendiri). Belum diputuskan.
 - Cek berikutnya: pesanan baru pakai DANA/ShopeePay lunas atau tidak.
+
+### Update 15 Des sore: email pengingat bayar otomatis ke pembeli (LIVE, deploy 0ed738a5)
+- Jalur gratis tanpa domain: **Google Apps Script di Gmail bos** (kode `paket-umkm/mini/cf/apps-script-email.gs`, kunci asli TIDAK di repo). Worker POST {kunci,to,subject,html} ke URL web app → MailApp kirim, nama pengirim "Usaha Digital Id". Batas ±100 email/hari (akun Gmail biasa).
+- Secret Worker baru: `EMAIL_URL` (URL web app /exec) + `EMAIL_KUNCI`. `kirimEmail()` pakai Apps Script kalau `EMAIL_URL` ada, kalau tidak Resend. Notif pemilik (🛒/💰 ke NOTIF_EMAIL) ikut nyala lewat jalur ini (run pertama cuma menandai pesanan lama).
+- `ingatkanPembeli()` (di cron 5 menit): pesanan `pending` dengan payment_url, bukan "Tes…", per email ambil pesanan terbaru, lewati kalau email itu sudah punya pesanan lunas. Pengingat 1 di ≥1 jam, pengingat 2 ("terakhir, segera hangus") di ≥24 jam, berhenti ≥46 jam (QRIS ±48 jam). Status di KV `ig:<order_id>` = 1/2. Error pengingat dicatat, tidak menghentikan notif.
+- Tes lokal (Scalev + Apps Script tiruan) 11/11. Tes asli ke Apps Script: "ok", kunci salah "tolak". Setelah deploy, run pertama mengirim 6 pengingat ke pesanan pending yang ada (4× ke-1, 2× ke-2).
+- Catatan: email pembeli yang salah ketik akan memantul ke inbox Gmail bos ("Delivery Status Notification"); balasan pembeli juga masuk ke situ.
+- Host diizinkan di environment: script.google.com, script.googleusercontent.com.
+- Kalau Apps Script diubah: Terapkan → Kelola deployment → edit → Versi baru (URL tetap sama).

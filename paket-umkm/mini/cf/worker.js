@@ -310,15 +310,24 @@ async function tanya(req, env) {
 }
 
 // ---- notifikasi pesanan ke email pemilik (cron tiap 5 menit): order baru & order lunas ----
-// Secret: RESEND_KEY (resend.com), NOTIF_EMAIL (tujuan). Tanpa RESEND_KEY: tidak melakukan apa-apa.
+// Pengirim: EMAIL_URL + EMAIL_KUNCI (Google Apps Script di Gmail bos, gratis, lihat apps-script-email.gs) atau RESEND_KEY.
+// NOTIF_EMAIL = tujuan notif pemilik. Tanpa pengirim: tidak melakukan apa-apa.
 const rupiah = n => 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID');
 const BAYAR = { qris: 'QRIS', va_mandiri: 'VA Mandiri', va_bca: 'VA BCA', va_bni: 'VA BNI', va_bri: 'VA BRI', va_permata: 'VA Permata' };
 const tahap = o => (o.status === 'completed' || o.status === 'confirmed' || ['paid', 'settled'].includes(o.payment_status)) ? 'lunas'
   : ['canceled', 'cancelled', 'expired', 'rejected'].includes(o.status) ? null : 'baru';
-async function kirimEmail(env, subject, html) {
+async function kirimEmail(env, subject, html, ke) {
+  const to = ke || env.NOTIF_EMAIL;
+  if (env.EMAIL_URL) {
+    const r = await fetch(env.EMAIL_URL, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ kunci: env.EMAIL_KUNCI, to, subject, html }) });
+    const t = await r.text();
+    if (!r.ok || t.trim() !== 'ok') throw new Error('apps script ' + r.status + ' ' + t.slice(0, 200));
+    return;
+  }
   const r = await fetch((env.RESEND_API || 'https://api.resend.com') + '/emails', { method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.NOTIF_DARI || 'Notif Mini Apps <onboarding@resend.dev>', to: [env.NOTIF_EMAIL], subject, html }) });
+    body: JSON.stringify({ from: env.NOTIF_DARI || 'Notif Mini Apps <onboarding@resend.dev>', to: [to], subject, html }) });
   if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()).slice(0, 200));
 }
 function emailPesanan(o, t) {
@@ -334,12 +343,52 @@ ${t === 'baru' ? '<p style="color:#6b7280;font-size:14px">Belum dibayar. Kalau s
 <p><a href="https://app.scalev.id/orders" style="color:#0f766e">Buka di Scalev</a></p></div>`;
   return { subject, html };
 }
+// ---- pengingat bayar ke PEMBELI: 1 jam & 24 jam setelah pesan, kalau masih belum bayar ----
+const JAM = 3600e3;
+function emailPengingat(o, ke) {
+  const c = o.customer || {}, e = s => String(s == null ? '' : s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[x]);
+  const nama = e(String(c.name || '').trim().split(/\s+/)[0] || 'Kak'), m = o.payment_method || '';
+  const cara = m === 'qris' ? 'Bayar QRIS di HP: simpan/screenshot kode QR di halaman bayar → buka DANA/OVO/ShopeePay/m-banking → Scan → pilih gambar dari Galeri.'
+    : /^va_/.test(m) ? 'Salin nomor Virtual Account di halaman bayar → bayar lewat m-banking/ATM.'
+    : 'Buka halaman bayar → ikuti petunjuk → konfirmasi di aplikasi e-wallet kamu.';
+  const subject = ke === 1 ? `Pesananmu belum dibayar · Mini Apps UMKM #${o.order_id}` : `Pengingat terakhir: kode bayar segera hangus · #${o.order_id}`;
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:520px;color:#111">
+<p>Halo ${nama},</p>
+<p>${ke === 1 ? 'Pesanan <b>Mini Apps UMKM</b> kamu sudah kami terima, tinggal dibayar.' : 'Pesanan <b>Mini Apps UMKM</b> kamu masih menunggu pembayaran dan kode bayarnya <b>segera hangus</b>.'}
+Setelah lunas, link akses 45 aplikasi langsung dikirim otomatis ke email ini.</p>
+<p style="margin:22px 0"><a href="${e(o.payment_url)}" style="background:#16a34a;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700">Bayar Sekarang ${rupiah(o.gross_revenue)}</a></p>
+<p style="color:#374151;font-size:14px">${e(cara)}</p>
+<p style="color:#6b7280;font-size:13px">Pesanan #${e(o.order_id)}. Sudah bayar? Abaikan email ini.</p></div>`;
+  return { subject, html };
+}
+async function ingatkanPembeli(env, daftar) {
+  const now = Date.now(), lunas = new Set(), terbaru = {};
+  for (const o of daftar) {
+    const em = String((o.customer && o.customer.email) || '').trim().toLowerCase();
+    if (!em) continue;
+    if (tahap(o) === 'lunas') { lunas.add(em); continue; }
+    if (o.status !== 'pending' || !o.payment_url || /^tes\b/i.test((o.customer && o.customer.name) || '')) continue;
+    if (!terbaru[em] || o.created_at > terbaru[em].created_at) terbaru[em] = o;   // 1 pembeli pesan berkali-kali: cukup yang terbaru
+  }
+  for (const [em, o] of Object.entries(terbaru)) {
+    if (lunas.has(em)) continue;
+    const umur = now - new Date(o.created_at).getTime(), k = 'ig:' + o.order_id, sudah = Number(await env.AKTIVASI.get(k) || 0);
+    const ke = umur >= 46 * JAM ? 0 : umur >= 24 * JAM ? 2 : umur >= JAM ? 1 : 0;   // QRIS berlaku ±48 jam
+    if (!ke || sudah >= ke) continue;
+    const m = emailPengingat(o, ke);
+    await kirimEmail(env, m.subject, m.html, em);
+    await env.AKTIVASI.put(k, String(ke), { expirationTtl: 7 * 86400 });
+  }
+}
+
 async function cekPesananBaru(env) {
-  if (!env.RESEND_KEY || !env.NOTIF_EMAIL || !env.SCALEV_KEY) return;
+  if (!(env.EMAIL_URL || env.RESEND_KEY) || !env.SCALEV_KEY) return;
   const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' };
   const r = await fetch(`${api}/v3/orders?page_size=25`, { headers: h });
   if (!r.ok) throw new Error('scalev ' + r.status);
   const daftar = (await r.json()).data || [], awal = !(await env.AKTIVASI.get('nt:mulai'));
+  try { await ingatkanPembeli(env, daftar); } catch (e) { console.log('pengingat gagal', e.message); }
+  if (!env.NOTIF_EMAIL) return;
   for (const o of daftar.reverse()) {
     const t = tahap(o), k = 'nt:' + o.order_id, lama = await env.AKTIVASI.get(k);
     if (!t || lama === t || lama === 'lunas') continue;
