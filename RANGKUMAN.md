@@ -267,3 +267,17 @@
 - Catatan: email pembeli yang salah ketik akan memantul ke inbox Gmail bos ("Delivery Status Notification"); balasan pembeli juga masuk ke situ.
 - Host diizinkan di environment: script.google.com, script.googleusercontent.com.
 - Kalau Apps Script diubah: Terapkan → Kelola deployment → edit → Versi baru (URL tetap sama).
+
+### Update 15 Des malam (bos: "perbaiki & maksimalkan LP, cek pola kompetitor, pause kalau rugi")
+- **V9 Udah Nggak Laku (120251243744610069) di-PAUSE.** 12–15 Des: Rp40,6rb untuk 1 IC (V3 Rp5,9rb/IC). Aktif sekarang 5: V3, V4, V5, V10, Gambar 8.
+- Performa 12–15 Des: ±Rp188rb, 8 IC Meta, 7 pesanan asli, 1 lunas. Per IC stabil ±Rp18rb sejak 13 Des. Penempatan 13–15 Des: FB Reels terbaik (Rp37,9rb → 4 IC), FB Feed terboros (Rp43,9rb → 1 IC, CPM Rp113rb). Penempatan belum diubah.
+- Pixel 15 Des 07.00–22.00 WITA: LihatForm 13 → MulaiIsiForm 6 → KlikBayar 4 → **GagalValidasi 3** → PesananDibuat 1. Tidak ada pesanan baru setelah 07.58 WITA.
+- Kompetitor (imronads.my.id/jualajadeh-2, iklan lama jalan): halaman ±9.000 px (kita ±20.000), form cuma 3 isian (nama, WA, email, **tanpa ketik ulang email**), cara bayar tampil semua sebagai pilihan berlogo, ada "Rincian Pesanan" (nilai coret → total), order bump +Rp15rb (kelas), popup "X telah membeli" (tidak kita tiru).
+- **LP 418914 terkirim & dicek live (data Scalev asli, 0 error JS):**
+  1. Kolom "Ketik ulang email" DIHAPUS (pengganti: kotak "Link dikirim ke: …" + saran salah ketik domain tetap ada).
+  2. Cara bayar jadi tombol pilihan 2 kolom (DANA terpilih, ShopeePay, OVO, QRIS, VA BCA/BNI/BRI/Danamon/Mandiri), bukan dropdown.
+  3. "Rincian Pesanan" nilai paket Rp695rb, diskon −Rp596rb, total Rp99rb (ikut paket yang dipilih).
+  4. Validasi lebih longgar & jelas: nama ≥2 huruf, WA 628 + 7–12 angka, kolom yang salah diberi garis merah + digulir ke situ.
+- Tes Playwright (Scalev tiruan): isi benar → pesanan DANA ✅, WA salah → ditandai ✅, QRIS + Satuan ✅, saran email ✅.
+- **Belum dikerjakan (usulan):** order bump; versi halaman pendek ala kompetitor (A/B); keputusan FB Feed.
+- Cek berikutnya (16 Des 09.00 WITA, pengingat terjadwal): GagalValidasi turun? ada pesanan baru/lunas?
