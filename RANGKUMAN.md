@@ -252,3 +252,9 @@
 - Iklan 12–15 Des: ±Rp165rb, 8 InitiateCheckout, 7 pesanan asli (±Rp23rb/pesanan). Iklan sudah cukup bagus; bocornya di bayar (1 dari 7).
 - Host miniapps.myscalev.com & assets.scalev.com sudah diizinkan di environment (bisa cek halaman bayar).
 - Usulan (tunggu ACC bos): (1) WA pembeli pending yang QRIS-nya masih berlaku, terutama yang pesan 3x, tanya mentok di mana; (2) ganti nama toko Scalev "Apps's Store" → "Usaha Digital Id" (dashboard); (3) e-wallet (DANA/ShopeePay) jadi pilihan pertama di landing, QRIS turun; (4) pasang template FOLLOWUP-WA.md.
+
+### Update 15 Des siang: e-wallet jadi pilihan pertama (bos: "coba kerjain aj")
+- Landing page 418914 terkirim & dicek LIVE (Playwright, data Scalev asli): urutan DANA → ShopeePay → OVO → QRIS → VA, **DANA terpilih otomatis**, petunjuk e-wallet "diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan", petunjuk QRIS menyarankan e-wallet. Teks 🔒 "DANA, ShopeePay, OVO, QRIS & virtual account". 0 error JS.
+- Keputusan bos: tidak WA pembeli (WA pribadi). Nama toko tidak diganti.
+- Follow-up otomatis Scalev: cuma lewat WhatsApp (WABA, butuh nomor WA baru di Meta + biaya per pesan). Email Scalev ke pembeli cuma 1x saat pesan (tidak ada email pengingat). Opsi lain: Worker cron kirim email pengingat via Resend → butuh domain sendiri (Resend tanpa domain cuma bisa kirim ke email akun sendiri). Belum diputuskan.
+- Cek berikutnya: pesanan baru pakai DANA/ShopeePay lunas atau tidak.
