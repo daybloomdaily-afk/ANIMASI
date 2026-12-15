@@ -281,3 +281,10 @@
 - Tes Playwright (Scalev tiruan): isi benar → pesanan DANA ✅, WA salah → ditandai ✅, QRIS + Satuan ✅, saran email ✅.
 - **Belum dikerjakan (usulan):** order bump; versi halaman pendek ala kompetitor (A/B); keputusan FB Feed.
 - Cek berikutnya (16 Des 09.00 WITA, pengingat terjadwal): GagalValidasi turun? ada pesanan baru/lunas?
+
+### Update 16 Des dini hari: LP pendek + popup angka asli + ⚠️ insiden video member
+- Bos: order bump **tidak usah**. LP dipendekkan ikut urutan kompetitor; popup boleh asal angka asli tanpa nama, gabung data kemarin.
+- **LP 418914 live (dicek, 0 error):** tinggi 20.400 → 10.650 px. Urutan: hero → masalah → tampilan asli → 45 aplikasi → harga → form → FAQ. Dibuang: demo cara kerja, produk digital, cocok buat, 6 hal, wajar curiga, bonus (sudah tercakup di harga + Rincian Pesanan), "kalau kamu nutup". Menu atas: Tampilan · Daftar App · Harga · FAQ.
+- **Popup** (kiri bawah, tiap 18 dtk): "👀 N kunjungan ke halaman ini sejak kemarin" (muncul kalau ≥10) & "🛒 N orang checkout sejak kemarin" (≥1). Angka dari Worker `GET /statistik?hit=1` (KV `st:lh:<tgl WIB>` dihitung 1x per HP per hari; `st:co:<tgl>` = pembeli unik kemarin+hari ini dari Scalev, dihitung cron 5 menit, nama "Tes…" dilewati). Isi awal dari PageView Pixel asli: 15 Des = 88, 16 Des = 1. CSP halaman Scalev ditambah `connect_src` Worker lewat `kirim.py` (`csp_policy`).
+- **⚠️ INSIDEN:** deploy Worker (16 Des ±01.50 WIB) menghapus 50 video tutorial + 2 PDF panduan member dari situs live, karena file itu ada di .gitignore dan tidak ada di checkout sesi ini. PDF sudah dipulihkan (dari `panduan-pdf/`). **Video sedang dirender ulang** (rekam-tutorial/reseller/panduan → render-tutorial.mjs → `python3 build.py` → deploy).
+- Pengaman baru di `wrangler.toml` `[build]`: deploy ditolak kalau `dist` belum punya 50 mp4 + 2 PDF panduan.

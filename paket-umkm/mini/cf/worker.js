@@ -381,12 +381,32 @@ async function ingatkanPembeli(env, daftar) {
   }
 }
 
+// angka asli untuk popup landing (tanpa nama): pembuka halaman & checkout sejak kemarin (WIB)
+const tglWib = t => new Date(new Date(t).getTime() + 7 * 36e5).toISOString().slice(0, 10);
+const kemarin = () => tglWib(Date.now() - 864e5);
+async function catatCheckout(env, daftar) {
+  const d = hariIni(), dk = kemarin(), em = new Set();
+  for (const o of daftar) if (o.created_at && [d, dk].includes(tglWib(o.created_at)) && !/^tes\b/i.test((o.customer && o.customer.name) || ''))
+    em.add(String((o.customer && o.customer.email) || o.order_id).toLowerCase());
+  const k = 'st:co:' + d, lama = Number(await env.AKTIVASI.get(k)) || 0;
+  if (em.size !== lama) await env.AKTIVASI.put(k, String(em.size), { expirationTtl: 3 * 86400 });
+}
+async function statistik(url, env) {
+  const d = hariIni(), kl = 'st:lh:' + d;
+  let hari = Number(await env.AKTIVASI.get(kl)) || 0;
+  if (url.searchParams.get('hit') === '1') { hari++; await env.AKTIVASI.put(kl, String(hari), { expirationTtl: 3 * 86400 }); }
+  const lihat = hari + (Number(await env.AKTIVASI.get('st:lh:' + kemarin())) || 0);
+  const checkout = Number(await env.AKTIVASI.get('st:co:' + d)) || 0;   // pesanan kemarin + hari ini
+  return balas({ lihat, checkout }, 200, { 'access-control-allow-origin': '*', 'cache-control': 'no-store' });
+}
+
 async function cekPesananBaru(env) {
   if (!(env.EMAIL_URL || env.RESEND_KEY) || !env.SCALEV_KEY) return;
   const api = env.SCALEV_API || 'https://api.scalev.com', h = { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' };
   const r = await fetch(`${api}/v3/orders?page_size=25`, { headers: h });
   if (!r.ok) throw new Error('scalev ' + r.status);
   const daftar = (await r.json()).data || [], awal = !(await env.AKTIVASI.get('nt:mulai'));
+  try { await catatCheckout(env, daftar); } catch (e) { console.log('statistik gagal', e.message); }
   try { await ingatkanPembeli(env, daftar); } catch (e) { console.log('pengingat gagal', e.message); }
   if (!env.NOTIF_EMAIL) return;
   for (const o of daftar.reverse()) {
@@ -421,6 +441,7 @@ export default {
     if (req.method === 'POST' && url.pathname === '/cerita') return cerita(req, env);
     if (req.method === 'POST' && url.pathname === '/closing') return closing(req, env);
     if (req.method === 'POST' && url.pathname === '/admin/cerita') return ceritaAdmin(req, env);
+    if (req.method === 'GET' && url.pathname === '/statistik') return statistik(url, env);
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405 });
     let p = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (p === '' || p.endsWith('/')) p += 'index.html';

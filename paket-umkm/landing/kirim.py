@@ -6,11 +6,15 @@ API, H = 'https://api.scalev.com/v3', {'Authorization': 'Bearer proxy-injected',
 STORE, VARIAN = 107725, [682375, 682373]  # Resell + Satuan (Pakai Sendiri ditunda)
 PIXEL = 64882  # id Scalev untuk pixel Meta 1486442350310288 "Mini Apps UMKM"
 html = (ROOT / 'dist/landing.html').read_text()
+# izinkan halaman mengambil angka popup (kunjungan/checkout) dari Worker kita
+SV = ['*.scalev.id', '*.scalev.com']
+CSP = {k: SV[:] for k in ('connect_src', 'font_src', 'frame_src', 'img_src', 'manifest_src', 'media_src', 'script_src', 'style_src', 'worker_src')}
+CSP['connect_src'].append('https://mini-apps.untungbersih.workers.dev')
 kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel_ids', 'kwai_server_pixel_ids',
                           'onload_fb_events', 'onload_tiktok_events', 'onload_kwai_client_events', 'onload_kwai_server_events')}
 kosong.update({k: {} for k in ('fb_events_onload_parameters', 'tiktok_events_onload_parameters',
                                'kwai_client_events_onload_parameters', 'kwai_server_events_onload_parameters')})
-display = {'render_mode': 'html_mode', 'html_document': html, 'csp_policy': {}, 'gtm_id': None,
+display = {'render_mode': 'html_mode', 'html_document': html, 'csp_policy': CSP, 'gtm_id': None,
            'meta': {'lang': 'id', 'title': '45 Aplikasi Siap Jual Atas Namamu · Promo Akhir Tahun',
                     'description': '45 aplikasi usaha UMKM siap dijual lagi dengan merek kamu. Tanpa coding, hosting gratis, materi promosi siap pakai.'},
            **kosong,
