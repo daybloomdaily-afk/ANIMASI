@@ -287,3 +287,4 @@
   5. Jebakan: class `.ok` sudah dipakai di halaman (ikon centang animasi) → status kolom benar pakai `.betul`.
 - Tes Playwright (Scalev tiruan) 10/10, tes live: Gagal_nama terkirim, pesan di bawah kolom, 0 error.
 - Retargeting (analisa): total iklan sejak 12 Des Rp212rb, jangkauan 1.840 orang, 180 buka landing, 247 nonton video ≥50%, 8 checkout. Custom audience: belum ada satu pun. Audiens hangat masih ±200–400 orang → terlalu kecil untuk iklan retargeting terpisah sekarang (frekuensi cepat tinggi, Meta susah optimasi). Usul: buat audiens dulu (gratis, tanpa biaya iklan): pengunjung web 30 hari, yang lihat form, penonton video ≥50% 30 hari; mulai retargeting Rp10rb/hari saat pengunjung ≥±500 orang. Tunggu ACC bos.
+- Keputusan bos 16 Des: audiens retargeting **nanti aja** (belum dibuat). Tawarkan lagi saat pengunjung landing ±500 orang.
