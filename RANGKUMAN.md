@@ -267,3 +267,11 @@
 - Catatan: email pembeli yang salah ketik akan memantul ke inbox Gmail bos ("Delivery Status Notification"); balasan pembeli juga masuk ke situ.
 - Host diizinkan di environment: script.google.com, script.googleusercontent.com.
 - Kalau Apps Script diubah: Terapkan → Kelola deployment → edit → Versi baru (URL tetap sama).
+
+### Cek terjadwal 16 Des pagi (iklan + pixel)
+- **Landing live BUKAN versi repo lagi:** bos ganti sendiri 15 Des 22.18 WIB (display 4493164, `last_updated_by` akun bos). Bedanya: tanpa kolom "ketik ulang email", cara bayar kotak pilihan (`name="byr"`, DANA terpilih), menu Tampilan/Daftar App/Harga/FAQ, notifikasi bukti (`.bukti`), rincian harga. Salinan live ada di scratchpad sesi (tidak di-commit). **JANGAN jalankan `kirim.py` lagi tanpa izin bos — akan menimpa versi bos.** Perlu ditanya: src.html repo diganti versi bos atau tidak.
+- Iklan ad set sejak 15 Des: Rp62,9rb, 43 buka landing, 3 InitiateCheckout. Per iklan: V4 Rp9,3rb/0 IC, V3 Rp7,5rb/0, V10 Rp7,2rb/1, V5 Rp4,9rb/1, Gambar 8 tidak ditayangkan Meta (Rp0). Tidak ada yang ≥Rp15rb tanpa IC → **tidak ada yang di-pause**. V9 di-PAUSE 16 Des 01.39 WIB (bukan oleh Claude; total Rp43rb, 1 IC). Aktif 5: V3, V4, V5, V10, G8.
+- Pixel (15 Des 07.00 WIB – 16 Des 08.00 WIB): LihatForm 17, MulaiIsiForm 7, **KlikBayar 5 = GagalValidasi 5**, PesananDibuat 0, Purchase 0. Event custom terbukti masuk (fbq ada). Semua yang klik bayar kena validasi dan tidak ada yang mencoba lagi sampai berhasil. Alasan (nama/wa/email/email_saran) tidak terlihat di statistik pixel.
+- Tes form live (HP Android tiruan, data valid): validasi lolos, kode validasi bos wajar. Error "Failed to load checkout security verification" di tes = www.google.com (reCAPTCHA) diblok sandbox, bukan bukti error di HP pembeli.
+- Pesanan Scalev: tidak ada pesanan baru sejak 15 Des 06.58 WIB. Lunas tetap 1. Email pengingat ke-1 dan ke-2 sudah terkirim ke pesanan pending (KV ig:=2), belum ada yang bayar.
+- Usulan (butuh izin bos, menyentuh halaman bos): kirim alasan gagal sebagai nama event (mis. `Gagal_wa`, `Gagal_email_saran`) supaya kelihatan kolom mana yang bikin orang berhenti.
