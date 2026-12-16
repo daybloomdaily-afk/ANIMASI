@@ -275,3 +275,15 @@
 - Tes form live (HP Android tiruan, data valid): validasi lolos, kode validasi bos wajar. Error "Failed to load checkout security verification" di tes = www.google.com (reCAPTCHA) diblok sandbox, bukan bukti error di HP pembeli.
 - Pesanan Scalev: tidak ada pesanan baru sejak 15 Des 06.58 WIB. Lunas tetap 1. Email pengingat ke-1 dan ke-2 sudah terkirim ke pesanan pending (KV ig:=2), belum ada yang bayar.
 - Usulan (butuh izin bos, menyentuh halaman bos): kirim alasan gagal sebagai nama event (mis. `Gagal_wa`, `Gagal_email_saran`) supaya kelihatan kolom mana yang bikin orang berhenti.
+
+### Update 16 Des: landing versi bos jadi sumber utama + perbaikan form (bos: "perbaikin aja semua")
+- **Sumber landing sekarang `paket-umkm/landing/src-bos.html`** (salinan versi bos 15 Des, 12 layar; versi lama `src.html` 23 layar TIDAK dipakai lagi). Kirim: `cp src-bos.html dist/landing.html && python3 kirim.py 418914`. **JANGAN `build.py`** (akan menimpa dist dengan versi lama).
+- Bos sudah memangkas landing lama sendiri (buang demo, produk digital, cocok buat siapa, 6 hal, alasan murah, bonus, penutup) → dipertahankan.
+- Perbaikan form (display 4496163, live, dicek):
+  1. Pesan salah muncul **tepat di bawah kolom** + kursor pindah ke kolom itu (dulu cuma kotak merah di bawah, dekat tombol).
+  2. Kolom dicek **langsung saat pindah kolom** (merah/hijau), jadi salah ketahuan sebelum klik bayar.
+  3. Isian nama/WA/email **disimpan di HP** (localStorage `ud:isian`): kalau balik lagi (mis. dari iklan retargeting), tidak perlu ngetik ulang.
+  4. Pixel: tambahan event `Gagal_nama`, `Gagal_wa`, `Gagal_email`, `Gagal_email_saran`, `Gagal_cara_bayar` → kelihatan kolom mana yang bikin berhenti. `MulaiIsiForm` sekarang hanya kalau mengetik di kolom (dulu klik tombol bayar ikut dihitung).
+  5. Jebakan: class `.ok` sudah dipakai di halaman (ikon centang animasi) → status kolom benar pakai `.betul`.
+- Tes Playwright (Scalev tiruan) 10/10, tes live: Gagal_nama terkirim, pesan di bawah kolom, 0 error.
+- Retargeting (analisa): total iklan sejak 12 Des Rp212rb, jangkauan 1.840 orang, 180 buka landing, 247 nonton video ≥50%, 8 checkout. Custom audience: belum ada satu pun. Audiens hangat masih ±200–400 orang → terlalu kecil untuk iklan retargeting terpisah sekarang (frekuensi cepat tinggi, Meta susah optimasi). Usul: buat audiens dulu (gratis, tanpa biaya iklan): pengunjung web 30 hari, yang lihat form, penonton video ≥50% 30 hari; mulai retargeting Rp10rb/hari saat pengunjung ≥±500 orang. Tunggu ACC bos.
