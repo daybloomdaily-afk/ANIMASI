@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator harga & balik modal</title><meta name="theme-color" content="#1565c0"><link rel="stylesheet" href="alat.css"></head>
+<body><main id="main"></main>
+<script type="module">
+import { siapkan, $, angka, H } from './alat.js';
+const { A } = await siapkan('Kalkulator harga & balik modal');
+const biayaApp = Object.values(A.biaya || {}).reduce((a, v) => a + (Number(v) || 0), 0) + (A.biayaTetap || 0);
+$('#main').innerHTML = `<div class="card"><h2>Biaya per bulan</h2><p class="hint">Deterjen, pewangi, listrik, air, plastik, gaji, sewa, dll. dijumlah.${biayaApp ? ' Diisi dari Laporan laba.' : ''}</p>
+  <label for="kBiaya">Total biaya per bulan (Rp)</label><input id="kBiaya" inputmode="numeric" value="${biayaApp || ''}">
+  <div class="row2"><div><label for="kKg">Cucian per bulan (kg)</label><input id="kKg" inputmode="numeric" placeholder="1100"></div><div><label for="kUntung">Untung %</label><input id="kUntung" inputmode="numeric" value="40"></div></div>
+  <div class="row2"><div><label for="kKilat">Tambahan kilat %</label><input id="kKilat" inputmode="numeric" value="30"></div><div><label for="kExp">Tambahan express %</label><input id="kExp" inputmode="numeric" value="70"></div></div></div>
+  <div class="card"><h2>Tarif disarankan</h2><div class="baris"><span>Modal per kg</span><b id="hModal">-</b></div><div class="baris"><span>Reguler</span><b class="hijau" id="hReguler">-</b></div>
+  <div class="baris"><span>Kilat</span><b id="hKilat">-</b></div><div class="baris"><span>Express</span><b id="hExp">-</b></div></div>
+  <div class="card"><h2>Balik modal</h2><label for="kModal">Modal awal (mesin, renovasi, dll.)</label><input id="kModal" inputmode="numeric" placeholder="27000000">
+  <p id="hBalik" class="besar" style="font-size:20px">-</p><p class="hint">Dihitung dari untung reguler × kg per bulan.</p></div>`;
+const hitung = () => {
+  const t = H.tarifSaran({ biayaBulan: angka($('#kBiaya')), kgBulan: angka($('#kKg')), untung: angka($('#kUntung')), kilat: angka($('#kKilat')), express: angka($('#kExp')) });
+  const set = (id, v) => { $(id).textContent = v; };
+  if (!t) { ['#hModal', '#hReguler', '#hKilat', '#hExp'].forEach(i => set(i, '-')); set('#hBalik', 'Isi biaya & kg per bulan'); return; }
+  set('#hModal', H.rp(t.modalKg)); set('#hReguler', H.rp(t.reguler)); set('#hKilat', H.rp(t.kilat)); set('#hExp', H.rp(t.express));
+  const laba = (t.reguler - t.modalKg) * angka($('#kKg')), modal = angka($('#kModal'));
+  set('#hBalik', !modal ? 'Isi modal awal' : laba > 0 ? `±${Math.ceil(modal / laba)} bulan (untung ${H.rp(laba)}/bulan)` : 'Belum untung, naikkan tarif');
+};
+$('#main').addEventListener('input', hitung); hitung();
+</script></body></html>

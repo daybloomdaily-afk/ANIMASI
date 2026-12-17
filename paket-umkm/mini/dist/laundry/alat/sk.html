@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S&K siap tempel</title><meta name="theme-color" content="#1565c0"><link rel="stylesheet" href="alat.css"></head>
+<body><main id="main"></main>
+<script type="module">
+import { siapkan, $, esc, H } from './alat.js';
+const { A } = await siapkan('S&K siap tempel');
+const aturan = () => [
+  `Cucian ditimbang di depan pelanggan. Berat dibulatkan ke atas${A.pembulatan ? ` per ${H.fmtKg(A.pembulatan)} kg` : ''}${A.minKg ? `, minimal ${H.fmtKg(A.minKg)} kg` : ''}.`,
+  'Harap kosongkan saku. Barang yang tertinggal di saku bukan tanggung jawab laundry.',
+  'Pakaian luntur, mudah rusak, atau butuh perlakuan khusus harap diberitahukan saat penyerahan.',
+  A.aturanNota || 'Ganti rugi kerusakan/kehilangan maksimal 10x ongkos cuci barang tersebut.',
+  'Komplain dilayani maksimal 1x24 jam setelah cucian diambil, dengan menunjukkan nota.',
+  H.ATURAN_30,
+  A.biayaExpress ? `Layanan express dikenakan tambahan ${H.rp(A.biayaExpress)}.` : '',
+  'Pengambilan cucian wajib menunjukkan nota (cetak atau WA).'].filter(Boolean);
+$('#main').innerHTML = `<div class="card"><h2 style="text-align:center">SYARAT & KETENTUAN<br>${esc(A.profil.nama || '')}</h2><ol id="skIsi">${aturan().map(a => `<li style="margin-bottom:6px">${esc(a)}</li>`).join('')}</ol>
+  <p class="hint" style="text-align:center">Terima kasih telah mempercayakan cucian Anda kepada kami.</p></div>
+  <div class="aksi noprint"><button class="btn" onclick="print()">Cetak / simpan PDF</button></div><p class="hint noprint">Isi ganti rugi & aturan timbangan mengikuti Pengaturan di aplikasi.</p>`;
+</script></body></html>

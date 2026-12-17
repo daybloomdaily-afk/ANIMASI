@@ -159,3 +159,27 @@ test('T9 Pro: daftar hitam, komplain kurangi laba, langganan, stok, absen, pelan
   assert.equal(await p.locator('#tdDaftar a').count(), 1, 'tanpa WA promo untuk daftar hitam');
   assert.match(await p.locator('#tdDaftar a').getAttribute('href'), /^https:\/\/wa\.me\/6285700001111/);
 }));
+
+test('T10 alat: dimuat hanya saat dibuka; kalkulator, simulasi, poster, S&K, stamp', () => pakai(async ({ p }) => {
+  const minta = []; p.on('request', r => minta.push(r.url()));
+  await buatNota(p, { nama: 'Bu Sri' }); await buatNota(p, { nama: 'Bu Sri' });
+  await p.reload(); await p.waitForSelector('[data-tab]');
+  assert.equal(minta.filter(u => u.includes('/alat/')).length, 0, 'alat tidak dimuat di awal');
+  const base = p.url().split('#')[0].replace('index.html', '');
+  await p.goto(base + 'index.html#/alat'); await p.click('[data-alat="kalkulator"]'); await p.waitForSelector('#kBiaya');
+  assert.ok(minta.some(u => u.includes('/alat/kalkulator.html')));
+  await p.fill('#kBiaya', '3300000'); await p.fill('#kKg', '1100'); await p.fill('#kUntung', '40'); await p.fill('#kModal', '27000000');
+  assert.equal(await p.locator('#hReguler').innerText(), 'Rp4.500');
+  assert.match(await p.locator('#hBalik').innerText(), /bulan/);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.goto(base + 'alat/simulasi.html'); await p.waitForSelector('#sHasil');
+  await p.fill('#sModal', '30000000'); await p.fill('#sKgHari', '40'); await p.fill('#sHarga', '7000'); await p.fill('#sHpp', '2000'); await p.fill('#sTetap', '2500000');
+  assert.match(await p.locator('#sHasil').innerText(), /12 bulan/);
+  await p.goto(base + 'alat/poster.html'); await p.waitForSelector('#daftarHarga li');
+  assert.match(await p.locator('#daftarHarga').innerText(), /Cuci \+ setrika \(kiloan\)[\s\S]*Rp7\.000/);
+  assert.ok(await p.evaluate(() => document.querySelector('canvas').width >= 1000));
+  await p.goto(base + 'alat/sk.html'); await p.waitForSelector('#skIsi li');
+  const sk = await p.locator('#skIsi').innerText(); assert.match(sk, /30 hari/); assert.match(sk, /Ganti rugi/); assert.match(sk, /3 kg/);
+  await p.goto(base + 'alat/stamp.html'); await p.waitForSelector('#stampDaftar');
+  assert.match(await p.locator('#stampDaftar').innerText(), /Bu Sri[\s\S]*2\/10/);
+}));

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kartu stamp pelanggan</title><meta name="theme-color" content="#1565c0"><link rel="stylesheet" href="alat.css"></head>
+<body><main id="main"></main>
+<script type="module">
+import { siapkan, $, esc, DB, H, unduhCanvas } from './alat.js';
+const { A } = await siapkan('Kartu stamp pelanggan');
+const target = () => Math.max(2, Number($('#stTarget').value) || 10);
+const ps = await DB.semua('pelanggan'), ns = await DB.semua('nota');
+$('#main').innerHTML = `<div class="card"><h2>Aturan</h2><div class="row2"><div><label for="stTarget">Cuci ke-</label><input id="stTarget" inputmode="numeric" value="${localStorage.getItem('lb-stamp') || 10}"></div>
+  <div><label for="stHadiah">Hadiah</label><input id="stHadiah" value="${esc(localStorage.getItem('lb-hadiah') || 'Gratis cuci 3 kg')}"></div></div><p class="hint">1 nota = 1 stamp. Dihitung otomatis dari nota.</p></div>
+  <div class="card"><h2>Stamp pelanggan</h2><div id="stampDaftar"></div></div>
+  <div class="card"><h2>Kartu cetak</h2><canvas id="cv"></canvas><div class="aksi"><button class="btn" id="stUnduh">Simpan gambar kartu</button></div></div>`;
+const daftar = () => {
+  const t = target(), hit = {}; for (const n of ns) if (n.pelangganId) hit[n.pelangganId] = (hit[n.pelangganId] || 0) + 1;
+  $('#stampDaftar').innerHTML = ps.filter(p => hit[p.id]).sort((a, b) => hit[b.id] - hit[a.id]).map(p => { const n = hit[p.id], sisa = n % t, dapat = Math.floor(n / t);
+    return `<div class="baris"><span>${esc(p.nama)}</span><b>${sisa}/${t}${dapat ? ` · 🎁 ${dapat}x` : ''}</b></div>`; }).join('') || '<p class="hint">Belum ada nota.</p>';
+  localStorage.setItem('lb-stamp', t); localStorage.setItem('lb-hadiah', $('#stHadiah').value);
+  const cv = $('#cv'), W = 1050, Hh = 600, c = cv.getContext('2d'); cv.width = W; cv.height = Hh;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#1565c0'; c.fillRect(0, 0, W, 130);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 48px system-ui'; c.fillText((A.profil.nama || 'Laundry').slice(0, 26), W / 2, 85);
+  const kol = Math.min(t, 5), bar = Math.ceil(t / kol), r = 42, gx = W / (kol + 1), gy = 300 / (bar + 1);
+  c.strokeStyle = '#1565c0'; c.lineWidth = 4; c.fillStyle = '#9aabbd'; c.font = '700 28px system-ui';
+  for (let i = 0; i < t; i++) { const x = gx * (i % kol + 1), y = 150 + gy * (Math.floor(i / kol) + 1); c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.fillText(String(i + 1), x, y + 10); }
+  c.fillStyle = '#14202e'; c.font = '600 34px system-ui'; c.fillText(`Kumpulkan ${t} stamp: ${$('#stHadiah').value}`.slice(0, 50), W / 2, Hh - 70);
+  c.font = '400 26px system-ui'; c.fillStyle = '#5b6b7c'; c.fillText('Nama: ______________________', W / 2, Hh - 25);
+};
+$('#main').addEventListener('input', daftar); $('#stUnduh').onclick = () => unduhCanvas($('#cv'), 'kartu-stamp.png'); daftar();
+</script></body></html>

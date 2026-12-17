@@ -117,3 +117,15 @@ test('rekapAbsen per orang', () => {
     { nama: 'Dewi', masuk: Date.parse('2026-12-03T01:00:00Z') }, { nama: 'Rudi', masuk: Date.parse('2026-11-30T01:00:00Z'), pulang: Date.parse('2026-11-30T05:00:00Z') }];
   assert.deepEqual(H.rekapAbsen(a, '2026-12'), [{ nama: 'Dewi', hari: 3, jam: 16.5 }]);
 });
+
+// --- T10 alat
+test('tarifSaran (rumus Hitung Tarif Laundry 45 apps)', () => {
+  // biaya 3.300.000 / 1.100 kg = 3.000/kg; untung 40% → 4.200 → bulat 500 ke atas 4.500; kilat +30% → 5.460 → 5.500; express +70% → 7.140 → 7.500
+  assert.deepEqual(H.tarifSaran({ biayaBulan: 3300000, kgBulan: 1100, untung: 40, kilat: 30, express: 70 }), { modalKg: 3000, reguler: 4500, kilat: 5500, express: 7500 });
+  assert.equal(H.tarifSaran({ biayaBulan: 1, kgBulan: 0, untung: 40 }), null);
+});
+test('simulasiBuka & balik modal', () => {
+  const s = H.simulasiBuka({ modal: 30000000, kgHari: 40, hargaKg: 7000, hppKg: 2000, biayaTetap: 2500000, hariBuka: 26 });
+  assert.deepEqual(s, { kgBulan: 1040, omzet: 7280000, biayaBahan: 2080000, labaBulan: 2700000, bulanBalikModal: 12 });
+  assert.equal(H.simulasiBuka({ modal: 1, kgHari: 1, hargaKg: 1000, hppKg: 2000, biayaTetap: 0 }).bulanBalikModal, null);
+});

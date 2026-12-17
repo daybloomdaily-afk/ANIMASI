@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi buka laundry</title><meta name="theme-color" content="#1565c0"><link rel="stylesheet" href="alat.css"></head>
+<body><main id="main"></main>
+<script type="module">
+import { siapkan, $, $$, angka, H } from './alat.js';
+await siapkan('Simulasi buka laundry');
+const PAKET = [['Kecil (2 mesin cuci + 1 pengering)', 25000000, 30], ['Sedang (4 mesin cuci + 2 pengering)', 55000000, 60], ['Besar (6 mesin cuci + 3 pengering)', 90000000, 100]];
+$('#main').innerHTML = `<div class="card"><h2>Pilih skala</h2><p class="hint">Angka contoh, ubah sesuai harga di daerahmu.</p>
+  <select id="sPaket">${PAKET.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('')}</select>
+  <div class="row2"><div><label for="sModal">Modal awal (Rp)</label><input id="sModal" inputmode="numeric"></div><div><label for="sKgHari">Cucian per hari (kg)</label><input id="sKgHari" inputmode="numeric"></div></div>
+  <div class="row2"><div><label for="sHarga">Harga per kg</label><input id="sHarga" inputmode="numeric" value="7000"></div><div><label for="sHpp">Bahan & listrik per kg</label><input id="sHpp" inputmode="numeric" value="2000"></div></div>
+  <div class="row2"><div><label for="sTetap">Biaya tetap/bulan (sewa, gaji)</label><input id="sTetap" inputmode="numeric" value="2500000"></div><div><label for="sHari">Hari buka/bulan</label><input id="sHari" inputmode="numeric" value="26"></div></div></div>
+  <div class="card" id="sHasil"></div><p class="hint">Simulasi, bukan jaminan hasil. Mulai dari target kg yang realistis untuk lokasimu.</p>`;
+const isiPaket = () => { const p = PAKET[+$('#sPaket').value]; $('#sModal').value = p[1]; $('#sKgHari').value = p[2]; hitung(); };
+const hitung = () => {
+  const s = H.simulasiBuka({ modal: angka($('#sModal')), kgHari: angka($('#sKgHari')), hargaKg: angka($('#sHarga')), hppKg: angka($('#sHpp')), biayaTetap: angka($('#sTetap')), hariBuka: angka($('#sHari')) || 26 });
+  $('#sHasil').innerHTML = `<h2>Perkiraan per bulan</h2><div class="baris"><span>Cucian</span><b>${s.kgBulan.toLocaleString('id-ID')} kg</b></div><div class="baris"><span>Omzet</span><b>${H.rp(s.omzet)}</b></div>
+    <div class="baris"><span>Bahan & listrik</span><b>${H.rp(s.biayaBahan)}</b></div><div class="baris"><span>Laba bersih</span><b class="${s.labaBulan < 0 ? 'merah' : 'hijau'}">${H.rp(s.labaBulan)}</b></div>
+    <p class="besar" style="font-size:20px">${s.bulanBalikModal ? `Balik modal ±${s.bulanBalikModal} bulan` : 'Belum untung — naikkan harga atau target kg'}</p>`;
+};
+$('#sPaket').onchange = isiPaket; $$('input').forEach(i => i.addEventListener('input', hitung)); isiPaket();
+</script></body></html>

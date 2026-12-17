@@ -37,7 +37,8 @@ const ATUR_AWAL = nama => ({
     siap: 'Halo {nama}, cucian nota {no} sudah SIAP DIAMBIL di {laundry}. Total {total}, sisa bayar {sisa}. Terima kasih 🙏',
     ingat3: 'Halo {nama}, mengingatkan cucian nota {no} sudah siap sejak {hari} hari lalu. Silakan diambil ya 🙏',
     ingat7: 'Halo {nama}, cucian nota {no} belum diambil sudah {hari} hari. Mohon segera diambil. Sisa bayar {sisa}.',
-    ingat30: 'Halo {nama}, cucian nota {no} sudah {hari} hari tidak diambil. Sesuai ketentuan di nota, cucian lewat 30 hari bukan tanggung jawab laundry. Mohon segera diambil hari ini.'
+    ingat30: 'Halo {nama}, cucian nota {no} sudah {hari} hari tidak diambil. Sesuai ketentuan di nota, cucian lewat 30 hari bukan tanggung jawab laundry. Mohon segera diambil hari ini.',
+    tidur: 'Halo {nama}, sudah {hari} hari tidak cuci di {laundry}. Minggu ini ada potongan Rp2.000/kg khusus untuk Kakak. Ditunggu ya 🙏'
   }
 });
 const isiTemplate = (t, n, extra = {}) => { const x = H.totalNota(n, A); return t.replace(/\{(\w+)\}/g, (_, k) => ({ nama: n.nama || 'Kak', no: n.no, laundry: A.profil.nama, total: H.rp(x.total), sisa: H.rp(x.sisa), ...extra })[k] ?? ''); };
@@ -142,7 +143,8 @@ async function vNota() {
   <div class="card"><h2>Pelanggan</h2>
     <label for="nNama">Nama</label><input id="nNama" list="dlPel" autocomplete="off" value="${esc(draf.nama || '')}">
     <datalist id="dlPel">${pel.map(p => `<option value="${esc(p.nama)}">${esc(p.wa || '')}</option>`).join('')}</datalist>
-    <label for="nWa">No. WhatsApp</label><input id="nWa" inputmode="tel" value="${esc(draf.wa || '')}" placeholder="08…"></div>
+    <label for="nWa">No. WhatsApp</label><input id="nWa" inputmode="tel" value="${esc(draf.wa || '')}" placeholder="08…">
+    <p class="hint merah" id="nHitam" hidden></p><p class="hint" id="nLangganan" hidden></p></div>
   <div class="card"><h2>Cucian</h2>
     <div class="row2"><div><label for="nLay">Layanan</label><select id="nLay">${ls.map(l => `<option value="${l.id}">${esc(l.nama)} · ${H.rp(l.harga)}/${esc(l.satuan)}</option>`).join('')}</select></div>
     <div><label for="nJml" id="nJmlL">Berat (kg)</label><input id="nJml" inputmode="decimal" placeholder="4,3"></div></div>
@@ -181,6 +183,13 @@ async function vNota() {
     $('#nSelesai').textContent = draf.items.length ? 'Perkiraan selesai: ' + new Date(kini() + hariSelesai() * H.HARI).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }) : '';
     $$('[data-hapus-item]').forEach(b => b.onclick = () => { draf.items.splice(+b.dataset.hapusItem, 1); gambar(); });
   };
+  const cekPel = async () => {
+    const h = H.cekHitam(pel, $('#nNama').value, $('#nWa').value), el = $('#nHitam');
+    el.hidden = !h; if (h) el.textContent = `⚠ ${h.nama} ada di daftar hitam${h.alasanHitam ? ' (' + h.alasanHitam + ')' : ''}. Pertimbangkan minta bayar di muka.`;
+    const p = pel.find(x => x.nama.toLowerCase() === $('#nNama').value.trim().toLowerCase()), l = p && await langgananAktif(p.id), li = $('#nLangganan');
+    li.hidden = !l; if (l) { const q = H.sisaKuota(l, await notaSemua()); li.textContent = `Pelanggan langganan: sisa kuota ${H.fmtKg(q.kgSisa)} kg${q.kgLebih ? `, lebih ${H.fmtKg(q.kgLebih)} kg = ${H.rp(q.biayaLebih)}` : ''}.`; }
+  };
+  ['#nNama', '#nWa'].forEach(s => { $(s).addEventListener('change', cekPel); $(s).addEventListener('blur', cekPel); });
   const gantiLay = () => { const l = ls.find(x => x.id === $('#nLay').value); $('#nJmlL').textContent = l && l.satuan === 'kg' ? 'Berat (kg)' : `Jumlah (${l ? l.satuan : ''})`; $('#nJml').placeholder = l && l.satuan === 'kg' ? '4,3' : '1'; };
   $('#nLay').onchange = gantiLay; gantiLay();
   $('#nTambah').onclick = () => {
@@ -232,6 +241,8 @@ async function vDetail(id) {
   if (basi()) return; kepala('Nota ' + n.no, { kembali: '#/cucian' }); navigasi('cucian');
   const at = aturHitung(), t = H.totalNota(n, at), i = H.STATUS.indexOf(n.status), lanjut = H.STATUS[i + 1];
   const tl = H.terlambat(n, kini()), ing = H.pengingatJatuh(n, kini());
+  const lg = n.pelangganId && await langgananAktif(n.pelangganId), lgq = lg && H.sisaKuota(lg, await notaSemua());
+  const kms = (await DB.semua('komplain')).filter(k => k.notaId === n.id).sort((a, b) => a.tgl - b.tgl);
   if (basi()) return; main().innerHTML = `
   <div class="card"><h2>${esc(n.nama)} <span class="chip ${n.status === 'Diambil' ? 'hijau' : tl ? 'merah' : ''}">${esc(n.status)}${tl ? ' · terlambat' : ''}</span></h2>
     <p class="hint">Masuk ${jamID(n.tgl)} · selesai ${tglID(n.selesai)} · dibuat ${esc(n.olehBuat || '')}</p>
@@ -248,6 +259,12 @@ async function vDetail(id) {
   ${t.sisa ? `<div class="card"><h2>Terima pembayaran</h2><div class="row2"><div><label for="dJml">Jumlah</label><input id="dJml" inputmode="numeric" value="${t.sisa}"></div>
     <div><label for="dMet">Metode</label><select id="dMet">${METODE.map(m => `<option>${m}</option>`).join('')}</select></div></div>
     <div class="aksi"><button class="btn" id="dBayar">Simpan pembayaran</button></div></div>` : ''}
+  ${lg ? `<div class="card"><h2>Langganan</h2><p>Sisa kuota <b>${H.fmtKg(lgq.kgSisa)} kg</b>${lgq.kgLebih ? ` · lebih <b class="merah">${H.fmtKg(lgq.kgLebih)} kg = ${H.rp(lgq.biayaLebih)}</b>` : ''}</p></div>` : ''}
+  <div class="card"><h2>Komplain</h2>${kms.map(k => `<p class="kecil">${jamID(k.tgl)} · ${esc(k.jenis)} → ${esc(k.solusi)}${k.biaya ? ' · rugi ' + H.rp(k.biaya) : ''} · ${esc(k.siapa || '')}</p>`).join('')}
+    <div class="row2"><div><label for="kmJenis">Masalah</label><select id="kmJenis">${['Kurang bersih', 'Luntur', 'Rusak', 'Hilang', 'Bau', 'Tertukar', 'Lainnya'].map(x => `<option>${x}</option>`).join('')}</select></div>
+    <div><label for="kmSolusi">Solusi</label><select id="kmSolusi">${['Cuci ulang', 'Ganti rugi', 'Diskon', 'Ditolak'].map(x => `<option>${x}</option>`).join('')}</select></div></div>
+    <label for="kmBiaya">Biaya/kerugian (Rp)</label><input id="kmBiaya" inputmode="numeric" placeholder="0"><label for="kmKet">Catatan</label><input id="kmKet">
+    <div class="aksi"><button class="btn dua" id="kmSimpan">Catat komplain</button></div></div>
   <div class="card"><h2>Foto</h2><div class="foto" id="dFoto"></div>${n.fotoDihapus ? '<p class="hint">Foto sudah dihapus otomatis (30 hari setelah diambil).</p>' : ''}</div>
   ${bisa('hapusNota') ? `<div class="card"><button class="btn bahaya full" id="dHapus">Hapus nota</button></div>` : ''}`;
   await tampilFoto('#dFoto', [...(n.fotoTerima || []), ...(n.fotoSerah || [])]);
@@ -255,6 +272,12 @@ async function vDetail(id) {
   if ($('#dLanjut')) $('#dLanjut').onclick = async () => { n.status = lanjut; if (lanjut === 'Siap diambil') n.siapPada = kini(); await simpanN(); };
   if ($('#dIngat')) $('#dIngat').addEventListener('click', async () => { n.ingat = [...(n.ingat || []), ing]; await DB.simpan('nota', n); setelahUbah(); setTimeout(() => (basi() || vDetail(id)), 300); });
   if ($('#dSerah')) $('#dSerah').onclick = () => vSerah(n);
+  $('#kmSimpan').onclick = async () => {
+    const solusi = $('#kmSolusi').value;
+    await DB.simpan('komplain', { notaId: n.id, no: n.no, nama: n.nama, tgl: kini(), jenis: $('#kmJenis').value, solusi, biaya: Number($('#kmBiaya').value.replace(/\D/g, '')) || 0, ket: $('#kmKet').value, siapa: U.nama });
+    if (solusi === 'Cuci ulang' && n.status !== 'Diterima') { n.status = 'Dicuci'; n.cuciUlang = (n.cuciUlang || 0) + 1; await DB.simpan('nota', n); }
+    setelahUbah(); toast('Komplain tercatat'); (basi() || vDetail(id));
+  };
   $('#dCetak').onclick = () => cetak(H.notaTeks(n, at), 58);
   $('#dLabel').onclick = () => cetak(H.labelTeks(n), 58);
   if ($('#dBayar')) $('#dBayar').onclick = async () => {
@@ -355,6 +378,7 @@ async function vKas() {
 function vLainnya() {
   kepala('Lainnya'); navigasi('lainnya');
   const m = [['pelanggan', 'Pelanggan & deposit', true], ['laporan', 'Laporan laba', bisa('lihatLaba')], ['setoran', 'Setoran harian', true], ['riwayat', 'Riwayat ubah/hapus', true],
+    ['pro', 'Fitur Pro (langganan, komplain, stok, absen)', true], ['alat', 'Alat bonus (kalkulator, poster, S&K, stamp)', true],
     ['karyawan', 'Karyawan & PIN', bisa('ubahAturan')], ['atur', 'Pengaturan & harga', bisa('ubahAturan')], ['cadangan', 'Cadangan data', true], ['tim', 'Mode tim (2 HP)', true]];
   main().innerHTML = `<div class="card">${m.filter(x => x[2]).map(([r, t]) => `<div class="item" data-go="#/${r}" data-menu="${r}"><div class="isi"><b>${t}</b></div>›</div>`).join('')}
     <div class="item" id="lKeluar"><div class="isi"><b>Ganti pengguna</b><small>Masuk sebagai ${esc(U.nama)}</small></div>›</div></div>
@@ -380,7 +404,8 @@ async function vPelDetail(id) {
   if (basi()) return; main().innerHTML = `<div class="card"><h2>Saldo deposit: <span id="pSaldo">${H.rp(p.saldo || 0)}</span></h2>
     <div class="row2"><div><label for="pIsi">Isi saldo (Rp)</label><input id="pIsi" inputmode="numeric"></div><div><label for="pMet">Metode</label><select id="pMet"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></div></div>
     <div class="aksi"><button class="btn" id="pIsiOk">Isi saldo</button></div>
-    <label for="pWa">No. WA</label><input id="pWa" inputmode="tel" value="${esc(p.wa || '')}"><div class="aksi"><button class="btn dua" id="pWaOk">Simpan WA</button></div></div>
+    <label for="pWa">No. WA</label><input id="pWa" inputmode="tel" value="${esc(p.wa || '')}"><div class="aksi"><button class="btn dua" id="pWaOk">Simpan WA</button></div>
+    <label><input type="checkbox" id="pHitam"${p.hitam ? ' checked' : ''}>Daftar hitam (pernah kabur / tidak bayar)</label>${p.hitam ? '<p class="hint merah">Masuk daftar hitam</p>' : ''}</div>
     <div class="card"><h2>Riwayat nota (${ns.length})</h2>${ns.map(barisNota).join('') || '<p class="hint">Belum ada nota.</p>'}</div>`;
   $('#pIsiOk').onclick = async () => {
     const j = Number($('#pIsi').value.replace(/\D/g, '')) || 0; if (!j) { toast('Isi jumlah'); return; }
@@ -388,6 +413,7 @@ async function vPelDetail(id) {
     await DB.simpan('kas', { tgl: kini(), jenis: 'masuk', jml: j, kat: 'Deposit', metode: $('#pMet').value, ket: `Deposit ${p.nama}` });
     setelahUbah(); (basi() || vPelDetail(id));
   };
+  $('#pHitam').onchange = async e => { p.hitam = e.target.checked; if (p.hitam) p.alasanHitam = prompt('Alasan (boleh kosong):') || ''; await DB.simpan('pelanggan', p); setelahUbah(); (basi() || vPelDetail(id)); };
   $('#pWaOk').onclick = async () => { p.wa = $('#pWa').value; await DB.simpan('pelanggan', p); setelahUbah(); toast('Tersimpan'); };
 }
 
@@ -399,7 +425,8 @@ async function vLaporan() {
   const omzet = ns.reduce((a, n) => a + H.totalNota(n, at).total, 0);
   const kg = ns.reduce((a, n) => a + (n.items || []).filter(i => i.satuan === 'kg').reduce((x, i) => x + H.kgDitagih(i.kg, at), 0), 0);
   const kgOmzet = ns.reduce((a, n) => a + (n.items || []).filter(i => i.satuan === 'kg').reduce((x, i) => x + H.nilaiItem(i, at), 0), 0);
-  const hppKg = H.hppPerKg(A.biaya, kg), laba = H.labaBulan({ omzet, kg, hppKg, biayaTetap: A.biayaTetap || 0, kerugian: 0 });
+  const kerugian = H.kerugianBulan(await DB.semua('komplain'), bulanKas);
+  const hppKg = H.hppPerKg(A.biaya, kg), laba = H.labaBulan({ omzet, kg, hppKg, biayaTetap: A.biayaTetap || 0, kerugian });
   const imp = H.titikImpas({ hargaRataKg: kg ? kgOmzet / kg : 0, hppKg, biayaTetap: A.biayaTetap || 0, kgSudah: kg });
   const per = (f) => { const m = {}; for (const n of ns) f(n, m); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5); };
   const lay = per((n, m) => (n.items || []).forEach(i => { m[i.nama] = (m[i.nama] || 0) + H.nilaiItem(i, at); }));
@@ -407,7 +434,8 @@ async function vLaporan() {
   const B = Object.keys(A.biaya);
   if (basi()) return; main().innerHTML = `<div class="card"><label for="lBulan">Bulan</label><input id="lBulan" type="month" value="${bulanKas}">
     <div class="kpi" style="margin-top:8px"><div>Omzet<b>${H.rp(omzet)}</b></div><div>Cucian masuk<b>${H.fmtKg(Math.round(kg * 10) / 10)} kg</b></div>
-    <div>HPP per kg<b>${H.rp(hppKg)}</b></div><div>Laba bersih<b id="lLaba" class="${laba < 0 ? 'merah' : 'hijau'}">${H.rp(laba)}</b></div></div>
+    <div>HPP per kg<b>${H.rp(hppKg)}</b></div><div>Laba bersih<b id="lLaba" class="${laba < 0 ? 'merah' : 'hijau'}">${H.rp(laba)}</b></div>
+    <div>Rugi komplain<b id="lKerugian" class="${kerugian ? 'merah' : ''}">${H.rp(kerugian)}</b></div></div>
     <p class="kecil" id="lImpas">${imp.kgPerlu === null ? 'Isi biaya di bawah untuk melihat titik impas.' : imp.kgSisa > 0 ? `Titik impas: ${imp.kgPerlu} kg/bulan. Perlu <b>${imp.kgSisa} kg lagi</b> bulan ini untuk menutup biaya tetap.` : `Titik impas ${imp.kgPerlu} kg sudah terlewati 👍`}</p></div>
   <div class="card"><h2>Biaya bulan ini</h2><p class="hint">Bahan & utilitas dipakai untuk HPP per kg. Biaya tetap = sewa, gaji, cicilan, dll.</p>
     <div class="row2">${B.map(b => `<div><label for="b_${b}">${b}</label><input id="b_${b}" data-biaya="${b}" inputmode="numeric" value="${A.biaya[b] || ''}"></div>`).join('')}</div>
@@ -490,7 +518,7 @@ async function vAtur() {
     <p class="hint">Kolom: nama · harga · satuan · lama (hari).</p><div class="aksi"><button class="btn dua" id="aLayTambah">+ Layanan</button></div></div>
   <div class="card"><h2>Ketentuan di nota</h2><label for="aAturan">Aturan ganti rugi</label><textarea id="aAturan">${esc(A.aturanNota)}</textarea>
     <p class="hint">Kalimat "${esc(H.ATURAN_30)}" selalu ikut tercetak.</p></div>
-  <div class="card"><h2>Template WA</h2>${[['siap', 'Siap diambil'], ['ingat3', 'Pengingat hari ke-3'], ['ingat7', 'Pengingat hari ke-7'], ['ingat30', 'Pengingat hari ke-30']].map(([k, t]) => `<label for="t_${k}">${t}</label><textarea id="t_${k}" data-tpl="${k}">${esc(A.template[k])}</textarea>`).join('')}
+  <div class="card"><h2>Template WA</h2>${[['siap', 'Siap diambil'], ['ingat3', 'Pengingat hari ke-3'], ['ingat7', 'Pengingat hari ke-7'], ['ingat30', 'Pengingat hari ke-30'], ['tidur', 'Promo pelanggan tidur']].map(([k, t]) => `<label for="t_${k}">${t}</label><textarea id="t_${k}" data-tpl="${k}">${esc(A.template[k] ?? ATUR_AWAL('').template[k])}</textarea>`).join('')}
     <p class="hint">Kata kunci: {nama} {no} {total} {sisa} {hari} {laundry}</p></div>
   <div class="card"><h2>Foto</h2><label><input type="checkbox" id="aFoto"${A.hapusFoto ? ' checked' : ''}>Hapus foto otomatis 30 hari setelah cucian diambil</label><p class="hint" id="aFotoInfo"></p></div>
   <div class="card"><button class="btn full" id="aSimpan">Simpan pengaturan</button></div>`;
@@ -549,12 +577,92 @@ async function siapkanTim() {
   sink = S.mulai(() => HP);
 }
 
+// ---------- FITUR PRO (bonus) ----------
+async function langgananAktif(pid) { const k = kini(); return (await DB.semua('langganan')).find(l => l.pelangganId === pid && l.mulai <= k && k < l.sampai) || null; }
+function vPro() {
+  kepala('Fitur Pro', { kembali: '#/lainnya' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card">${[['pro-langganan', 'Langganan berkuota', 'Paket kg per bulan, sisa kuota & kelebihan otomatis'], ['pro-komplain', 'Komplain & cuci ulang', 'Kerugian masuk laporan laba'],
+    ['pro-stok', 'Stok otomatis', 'Deterjen, pewangi, plastik berkurang dari kg masuk'], ['pro-absen', 'Absensi', 'Masuk/pulang + rekap bulanan'], ['pro-tidur', 'Pelanggan tidur & daftar hitam', 'Ajak balik lewat WA; daftar pelanggan bermasalah']]
+    .map(([r, t, s]) => `<div class="item" data-go="#/${r}"><div class="isi"><b>${t}</b><small>${s}</small></div>›</div>`).join('')}</div>`;
+}
+async function vProLangganan() {
+  const basi = jaga();
+  const ps = (await DB.semua('pelanggan')).sort((a, b) => a.nama.localeCompare(b.nama)), ns = await notaSemua(), ls = (await DB.semua('langganan')).sort((a, b) => b.mulai - a.mulai);
+  if (basi()) return; kepala('Langganan berkuota', { kembali: '#/pro' }); navigasi('lainnya');
+  main().innerHTML = `${bisa('ubahHarga') ? `<div class="card"><h2>Langganan baru (30 hari)</h2><label for="lgPel">Pelanggan</label><select id="lgPel">${ps.map(p => `<option value="${p.id}">${esc(p.nama)}</option>`).join('')}</select>
+    <div class="row3"><div><label for="lgKuota">Kuota kg</label><input id="lgKuota" inputmode="decimal" placeholder="30"></div><div><label for="lgHarga">Harga paket</label><input id="lgHarga" inputmode="numeric"></div>
+    <div><label for="lgLebih">Lebih /kg</label><input id="lgLebih" inputmode="numeric" placeholder="7000"></div></div>
+    <label for="lgMet">Dibayar dengan</label><select id="lgMet"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select>
+    <div class="aksi"><button class="btn" id="lgSimpan">Simpan langganan</button></div><p class="hint">Pembayaran paket masuk buku kas. Nota pelanggan ini tetap dibuat seperti biasa; kuota terpotong dari kg nota.</p></div>` : ''}
+    <div class="card"><h2>Daftar langganan</h2><div id="lgDaftar">${ls.map(l => { const q = H.sisaKuota(l, ns), aktif = kini() < l.sampai;
+      return `<div class="item"><div class="isi"><b>${esc(l.nama)}</b><small>${tglID(l.mulai)}–${tglID(l.sampai)} · kuota ${H.fmtKg(l.kuotaKg)} kg · terpakai ${H.fmtKg(q.kgTerpakai)} kg${aktif ? '' : ' · selesai'}</small></div>
+      <div style="text-align:right">${q.kgLebih ? `<span class="chip merah">lebih ${H.fmtKg(q.kgLebih)} kg</span><br><b>${H.rp(q.biayaLebih)}</b>` : `<span class="chip hijau">sisa ${H.fmtKg(q.kgSisa)} kg</span>`}</div></div>`; }).join('') || '<p class="hint">Belum ada langganan.</p>'}</div></div>`;
+  if ($('#lgSimpan')) $('#lgSimpan').onclick = async () => {
+    const p = ps.find(x => x.id === $('#lgPel').value), kuota = H.bacaBerat($('#lgKuota').value), harga = Number($('#lgHarga').value.replace(/\D/g, '')) || 0;
+    if (!p || !kuota) { toast('Pilih pelanggan & isi kuota'); return; }
+    const mulai = kini();
+    await DB.simpan('langganan', { pelangganId: p.id, nama: p.nama, kuotaKg: kuota, harga, hargaLebihKg: Number($('#lgLebih').value.replace(/\D/g, '')) || 0, mulai, sampai: mulai + 30 * H.HARI });
+    if (harga) await DB.simpan('kas', { tgl: mulai, jenis: 'masuk', jml: harga, kat: 'Langganan', metode: $('#lgMet').value, ket: `Langganan ${p.nama}` });
+    setelahUbah(); (basi() || vProLangganan());
+  };
+}
+async function vProKomplain() {
+  const basi = jaga(); bulanKas = bulanKas || bulanIni();
+  const ks = (await DB.semua('komplain')).filter(k => H.tglKey(k.tgl).startsWith(bulanKas)).sort((a, b) => b.tgl - a.tgl);
+  if (basi()) return; kepala('Komplain & cuci ulang', { kembali: '#/pro' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card"><label for="kmBulan">Bulan</label><input id="kmBulan" type="month" value="${bulanKas}">
+    <p>${ks.length} komplain · kerugian <b class="merah">${H.rp(H.kerugianBulan(ks, bulanKas))}</b> (masuk laporan laba)</p><p class="hint">Catat komplain dari halaman nota.</p></div>
+    <div class="card">${ks.map(k => `<div class="item" data-go="#/n/${k.notaId}"><div class="isi"><b>${esc(k.no)} · ${esc(k.nama)}</b><small>${jamID(k.tgl)} · ${esc(k.jenis)} → ${esc(k.solusi)} · ${esc(k.siapa || '')}</small></div><b class="merah">${k.biaya ? H.rp(k.biaya) : ''}</b></div>`).join('') || '<p class="hint">Tidak ada komplain bulan ini 👍</p>'}</div>`;
+  $('#kmBulan').onchange = e => { bulanKas = e.target.value || bulanIni(); vProKomplain(); };
+}
+async function vProStok() {
+  const basi = jaga();
+  const ss = await DB.semua('stok'), ns = await notaSemua();
+  if (basi()) return; kepala('Stok otomatis', { kembali: '#/pro' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card"><h2>Stok</h2><div id="stDaftar">${ss.map(s => { const x = H.stokSisa(s, ns);
+    return `<div class="item"><div class="isi"><b>${esc(s.nama)}</b><small>pakai ${s.pakaiPerKg} ${esc(s.satuan)}/kg · batas ${s.min}</small></div><div style="text-align:right"><b>${x.sisa.toLocaleString('id-ID')} ${esc(s.satuan)}</b>${x.hampirHabis ? '<br><span class="chip merah">hampir habis</span>' : ''}</div>
+    <button class="btn dua" data-restok="${s.id}">Isi</button></div>`; }).join('') || '<p class="hint">Belum ada stok.</p>'}</div></div>
+    <div class="card"><h2>Tambah barang</h2><label for="stNama">Nama</label><input id="stNama" placeholder="Deterjen cair">
+    <div class="row2"><div><label for="stJumlah">Jumlah sekarang</label><input id="stJumlah" inputmode="decimal"></div><div><label for="stSatuan">Satuan</label><input id="stSatuan" placeholder="ml / gram / lembar"></div></div>
+    <div class="row2"><div><label for="stPakai">Pemakaian per kg</label><input id="stPakai" inputmode="decimal" placeholder="20"></div><div><label for="stMin">Ingatkan bila ≤</label><input id="stMin" inputmode="decimal"></div></div>
+    <div class="aksi"><button class="btn" id="stSimpan">Simpan</button></div><p class="hint">Stok berkurang otomatis dari kg cucian yang masuk. Tekan "Isi" saat belanja untuk memasukkan jumlah baru.</p></div>`;
+  const num = s => Number(String($(s).value).replace(',', '.')) || 0;
+  $('#stSimpan').onclick = async () => { if (!$('#stNama').value.trim()) { toast('Isi nama'); return; }
+    await DB.simpan('stok', { nama: $('#stNama').value.trim(), jumlah: num('#stJumlah'), satuan: $('#stSatuan').value || 'pcs', pakaiPerKg: num('#stPakai'), min: num('#stMin'), dicatat: kini() }); setelahUbah(); (basi() || vProStok()); };
+  $$('[data-restok]').forEach(b => b.onclick = async () => { const s = ss.find(x => x.id === b.dataset.restok), sisa = H.stokSisa(s, ns).sisa;
+    const v = prompt(`Jumlah ${s.nama} sekarang (setelah diisi), sisa tercatat ${sisa}:`, sisa); if (v === null) return;
+    s.jumlah = Number(String(v).replace(',', '.')) || 0; s.dicatat = kini(); await DB.simpan('stok', s); setelahUbah(); (basi() || vProStok()); });
+}
+async function vProAbsen() {
+  const basi = jaga(); bulanKas = bulanKas || bulanIni();
+  const as = await DB.semua('absen'), buka = as.find(a => a.karyawanId === U.id && !a.pulang && H.tglKey(a.masuk) === H.tglKey(kini()));
+  if (basi()) return; kepala('Absensi', { kembali: '#/pro' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card"><h2>${esc(U.nama)}</h2>${buka ? `<p>Masuk ${jamID(buka.masuk)}</p><button class="btn full" id="abPulang">Absen pulang</button>` : '<button class="btn full" id="abMasuk">Absen masuk</button>'}</div>
+    <div class="card"><h2>Rekap ${esc(bulanKas)}</h2><div id="abRekap">${H.rekapAbsen(as, bulanKas).map(r => `<div class="item"><div class="isi"><b>${esc(r.nama)}</b></div>${r.hari} hari · ${String(r.jam).replace('.', ',')} jam</div>`).join('') || '<p class="hint">Belum ada absen.</p>'}</div></div>`;
+  if ($('#abMasuk')) $('#abMasuk').onclick = async () => { await DB.simpan('absen', { karyawanId: U.id, nama: U.nama, masuk: kini() }); setelahUbah(); (basi() || vProAbsen()); };
+  if ($('#abPulang')) $('#abPulang').onclick = async () => { buka.pulang = kini(); await DB.simpan('absen', buka); setelahUbah(); (basi() || vProAbsen()); };
+}
+async function vProTidur() {
+  const basi = jaga();
+  const ps = await DB.semua('pelanggan'), td = H.pelangganTidur(ps, await notaSemua(), 30, kini()), hitam = ps.filter(p => p.hitam);
+  if (basi()) return; kepala('Pelanggan tidur', { kembali: '#/pro' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card"><h2>Lebih dari 30 hari tidak datang (${td.length})</h2><div id="tdDaftar">${td.map(({ p, hari }) => `<div class="item"><div class="isi"><b>${esc(p.nama)}</b><small>${hari} hari lalu${p.hitam ? ' · daftar hitam' : ''}</small></div>
+    ${p.wa && !p.hitam ? `<a class="btn dua" target="_blank" href="${H.waLink(p.wa, (A.template.tidur || ATUR_AWAL('').template.tidur).replace('{nama}', p.nama).replace('{hari}', hari).replace('{laundry}', A.profil.nama))}">WA promo</a>` : ''}</div>`).join('') || '<p class="hint">Semua pelanggan masih aktif 👍</p>'}</div>
+    <p class="hint">Isi pesan promo bisa diubah di Pengaturan → Template WA.</p></div>
+    <div class="card"><h2>Daftar hitam (${hitam.length})</h2>${hitam.map(p => `<div class="item" data-go="#/p/${p.id}"><div class="isi"><b>${esc(p.nama)}</b><small>${esc(p.wa || '')} ${esc(p.alasanHitam || '')}</small></div>›</div>`).join('') || '<p class="hint">Kosong. Tandai dari halaman pelanggan.</p>'}</div>`;
+}
+function vAlat() {
+  kepala('Alat bonus', { kembali: '#/lainnya' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card">${[['kalkulator', 'Kalkulator harga & balik modal'], ['simulasi', 'Simulasi buka laundry'], ['poster', 'Poster daftar harga'], ['sk', 'S&K siap tempel'], ['stamp', 'Kartu stamp pelanggan']]
+    .map(([f, t]) => `<a class="item" style="color:inherit;text-decoration:none" href="alat/${f}.html" data-alat="${f}"><div class="isi"><b>${t}</b></div>›</a>`).join('')}</div><p class="hint">Butuh internet saat pertama dibuka; setelah itu bisa offline.</p>`;
+}
+
 // ---------- rute ----------
 async function rute() {
   if (!A || !HP) return layarMulai();
   if (!U.id) return kunci();
   const h = location.hash.replace(/^#\/?/, '') || 'nota', [r, id] = h.split('/');
-  const V = { nota: vNota, cucian: vCucian, tagih: vTagih, kas: vKas, lainnya: vLainnya, pelanggan: vPelanggan, laporan: vLaporan, setoran: vSetoran, riwayat: vRiwayat, karyawan: vKaryawan, atur: vAtur, cadangan: vCadangan, tim: vTim };
+  const V = { nota: vNota, cucian: vCucian, tagih: vTagih, kas: vKas, lainnya: vLainnya, pelanggan: vPelanggan, laporan: vLaporan, setoran: vSetoran, riwayat: vRiwayat, karyawan: vKaryawan, atur: vAtur, cadangan: vCadangan, tim: vTim, pro: vPro, 'pro-langganan': vProLangganan, 'pro-komplain': vProKomplain, 'pro-stok': vProStok, 'pro-absen': vProAbsen, 'pro-tidur': vProTidur, alat: vAlat };
   if (r === 'n') return vDetail(id);
   if (r === 'p') return vPelDetail(id);
   scrollTo(0, 0);

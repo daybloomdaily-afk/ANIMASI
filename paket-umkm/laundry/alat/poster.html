@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poster daftar harga</title><meta name="theme-color" content="#1565c0"><link rel="stylesheet" href="alat.css"></head>
+<body><main id="main"></main>
+<script type="module">
+import { siapkan, $, esc, H, unduhCanvas } from './alat.js';
+const { A, layanan } = await siapkan('Poster daftar harga');
+const WARNA = [['#1565c0', 'Biru'], ['#0b8a5a', 'Hijau'], ['#7b1fa2', 'Ungu'], ['#c62828', 'Merah']];
+$('#main').innerHTML = `<div class="card"><p class="hint">Harga diambil dari Pengaturan → Layanan & harga. Ubah di sana kalau perlu.</p><ul id="daftarHarga">${layanan.map(l => `<li>${esc(l.nama)}: ${H.rp(l.harga)}/${esc(l.satuan)}</li>`).join('')}</ul>
+  <label for="pWarna">Warna</label><select id="pWarna">${WARNA.map(([w, n]) => `<option value="${w}">${n}</option>`).join('')}</select>
+  <label for="pCatatan">Catatan bawah</label><input id="pCatatan" value="Bisa antar-jemput · Bayar tunai/transfer/QRIS"></div>
+  <div class="card"><canvas id="cv"></canvas><div class="aksi"><button class="btn" id="pUnduh">Simpan / kirim gambar</button></div><p class="hint">Ukuran 1080×1350, pas untuk status WA & Instagram.</p></div>`;
+const gambar = () => {
+  const cv = $('#cv'), W = 1080, Hh = 1350, c = cv.getContext('2d'), br = $('#pWarna').value; cv.width = W; cv.height = Hh;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, Hh); c.fillStyle = br; c.fillRect(0, 0, W, 300);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 72px system-ui'; c.fillText((A.profil.nama || 'Laundry').slice(0, 24), W / 2, 150);
+  c.font = '600 40px system-ui'; c.fillText('DAFTAR HARGA', W / 2, 230);
+  let y = 390; const per = Math.min(110, 820 / Math.max(1, layanan.length));
+  for (const l of layanan.slice(0, 12)) {
+    c.textAlign = 'left'; c.fillStyle = '#14202e'; c.font = `600 ${Math.min(46, per * 0.42)}px system-ui`; c.fillText(l.nama.slice(0, 30), 80, y);
+    c.textAlign = 'right'; c.fillStyle = br; c.font = `800 ${Math.min(50, per * 0.46)}px system-ui`; c.fillText(`${H.rp(l.harga)}/${l.satuan}`, W - 80, y);
+    c.strokeStyle = '#e3e8ef'; c.lineWidth = 2; c.beginPath(); c.moveTo(80, y + per * 0.3); c.lineTo(W - 80, y + per * 0.3); c.stroke(); y += per;
+  }
+  c.textAlign = 'center'; c.fillStyle = '#5b6b7c'; c.font = '500 34px system-ui'; c.fillText($('#pCatatan').value.slice(0, 60), W / 2, Hh - 150);
+  c.fillStyle = '#14202e'; c.font = '600 36px system-ui'; c.fillText([A.profil.alamat, A.profil.wa && 'WA ' + A.profil.wa].filter(Boolean).join(' · ').slice(0, 60), W / 2, Hh - 90);
+};
+$('#pWarna').onchange = gambar; $('#pCatatan').oninput = gambar; $('#pUnduh').onclick = () => unduhCanvas($('#cv'), 'daftar-harga.png'); gambar();
+</script></body></html>

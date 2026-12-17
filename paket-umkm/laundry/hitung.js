@@ -136,3 +136,16 @@ export function rekapAbsen(absen, bulan) {
   }
   return Object.values(m);
 }
+
+// --- alat bonus
+const bulat500 = n => Math.ceil(Math.round(n) / 500) * 500;
+// Rumus sama dengan "Hitung Tarif Laundry" (45 Mini Apps): modal/kg × (1+untung%), dibulatkan ke atas Rp500.
+export function tarifSaran({ biayaBulan, kgBulan, untung = 40, kilat = 30, express = 70 }) {
+  if (!(kgBulan > 0)) return null;
+  const modalKg = Math.round(biayaBulan / kgBulan), u = 1 + untung / 100;
+  return { modalKg, reguler: bulat500(modalKg * u), kilat: bulat500(modalKg * u * (1 + kilat / 100)), express: bulat500(modalKg * u * (1 + express / 100)) };
+}
+export function simulasiBuka({ modal, kgHari, hargaKg, hppKg, biayaTetap, hariBuka = 26 }) {
+  const kgBulan = kgHari * hariBuka, omzet = kgBulan * hargaKg, biayaBahan = kgBulan * hppKg, laba = omzet - biayaBahan - biayaTetap;
+  return { kgBulan, omzet, biayaBahan, labaBulan: laba, bulanBalikModal: laba > 0 ? Math.ceil(modal / laba) : null };
+}
