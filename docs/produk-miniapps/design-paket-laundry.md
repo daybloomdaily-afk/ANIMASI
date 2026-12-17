@@ -1,115 +1,125 @@
-# Design Doc: Paket Laundry (produk baru)
-Tanggal: 17 Des 2026 · Status: **DRAF, menunggu persetujuan pemilik**
+# Design Doc: Laundry Beres (dulu "Paket Laundry")
+Dibuat 17 Des 2026 · Diperbarui 17 Des 2026 · Status: **FINAL dari pemilik, menunggu cek merek PDKI**
+Rencana kerja: [`rencana-laundry-beres.md`](rencana-laundry-beres.md)
 
-## Keputusan pemilik (17 Des)
-- **Produk baru, terpisah dari 45 Mini Apps.** Produk lama tidak diiklankan lagi; pemilik unggah materi iklan lamanya sendiri ke halaman/IG sebagai promosi organik.
-- **Harga: Rp99rb sekali bayar, harga coret Rp199rb.**
-- **Fitur selengkap mungkin, harus lebih dari kompetitor.**
-- **Bonus: ketiganya** (kalkulator harga & balik modal, pembuat daftar harga/poster, kartu stamp) **+ semua fitur yang tidak ada di kompetitor.**
-- **Follow up 8 order pending produk lama: dibatalkan.**
+## Keputusan final pemilik
+- **Nama: Laundry Beres.** Hasil cek nama (17 Des): tidak ditemukan aplikasi atau iklan dengan nama ini. Merek di PDKI **belum terbaca**, jadi harus dicek manual dulu (lihat bagian *Cek nama* di bawah).
+- **Tempat jual**: halaman "Usaha digital", toko Scalev **miniapps**, sebagai **produk terpisah** (bukan varian 45 Mini Apps).
+- **Harga Rp99rb sekali bayar.** Tanpa harga coret palsu; ditulis **"harga perkenalan"**.
+- **Target pembeli**:
+  1. **Owner jaga sendiri** → **mode 1 HP**: offline, tanpa akun/login (cukup aktivasi 1x saat pertama buka).
+  2. **Laundry dengan karyawan** → **mode tim**: maks **2 HP** (owner + admin), data disinkronkan.
+- 45 Mini Apps lama tidak diiklankan lagi. Follow up 8 order pending produk lama: dibatalkan.
 
 ## Posisi
-"Laundry kecil rapi tanpa langganan: cucian gak ketuker, pelanggan gak kabur, untung kelihatan, karyawan gak bisa curang."
-Lawan gratisan (Nyuci, LaundryKit, CuciQu) menang di harga; kita menang karena **setiap fitur menjawab 1 dari 6 masalah nyata** + panduan PDF + laporan laba bersih.
+"Laundry kecil rapi tanpa langganan: cucian gak ketuker, pelanggan gak kabur, untung kelihatan, karyawan tercatat."
+Lawan gratisan (Nyuci, LaundryKit, CuciQu) menang di harga; kita menang karena setiap fitur menjawab masalah nyata + panduan PDF + laporan laba bersih.
+**Larangan di materi jualan**: jangan klaim "satu-satunya", "pasti tidak bisa curang", "100% aman", atau sejenisnya. Pakai kalimat yang bisa dibuktikan ("tercatat siapa yang mengubah", "ada riwayatnya").
 
 ## Bentuk teknis
-- **Aplikasi web (PWA)**: dibuka dari link, lalu "Tambahkan ke layar utama", sehingga terpasang seperti aplikasi. **Jalan offline, data tersimpan di HP** (IndexedDB). Tanpa akun, tanpa server, tanpa biaya bulanan.
-- Satu folder statis, di-hosting gratis (Vercel/Cloudflare Pages).
+- **PWA** (link → "Tambahkan ke layar utama"), jalan offline, data di HP (**IndexedDB**), service worker.
+- **Dasar kode**: kerangka app kuliner `paket-umkm/app/` (branch `claude/pensive-clarke-yvhmzh`: IndexedDB, struk PNG/teks, cetak, buku kas, laporan, cadangan) + logika **Nota Laundry** (`paket-umkm/mini/src/apps/laundry.js`) dan **Hitung Tarif Laundry** (`tarif-laundry.js`) dari 45 apps.
+- **Folder baru: `paket-umkm/laundry/`.**
+- **Akses**: gerbang **Cloudflare Worker yang sudah ada** (`mini-apps.untungbersih.workers.dev`, `paket-umkm/mini/cf/worker.js`): aktivasi dengan nomor pesanan + email Scalev, maks 2 perangkat, reset mandiri 1x/30 hari. Ditambah paket baru `laundry`.
+- **Sinkron (mode tim)**: lewat **Cloudflare Worker + D1** (bukan Supabase, bukan KV). Identitas = token aktivasi yang sama (nomor pesanan + perangkat). Pembeli cukup aktivasi 1x; **tanpa email OTP, tanpa SMTP**.
+- **Nomor nota berawalan huruf per perangkat**: HP pertama `A-0001`, HP kedua `B-0001`. Tidak pernah kembar walau dua HP offline. HP pengganti dapat huruf berikutnya (C, D, …) supaya nomor lama tetap unik.
+- **Anggaran nol**: tanpa domain, tetap di `workers.dev`, paket gratis Cloudflare. Panduan pembeli: kalau aktivasi/sinkron gagal di WiFi (ada WiFi yang memblokir workers.dev), pakai data seluler.
+- **Ringan**:
+  - Foto dikompres ±100 KB (lebar maks ±1000 px, JPEG).
+  - Opsi hapus foto otomatis 30 hari setelah cucian diambil.
+  - **Foto TIDAK ikut sinkron** (tetap di HP yang memotret).
+  - Aplikasi bonus dimuat hanya saat dibuka.
 - Nota & kabar ke pelanggan lewat **link WhatsApp berisi pesan siap kirim** (tanpa API WA berbayar).
-- **Cadangan data**: ekspor 1 file → simpan ke Google Drive/WA; impor untuk pindah HP. (Wajib, karena data hanya di HP.)
-- Cetak struk: lewat menu cetak/bagikan HP ke printer thermal (aplikasi printer bawaan). Bluetooth langsung dari aplikasi = **tidak** di versi 1 (sering bermasalah di browser).
+- **Cadangan data**: ekspor 1 file → simpan ke Drive/WA; impor untuk pindah HP. Wajib ada, juga di mode tim.
+- Cetak: lewat menu cetak/bagikan HP ke aplikasi printer thermal. Bluetooth langsung dari aplikasi: **tidak** di versi 1.
 
-## Fitur aplikasi utama
-Tanda ★ = tidak terlihat di kompetitor mana pun yang sudah diriset.
-
+## INTI (aplikasi utama)
 ### 1. Kasir
-- Layanan kiloan, satuan (bedcover, jas, sepatu, karpet), paket (cuci kering, cuci setrika, setrika saja), kilat/express (+biaya).
-- **Tarif minimal** (contoh: di bawah 3 kg tetap dihitung 3 kg).
-- ★ **Aturan pembulatan timbangan yang baku** (contoh: 4,3 kg → 4,5 kg), diset sekali, tidak bisa diubah kasir. Menjawab masalah selisih timbangan.
-- Diskon, ongkos antar-jemput, DP / bayar lunas / bayar nanti, metode bayar (tunai, transfer, QRIS manual).
-- Nota digital dikirim lewat WA + bisa dicetak.
+- Layanan kiloan, satuan, paket, express (+biaya).
+- **Tarif minimal** (contoh: di bawah 3 kg dihitung 3 kg).
+- **Pembulatan timbangan baku** (contoh: naik ke 0,5 kg terdekat → 4,3 kg jadi 4,5 kg). Diset owner, tidak bisa diubah admin/karyawan.
+- Diskon, ongkos antar-jemput, **DP / lunas / bayar nanti**, metode bayar (tunai, transfer, QRIS manual).
+- **Nota WA + cetak.**
 
-### 2. Anti cucian tertukar/hilang
-- Kode nota singkat + **label cucian** untuk dicetak/ditulis di kantong.
-- **Jumlah potong per jenis** saat terima (kemeja 3, celana 2, ...).
-- **Foto cucian saat diterima.**
-- ★ **Cek kondisi saat terima**: barang di saku, noda, luntur, robek. Tercatat + dikirim ke pelanggan di nota. Bukti kalau ada klaim ganti rugi.
-- ★ **Hitung ulang saat serah**: jumlah potong harus cocok dengan saat terima sebelum status "Diambil" bisa diisi. Foto saat serah.
-- ★ **Aturan ganti rugi tercetak di nota** (bisa diedit pemilik).
+### 2. Anti tertukar
+- Kode nota + **label** cucian (cetak/tulis di kantong).
+- **Jumlah potong** per jenis saat terima.
+- **Foto saat terima.**
+- **Cek kondisi** saat terima (barang di saku, noda, luntur, robek). Tercatat dan ikut di nota.
+- **Hitung ulang saat serah**: jumlah potong harus cocok sebelum status "Diambil".
+- **Aturan ganti rugi tercetak di nota** (bisa diedit owner).
 
-### 3. Status cucian
-- Diterima → Dicuci → Dikeringkan → Disetrika → Siap → Diambil. Ada papan per status.
-- Kabar WA "cucian siap diambil" dengan satu ketukan.
-- Perkiraan selesai + tanda merah untuk cucian yang terlambat.
+### 3. Status + kabar WA
+- Diterima → Dicuci → Disetrika → Siap diambil → Diambil.
+- Kabar WA **"siap diambil"** dengan satu ketukan.
+- **Tanda terlambat** (lewat perkiraan selesai).
 
-### 4. Anti pelanggan kabur / tidak ambil
-- Daftar **belum lunas** dan **belum diambil**, diurutkan dari yang paling lama.
-- ★ **Pengingat bertahap** (hari ke-3, 7, 30) dengan template WA yang makin tegas.
-- ★ Aturan "cucian tidak diambil lebih dari 30 hari bukan tanggung jawab laundry" tercetak di nota.
-- ★ **Daftar hitam pelanggan** (pernah kabur); muncul peringatan saat namanya diinput.
+### 4. Anti kabur
+- Daftar **belum lunas** dan **belum diambil**, terlama di atas.
+- **Pengingat hari ke-3 / 7 / 30** dengan template WA yang makin tegas.
+- **Aturan 30 hari** ("cucian tidak diambil lebih dari 30 hari bukan tanggung jawab laundry") tercetak di nota.
 
-### 5. Komplain & cuci ulang
-- ★ Catat komplain per nota (jenis, solusi: cuci ulang/ganti rugi/diskon).
-- ★ **Biaya cuci ulang dan ganti rugi masuk laporan** sebagai kerugian, jadi pemilik tahu berapa uang yang hilang karena komplain.
+### 5. Karyawan
+- **PIN** per orang; tiap transaksi tercatat siapa yang input.
+- **Hak akses**: admin tidak bisa hapus nota, ubah harga/aturan, atau lihat laba.
+- **Riwayat ubah/hapus** yang tidak bisa dihapus (siapa, kapan, sebelum–sesudah).
+- **Setoran harian**: uang menurut aplikasi vs uang di laci, selisih tercatat.
 
-### 6. Paket langganan & deposit
-- Deposit saldo pelanggan.
-- ★ **Langganan berkuota** (contoh: 30 kg/bulan Rp150rb). Sisa kuota terlihat; kelebihan dihitung otomatis. Menjawab masalah paket tanpa batas bikin rugi.
+### 6. Keuangan
+- **Buku kas**: pemasukan otomatis dari nota, pengeluaran manual.
+- **HPP per kg** (listrik, air, deterjen, pewangi, plastik, gas per bulan ÷ total kg).
+- **Laba bersih** per bulan + **titik impas** ("perlu X kg lagi bulan ini untuk menutup biaya bulanan").
+- **Laporan** harian/bulanan: omzet, kg masuk, layanan terlaris, pelanggan teratas.
 
-### 7. Karyawan & anti curang
-- Akun karyawan dengan PIN; tiap transaksi tercatat siapa yang input.
-- Hak akses: karyawan tidak bisa hapus nota, ubah harga, atau lihat laba.
-- ★ **Riwayat ubah/hapus transaksi** yang tidak bisa dihapus (siapa, kapan, sebelum–sesudah).
-- ★ **Setoran harian**: uang menurut aplikasi vs uang di laci, selisih tercatat per karyawan.
-- Absen masuk/pulang sederhana + rekap untuk gaji.
-
-### 8. Keuangan & laba
-- Buku kas: pemasukan otomatis dari nota, pengeluaran dicatat manual (gaji, sewa, listrik, dll).
-- ★ **HPP per kg**: hitung dari listrik, air, deterjen, pewangi, plastik, gas per bulan ÷ total kg.
-- ★ **Laba bersih per bulan** (omzet − HPP − biaya tetap − kerugian komplain) + **titik impas**: "bulan ini perlu X kg lagi untuk balik modal biaya bulanan".
-- Laporan harian/bulanan: omzet, kg masuk, layanan terlaris, pelanggan teratas.
-
-### 9. Stok
-- Stok deterjen, pewangi, plastik, hanger; peringatan kalau hampir habis.
-- ★ Perkiraan pemakaian per kg, jadi stok berkurang otomatis dari kg yang masuk.
-
-### 10. Pelanggan
+### 7. Pelanggan + deposit
 - Data pelanggan, riwayat, total belanja.
-- ★ **Pelanggan tidur** (lebih dari 30 hari tidak datang) → kirim WA promo dengan satu ketukan.
-- Kartu stamp digital (lihat bonus).
+- **Deposit saldo**: isi saldo, dipotong saat bayar nota.
 
-### 11. Pengaturan
-- Profil laundry (nama, alamat, logo) untuk nota.
-- Daftar harga & layanan, aturan nota, template WA.
+### 8. Pengaturan, cadangan, sinkron
+- Profil laundry (nama, alamat, logo), daftar harga, aturan nota, template WA.
 - Cadangan & pulihkan data.
+- Sinkron 2 HP (mode tim); mode 1 HP tidak pernah menghubungi server setelah aktivasi.
 
-## Aplikasi bonus (menu terpisah di dalam aplikasi yang sama)
-1. **Kalkulator harga & balik modal**: masukkan biaya → harga per kg yang disarankan + berapa bulan modal kembali.
-2. **Pembuat daftar harga/poster**: pilih desain → gambar siap kirim WA/status/cetak, diambil dari daftar harga di aplikasi.
-3. **Kartu stamp pelanggan setia**: digital di aplikasi (contoh: 10x cuci gratis 1x) + versi cetak.
-4. ★ **Simulasi buka laundry**: pilih paket mesin/modal → perkiraan omzet, biaya, dan bulan balik modal (untuk calon pemilik).
-5. ★ **Pembuat aturan laundry/syarat & ketentuan** siap cetak untuk ditempel di meja kasir.
+## BONUS
+### Fitur Pro (di dalam aplikasi, menu "Pro")
+- **Langganan berkuota** (contoh: 30 kg/bulan Rp150rb; sisa kuota terlihat; kelebihan dihitung otomatis).
+- **Komplain / cuci ulang**: dicatat per nota; biaya cuci ulang & ganti rugi masuk laporan sebagai kerugian.
+- **Stok otomatis**: deterjen/pewangi/plastik berkurang dari kg masuk; peringatan hampir habis.
+- **Absensi** masuk/pulang + rekap.
+- **Daftar hitam** pelanggan (peringatan saat nama/WA diinput).
+- **Pelanggan tidur** (>30 hari tidak datang) → WA promo satu ketukan.
 
-## PDF panduan (2 bagian)
-- **Bagian 1 – Buka laundry dari nol**: modal & pilihan mesin, lokasi, hitung balik modal, izin dasar (NIB lewat OSS), menentukan harga awal.
-- **Bagian 2 – Jalankan biar untung**: SOP terima–sortir–cuci–serah, hitung harga per kg, tarif minimal, aturan ganti rugi, menangani komplain, paket langganan yang aman, promosi lokal (Google Maps, WA), mengawasi karyawan.
-- Setiap bab menunjuk ke fitur aplikasi yang menyelesaikannya.
+### Alat (halaman terpisah, dimuat saat dibuka)
+- Kalkulator harga & balik modal.
+- Simulasi buka laundry.
+- Poster daftar harga (dari daftar harga di aplikasi).
+- S&K siap tempel.
+- Kartu stamp (digital + cetak).
+
+### PDF panduan 2 bagian
+- **Bagian 1 – Buka laundry dari nol**: modal & mesin, lokasi, balik modal, izin dasar (NIB lewat OSS), harga awal.
+- **Bagian 2 – Jalankan biar untung**: SOP terima–sortir–cuci–serah, harga per kg, tarif minimal, ganti rugi, komplain, langganan yang aman, promosi lokal, mengawasi karyawan.
+- Tiap bab menunjuk fitur aplikasi yang menyelesaikannya.
+
+### Di halaman jualan
+Bonus ditampilkan **per tipe pembeli**:
+- **"Mau buka laundry"**: simulasi buka laundry, kalkulator balik modal, PDF bagian 1, poster harga, S&K.
+- **"Laundry sudah jalan"**: fitur Pro, kartu stamp, PDF bagian 2.
 
 ## Penjualan
-- **Produk baru di Scalev** (bukan varian produk 45 Mini Apps). Halaman jualan sendiri.
+- Produk baru di toko Scalev **miniapps**, ditaruh di bawah halaman "Usaha digital".
 - Dua hook iklan: "Mau buka laundry?" dan "Laundry sudah jalan tapi untung gak kelihatan?".
-- Setelah bayar: pembeli menerima link aplikasi + PDF.
+- Setelah bayar: pembeli dapat link aktivasi + PDF.
 
-## Belum diputuskan (perlu jawaban pemilik)
-1. **Nama produk.** "Laundry Rapi" mirip slogan Kastarapps ("Laundry Rapi, Komplain Berkurang"). Usulan: *Laundry Beres*, *NotaCuci*, atau nama dari pemilik.
-2. **Toko Scalev**: produk baru di toko "miniapps" yang sama, atau toko baru?
-3. **Perlindungan link**: aplikasi kuliner lama memakai cara apa supaya link tidak disebar gratis? (Usulan v1: kode aktivasi sederhana per pembeli, dicek di aplikasi tanpa server. Tidak 100% aman, tapi cukup untuk menahan sebar link biasa.)
-4. **Lokasi kode aplikasi kuliner lama**, kalau mau dipakai ulang. Kalau tidak ada, aplikasi laundry dibangun dari nol di repo ini (folder `laundry-app/`).
+## Cek nama "Laundry Beres" (17 Des 2026)
+| Sumber | Hasil |
+|---|---|
+| Play Store (cari "laundry beres") | **Tidak ada** aplikasi bernama Laundry Beres. Yang muncul aplikasi kasir laundry lain (LaundryBos, Laundry Pintar, Indry, CuciKlik, dll). |
+| Meta Ad Library (ID, "Laundry Beres") | **Tidak ada** halaman/iklan bernama Laundry Beres; hasil hanya pencocokan kata lepas (mis. "fifo laundry", iklan lain berkata "beres"). |
+| Pencarian web | **Tidak ada** produk/aplikasi bernama Laundry Beres. Ada usaha laundry fisik "Vhera Laundry Express 3 jam Beres" (Yogyakarta), nama berbeda. |
+| PDKI (merek) | **Belum bisa dipastikan.** Halaman pencarian PDKI tidak menampilkan hasil lewat alat baca otomatis; host diblokir dari sesi ini. **Pemilik perlu cek manual**: pdki-indonesia.dgip.go.id → Merek → kata kunci "laundry beres" dan "beres", kelas 9 (aplikasi) dan 37 (jasa laundry). |
 
-## Urutan kerja (setelah disetujui)
-1. Rencana kerja rinci (writing-plans).
-2. Bangun aplikasi: kasir + anti-tertukar + status + WA dulu (inti), lalu sisanya per modul; tiap modul dites di browser HP.
-3. Bonus.
-4. PDF panduan.
-5. Halaman jualan + produk Scalev.
-6. Materi iklan (2 hook).
+**Nama cadangan** (kalau PDKI menunjukkan sudah terdaftar): *Nota Cuci Beres*, *CuciTertib*, *Laundry Tertib*. Ketiganya belum dicek; dicek hanya kalau dibutuhkan.
+
+## Urutan kerja
+Lihat [`rencana-laundry-beres.md`](rencana-laundry-beres.md): inti → bonus → PDF → halaman jualan → produk Scalev.
