@@ -288,3 +288,10 @@
 - Tes Playwright (Scalev tiruan) 10/10, tes live: Gagal_nama terkirim, pesan di bawah kolom, 0 error.
 - Retargeting (analisa): total iklan sejak 12 Des Rp212rb, jangkauan 1.840 orang, 180 buka landing, 247 nonton video ≥50%, 8 checkout. Custom audience: belum ada satu pun. Audiens hangat masih ±200–400 orang → terlalu kecil untuk iklan retargeting terpisah sekarang (frekuensi cepat tinggi, Meta susah optimasi). Usul: buat audiens dulu (gratis, tanpa biaya iklan): pengunjung web 30 hari, yang lihat form, penonton video ≥50% 30 hari; mulai retargeting Rp10rb/hari saat pengunjung ≥±500 orang. Tunggu ACC bos.
 - Keputusan bos 16 Des: audiens retargeting **nanti aja** (belum dibuat). Tawarkan lagi saat pengunjung landing ±500 orang.
+
+### Cek 17 Des siang: belum ada penjualan baru
+- Total iklan 12–17 Des: **Rp256,7rb** (12: 43,3rb · 13: 53,9rb · 14: 37,8rb · 15: 52,9rb · 16: 50,1rb · 17 s.d. ±11 WIB: 18,7rb). Pendapatan: 1 lunas Rp99rb (13 Des). Tidak ada pesanan baru sejak 15 Des 06.58 WIB; email pengingat ke semua pending tidak menghasilkan bayar.
+- Saldo akun iklan tidak bisa dibaca lewat API (has_payment_method true) → bos cek di Meta Ads Manager → Penagihan & pembayaran.
+- Iklan 16–17 Des: V3 Rp27,7rb/5 buka/0 IC · V4 Rp17,1rb/10/0 · V5 Rp14rb/9/0 · V10 Rp7,4rb/2/0 · G8 Rp53 (tidak ditayangkan). 0 InitiateCheckout sejak 16 Des.
+- Pixel 16 Des 15.00 WIB – 17 Des 11.00 WIB: PageView 25, LihatForm 5, **MulaiIsiForm 0, KlikBayar 2 = Gagal_nama 2** → orang menekan BAYAR SEKARANG tanpa mengisi apa pun lalu pergi. Bukan bug form; kemungkinan mau lihat harga/cara bayar dulu, atau belum yakin.
+- Menunggu keputusan bos: pause V3 & V4 (aturan ≥Rp15rb tanpa IC) atau pause semua iklan dulu.
