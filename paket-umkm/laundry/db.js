@@ -58,8 +58,14 @@ export const antrean = async () => {
   for (const k of keys) { const o = await req(tx('data').get(k)); if (o) out.push(o); }
   return out;
 };
-export async function hapusAntre(list) { const s = tx('antre', 'readwrite'); for (const o of list) s.delete(o.jenis + '/' + o.id); }
-export async function antreSemua() { const s = tx('antre', 'readwrite'); for (const j of JENIS) for (const o of await semua(j, { termasukHapus: true })) if (!lokal(j, o.id)) s.put({ jenis: j, id: o.id }, j + '/' + o.id); }
+export async function hapusAntre(list) { const t = db.transaction('antre', 'readwrite'); for (const o of list) t.objectStore('antre').delete(o.jenis + '/' + o.id); await new Promise(r => { t.oncomplete = r; t.onerror = r; }); }
+// Kumpulkan dulu, baru tulis dalam satu transaksi (transaksi IndexedDB tertutup sendiri kalau ada await di tengah).
+export async function antreSemua() {
+  const semuaO = []; for (const j of JENIS) for (const o of await semua(j, { termasukHapus: true })) if (!lokal(j, o.id)) semuaO.push(o);
+  const t = db.transaction('antre', 'readwrite'), s = t.objectStore('antre');
+  for (const o of semuaO) s.put({ jenis: o.jenis, id: o.id }, o.jenis + '/' + o.id);
+  await new Promise((res, rej) => { t.oncomplete = res; t.onerror = () => rej(t.error); });
+}
 // Terima dari server: menang kalau lebih baru.
 export async function terima(o) {
   if (lokal(o.jenis, o.id)) return false;

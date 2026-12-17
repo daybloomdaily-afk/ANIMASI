@@ -21,3 +21,11 @@ binding = "AI"
 # Cek pesanan Scalev tiap 5 menit → email ke pemilik (secret RESEND_KEY + NOTIF_EMAIL).
 [triggers]
 crons = ["*/5 * * * *"]
+
+# Sinkron Laundry Beres (mode tim, maks 2 HP). Tabel dibuat otomatis oleh worker.js saat pertama dipakai.
+# SEBELUM DEPLOY: buat database sekali → npx wrangler@4 d1 create laundry-beres, lalu ganti database_id di bawah.
+# Secret/var tambahan: LAUNDRY_VARIAN = ID varian produk Scalev "Laundry Beres" (wrangler secret put LAUNDRY_VARIAN).
+[[d1_databases]]
+binding = "LAUNDRY_DB"
+database_name = "laundry-beres"
+database_id = "00000000-0000-0000-0000-000000000000"

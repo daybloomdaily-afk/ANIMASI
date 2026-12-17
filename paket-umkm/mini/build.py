@@ -140,6 +140,9 @@ akt = (SRC / 'aktivasi.html').read_text().replace('/*CSS*/', css).replace('/*IKO
 akt = akt.replace('/*APPS*/[]', json.dumps([{'slug': a['slug'], 'judul': a['judul']} for a in apps], ensure_ascii=False).replace('</', '<\\/'))
 (DIST / 'aktivasi.html').write_text(akt)
 (DIST / 'robots.txt').write_text('User-agent: *\nDisallow: /m/\n')
+# Laundry Beres (produk terpisah): ../laundry → dist/laundry, dikunci Worker untuk paket laundry. Folder tes/ tidak ikut.
+LB = DIST / 'laundry'; shutil.rmtree(LB, ignore_errors=True)
+shutil.copytree(ROOT.parent / 'laundry', LB, ignore=shutil.ignore_patterns('tes', '*.md'))
 print('member:', ', '.join(f'{k}=/m/{v}/' for k, v in KODE.items()))
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:

@@ -7,7 +7,8 @@ import BANTU from '../src/bantuan.json';
 const MANIFEST = JSON.parse(manifestJSON);
 const PUBLIK = ['index.html', 'aktivasi.html', 'sw.js', 'robots.txt'];
 const VARIAN = { 682373: 'satuan', 682374: 'pakai', 682375: 'resell' }; // varian produk Scalev
-const NILAI = { satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2, JEDA_RESET = 30 * 864e5;
+const NILAI = { laundry: 0, satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2, JEDA_RESET = 30 * 864e5;
+const MAKS_KIRIM = 40, MAKS_TARIK = 500, MAKS_BODY = 256 * 1024; // sinkron Laundry Beres (D1 gratis: 50 query per request)
 const MAKS_TANYA = 20, MAKS_LAPOR = 5, MAKS_CERITA = 5; // per pesanan per hari
 // bonus PDF (dist/bonus/<nama>.pdf): kebuka setelah kirim cerita (semua paket) / bukti closing pertama (Resell)
 const BONUS_CERITA = { resell: 'caption', pakai: 'checklist', satuan: 'checklist' }, BONUS_CLOSING = ['skrip-wa', 'checklist'];
@@ -58,6 +59,8 @@ async function kuota(env, kunci, maks) {
 function boleh(tok, p, rec) {
   if (PUBLIK.includes(p) || p.startsWith('img/')) return true;
   if (!tok) return false;
+  if (p.startsWith('laundry/')) return tok.p === 'laundry' || tok.l === 1;
+  if (tok.p === 'laundry') return false;
   if (p.startsWith('bonus/')) return !!(rec && (rec.bonus || []).includes(p.slice(6).replace(/\.pdf$/, '')));
   if (p.startsWith('m/')) {
     const k = p.split('/')[1];
@@ -102,16 +105,20 @@ async function cariPesananKontak(env, email, hp) {
   if (!lunas.length) return { galat: 'belum' };
   return { lunas: lunas.sort((a, b) => NILAI[b.paket] - NILAI[a.paket]) };
 }
+// Laundry Beres: produk terpisah. ID varian Scalev diisi di env LAUNDRY_VARIAN (pisahkan dengan koma).
+let LAUNDRY_VARIAN = [];
+const laundryKah = (v, n) => LAUNDRY_VARIAN.includes(String(v)) || /laundry beres/i.test(n);
 function paketDari(od) {
   let pk = null;
   for (const l of od.orderlines || []) {
     const v = typeof l.variant === 'object' && l.variant ? l.variant.id : l.variant, n = l.product_name || '';
-    const k = VARIAN[v] || (/resell/i.test(n) ? 'resell' : /pakai sendiri/i.test(n) ? 'pakai' : /satuan/i.test(n) ? 'satuan' : null);
+    const k = laundryKah(v, n) ? 'laundry' : VARIAN[v] || (/resell/i.test(n) ? 'resell' : /pakai sendiri/i.test(n) ? 'pakai' : /satuan/i.test(n) ? 'satuan' : null);
     if (k && (!pk || NILAI[k] > NILAI[pk])) pk = k;
   }
   return pk;
 }
-const halamanMember = p => `/m/${KODE[p]}/`;
+const adaLaundry = od => (od.orderlines || []).some(l => laundryKah(typeof l.variant === 'object' && l.variant ? l.variant.id : l.variant, l.product_name || ''));
+const halamanMember = p => (p === 'laundry' ? '/laundry/' : `/m/${KODE[p]}/`);
 
 async function aktivasi(req, env) {
   let b; try { b = await req.json(); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
@@ -149,7 +156,7 @@ async function aktivasi(req, env) {
       return balas({ pesan: 'Pesanan belum lunas. Kalau sudah bayar, tunggu beberapa menit lalu coba lagi.' }, 402);
     const paket = paketDari(od);
     if (!paket) return balas({ pesan: 'Pesanan ini bukan pembelian Mini Apps UMKM.' }, 403);
-    rec = { email, paket, app: null, perangkat: [], nama: potong(od.customer && (od.customer.name || od.customer.full_name), 60) };
+    rec = { email, paket, app: null, perangkat: [], nama: potong(od.customer && (od.customer.name || od.customer.full_name), 60), laundry: adaLaundry(od) };
   }
   if (rec.paket === 'satuan' && !rec.app) {
     if (!URUT.includes(b.app)) { await env.AKTIVASI.put(kunci, JSON.stringify(rec)); return balas({ pilihApp: true, pesan: 'Pesanan ditemukan ✅ Sekarang pilih 1 aplikasi kamu, lalu tekan Aktifkan.' }); }
@@ -168,9 +175,10 @@ async function aktivasi(req, env) {
     }
     rec.perangkat.push(dev);
   }
+  hurufPerangkat(rec, dev);
   await env.AKTIVASI.put(kunci, JSON.stringify(rec));
   CACHE.delete(nomor);
-  const tok = { o: nomor, p: rec.paket, a: rec.paket === 'satuan' ? rec.app : '*', d: dev };
+  const tok = { o: nomor, p: rec.paket, a: rec.paket === 'satuan' ? rec.app : rec.paket === 'laundry' ? '-' : '*', d: dev, l: rec.laundry ? 1 : 0 };
   const ke = String(b.ke || '').replace(/^\/+/, '');
   return balas({ pesan, ke: ke && boleh(tok, ke.endsWith('/') ? ke + 'index.html' : ke) ? '/' + ke : halamanMember(rec.paket) }, 200,
     { 'set-cookie': `akses=${await buatToken(env, tok)}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax` });
@@ -221,6 +229,60 @@ async function laporanAdmin(req, env) {
 // ---- testimoni: cerita 1 ketukan (semua paket) + bukti closing pertama (Resell) → buka bonus PDF ----
 const tambahBonus = (rec, daftar) => { rec.bonus = [...new Set([...(rec.bonus || []), ...daftar])]; };
 async function simpanRec(env, nomor, rec) { await env.AKTIVASI.put('o:' + nomor, JSON.stringify(rec)); CACHE.delete(nomor); }
+// ---- Laundry Beres: huruf nota per perangkat + sinkron D1 ----
+// Huruf tidak pernah dipakai ulang (HP pengganti dapat huruf berikutnya), supaya nomor nota lama tetap unik.
+function hurufPerangkat(rec, dev) {
+  rec.huruf = rec.huruf || {};
+  if (!rec.huruf[dev]) rec.huruf[dev] = String.fromCharCode(65 + Object.keys(rec.huruf).length);
+  return rec.huruf[dev];
+}
+async function laundrySaya(req, env) {
+  const tok = await tokenSah(env, req);
+  if (!tok) return balas({ pesan: 'Aktivasi dulu.' }, 401);
+  if (tok.p !== 'laundry' && tok.l !== 1) return balas({ pesan: 'Bukan pembelian Laundry Beres.' }, 403);
+  const rec = await bacaRec(env, tok.o);
+  let huruf = rec.huruf && rec.huruf[tok.d];
+  if (!huruf) { const r = { ...rec }; huruf = hurufPerangkat(r, tok.d); await simpanRec(env, tok.o, r); }
+  return balas({ huruf, perangkatKe: rec.perangkat.indexOf(tok.d) + 1 });
+}
+let skemaSiap = false;
+async function siapkanSkema(db) {
+  if (skemaSiap) return;
+  await db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS catatan (toko TEXT, jenis TEXT, id TEXT, data TEXT, ubah INTEGER, perangkat TEXT, hapus INTEGER DEFAULT 0, rev INTEGER, PRIMARY KEY (toko, jenis, id))'),
+    db.prepare('CREATE INDEX IF NOT EXISTS catatan_rev ON catatan (toko, rev)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS toko_rev (toko TEXT PRIMARY KEY, rev INTEGER)')]);
+  skemaSiap = true;
+}
+// POST {sejak, kirim:[{jenis,id,data,ubah,hapus}]} → {rev, terima:[...], lagi}
+// Identitas dari cookie aktivasi (cek tanda tangan saja, tanpa baca KV supaya hemat kuota). Yang terakhir diubah menang.
+async function laundrySinkron(req, env) {
+  const tok = await bacaToken(env, req);
+  if (!tok || !tok.o || !tok.d) return balas({ pesan: 'Aktivasi dulu.' }, 401);
+  if (tok.p !== 'laundry' && tok.l !== 1) return balas({ pesan: 'Bukan pembelian Laundry Beres.' }, 403);
+  if (!env.LAUNDRY_DB) return balas({ pesan: 'Sinkron belum aktif.' }, 503);
+  const teks = await req.text();
+  if (teks.length > MAKS_BODY) return balas({ pesan: 'Data terlalu besar.' }, 413);
+  let b; try { b = JSON.parse(teks); } catch { return balas({ pesan: 'Data tidak terbaca.' }, 400); }
+  const kirim = Array.isArray(b.kirim) ? b.kirim : [], sejak = Number(b.sejak) || 0, toko = tok.o, db = env.LAUNDRY_DB;
+  if (kirim.length > MAKS_KIRIM) return balas({ pesan: `Maksimal ${MAKS_KIRIM} baris per kirim.` }, 413);
+  try {
+    await siapkanSkema(db);
+    if (kirim.length) {
+      const rev = await db.prepare('INSERT INTO toko_rev (toko, rev) VALUES (?, 1) ON CONFLICT(toko) DO UPDATE SET rev = rev + 1 RETURNING rev').bind(toko).first('rev');
+      await db.batch(kirim.map(k => db.prepare(`INSERT INTO catatan (toko, jenis, id, data, ubah, perangkat, hapus, rev) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(toko, jenis, id) DO UPDATE SET data = excluded.data, ubah = excluded.ubah, perangkat = excluded.perangkat, hapus = excluded.hapus, rev = excluded.rev
+        WHERE excluded.ubah > catatan.ubah`).bind(toko, String(k.jenis).slice(0, 20), String(k.id).slice(0, 60), JSON.stringify(k.data || {}), Number(k.ubah) || 0, tok.d, k.hapus ? 1 : 0, rev)));
+    }
+    const kini = (await db.prepare('SELECT rev FROM toko_rev WHERE toko = ?').bind(toko).first('rev')) || 0;
+    const { results } = await db.prepare('SELECT jenis, id, data, ubah, hapus, rev FROM catatan WHERE toko = ? AND rev > ? AND rev <= ? AND (perangkat != ? OR ? = 0) ORDER BY rev LIMIT ?')
+      .bind(toko, sejak, kini, tok.d, sejak, MAKS_TARIK).all(); // sejak 0 = HP baru/pasang ulang: kirim semua, termasuk miliknya sendiri
+    const lagi = results.length === MAKS_TARIK;
+    return balas({ rev: lagi ? results[results.length - 1].rev : kini, lagi, terima: results.map(r => ({ jenis: r.jenis, id: r.id, data: JSON.parse(r.data), ubah: r.ubah, hapus: r.hapus })) });
+  } catch (e) {
+    return balas({ pesan: 'Server sinkron sedang penuh/sibuk. Data aman di HP, coba lagi nanti.', kode: String(e.message).slice(0, 60) }, 503);
+  }
+}
 async function saya(req, env) {
   const tok = await tokenSah(env, req);
   if (!tok) return balas({ pesan: 'Aktivasi dulu.' }, 401);
@@ -412,6 +474,9 @@ export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(cekPesananBaru(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (env.LAUNDRY_VARIAN) LAUNDRY_VARIAN = String(env.LAUNDRY_VARIAN).split(',').map(x => x.trim());
+    if (req.method === 'GET' && url.pathname === '/laundry/saya') return laundrySaya(req, env);
+    if (req.method === 'POST' && url.pathname === '/laundry/sinkron') return laundrySinkron(req, env);
     if (req.method === 'POST' && url.pathname === '/aktivasi') return aktivasi(req, env);
     if (req.method === 'POST' && url.pathname === '/admin/reset') return resetAdmin(req, env);
     if (req.method === 'POST' && url.pathname === '/admin/laporan') return laporanAdmin(req, env);
