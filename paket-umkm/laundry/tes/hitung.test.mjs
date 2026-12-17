@@ -85,3 +85,35 @@ test('hppPerKg, labaBulan, titikImpas', () => {
   assert.deepEqual(H.titikImpas({ hargaRataKg: 7000, hppKg: 2000, biayaTetap: 3000000, kgSudah: 450 }), { kgPerlu: 600, kgSisa: 150 });
   assert.deepEqual(H.titikImpas({ hargaRataKg: 2000, hppKg: 2000, biayaTetap: 1, kgSudah: 0 }), { kgPerlu: null, kgSisa: null });
 });
+
+// --- T9 fitur Pro
+test('sisaKuota langganan berkuota', () => {
+  const l = { pelangganId: 'p1', kuotaKg: 30, hargaLebihKg: 7000, mulai: 0, sampai: 10 * HARI };
+  const ns = [{ pelangganId: 'p1', tgl: HARI, items: [{ satuan: 'kg', kg: 20 }] }, { pelangganId: 'p1', tgl: 2 * HARI, items: [{ satuan: 'kg', kg: 13 }, { satuan: 'pcs', q: 1 }] },
+    { pelangganId: 'p2', tgl: HARI, items: [{ satuan: 'kg', kg: 9 }] }, { pelangganId: 'p1', tgl: 11 * HARI, items: [{ satuan: 'kg', kg: 5 }] }];
+  assert.deepEqual(H.sisaKuota(l, ns), { kgTerpakai: 33, kgSisa: 0, kgLebih: 3, biayaLebih: 21000 });
+  assert.deepEqual(H.sisaKuota(l, ns.slice(0, 1)), { kgTerpakai: 20, kgSisa: 10, kgLebih: 0, biayaLebih: 0 });
+});
+test('kerugianBulan dari komplain', () => {
+  const k = [{ tgl: Date.parse('2026-12-05T03:00:00Z'), biaya: 15000 }, { tgl: Date.parse('2026-11-05T03:00:00Z'), biaya: 9000 }];
+  assert.equal(H.kerugianBulan(k, '2026-12'), 15000);
+});
+test('stokSisa berkurang otomatis dari kg masuk', () => {
+  const s = { jumlah: 5000, dicatat: 100, pakaiPerKg: 20, min: 1000 };
+  const ns = [{ tgl: 50, items: [{ satuan: 'kg', kg: 10 }] }, { tgl: 200, items: [{ satuan: 'kg', kg: 100 }, { satuan: 'kg', kg: 50 }] }];
+  assert.deepEqual(H.stokSisa(s, ns), { sisa: 2000, hampirHabis: false });
+  assert.deepEqual(H.stokSisa({ ...s, min: 2500 }, ns), { sisa: 2000, hampirHabis: true });
+  assert.equal(H.stokSisa({ ...s, jumlah: 100 }, ns).sisa, 0);
+});
+test('pelangganTidur & cekHitam', () => {
+  const ps = [{ id: 'a', nama: 'Ani' }, { id: 'b', nama: 'Budi', wa: '0812 999', hitam: true }, { id: 'c', nama: 'Cici' }];
+  const ns = [{ pelangganId: 'a', tgl: kini - 40 * HARI }, { pelangganId: 'a', tgl: kini - 35 * HARI }, { pelangganId: 'c', tgl: kini - 2 * HARI }];
+  assert.deepEqual(H.pelangganTidur(ps, ns, 30, kini).map(x => x.p.id), ['a']);
+  assert.equal(H.pelangganTidur(ps, ns, 30, kini)[0].hari, 35);
+  assert.equal(H.cekHitam(ps, 'budi', '')?.id, 'b'); assert.equal(H.cekHitam(ps, 'Siapa', '0812999')?.id, 'b'); assert.equal(H.cekHitam(ps, 'Ani', ''), null);
+});
+test('rekapAbsen per orang', () => {
+  const a = [{ nama: 'Dewi', masuk: Date.parse('2026-12-01T01:00:00Z'), pulang: Date.parse('2026-12-01T09:30:00Z') }, { nama: 'Dewi', masuk: Date.parse('2026-12-02T01:00:00Z'), pulang: Date.parse('2026-12-02T09:00:00Z') },
+    { nama: 'Dewi', masuk: Date.parse('2026-12-03T01:00:00Z') }, { nama: 'Rudi', masuk: Date.parse('2026-11-30T01:00:00Z'), pulang: Date.parse('2026-11-30T05:00:00Z') }];
+  assert.deepEqual(H.rekapAbsen(a, '2026-12'), [{ nama: 'Dewi', hari: 3, jam: 16.5 }]);
+});

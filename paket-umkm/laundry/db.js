@@ -3,7 +3,7 @@
 // Store "foto": foto cucian (TIDAK pernah disinkron).
 const NAMA = 'laundry-beres';
 let db = null;
-const JENIS = ['nota', 'pelanggan', 'layanan', 'kas', 'karyawan', 'setoran', 'riwayat', 'atur'];
+const JENIS = ['nota', 'pelanggan', 'layanan', 'kas', 'karyawan', 'setoran', 'riwayat', 'atur', 'langganan', 'komplain', 'stok', 'absen'];
 export const pengguna = { id: null, nama: '', peran: 'owner' };   // diisi app.js setelah PIN
 let modeTim = () => false;
 export const setModeTim = f => { modeTim = f; };

@@ -101,3 +101,38 @@ export function titikImpas({ hargaRataKg, hppKg, biayaTetap, kgSudah }) {
   const m = hargaRataKg - hppKg; if (m <= 0) return { kgPerlu: null, kgSisa: null };
   const kgPerlu = Math.ceil(biayaTetap / m); return { kgPerlu, kgSisa: Math.max(0, kgPerlu - kgSudah) };
 }
+
+// --- fitur Pro (bonus)
+const kgNota = n => (n.items || []).filter(i => i.satuan === 'kg').reduce((a, i) => a + (i.kg || 0), 0);
+// Langganan berkuota: kg aktual dari nota pelanggan dalam periode; kelebihan dihitung per kg.
+export function sisaKuota(l, nota) {
+  const kgTerpakai = r3(nota.filter(n => n.pelangganId === l.pelangganId && n.tgl >= l.mulai && n.tgl < l.sampai).reduce((a, n) => a + kgNota(n), 0));
+  const kgLebih = r3(Math.max(0, kgTerpakai - l.kuotaKg));
+  return { kgTerpakai, kgSisa: r3(Math.max(0, l.kuotaKg - kgTerpakai)), kgLebih, biayaLebih: Math.round(kgLebih * (l.hargaLebihKg || 0)) };
+}
+export const kerugianBulan = (komplain, bulan) => komplain.filter(k => tglKey(k.tgl).startsWith(bulan)).reduce((a, k) => a + (k.biaya || 0), 0);
+// Stok: jumlah saat dicatat dikurangi pemakaian per kg dari cucian yang masuk sesudahnya.
+export function stokSisa(s, nota) {
+  const kg = nota.filter(n => n.tgl >= s.dicatat).reduce((a, n) => a + kgNota(n), 0);
+  const sisa = Math.max(0, Math.round(s.jumlah - kg * (s.pakaiPerKg || 0)));
+  return { sisa, hampirHabis: sisa <= (s.min || 0) };
+}
+export function pelangganTidur(pelanggan, nota, hari, kini) {
+  const akhir = {}; for (const n of nota) if (n.pelangganId) akhir[n.pelangganId] = Math.max(akhir[n.pelangganId] || 0, n.tgl);
+  return pelanggan.filter(p => akhir[p.id] && kini - akhir[p.id] >= hari * HARI)
+    .map(p => ({ p, hari: Math.floor((kini - akhir[p.id]) / HARI) })).sort((a, b) => b.hari - a.hari);
+}
+const angkaWa = w => String(w || '').replace(/\D/g, '').replace(/^62/, '0');
+export function cekHitam(pelanggan, nama, wa) {
+  const n = String(nama || '').trim().toLowerCase(), w = angkaWa(wa);
+  return pelanggan.find(p => p.hitam && ((n && p.nama.toLowerCase() === n) || (w.length >= 6 && angkaWa(p.wa) === w))) || null;
+}
+export function rekapAbsen(absen, bulan) {
+  const m = {};
+  for (const a of absen) {
+    if (!tglKey(a.masuk).startsWith(bulan)) continue;
+    const r = m[a.nama] || (m[a.nama] = { nama: a.nama, hari: 0, jam: 0 });
+    r.hari++; if (a.pulang) r.jam = Math.round((r.jam + (a.pulang - a.masuk) / 3600000) * 10) / 10;
+  }
+  return Object.values(m);
+}

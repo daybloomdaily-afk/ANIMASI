@@ -123,3 +123,39 @@ test('T8 deposit & cadangan: bayar pakai saldo, ekspor-impor mengembalikan data'
   assert.equal(await p.evaluate(async () => (await APP.DB.semua('nota')).length), 2);
   assert.match(await p.locator('#dafCucian').innerText(), /A-0002/);
 }));
+
+test('T9 Pro: daftar hitam, komplain kurangi laba, langganan, stok, absen, pelanggan tidur', () => pakai(async ({ p }) => {
+  const ke = async (h, sel) => { await p.goto(p.url().split('#')[0] + h); await p.waitForSelector(sel); };
+  await buatNota(p, { nama: 'Pak Kabur', wa: '0811111111' });
+  const pid = await p.evaluate(async () => (await APP.DB.semua('pelanggan')).find(x => x.nama === 'Pak Kabur').id);
+  await ke('#/p/' + pid, '#pHitam'); await p.check('#pHitam'); await p.waitForSelector('text=Masuk daftar hitam');
+  await ke('#/nota', '#nNama'); await p.fill('#nWa', '0811111111'); await p.locator('#nWa').blur();
+  await p.waitForSelector('#nHitam:not([hidden])'); assert.match(await p.locator('#nHitam').innerText(), /daftar hitam/i);
+  // komplain mengurangi laba
+  await buatNota(p, { nama: 'Bu Komplain' }); const nid = p.url().split('/n/')[1];
+  await p.selectOption('#kmJenis', 'Luntur'); await p.selectOption('#kmSolusi', 'Ganti rugi'); await p.fill('#kmBiaya', '15000'); await p.click('#kmSimpan');
+  await p.waitForSelector('text=Komplain tercatat');
+  await ke('#/laporan', '#lKerugian'); assert.equal(await p.locator('#lKerugian').innerText(), 'Rp15.000');
+  // 2 nota × 31.500 = 63.000 − 9 kg×0 − 0 − 15.000
+  assert.equal(await p.locator('#lLaba').innerText(), 'Rp48.000');
+  // langganan 30 kg mulai sekarang: nota sebelum langganan tidak dihitung; nota 33 kg → lebih 3 kg × 7000
+  const pk = await p.evaluate(async () => (await APP.DB.semua('pelanggan')).find(x => x.nama === 'Bu Komplain').id);
+  await ke('#/pro-langganan', '#lgPel'); await p.selectOption('#lgPel', pk); await p.fill('#lgKuota', '30'); await p.fill('#lgHarga', '150000'); await p.fill('#lgLebih', '7000'); await p.click('#lgSimpan');
+  await p.waitForSelector('#lgDaftar >> text=Bu Komplain');
+  await buatNota(p, { nama: 'Bu Komplain', jml: '33' });
+  await ke('#/pro-langganan', '#lgDaftar'); assert.match(await p.locator('#lgDaftar').innerText(), /lebih 3 kg[\s\S]*Rp21\.000/);
+  // stok: 5000 ml, 20 ml/kg → nota sesudahnya 4,3 kg → 4914
+  await ke('#/pro-stok', '#stNama'); await p.fill('#stNama', 'Deterjen cair'); await p.fill('#stJumlah', '5000'); await p.fill('#stSatuan', 'ml'); await p.fill('#stPakai', '20'); await p.fill('#stMin', '4950'); await p.click('#stSimpan');
+  await p.waitForSelector('#stDaftar >> text=Deterjen cair');
+  await buatNota(p, { nama: 'Bu Stok', wa: '085700001111' });
+  await ke('#/pro-stok', '#stDaftar'); assert.match(await p.locator('#stDaftar').innerText(), /4\.914 ml[\s\S]*hampir habis/);
+  // absen
+  await ke('#/pro-absen', '#abMasuk'); await p.click('#abMasuk'); await p.waitForSelector('#abPulang'); await p.click('#abPulang'); await p.waitForSelector('#abMasuk');
+  assert.match(await p.locator('#abRekap').innerText(), /Owner[\s\S]*1 hari/);
+  // pelanggan tidur
+  await p.evaluate(async () => { for (const n of await APP.DB.semua('nota')) if (['Pak Kabur', 'Bu Stok'].includes(n.nama)) { n.tgl = Date.now() - (n.nama === 'Bu Stok' ? 45 : 40) * 864e5; await APP.DB.simpan('nota', n); } });
+  await ke('#/pro-tidur', '#tdDaftar'); const td = await p.locator('#tdDaftar').innerText();
+  assert.match(td, /Bu Stok[\s\S]*45 hari lalu[\s\S]*Pak Kabur[\s\S]*40 hari lalu · daftar hitam/);
+  assert.equal(await p.locator('#tdDaftar a').count(), 1, 'tanpa WA promo untuk daftar hitam');
+  assert.match(await p.locator('#tdDaftar a').getAttribute('href'), /^https:\/\/wa\.me\/6285700001111/);
+}));
