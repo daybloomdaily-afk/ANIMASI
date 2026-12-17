@@ -1,9 +1,9 @@
 # Design Doc: Laundry Beres (dulu "Paket Laundry")
-Dibuat 17 Des 2026 · Diperbarui 17 Des 2026 · Status: **FINAL dari pemilik, menunggu cek merek PDKI**
+Dibuat 17 Des 2026 · Diperbarui 17 Des 2026 · Status: **FINAL dari pemilik** · Tahap A (inti) sudah dibangun, belum deploy
 Rencana kerja: [`rencana-laundry-beres.md`](rencana-laundry-beres.md)
 
 ## Keputusan final pemilik
-- **Nama: Laundry Beres.** Hasil cek nama (17 Des): tidak ditemukan aplikasi atau iklan dengan nama ini. Merek di PDKI **belum terbaca**, jadi harus dicek manual dulu (lihat bagian *Cek nama* di bawah).
+- **Nama: Laundry Beres (final).** Tidak ada kompetitor yang memakai nama ini di Play Store dan Meta Ad Library (cek 17 Des). Pemilik memutuskan **tidak perlu cek PDKI** (17 Des).
 - **Tempat jual**: halaman "Usaha digital", toko Scalev **miniapps**, sebagai **produk terpisah** (bukan varian 45 Mini Apps).
 - **Harga Rp99rb sekali bayar.** Tanpa harga coret palsu; ditulis **"harga perkenalan"**.
 - **Target pembeli**:
@@ -117,7 +117,7 @@ Bonus ditampilkan **per tipe pembeli**:
 | Play Store (cari "laundry beres") | **Tidak ada** aplikasi bernama Laundry Beres. Yang muncul aplikasi kasir laundry lain (LaundryBos, Laundry Pintar, Indry, CuciKlik, dll). |
 | Meta Ad Library (ID, "Laundry Beres") | **Tidak ada** halaman/iklan bernama Laundry Beres; hasil hanya pencocokan kata lepas (mis. "fifo laundry", iklan lain berkata "beres"). |
 | Pencarian web | **Tidak ada** produk/aplikasi bernama Laundry Beres. Ada usaha laundry fisik "Vhera Laundry Express 3 jam Beres" (Yogyakarta), nama berbeda. |
-| PDKI (merek) | **Belum bisa dipastikan.** Halaman pencarian PDKI tidak menampilkan hasil lewat alat baca otomatis; host diblokir dari sesi ini. **Pemilik perlu cek manual**: pdki-indonesia.dgip.go.id → Merek → kata kunci "laundry beres" dan "beres", kelas 9 (aplikasi) dan 37 (jasa laundry). |
+| PDKI (merek) | **Dilewati atas keputusan pemilik.** Catatan teknis: Halaman pencarian PDKI tidak menampilkan hasil lewat alat baca otomatis; host diblokir dari sesi ini. **Pemilik perlu cek manual**: pdki-indonesia.dgip.go.id → Merek → kata kunci "laundry beres" dan "beres", kelas 9 (aplikasi) dan 37 (jasa laundry). |
 
 **Nama cadangan** (kalau PDKI menunjukkan sudah terdaftar): *Nota Cuci Beres*, *CuciTertib*, *Laundry Tertib*. Ketiganya belum dicek; dicek hanya kalau dibutuhkan.
 
