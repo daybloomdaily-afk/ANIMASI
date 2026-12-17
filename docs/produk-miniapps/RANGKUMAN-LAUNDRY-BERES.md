@@ -34,3 +34,13 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 ## Langkah berikutnya
 - Tahap C (PDF panduan 2 bagian), D (halaman jualan), E (produk Scalev + deploy) — lihat rencana.
 - Setiap ubah file aplikasi: naikkan `VERSI` di `laundry/sw.js` (sekarang `lb-2026-12-17b`) lalu `python3 build.py`.
+
+## Cara lanjut di sesi baru
+Ketik di sesi baru:
+> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap C (PDF panduan) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
+
+Semua aset ada di repo (tidak perlu unduh apa pun):
+- Kode aplikasi: `paket-umkm/laundry/` (+ hasil build `paket-umkm/mini/dist/laundry/`)
+- Worker & sinkron: `paket-umkm/mini/cf/worker.js`, `wrangler.toml`, tes `paket-umkm/mini/tes-laundry.js`
+- Design doc, rencana, rangkuman, tangkapan layar (`layar-laundry-beres-1..7.png`), catatan keputusan teknis (`catatan-keputusan-laundry-beres.md`): `docs/produk-miniapps/`
+- Laporan kode lama: `docs/LAPORAN-UNTUK-CHAT.md` (branch `claude/amazing-pasteur-y1k2tc`)
