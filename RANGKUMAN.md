@@ -295,3 +295,4 @@
 - Iklan 16–17 Des: V3 Rp27,7rb/5 buka/0 IC · V4 Rp17,1rb/10/0 · V5 Rp14rb/9/0 · V10 Rp7,4rb/2/0 · G8 Rp53 (tidak ditayangkan). 0 InitiateCheckout sejak 16 Des.
 - Pixel 16 Des 15.00 WIB – 17 Des 11.00 WIB: PageView 25, LihatForm 5, **MulaiIsiForm 0, KlikBayar 2 = Gagal_nama 2** → orang menekan BAYAR SEKARANG tanpa mengisi apa pun lalu pergi. Bukan bug form; kemungkinan mau lihat harga/cara bayar dulu, atau belum yakin.
 - Menunggu keputusan bos: pause V3 & V4 (aturan ≥Rp15rb tanpa IC) atau pause semua iklan dulu.
+- **17 Des: SEMUA IKLAN DI-PAUSE** (bos: "pause semua dulu"). Kampanye 120251216550400069 status PAUSED (dicek; satu-satunya kampanye di akun). Iklan/ad set di dalamnya tidak diubah, tinggal nyalakan kampanye lagi kalau mau lanjut. Langkah berikut: bahas dengan bos apa yang diganti (iklan, tawaran, atau konten organik IG dulu untuk bukti/testimoni) sebelum belanja iklan lagi.
