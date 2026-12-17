@@ -41,7 +41,7 @@ export async function simpan(jenis, obj, { catat = true, dariServer = false } = 
   if (!dariServer && modeTim() && !lokal(jenis, obj.id)) t.objectStore('antre').put({ jenis, id: obj.id }, kunci);
   await new Promise((res, rej) => { t.oncomplete = res; t.onerror = () => rej(t.error); });
   if (catat && !dariServer && jenis !== 'riwayat' && jenis !== 'atur') {
-    await simpan('riwayat', { id: idBaru(), waktu: Date.now(), oleh: pengguna.nama, jenisData: jenis, idData: obj.id,
+    await simpan('riwayat', { id: idBaru(), waktu: Date.now(), siapa: pengguna.nama, jenisData: jenis, idData: obj.id,
       aksi: obj.hapus ? 'hapus' : lama ? 'ubah' : 'baru', sebelum: lama ? ringkas(lama) : null, sesudah: ringkas(obj) }, { catat: false });
   }
   return obj;

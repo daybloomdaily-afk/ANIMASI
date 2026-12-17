@@ -31,3 +31,21 @@ export async function mulai(p) {
   await p.waitForSelector('[data-tab]');
 }
 export const tidakScrollSamping = p => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+export async function buatNota(p, { nama = 'Bu Sri', wa = '081234567890', layanan = 'kiloan', jml = '4,3', potong = {}, bayar = '', metode = 'Tunai' } = {}) {
+  await p.goto(p.url().split('#')[0] + '#/nota'); await p.waitForSelector('#nNama');
+  await p.fill('#nNama', nama); await p.fill('#nWa', wa);
+  await p.selectOption('#nLay', layanan); await p.fill('#nJml', jml); await p.click('#nTambah');
+  for (const [k, v] of Object.entries(potong)) await p.fill(`[data-potong="${k}"]`, String(v));
+  if (bayar !== '') { await p.fill('#nBayar', String(bayar)); await p.selectOption('#nMetode', metode); }
+  await p.click('#nSimpan'); await p.waitForURL(/#\/n\//);
+  await p.waitForSelector('#dTeks');
+}
+export async function gambarBesar(p) {
+  const b64 = await p.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 3000; c.height = 2200; const x = c.getContext('2d'); const d = x.createImageData(3000, 2200);
+    for (let i = 0; i < d.data.length; i++) d.data[i] = (Math.random() * 255) | 0; x.putImageData(d, 0, 0);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95)); const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000)); return btoa(s);
+  });
+  return { name: 'cucian.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(b64, 'base64') };
+}
