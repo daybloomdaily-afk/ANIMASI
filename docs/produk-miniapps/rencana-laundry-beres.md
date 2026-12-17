@@ -188,7 +188,7 @@ Kriteria "lolos di HP" setiap tugas: Playwright dengan viewport 360×740 (`tes/h
 ## TAHAP C — PDF PANDUAN
 ### Tugas 11: PDF 2 bagian
 **File:** `docs/produk-miniapps/panduan-laundry-beres-1.md`, `-2.md` → PDF (skill pdf). Isi sesuai spec; bab terakhir bagian 2 + lampiran: cara aktivasi, pindah mode tim, "kalau gagal di WiFi pakai data seluler", cadangan data.
-- [ ] Kriteria: PDF terbaca di HP (A5/potret, huruf ≥ 11 pt), setiap bab menyebut fitur aplikasinya, tidak ada klaim terlarang. Dikirim ke pemilik untuk dicek.
+- [x] Kriteria: PDF terbaca di HP (A5/potret, huruf ≥ 11 pt), setiap bab menyebut fitur aplikasinya, tidak ada klaim terlarang. Dikirim ke pemilik untuk dicek.
 
 ## TAHAP D — HALAMAN JUALAN
 ### Tugas 12: Halaman jualan

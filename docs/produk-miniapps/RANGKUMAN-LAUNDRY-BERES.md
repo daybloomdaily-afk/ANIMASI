@@ -18,6 +18,12 @@ Baca file ini di awal sesi baru. Branch kerja: **`claude/laundry-beres-rencana`*
 | **Tahap B** Alat bonus (dimuat hanya saat dibuka): kalkulator harga & balik modal, simulasi buka laundry, poster daftar harga, S&K siap tempel, kartu stamp | `laundry/alat/*.html` | termasuk di hp.spec (T10) |
 Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5–7 bonus).
 
+## Tahap C (PDF panduan) selesai, menunggu cek pemilik
+- Isi: `docs/produk-miniapps/panduan-laundry-beres-1.md` (Buka laundry dari nol: hitungan, modal & mesin, lokasi, balik modal, NIB lewat OSS, harga awal, ceklis buka) dan `-2.md` (Jalankan biar untung: SOP terima–serah, HPP/harga per kg, tarif minimal & pembulatan, ganti rugi, komplain, anti kabur 3/7/30, langganan, promosi lokal, awasi karyawan, rutinitas owner). Tiap bab ada kotak "Di aplikasi". Lampiran: aktivasi, mode tim, "gagal di WiFi pakai data seluler", ganti HP, cadangan.
+- PDF: `paket-umkm/mini/panduan-pdf/laundry-beres-1.pdf` (11 hlm) dan `-2.pdf` (11 hlm), A5 potret, huruf isi 11 pt. Buat ulang: `node paket-umkm/mini/panduan-pdf/laundry.js`.
+- KBLI tidak ditulis pasti: OSS memakai KBLI 2025 sejak Juni 2026; pembaca disuruh cari "penatu" di OSS (dulu 96200).
+- Ditemukan: petunjuk HP kedua di aplikasi (`vTim`) bilang "nomor pesanan + email", padahal halaman aktivasi meminta email + nomor WA. Disamakan saat Tahap E (teks aktivasi).
+
 ## Sebelum bisa dipakai pembeli (butuh persetujuan pemilik)
 1. Buat database D1: `npx wrangler@4 d1 create laundry-beres` → isi `database_id` di `wrangler.toml`.
 2. Buat produk "Laundry Beres" di Scalev (Tahap E) → isi ID varian ke secret `LAUNDRY_VARIAN`. (Nama produk yang mengandung "Laundry Beres" juga dikenali.)
@@ -32,12 +38,12 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Tinjauan akhir: self-review (tanpa reviewer terpisah).
 
 ## Langkah berikutnya
-- Tahap C (PDF panduan 2 bagian), D (halaman jualan), E (produk Scalev + deploy) — lihat rencana.
+- Tahap D (halaman jualan), E (produk Scalev + deploy) — lihat rencana. PDF ikut di pesan setelah bayar (Tahap E).
 - Setiap ubah file aplikasi: naikkan `VERSI` di `laundry/sw.js` (sekarang `lb-2026-12-17b`) lalu `python3 build.py`.
 
 ## Cara lanjut di sesi baru
 Ketik di sesi baru:
-> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap C (PDF panduan) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
+> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap D (halaman jualan) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
 
 Semua aset ada di repo (tidak perlu unduh apa pun):
 - Kode aplikasi: `paket-umkm/laundry/` (+ hasil build `paket-umkm/mini/dist/laundry/`)
