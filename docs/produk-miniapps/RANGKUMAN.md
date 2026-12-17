@@ -38,11 +38,15 @@ Tanggal: 17 Des 2026. **Baca file ini dulu di sesi baru.** Riset lengkap ada di 
 3. **Aplikasi tambahan (bonus):** kalkulator harga & balik modal, pembuat daftar harga/poster, kartu stamp pelanggan setia.
 4. **Satu halaman jualan, dua hook iklan:** "Mau buka laundry?" dan "Laundry sudah jalan tapi untung gak kelihatan?".
 
+## Update 17 Des (sesi 2)
+Pemilik putuskan: produk BARU terpisah dari 45 Mini Apps; Rp99rb coret Rp199rb; fitur selengkap mungkin melebihi kompetitor;
+bonus semua (3 usulan + fitur yang tak ada di kompetitor); follow up order lama DIBATALKAN; iklan produk lama
+diunggah manual oleh pemilik sebagai konten organik. Design doc: design-paket-laundry.md (DRAF).
+
 ## Langkah berikutnya
-1. Pemilik setujui/koreksi desain di atas (harga, isi aplikasi, isi PDF, aplikasi bonus).
-2. Tulis design doc → rencana kerja (skill writing-plans) → bangun aplikasi, PDF, halaman.
-3. Paralel (quick win): follow up WA 8 order pending di toko miniapps.
-4. Opsional: cek nama "Dapur Cuan" di pdki-indonesia.dgip.go.id (ada kompetitor pakai nama sama).
+1. Pemilik setujui design-paket-laundry.md + jawab 4 pertanyaan di bagian "Belum diputuskan".
+2. Rencana kerja (writing-plans) → bangun aplikasi (folder laundry-app/), bonus, PDF, halaman jualan, produk Scalev baru.
+3. Opsional: cek nama "Dapur Cuan" di pdki-indonesia.dgip.go.id.
 
 ## Catatan teknis
 - Scalev API & Meta Ads tersambung lewat proxy. Ad account: 2602070450000698.
