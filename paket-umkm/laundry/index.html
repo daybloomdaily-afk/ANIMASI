@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laundry Beres</title>
+<meta name="theme-color" content="#1565c0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laundry Beres">
+<style>
+/* Laundry Beres. Gaya diturunkan dari Untung Bersih Kuliner: kartu putih, satu warna merek, HP dulu (360 px). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#0f141a);--card:light-dark(#fff,#18202a);--ink:light-dark(#14202e,#e8eef5);--mute:light-dark(#5b6b7c,#9aabbd);
+--line:light-dark(#dfe6ee,#2a3644);--brand:#1565c0;--onbrand:#fff;--brand2:color-mix(in srgb,var(--brand) 12%,var(--card));
+--ok:light-dark(#0b8a5a,#3fd49a);--bad:light-dark(#c62828,#ff7a70);--warn:light-dark(#b26a00,#ffb74d);--field:light-dark(#f9fbfd,#121921)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--brand);color:var(--onbrand);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:4}
+.top{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px}
+.top h1{font-size:18px;line-height:1.2;margin:0}.top p{margin:0;font-size:13px;opacity:.9}
+.top .kanan{margin-left:auto;text-align:right;font-size:12px;opacity:.95}
+.back{background:none;border:0;color:var(--onbrand);font:700 22px system-ui;width:40px;height:40px;margin-left:-8px;cursor:pointer;flex:none}
+main{max-width:720px;margin:auto;padding:12px 12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 6px}.card h3{font-size:15px;margin:10px 0 6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+label{display:block;font-size:14px;font-weight:600;margin:8px 0 4px}
+input,select,textarea{width:100%;font:16px system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px}
+textarea{min-height:80px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;vertical-align:middle;margin:0 8px 0 0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;min-height:44px;font:700 15px system-ui,sans-serif;cursor:pointer;background:var(--brand);color:var(--onbrand);text-decoration:none}
+.btn.dua{background:var(--brand2);color:var(--ink)}.btn.bahaya{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
+.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.aksi .btn{flex:1 1 140px}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.item:first-child{border-top:0}.item .isi{flex:1}.item b{display:block}.item small{color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--brand2);color:var(--ink);white-space:nowrap}
+.chip.merah{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad)}.chip.hijau{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.chip.kuning{background:color-mix(in srgb,var(--warn) 20%,var(--card));color:var(--warn)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:600 14px system-ui;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.angka{font-size:26px;font-weight:800}.kecil{font-size:13px;color:var(--mute)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi div{background:var(--brand2);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:19px}.merah{color:var(--bad)}.hijau{color:var(--ok)}
+.foto{display:flex;gap:6px;flex-wrap:wrap}.foto img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;min-height:56px}
+nav a[aria-current=page]{color:var(--brand)}nav svg{width:24px;height:24px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;z-index:9;max-width:92vw}
+.kunci{max-width:360px;margin:12vh auto 0}
+pre.nota{white-space:pre-wrap;font:14px/1.45 system-ui;background:var(--field);border-radius:10px;padding:10px;margin:0}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block;font:12px/1.35 monospace;white-space:pre-wrap;color:#000}}
+</style>
+<style id="pageStyle"></style>
+</head>
+<body>
+<header><div class="top" id="top"><h1>Laundry Beres</h1></div></header>
+<main id="main"><div class="card"><p class="hint">Memuat…</p></div></main>
+<nav id="nav" hidden></nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>

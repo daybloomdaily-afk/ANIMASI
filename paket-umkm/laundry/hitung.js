@@ -1,0 +1,103 @@
+// Fungsi hitung murni Laundry Beres (tanpa DOM, bisa dites di Node).
+export const HARI = 86400000;
+export const STATUS = ['Diterima', 'Dicuci', 'Disetrika', 'Siap diambil', 'Diambil'];
+export const rp = n => (n < 0 ? '-' : '') + 'Rp' + Math.round(Math.abs(n || 0)).toLocaleString('id-ID');
+const r3 = n => Math.round(n * 1000) / 1000;
+export const tglKey = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export const fmtKg = n => String(r3(n)).replace('.', ',');
+
+// --- kasir
+export function bacaBerat(teks) {
+  const s = String(teks ?? '').trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(s)) return null;
+  const n = Number(s); return n > 0 ? n : null;
+}
+export function bulatkan(kg, langkah) {
+  if (!langkah) return r3(kg);
+  const n = r3(kg / langkah);
+  return r3(Math.ceil(n) * langkah);
+}
+export const kgDitagih = (kg, atur) => Math.max(bulatkan(kg, atur.pembulatan), atur.minKg || 0);
+export function hargaItem(item, layanan, atur) {
+  const dasar = layanan.satuan === 'kg' ? kgDitagih(item.kg || 0, atur) * layanan.harga : (item.q || 0) * layanan.harga;
+  return Math.round(dasar + (item.express ? atur.biayaExpress || 0 : 0));
+}
+// item nota menyimpan salinan harga/satuan layanan saat nota dibuat
+export const nilaiItem = (it, atur) => hargaItem(it, { satuan: it.satuan, harga: it.harga }, atur);
+export const dibayar = nota => (nota.bayar || []).reduce((a, b) => a + (b.jml || 0), 0);
+export function totalNota(nota, atur) {
+  const subtotal = (nota.items || []).reduce((a, it) => a + nilaiItem(it, atur), 0);
+  const diskon = nota.diskon || 0, ongkir = nota.ongkir || 0, total = Math.max(0, subtotal - diskon + ongkir);
+  const bayar = dibayar(nota), sisa = Math.max(0, total - bayar);
+  return { subtotal, diskon, ongkir, total, dibayar: bayar, sisa, statusBayar: sisa === 0 && total > 0 ? 'lunas' : bayar > 0 ? 'dp' : sisa === 0 ? 'lunas' : 'belum' };
+}
+export function nomorNota(atur) {
+  const n = atur.nomorBerikut || 1; atur.nomorBerikut = n + 1;
+  return `${atur.huruf || 'A'}-${String(n).padStart(4, '0')}`;
+}
+const tglID = ms => new Date(ms).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+export const potongTeks = p => Object.entries(p || {}).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(', ');
+export const jumlahPotong = p => Object.values(p || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+export const ATURAN_30 = 'Cucian yang tidak diambil lebih dari 30 hari sejak selesai bukan tanggung jawab laundry.';
+export function notaTeks(nota, atur) {
+  const t = totalNota(nota, atur), P = atur.profil || {};
+  const baris = [`*${P.nama || 'Laundry'}*`, P.alamat || '', `Nota *${nota.no}*`, `Pelanggan: ${nota.nama || '-'}`,
+    `Masuk: ${tglID(nota.tgl)} · Selesai: ${tglID(nota.selesai)}`, ''];
+  for (const it of nota.items || []) {
+    const jml = it.satuan === 'kg' ? `${fmtKg(it.kg)} kg${kgDitagih(it.kg, atur) !== it.kg ? ` (dihitung ${fmtKg(kgDitagih(it.kg, atur))} kg)` : ''}` : `${it.q} ${it.satuan}`;
+    baris.push(`- ${it.nama}${it.express ? ' (express)' : ''}: ${jml} = ${rp(nilaiItem(it, atur))}`);
+  }
+  if (t.diskon) baris.push(`Diskon: -${rp(t.diskon)}`);
+  if (t.ongkir) baris.push(`Antar-jemput: ${rp(t.ongkir)}`);
+  baris.push(`*Total: ${rp(t.total)}*`);
+  baris.push(t.statusBayar === 'lunas' ? 'Status: LUNAS' : `Dibayar: ${rp(t.dibayar)} · Sisa: *${rp(t.sisa)}*`);
+  if (jumlahPotong(nota.potong)) baris.push('', `Jumlah potong: ${potongTeks(nota.potong)} (total ${jumlahPotong(nota.potong)})`);
+  if ((nota.kondisi || []).length) baris.push(`Kondisi saat terima: ${nota.kondisi.join(', ')}`);
+  baris.push('', '_Ketentuan:_');
+  if (atur.aturanNota) baris.push(atur.aturanNota);
+  baris.push(ATURAN_30);
+  return baris.filter((b, i) => b !== '' || baris[i - 1] !== '').join('\n');
+}
+export const waLink = (wa, teks) => {
+  let n = String(wa || '').replace(/\D/g, ''); if (n.startsWith('0')) n = '62' + n.slice(1); else if (n.startsWith('8')) n = '62' + n;
+  return `https://wa.me/${n}?text=${encodeURIComponent(teks)}`;
+};
+
+// --- anti tertukar
+export function cocokPotong(terima, serah) {
+  const selisih = {};
+  for (const k of new Set([...Object.keys(terima || {}), ...Object.keys(serah || {})])) {
+    const d = (Number(serah?.[k]) || 0) - (Number(terima?.[k]) || 0); if (d) selisih[k] = d;
+  }
+  return { cocok: Object.keys(selisih).length === 0, selisih };
+}
+export const labelTeks = n => `${n.no}\n${n.nama || '-'}\n${jumlahPotong(n.potong)} potong${jumlahPotong(n.potong) ? ` (${potongTeks(n.potong)})` : ''}`;
+
+// --- status & anti kabur
+export const terlambat = (n, kini) => STATUS.indexOf(n.status) < 3 && !!n.selesai && kini > n.selesai;
+export function pengingatJatuh(n, kini) {
+  if (n.status === 'Diambil') return null;
+  const mulai = n.status === 'Siap diambil' ? n.siapPada : null;
+  if (!mulai) return null;
+  const hari = Math.floor((kini - mulai) / HARI), sudah = n.ingat || [];
+  const jatuh = [30, 7, 3].find(h => hari >= h);
+  return jatuh && !sudah.includes(jatuh) ? jatuh : null;
+}
+
+// --- karyawan
+const DILARANG_ADMIN = ['hapusNota', 'ubahHarga', 'ubahAturan', 'lihatLaba'];
+export const boleh = (peran, aksi) => peran === 'owner' || !DILARANG_ADMIN.includes(aksi);
+export function setoranHarian(nota, kas, tgl, diLaci) {
+  let masuk = 0;
+  for (const n of nota) for (const b of n.bayar || []) if (b.metode === 'Tunai' && tglKey(b.tgl) === tgl) masuk += b.jml || 0;
+  for (const k of kas) if (k.metode === 'Tunai' && tglKey(k.tgl) === tgl) masuk += k.jenis === 'keluar' ? -k.jml : k.jml;
+  return { menurutApp: masuk, diLaci, selisih: diLaci - masuk };
+}
+
+// --- keuangan
+export const hppPerKg = (b, totalKg) => (totalKg > 0 ? Math.round(Object.values(b || {}).reduce((a, v) => a + (Number(v) || 0), 0) / totalKg) : 0);
+export const labaBulan = ({ omzet, kg, hppKg, biayaTetap, kerugian = 0 }) => omzet - kg * hppKg - biayaTetap - kerugian;
+export function titikImpas({ hargaRataKg, hppKg, biayaTetap, kgSudah }) {
+  const m = hargaRataKg - hppKg; if (m <= 0) return { kgPerlu: null, kgSisa: null };
+  const kgPerlu = Math.ceil(biayaTetap / m); return { kgPerlu, kgSisa: Math.max(0, kgPerlu - kgSudah) };
+}
