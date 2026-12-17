@@ -1,0 +1,91 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #ks-card { background:#090a08; overflow:hidden; }
+  #ks-stripe { position:absolute; left:-200px; top:760px; width:1500px; height:260px; background:#c9ed3a; transform:rotate(-12deg); }
+  #ks-lbl { position:absolute; left:0; right:0; top:296px; text-align:center; color:#c9ed3a; font-size:84px; }
+  #ks-phone { position:absolute; left:300px; top:400px; width:480px; height:690px; border-radius:58px; background:#1b1d18;
+     border:14px solid #2a2d24; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+  #ks-phone img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  #ks-pdf { left:130px; top:960px; background:#ffffff; color:#090a08; font-size:46px; padding:10px 22px; }
+  #ks-pdf s { text-decoration:none; position:relative; }
+  #ks-pdf s::after { content:''; position:absolute; left:-6px; right:-6px; top:50%; height:7px; background:#ff4d4f; border-radius:4px; transform:rotate(-8deg); }
+  #ks-c1 { left:125px; top:800px; background:#c9ed3a; color:#090a08; font-size:54px; padding:12px 26px; }
+  #ks-c2 { left:125px; top:910px; background:#090a08; color:#ffffff; font-size:54px; padding:12px 26px; display:flex; align-items:center; gap:16px; }
+  #ks-c2 i { width:46px; height:46px; border-radius:23px; background:#ff4d4f; display:flex; align-items:center; justify-content:center; }
+  #ks-post { position:absolute; left:70px; top:740px; width:380px; height:350px; border-radius:26px; background:#ffffff;
+     box-shadow:0 24px 50px rgba(0,0,0,.35); overflow:hidden; }
+  #ks-ph { display:flex; align-items:center; gap:12px; padding:14px 18px; }
+  #ks-av { width:48px; height:48px; border-radius:24px; background:#c9ed3a; color:#090a08; font-size:26px; display:flex; align-items:center; justify-content:center; }
+  #ks-nm { color:#090a08; font-size:26px; }
+  #ks-fl { margin-left:auto; color:#ffffff; background:#090a08; font-size:20px; padding:5px 12px; border-radius:8px; }
+  #ks-media { position:relative; height:196px; background:#e9ebe4; overflow:hidden; }
+  #ks-media img { width:100%; position:absolute; top:-150px; }
+  #ks-play { position:absolute; left:150px; top:58px; width:80px; height:80px; border-radius:40px; background:rgba(9,10,8,.72);
+     display:flex; align-items:center; justify-content:center; }
+  #ks-bio { margin:14px auto 0; width:fit-content; background:#c9ed3a; color:#090a08; font-size:30px; padding:8px 20px; border-radius:10px; }
+  .byr { position:absolute; width:100px; height:100px; border-radius:50px; background:#c9ed3a; border:6px solid #090a08;
+     display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.35); }
+
+</style>
+<div id="root" data-composition-id="kasir" data-width="1080" data-height="1920" data-duration="9.74">
+
+  <div id="ks-card" class="card lay">
+    <div id="ks-stripe"></div>
+    <div id="ks-lbl" class="disp">JUAL APLIKASI</div>
+    <div id="ks-phone"><img id="ks-img" src="assets/app/hari-kasir.png" alt=""></div>
+    <div id="ks-pdf" class="blk t9 lay">bukan <s>PDF</s></div>
+  </div>
+  <div id="ks-c1" class="blk t9 lay">Dipakai tiap hari</div>
+  <div id="ks-c2" class="blk t9 lay"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M7 4.5v15l12-7.5z"/></svg></i>Jadi konten</div>
+  <div id="ks-post" class="lay">
+    <div id="ks-ph"><div id="ks-av" class="disp">M</div><div id="ks-nm" class="t7">merekkamu</div><div id="ks-fl" class="t9">Ikuti</div></div>
+    <div id="ks-media"><img src="assets/app/hari-kasir.png" alt="">
+      <div id="ks-play"><svg width="38" height="38" viewBox="0 0 24 24" fill="#ffffff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+    <div id="ks-bio" class="t9">🔗 link di bio</div>
+  </div>
+  <div id="ks-b0" class="byr lay" style="left:640px;top:760px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b1" class="byr lay" style="left:800px;top:720px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b2" class="byr lay" style="left:940px;top:790px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b3" class="byr lay" style="left:660px;top:920px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b4" class="byr lay" style="left:820px;top:880px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div><div id="ks-b5" class="byr lay" style="left:950px;top:960px"><svg width="44" height="44" viewBox="0 0 24 24" fill="#090a08"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.24);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.24-0.24*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  wipeIn('#ks-card', 0);
+  tl.fromTo('#ks-phone', {y:220, rotation:6}, {y:0, rotation:0, duration:0.45, ease:'power3.out'}, 0.05);
+  tl.fromTo('#ks-img', {scale:1}, {scale:1.08, duration:2.9, ease:'none'}, 0);
+  pop('#ks-pdf', 1.75);
+  wipeOut('#ks-card', 2.9);
+  tl.fromTo('#ks-c1', {autoAlpha:0, x:-90}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}, 3.0);
+  tl.fromTo('#ks-c2', {autoAlpha:0, x:-90}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}, 4.97);
+  tl.fromTo('#ks-c2 i', {scale:0.4}, {scale:1, duration:0.35, ease:'back.out(2.6)'}, 5.07);
+  hide(['#ks-c1','#ks-c2'], 5.8, 0.15);
+  tl.fromTo('#ks-post', {autoAlpha:0, y:120, rotation:-4}, {autoAlpha:1, y:0, rotation:0, duration:0.4, ease:'power3.out'}, 5.94);
+  tl.fromTo('#ks-bio', {scale:0.5}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, 6.44);
+  tl.fromTo('#ks-post', {scale:1}, {scale:1.06, duration:0.14, yoyo:true, repeat:1}, 7.42);
+  ['#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'].forEach(function(s,i){
+    var t=8.22 + i*0.09, dx=-300-(i%3)*80;
+    show(s, t);
+    tl.fromTo(s, {x:dx, scale:0.2}, {x:0, scale:1, duration:0.38, ease:'back.out(1.7)'}, t);
+  });
+  hide(['#ks-post','#ks-b0','#ks-b1','#ks-b2','#ks-b3','#ks-b4','#ks-b5'], 9.3, 0.15);
+
+  window.__timelines["kasir"] = root;
+})();
+</script>
+</template>

@@ -1,0 +1,619 @@
+# Kutipan asli catatan riset & keputusan: Untung Bersih Kuliner
+
+> Disalin apa adanya dari RANGKUMAN-PAKET-UMKM.md (baris 1–239 dan 387–759). Bagian E = arsip riset niche penjual online (tidak dipakai). Kalau bertentangan, yang lebih baru (nomor F lebih besar) yang berlaku.
+
+# Rangkuman Proyek: Paket Mini Apps UMKM
+
+---
+## ⭐ UPDATE TERBARU (11 Des 2026): BACA INI DULU
+> **Gaya bicara ke pemilik:** santai, "gua/lu", panggil **bos**. Jangan "Bapak/Ibu".
+Bagian ini menggantikan isi lama di bawahnya kalau ada yang bertentangan.
+
+### A. Konsep dari pemilik (sudah diputuskan)
+1. **1 aplikasi lengkap** berisi semua kebutuhan niche + **fitur AI prompt promosi**. Pembeli pakai AI gratisan mereka sendiri, tanpa API key dan tanpa kuota.
+2. **Mini app satuan dijual murah** sebagai pintu masuk, karena sudah lebih mudah dibanding Excel. Dari satuan, pembeli diarahkan ke bundle yang jauh lebih hemat.
+3. **Paket resell (izin jual lagi) dijual dari awal** dengan harga lebih tinggi.
+   - Alasan pemilik: kebanyakan pembeli resell tidak akan sanggup jualan sampai ke Meta Ads, dan kita sudah untung dari harga yang mereka bayar.
+   - Pasar akan cepat ramai seperti pola PDF dulu, jadi lebih baik masuk duluan.
+4. **Fokus 1 niche.**
+5. Bersaing dengan mencari kekurangan dan keluhan pembeli kompetitor, lalu menjadikannya keunggulan kita.
+
+### B. Hasil validasi (Meta Ads Library ID + video iklan kompetitor)
+- **Pasar terbukti ada.**
+  - ±95 iklan aktif "aplikasi UMKM sekali bayar". Beberapa sudah jalan 20–40 hari (Cookinian 38 hari, Jualan Untung 22–26 hari).
+  - Pemilik cek sosmed Cookinian: komentar bagus dan banyak peminat.
+- **Pasar padat.** Pemain baru muncul hampir tiap hari. Harga Rp35–99rb sekali bayar. "Sekali bayar, tanpa bulanan" sudah jadi kalimat semua orang.
+- **Cookinian** (fierlab.com/cookinian), Paket Pro Rp99rb sekali bayar, niche F&B/bakery.
+  - Fitur: kasir, HPP per resep, bahan & stok, laporan, pelanggan, supplier.
+  - Sudah punya menu "Asisten AI" + "Generator Prompt" (status *Pemeliharaan*), Kuota AI 0/200.
+  - Kelihatannya login/cloud.
+  - Unggul karena memberi **konsultasi masakan**. Ini tidak bisa kita tandingi, karena pemilik paham teknis aplikasi, bukan masakan.
+- **AI prompt bukan pembeda unik.**
+  - Arkansa Store menjual "108 Prompt AI + Excel HPP" Rp79rb.
+  - Tapi produk prompt/konten AI adalah iklan paling awet: Ammar Store 221 hari ("terjual 5rb+"), AIBOOST 178 hari, Gadtra 149 hari. Artinya **permintaannya kuat**.
+- **Pembeda yang mungkin:** prompt yang **otomatis terisi data usaha pembeli** (produk, harga, untung, promo) dari dalam aplikasi, tanpa kuota dan tanpa API key. Ini masih hipotesis.
+- **Belum terbukti:** angka penjualan kompetitor dan keluhan pembeli. Ads Library tidak menampilkan komentar.
+
+### C. Peta niche (Meta Ads Library, iklan aktif)
+| Niche | Pemain | Kepadatan | Butuh keahlian non-teknis? |
+|---|---|---|---|
+| F&B / makanan | Cookinian, Hitung HPP Rp49rb, NutriBake, UntunGo, Jualan Untung, mywaktuku | 🔴 paling padat | Ya (resep, konsultasi) |
+| Warung / sembako | SimpelKasir, Juragan Kasir, Digital Preneur (±128 hari) | 🔴 pemain lama | Tidak |
+| Laundry | Aplikasi UMKM Wahyu Rp69rb, Hakharudigital | 🟡 mulai ramai | Tidak |
+| Salon / barbershop | Digital Teknologi Indonesia, Posly | 🟡 sedang | Tidak |
+| Bengkel | BengkelRapi, Mekanio, Otorize, Levelwise (mayoritas langganan) | 🟡 sedang | Sedikit |
+| **Penjual online / reseller / olshop** | Templatepengusaha.id | 🟢 paling sepi | Tidak, isinya teknis jualan online |
+
+**Rekomendasi Claude: penjual online (reseller, dropshipper, olshop rumahan).**
+- Sesuai keahlian pemilik (Scalev, OrderHero, Meta Ads, potongan marketplace).
+- AI prompt promosi paling relevan di niche ini.
+- Saingannya paling sedikit.
+
+Risikonya:
+- Sepi bisa juga berarti pasarnya kecil (belum terbukti).
+- Penjual besar sudah memakai BigSeller atau Jubelio.
+
+Alternatif kedua: bengkel.
+
+### D. Yang harus diputuskan pemilik berikutnya
+1. ~~Pilih niche~~ → **TERBARU: UMKM kuliner + paket resell (bagian F)**. Bagian E (penjual online) jadi arsip riset.
+2. Setelah niche dipilih, Claude menyusun ulang:
+   - Daftar aplikasi
+   - Harga satuan / bundle / resell
+   - Desain fitur AI prompt
+
+   Hasilnya ditulis di file ini untuk dicek **sebelum eksekusi**.
+3. Repo: sesi Claude Code berikutnya bekerja di repo ANIMASI, branch sesinya sendiri. File UMKM lama ada di branch `claude/magical-meitner-n7wcug`.
+
+### F. KONSEP v3: UMKM kuliner + resell (DRAFT, menunggu konfirmasi) 💡❓
+Menggantikan bagian E. Bagian E tetap disimpan sebagai arsip riset.
+
+#### F1. Logika pemilik (sudah diputuskan)
+Sumber: komentar di iklan Imron Ads "40 Aplikasi AI".
+- Ada pembeli yang mengeluh "udah beli tapi nggak kepake", dan ada yang tanya "aplikasinya apa aja?". Artinya **pembeli mau aplikasi yang benar-benar berguna**.
+- Banyak yang tanya "bisa dijual lagi?". Artinya **banyak orang mencari produk digital untuk dijual ulang**.
+- **Target: UMKM kuliner.**
+  - Mereka butuh aplikasinya untuk usaha sendiri.
+  - Fitur AI dipakai untuk promosi usaha mereka.
+  - Banyak dari mereka juga ingin tambahan uang dari digital, jadi mereka sekaligus calon reseller.
+- **Paket resell maksimal Rp299rb.**
+
+Bukti tren "paket aplikasi AI + jual ulang": Imron Ads, Nishima Media, R-digital (77 aplikasi, Rp59rb), Produk VIP, monetifystore. **Semua baru jalan 1–5 hari** dan kelihatannya menjual paket yang sama. Ini gelombang baru, jadi harus cepat masuk.
+
+#### F2. Masukan Claude
+- **Kenapa niche kuliner bisa jalan (walau paling padat):** kita tidak bersaing di konsultasi masak seperti Cookinian. Kita bersaing di **untung bersih setelah potongan ojol** (GoFood / GrabFood / ShopeeFood, potongan ±20%+) dan **promosi pakai AI**. Dua hal itu sesuai keahlian pemilik. App HPP yang sudah jadi juga sudah punya harga per channel ojol.
+- **Jumlah 15 aplikasi sudah pas.** Jangan ikut perang jumlah 40 / 77.
+  - Komentar "sebutkan 2 dari 40" menunjukkan angka besar justru bikin curiga.
+  - Kurang dari ±12 kelihatan kecil dibanding kompetitor. Lebih dari 15 kualitasnya turun dan waktu bikinnya lama.
+  - Angle iklan: **"15 aplikasi yang beneran kepake tiap hari, bukan 77 yang nggak kepake."**
+- **Satuan cukup 5 aplikasi**, jangan semua 15.
+  - Kalau semua 15 dijual satuan: pembeli bingung, halaman jualan ribet, dan bundle jadi kurang menarik.
+  - Pilih 5 yang paling terasa sakitnya (lihat F3).
+
+#### F3. Daftar 15 aplikasi (1 aplikasi gabungan, data saling nyambung)
+⭐ = dijual satuan juga.
+
+| # | Aplikasi | Masalah yang diselesaikan |
+|---|---|---|
+| **Harga & modal** |||
+| 1 ⭐ | Hitung HPP & Harga Jual (langsung / WA / GoFood / GrabFood / ShopeeFood) | Nggak tahu modal asli, jual di ojol malah rugi. ✅ sudah ada versi awal. |
+| 2 | Cek Promo & Diskon | "Promo ojol 20% / beli 2 gratis 1, masih untung?" |
+| 3 | Modal Usaha & Balik Modal | Butuh modal berapa, kapan balik modal |
+| **Jualan harian** |||
+| 4 ⭐ | Kasir Sederhana | Tap menu, total, kembalian, struk ke WA |
+| 5 | Nota & Invoice WA | Pesanan nasi kotak / hampers: DP & pelunasan |
+| 6 | Catatan Pesanan / PO | Pesanan numpuk di chat, lupa deadline |
+| 7 ⭐ | Stok Bahan | Bahan habis mendadak |
+| 8 | Daftar Belanja Bahan | Mau bikin 200 porsi, belanja apa saja (dari resep di HPP) |
+| **Uang** |||
+| 9 ⭐ | Buku Kas Harian | Uang usaha campur uang dapur |
+| 10 | Laporan Laba Bulanan | Untung asli per channel: langsung vs ojol |
+| 11 | Utang Piutang | Lupa tagih, ada tombol tagih via WA |
+| 12 | Pelanggan & Repeat Order | Follow-up pelanggan lama |
+| **Promosi** |||
+| 13 | Menu / Katalog WA | Menu + harga siap kirim ke status / grup |
+| 14 ⭐ | **Generator Prompt Promosi AI** | Prompt **otomatis terisi** nama menu, harga, keunggulan, batas diskon aman. Tombol Salin + Buka ChatGPT / Gemini. Tanpa API key dan langganan. |
+| 15 | Kalender Promo | Tanggal gajian, tanggal kembar, Ramadan. Langsung nyambung ke prompt #14. |
+
+Jenis prompt untuk #14:
+- Caption IG / FB / status WA
+- Deskripsi menu GoFood / GrabFood
+- Ide foto menu pakai HP
+- Script video TikTok / Reels
+- Balas chat pemesan
+- Balas ulasan bintang 1
+- Broadcast repeat order
+- Teks iklan Meta
+- Ide menu promo
+- Nama paket / bundling menu
+
+#### F4. Jawaban untuk keraguan di komentar kompetitor
+| Keraguan | Jawaban kita (dipakai di iklan & landing page) |
+|---|---|
+| "Udah beli tapi nggak kepake" | Langsung terisi contoh data kuliner. Ada video 15 detik per aplikasi. Beranda menampilkan untung hari ini. Semua dites di HP murah sebelum dijual. |
+| "Sebutkan aplikasinya apa aja" | Daftar 15 aplikasi + video demo ditampilkan di iklan dan landing page. |
+| "AI-nya bayar bulanan?" | Ditulis tegas: tanpa API key, tanpa langganan, pakai ChatGPT / Gemini gratis. |
+| "Bisa dijual lagi?" | Ya, lewat paket Resell (F5). |
+
+#### F5. Paket & harga
+| Paket | Isi | Harga usulan |
+|---|---|---|
+| Satuan (5 aplikasi ⭐) | 1 aplikasi | Rp25rb |
+| **Bundle** | 15 aplikasi + panduan + video | **Rp99rb** (tes Rp79rb) |
+| Order bump | Kumpulan prompt tambahan / template konten kuliner | +Rp29rb |
+| **Resell** | Bundle + ZIP + ganti nama / logo sendiri + panduan hosting gratis + **materi iklan siap pakai** + hak jual lagi | **Rp299rb** (opsi harga perkenalan batch pertama Rp199rb) |
+| Upgrade | Satuan → Bundle → Resell | Bayar selisih |
+
+Catatan:
+- **Iklan dibagi 2.**
+  - Iklan pemakai (UMKM kuliner) → Bundle.
+  - Iklan peluang usaha ("produk digital siap jual") → Resell.
+  - Landing page resell dipisah dari landing page pemakai.
+- Satuan Rp25rb sebaiknya jangan diiklankan sendirian, karena biaya iklan per pembelian kemungkinan lebih besar. Satuan jadi pilihan di checkout, lalu ditawari upgrade ke Bundle setelah bayar.
+- **Jangan janjikan penghasilan** ("pasti cuan Rp…") di iklan maupun di materi iklan untuk reseller. Selain nggak jujur, Meta sering menolak iklan seperti itu.
+- Materi iklan untuk reseller sekalian dibuat oleh kita supaya reseller sanggup jualan. Ini bisa jadi pembeda paket resell kita.
+
+#### F5b. Tangga harga ✅ DISETUJUI pemilik (12 Des)
+Menggantikan tabel F5.
+
+| Tangga | Isi | Harga |
+|---|---|---|
+| 1. Satuan (pancingan) | 15 aplikasi, dijual per aplikasi | Rp27rb (pemilik: Rp19–27rb). Yang diiklankan cukup 2–3 (HPP, Prompt AI). |
+| 2. Lengkap | 1 mini app di HP, 15 fitur, data saling nyambung | Rp99rb (pemilik: Rp99–149rb). Naik ke Rp149rb kalau tes laku. |
+| 3. Resell | Semua aplikasi (satuan + lengkap) + ganti nama & logo + panduan hosting + hak jual lagi **aplikasinya** + **bonus: panduan & tutorial iklan Meta (PDF + video YouTube) dan template iklan** | Rp499rb, harga perkenalan Rp299rb untuk batch pertama |
+
+Keputusan pemilik:
+- **Yang boleh dijual lagi hanya aplikasi + rebranding.** Panduan dan tutorial iklan adalah materi pemilik: hanya untuk dipakai pembeli, **tidak boleh dijual lagi**. Ini harus ditulis di lisensi.
+- Panduan iklan dibuat Claude:
+  - PDF.
+  - Video yang diunggah ke YouTube pemilik.
+  - Isinya berdasarkan cara setting iklan yang sudah dipakai pemilik.
+- Alasan pemilik: kursus iklan yang dia ikuti Rp2 juta. Materi ini jadi pembeda paket resell yang tidak bisa disalin reseller.
+
+Catatan Claude:
+- Video: Claude bisa membuat naskah + slide + video bergaya slide dengan teks / suara. **Rekaman layar Ads Manager harus direkam pemilik sendiri**, karena Claude tidak bisa membuka akun iklan pemilik di browser. Screenshot langkah-langkahnya juga sebaiknya dari akun pemilik.
+- Jangan pakai klaim "senilai Rp2 juta" seperti harga coret. Yang boleh dan jujur: "kursus iklan sejenis biasanya Rp1–2 juta".
+- Tutorial tidak boleh menjanjikan hasil atau penghasilan.
+
+#### F8. RENCANA KERJA BATCH 1 (draft untuk dicek, BELUM dikerjakan) ❓
+
+**Tujuan batch 1:** 1 mini app di HP yang sudah bisa didemokan dan dipakai harian, cukup untuk mulai tes iklan.
+
+**Isi batch 1 (7 bagian):**
+
+| # | Bagian | Yang bisa dilakukan pembeli | Selesai kalau… |
+|---|---|---|---|
+| 0 | Beranda | Lihat omzet, untung bersih hari ini, stok menipis | Angka di beranda sama dengan data kasir & buku kas |
+| 1 | Hitung HPP & Harga Jual | Resep → modal per porsi → harga untuk langsung / WA / GoFood / GrabFood / ShopeeFood | Contoh risoles: modal Rp3.135, sama dengan versi lama |
+| 4 | Kasir | Tap menu → total → kembalian → struk ke WA | Penjualan otomatis masuk buku kas & mengurangi stok bahan |
+| 7 | Stok Bahan | Stok masuk / keluar, peringatan menipis | Stok berkurang otomatis dari penjualan (pakai resep HPP) |
+| 9 | Buku Kas | Uang masuk / keluar, usaha vs pribadi | Saldo cocok dengan hitungan manual |
+| 10 | Laporan Laba | Untung per hari / bulan, per channel, menu paling untung / rugi | Untung = omzet − modal − potongan ojol − biaya |
+| 14 | Prompt Promosi AI | Pilih menu + jenis konten → prompt terisi otomatis → Salin / Buka ChatGPT / Gemini | 10 jenis prompt, semua terisi data asli |
+
+**Teknis (sesuai konsep yang sudah disetujui):**
+- **Satu file aplikasi web untuk HP.**
+  - Bisa diinstal ke layar utama dan jalan offline (PWA).
+  - Data tersimpan di HP (IndexedDB).
+  - Ada kode cadangan untuk pindah HP.
+- **Dasar kode:** app HPP lama di branch `claude/magical-meitner-n7wcug` (`paket-umkm/01-hitung-hpp/index.html`, 31 KB), dikembangkan jadi aplikasi gabungan.
+- **Sistem modul:** satu kode sumber menghasilkan:
+  - Versi Lengkap.
+  - Versi Satuan (1 modul saja).
+  - Versi Resell (nama & logo diganti lewat satu blok pengaturan).
+- **Contoh data kuliner** sudah terisi saat pertama dibuka, supaya tidak "beli tapi nggak kepake". Ada tombol "hapus contoh, mulai pakai".
+- **Lokasi kerja:** folder `paket-umkm/` di repo ANIMASI, branch sesi Claude.
+
+**Cara cek tiap tahap (pemilik bisa langsung buka):**
+1. Setiap bagian selesai → Claude kirim **link pratinjau** + screenshot tampilan HP.
+2. Dites di layar HP kecil (360 px), dan alur kasir → stok → buku kas → laporan dites otomatis.
+3. Pemilik coba di HP sendiri sebelum lanjut ke bagian berikutnya.
+
+**Urutan pengerjaan:**
+1. Kerangka aplikasi + Beranda + data produk / resep bersama (dari HPP lama).
+2. Kasir → Stok → Buku Kas (alur data nyambung).
+3. Laporan Laba.
+4. Prompt Promosi AI.
+5. PWA (ikon + offline) + kode cadangan + tes HP murah.
+
+**Setelah batch 1 (belum dikerjakan):**
+- Batch 2–3: 8 aplikasi sisanya.
+- Versi satuan.
+- Landing page baru (kuliner, 3 tangga harga).
+- PDF & naskah video panduan iklan.
+- Lisensi resell.
+
+**Perlu jawaban pemilik sebelum mulai:**
+1. Rencana batch 1 ini oke?
+2. Nama brand (dipakai di aplikasi & landing page). Kalau belum ada, Claude pakai nama sementara.
+3. Contoh data: usaha kuliner apa? Misalnya risoles / kue basah, sesuai versi lama.
+
+#### F7. Cek video Cookinian (rekaman pemilik, 1:07)
+- Isinya tutorial: Beranda (omzet, untung bersih), Bahan & stok, Kalkulator HPP (modal Rp2.400 per potong), Kasir (tunai, struk, kirim WA), Laporan keuangan otomatis. Harga Paket Pro Rp98–99rb sekali bayar.
+- **Semua tampilan di video adalah layar laptop** (menu samping, tabel lebar). **Belum terbukti tidak bisa dipakai di HP.** Bisa saja webnya menyesuaikan layar HP. Claude tidak bisa membuka fierlab.com (diblokir jaringan sesi). Pemilik perlu cek sendiri di HP.
+- Kalau benar tidak nyaman di HP, ini jadi keunggulan kita: "dirancang untuk HP dulu".
+
+#### F6. Yang perlu dikonfirmasi pemilik
+1. Kuliner sebagai niche final? (Atau "misalnya" = masih terbuka?)
+2. Daftar 15 aplikasi (F3) oke?
+3. Satuan cukup 5 aplikasi ⭐, harga Rp25rb?
+4. Resell Rp299rb, pakai harga perkenalan Rp199rb atau tidak?
+5. Nama brand.
+6. Urutan kerja: rekomendasi Claude adalah batch 1 dulu (beranda + HPP + Kasir + Stok + Buku Kas + Laporan + Prompt AI), lalu cepat dites ke pasar. Paket ini sedang jadi tren, jadi kecepatan masuk pasar penting.
+
+
+---
+
+## 1. Ide dasar
+Jual paket **mini apps (web app)** untuk UMKM lewat checkout (Scalev / OrderHero), diiklankan di Meta Ads.
+Pemicunya: produk sejenis lagi ramai dijual murah (contoh: #JualAjaDeh, 40 app Rp 49rb + bump Rp 15rb).
+
+## 2. Temuan riset kompetitor
+- Kebanyakan app kompetitor = **satu halaman form → AI nulis hasil**. Gaya tampilannya mirip hasil Gemini Canvas, yang dijual sebagai **link**, dan biaya AI ditanggung akun Google pembeli. Ini dugaan dari tampilannya, belum terbukti 100%.
+- Murah karena 1 app dibuat dalam hitungan menit dan biaya per order nol. Untungnya dari volume iklan dan order bump.
+  - Contoh hitungan dari screenshot mereka: Rp 4,74 jt / 46 order ≈ Rp 103rb per order.
+- **Kelemahan mereka (peluang kita):**
+  - Isinya dangkal.
+  - Sering minta API key.
+  - Nggak dites sebelum dijual.
+  - Hasil hilang begitu browser ditutup.
+  - Link bisa disebar sembarangan.
+- **Celah:** hampir nggak ada yang jual **per niche, isinya dalam, dan kualitas terjamin**.
+- **Pembanding harga:**
+
+  | Pembanding | Harga |
+  |---|---|
+  | Majoo Starter (aplikasi kasir) | Rp 249rb/bulan/outlet |
+  | Template Excel UMKM di Lynk.id | Rp 9–79rb |
+  | Kalkulator HPP web | gratis |
+  | Lisensi resell AI | Rp 97–874rb |
+
+- **Data iklan kompetitor di Meta Ads Library belum didapat.** API-nya ditolak (akun belum verifikasi identitas) dan halaman web Ads Library nolak dibuka otomatis.
+- Komentar dari iklan: ada keberatan "ada aplikasi gratis, kenapa bayar?". Jawaban ini udah dimasukin ke FAQ landing page.
+
+## 3. Posisi produk 💡
+- **Kepakai tiap hari, bukan generator caption.**
+- **Jalan offline, tanpa API key, tanpa langganan AI.**
+- **Data saling nyambung:** produk diisi sekali di HPP, terus kepakai di Kasir, Stok, Katalog, dan Laporan.
+- Mobile-first, bisa diinstal di HP (PWA), ada tombol kirim WA, dan kode cadangan buat pindah HP.
+- Batasan yang harus jujur disampaikan ke pembeli:
+  - Data tersimpan di HP masing-masing, tanpa sinkron cloud.
+  - Untuk usaha kecil (1 orang/1 HP), bukan pengganti aplikasi kasir multi-outlet.
+
+## 4. Daftar 15 aplikasi 💡
+| # | Aplikasi | Masalah yang diselesaikan | Status |
+|---|---|---|---|
+| **Harga & modal** ||||
+| 1 | Hitung HPP & Harga Jual | Nggak tahu modal asli, jual kemurahan | ✅ |
+| 2 | Cek Promo & Diskon | "Diskon 20% + gratis ongkir masih untung?" | |
+| 3 | Modal Usaha & Balik Modal | Butuh modal berapa, balik modal kapan | |
+| **Jualan harian** ||||
+| 4 | Kasir Sederhana | Tap produk, total, kembalian, struk ke WA | |
+| 5 | Nota & Invoice WA | Nota pesanan, DP, pelunasan | |
+| 6 | Catatan Pesanan / PO | Pesanan numpuk di chat, lupa deadline | |
+| 7 | Stok Barang & Bahan | Kehabisan barang | |
+| 8 | Daftar Belanja Bahan | Mau bikin 200 pcs, belanja apa aja (pakai resep dari HPP) | |
+| **Uang** ||||
+| 9 | Buku Kas Harian | Uang usaha campur uang pribadi | |
+| 10 | Laporan Laba Bulanan | Sebenarnya untung berapa bulan ini | |
+| 11 | Utang Piutang Pelanggan | Lupa tagih, ada tombol tagih via WA | |
+| 12 | Data Pelanggan & Repeat Order | Nggak follow up pelanggan lama | |
+| **Promosi** ||||
+| 13 | Katalog WA | Daftar produk + harga buat status/broadcast | |
+| 14 | Caption & Balas Chat | Template isi-sendiri, tanpa AI | |
+| 15 | Kalender Promo | Tanggal gajian, tanggal kembar, ide promo | |
+
+## 5. Bentuk aplikasi: digabung jadi satu 💡❓
+Usulan terakhir (menunggu persetujuan):
+- **Satu aplikasi berisi 15 fitur**, dibagi 4 kelompok.
+  - Layar beranda menampilkan ringkasan hari ini, misalnya omzet dan stok menipis.
+- Ringan: app HPP 31 KB (±10 KB terkompres), jadi 15 fitur diperkirakan **±0,5 MB**.
+  - Transaksi disimpan di IndexedDB.
+  - Perlu dites di HP Android murah atau lama.
+- **Sistem modul:** satu kode sumber menghasilkan 3 versi.
+  - Bundle (15 fitur)
+  - Satuan (1 fitur)
+  - Resell (brand gampang diganti)
+- **Tidak pakai kunci fitur** di dalam app, karena tanpa server gampang dibobol.
+
+## 6. Harga & paket 💡
+| Paket | Isi | Harga |
+|---|---|---|
+| **Bundle (diiklankan)** | 15 fitur + panduan | **Rp 99rb** (tes promo Rp 79rb) |
+| Satuan | Hanya HPP / Kasir / Stok / Buku Kas | Rp 19–25rb per aplikasi |
+| Order bump | Video tutorial + template caption | +Rp 29rb |
+| Resell | ZIP + panduan rebrand & hosting + marketing kit + hak jual lagi | Rp 249–299rb |
+| Upgrade | Satuan → Bundle, Pakai → Resell | Bayar selisih |
+
+Alasan:
+- Rp 49rb terlalu tipis buat nutup biaya iklan.
+  - Ilustrasi: biaya iklan Rp 50rb per pembelian → harga Rp 49rb rugi, harga Rp 99rb sisa ±Rp 49rb.
+  - Biaya iklan per pembelian yang asli baru ketahuan dari tes.
+- Lisensi resell harus terpisah supaya pasar sendiri nggak rusak.
+- Rp 79rb vs Rp 99rb sebaiknya ditentukan lewat A/B test di Meta.
+- Jangan pakai harga coret palsu. Bandingkan dengan yang nyata, misalnya "kasir langganan Rp 249rb/bulan".
+
+## 7. Cara pembeli pakai & pengiriman 💡
+- Hosting gratis (Netlify Drop / Netlify / Vercel), lalu pembeli dapat link.
+  - Android: menu ⋮ → "Tambahkan ke layar utama".
+  - iPhone: Share → "Tambah ke Layar Utama".
+- Isi kiriman per paket:
+  - Bundle: link portal/aplikasi + PDF panduan.
+  - Satuan: link aplikasinya saja.
+  - Resell: link download ZIP + panduan.
+- Link pratinjau Claude hanya untuk cek, **bukan untuk jualan**.
+
+## 8. Yang sudah jadi ✅
+Semua ada di repo `daybloomdaily-afk/ANIMASI`, branch `claude/magical-meitner-n7wcug`.
+- **`paket-umkm/01-hitung-hpp/index.html`: Hitung HPP & Harga Jual**
+  - Fitur:
+    - Bahan dengan konversi satuan
+    - Harga per tempat jualan (langsung/WA, marketplace, ojol)
+    - Cek untung/rugi harga sekarang
+    - Harga reseller
+    - Target penjualan harian
+    - Simpan banyak produk
+    - Kode cadangan
+    - Kirim WA
+    - Rebrand lewat blok `CONFIG`
+  - Tes dengan contoh risoles mayo: modal Rp 3.135/pcs, harga disarankan Rp 4.500, harga Rp 4.000 di ojol cuma untung Rp 65.
+  - Belum ada: ikon, manifest, dan mode offline (PWA).
+  - Potongan marketplace 10% dan ojol 20% hanya angka awal, bukan data resmi.
+  - Pratinjau: https://claude.ai/artifact/HPtGrpdWa5A214DJp68Tmh
+- **`paket-umkm/landing-page/index.html`: draft landing page**
+  - Isi:
+    - Hero dengan mockup HP
+    - Masalah pembeli
+    - 15 app dalam 4 kelompok
+    - Alur data nyambung
+    - Perbandingan harga
+    - Pilihan paket + order bump
+    - FAQ (termasuk "kenapa bayar kalau ada yang gratis")
+  - Sengaja **tanpa testimoni dan countdown palsu**.
+  - ⚠️ Halaman ini menjanjikan 14 app lain, data nyambung, dan mode offline yang **belum ada**. **Jangan dipakai iklan sebelum semuanya jadi.**
+  - Pratinjau: https://claude.ai/artifact/4KT8w5Pb3riuEro4a71tjT
+
+## 9. Rencana pengerjaan 💡
+1. **Batch 1 (inti):** beranda + data produk bersama + HPP + Kasir + Stok + Buku Kas + Laporan Laba. Contoh data usaha F&B.
+2. **Batch 2:** Nota, Pesanan, Utang Piutang, Pelanggan, Belanja Bahan.
+3. **Batch 3:** Promo, Modal, Katalog, Caption, Kalender.
+4. **Penutup:**
+   - PWA (ikon + offline)
+   - Panduan PDF
+   - Struktur ZIP resell
+   - Gambar mockup iklan
+   - Landing page final
+   - Tes di HP murah
+
+## 10. Keputusan yang perlu diambil ❓
+1. **Setuju daftar 15 aplikasi?** Ada yang mau diganti atau dibuang?
+2. **Satu aplikasi gabungan** (bundle) vs aplikasi terpisah?
+3. **Harga:** Bundle Rp 99rb / promo Rp 79rb? Satuan dijual atau tidak? Resell Rp 249–299rb?
+4. **Nama brand** produk (landing page masih kosong).
+5. **Repo:** tetap di repo ANIMASI atau pindah ke repo baru khusus UMKM?
+6. **Contoh data & niche utama:** F&B dulu (risoles, kue, minuman) atau umum?
+7. **Platform checkout:** Scalev atau OrderHero? Bisa kirim kode/link unik per pembeli otomatis?
+8. **Perlu sistem akses** (kode lisensi) atau cukup link? Tanpa server, link/kode tetap bisa disebar.
+9. **Hosting & domain:** Netlify/Vercel? Pakai domain sendiri?
+10. **Urutan:** lanjut Batch 1 dulu, atau beresin HPP (PWA) + landing page dulu?
+
+## 11. Catatan lain
+- Ada repo terpisah `daybloomdaily-afk/animakit-studio`, berisi **AnimaKit Studio** (generator prompt animasi 25 gaya). Ini proyek lain, bukan proyek UMKM. Disimpan, tidak dipakai di sini.
+- Aturan kerja (CLAUDE.md, panduan Karpathy) sudah dipasang di environment cloud: **konsep & konfirmasi dulu, baru eksekusi**.
+
+#### F9. Status batch 1 + kandidat nama (10 Des) ✅ tahap 1–6 (semua fitur)
+- **F8 disetujui** pemilik. Dibangun dulu di **Vercel** (belum jualan). Nanti pindah ke Scalev.
+- **Link hidup:** https://paket-umkm.vercel.app
+  - Project Vercel `paket-umkm`, team Daybloom.
+  - Root `paket-umkm/app`, deploy dari branch sesi.
+- **Tahap 1 SELESAI:**
+  - Kerangka aplikasi dengan menu bawah.
+  - Beranda: untung bersih hari ini, omzet, potongan ojol, per tempat jualan, paling laku, stok menipis, peringatan harga rugi.
+  - Menu & HPP dengan resep yang memakai daftar Bahan bersama.
+  - Harga per tempat jualan (langsung / WA / GoFood / GrabFood / ShopeeFood).
+  - Tempat jualan & potongannya bisa diubah.
+  - Data contoh + tombol "Hapus contoh, mulai pakai".
+  - Data disimpan di IndexedDB.
+  - Cek: risoles = Rp3.135 ✅. Tes 360 px lolos, tidak ada error.
+- **Tahap 2 SELESAI (10 Des):**
+  - Kasir: pilih tempat jualan, tap menu, bayar (Tunai / QRIS / Transfer / saldo ojol), kembalian, struk ke WA. Transaksi bisa dibatalkan, stok ikut kembali.
+  - Stok: berkurang otomatis dari resep. Ada stok masuk / keluar dan filter menipis. Stok masuk yang diisi harga otomatis tercatat di Buku Kas dan bisa memperbarui harga HPP.
+  - Buku Kas: penjualan masuk otomatis (sudah dipotong potongan ojol). Ada uang masuk / keluar manual, kategori "Ambil untuk pribadi", dan periode hari ini / 7 hari / bulan ini.
+  - Tes otomatis lolos: stok terigu berkurang 25 g untuk 2 risoles, kembalian benar, saldo kas di aplikasi = hitungan manual, batal transaksi mengembalikan stok, tidak ada error di 360 px.
+- **Koreksi pemilik + tahap 3 SELESAI (10 Des):**
+  - Tema warna bisa dipilih pemakai: 9 pilihan + warna sendiri. Warna teks di atas tema menyesuaikan otomatis.
+  - Beranda punya 2 grafik:
+    - Donat "Ke mana uang omzet hari ini" (untung bersih / modal / potongan ojol, warna sudah divalidasi aman buta warna).
+    - Batang "Untung bersih 7 hari", bisa diketuk.
+  - Struk ala usaha besar:
+    - Isi: logo usaha (upload), nama, alamat, telp, no. nota berurutan, rincian item, total, kembalian, catatan bawah.
+    - Bisa dikirim sebagai **gambar PNG** (share ke WA), **dicetak** (kertas 58/80 mm), atau dikirim sebagai teks WA.
+    - Pengaturan ada di Lainnya → Tampilan & struk.
+    - Catatan: printer thermal Bluetooth biasanya butuh aplikasi perantara (misal RawBT).
+  - Laporan laba:
+    - Periode hari ini / 7 hari / bulan ini / bulan lalu.
+    - Rincian laba: omzet − potongan ojol − HPP = laba kotor, dikurangi biaya operasional dari Buku Kas = laba bersih.
+    - Untung per menu (batang berurutan + saran), per tempat jualan, kirim ke WA.
+- **Tahap 4 Prompt Promosi AI: selesai.** #/prompt — 10 jenis (caption, deskripsi ojol, ide foto, script video, balas chat, balas ulasan bintang 1, broadcast, teks iklan Meta, ide promo tetap untung, nama paket). Prompt otomatis terisi nama usaha, menu, harga per kanal, keunggulan menu, kota, target, gaya bahasa, promo; ide promo/paket ikut data modal + batas diskon sebelum rugi. Tombol Salin / Buka ChatGPT / Buka Gemini (tanpa API key). Link dari Laporan (menu paling untung) dan Lainnya.
+- **Tahap 5 PWA + cadangan: SELESAI (10 Des).**
+  - Ikon dirancang Claude: latar merah merek, 3 batang naik (untung) + kilau ✦ (bersih). File di `app/ikon/` (SVG sumber + PNG 192/512 + apple-touch 180). Pemilik boleh minta ganti.
+  - `manifest.webmanifest` + `sw.js`: bisa "Tambahkan ke layar utama", jalan **tanpa internet** setelah dibuka sekali. Font Google ikut disimpan.
+  - Ada versi baru → muncul bar "Versi baru tersedia · Perbarui". ⚠️ **Setiap ubah index.html, naikkan `VERSI` di `sw.js`**, kalau tidak HP pemakai tetap pakai versi lama.
+  - Minta browser tidak menghapus data otomatis (`navigator.storage.persist`).
+  - Cadangan (Lainnya → Cadangan data): file `untung-bersih-cadangan-TANGGAL.json` (langsung dibagikan ke WA/Drive kalau HP mendukung, kalau tidak masuk Download). Pulihkan dari file = ganti semua data, ada konfirmasi berisi tanggal & jumlah menu/bahan/transaksi. File salah ditolak.
+  - Pengingat di Beranda kalau >7 hari belum dicadangkan (hanya untuk data asli yang sudah ada transaksi).
+  - Tes otomatis (emulasi Moto G4, 360 px, CPU 4× lebih lambat, 3G lambat): muat pertama ±2,9 dtk, muat berikutnya ±0,2 dtk, offline jalan + kasir bisa transaksi, cadangan → hapus → pulihkan kembali utuh (3 menu, 15 bahan, 68 transaksi, ±21 KB), pengingat muncul, tawaran versi baru jalan, tidak ada error.
+  - Belum: tes di HP Android murah **asli** (pemilik).
+- **Tahap 6 SELESAI (10 Des): semua fitur sisa + PDF otomatis.** Pemilik bilang "beresin aja pokoknya" + minta PDF otomatis untuk bagian yang biasa butuh dokumen.
+  - Fitur baru (route): Pesanan/PO `#/pesanan` (DP, invoice, selesaikan → stok & laporan, sisa → piutang), Utang piutang `#/utang` (piutang & utang supplier, tagih WA, bayar → Buku Kas), Pelanggan `#/pelanggan` (otomatis dari pesanan/bon, "Sapa lagi" untuk yang >30 hari tidak order), Daftar belanja `#/belanja` (dari rencana porsi × resep − stok, tombol "sudah dibeli" → stok + kas), Katalog WA `#/katalog`, Cek promo `#/promo` (diskon %, potongan, subsidi ongkir, beli X gratis Y → untung/porsi & porsi yang perlu dijual), Modal & BEP `#/modal`, Kalender promo `#/kalender` (90 hari: gajian, tanggal kembar, hari besar; Ramadan/Lebaran/Idul Adha/Imlek = perkiraan).
+  - Kasir: metode bayar **Bon (utang)** → otomatis jadi piutang. Beranda: kartu "Perlu perhatian" (pesanan ≤2 hari & piutang lewat jatuh tempo). Tampilan: kolom **Info pembayaran** (rekening) untuk invoice/tagihan.
+  - Aturan kas: DP pesanan langsung masuk kas ("Uang muka pesanan"); saat selesai, baris penjualan = omzet − DP − sisa belum dibayar (ongkir dianggap dibayar ke kurir). Bon tidak menambah kas sampai dibayar.
+  - **PDF otomatis** (penulis PDF mini buatan sendiri, tanpa pustaka, jalan offline, A4 + logo + nomor halaman, bisa dibagikan ke WA): Nota, Invoice pesanan (stempel LUNAS/BELUM LUNAS), Laporan laba rugi, Buku kas (saldo berjalan), Rincian HPP per menu, Daftar HPP & harga semua menu, Stok (kolom cek fisik untuk stock opname), Daftar belanja, Katalog, Surat tagihan, Rekap utang piutang, Rencana modal & balik modal (untuk pengajuan KUR), Rencana promo 90 hari, Daftar pelanggan.
+  - Tes otomatis lolos: 17 halaman tanpa error di 360 px, 15 PDF valid (dicek pdftotext/pdfinfo + dilihat visual), alur Bon → bayar sebagian, pesanan baru + DP → selesai jadi piutang, belanja → stok; saldo kas cocok hitungan manual.
+  - `sw.js` VERSI → `ub-2026-12-10b`. index.html ±185 KB.
+- **Deploy:** push ke branch hanya membuat preview; untuk link utama pakai Vercel `create_deployment` target production dengan `deploymentId` preview terbaru (project `prj_TiMc9hUByv5OWnvb7u9OJB3lXcy1`, team `team_vRvj82NZwLYw8MfIpiby505w`).
+- **Berikutnya:** pemilik tes di HP asli (pasang ke layar utama, mode pesawat, PDF ke WA). Lalu sisa "Penutup" di §9: panduan PDF untuk pembeli, struktur ZIP resell, mockup iklan, landing page final (sekarang janji 15 fitur sudah terpenuhi), versi Satuan.
+- **Nama aplikasi ✅ DIPUTUSKAN: "Untung Bersih"** (10 Des).
+  - Merek payung untuk banyak niche: edisi pertama **Untung Bersih Kuliner**. Niche lain nanti memakai kode yang sama, cukup ganti `edisi` + data contoh di CONFIG.
+  - Domain untungbersih.com masih kosong per 10 Des (belum dibeli).
+  - Riset kandidat lain (arsip):
+  - Kandidat yang domain .com-nya masih kosong per 10 Des dan tidak ditemukan sebagai aplikasi: Untung Bersih, Racik Untung, Takar Untung, Porsi Untung, Juragan Dapur, Menu Untung, Bumbu Untung.
+  - Dihindari: nama berawalan "Pawon", karena mirip **Pawoon** (aplikasi kasir besar).
+  - Domain .com sudah terpakai: untungin, hitunguntung, larisin, kasirwarung, takarin, racikin, dapurjuragan.
+  - Belum dicek: merek terdaftar di PDKI (pdki-indonesia.dgip.go.id), Play Store, dan Instagram. Cek manual sebelum final.
+
+#### F10. Revisi dari tes HP pemilik (11 Des)
+- **Garis bawah di menu Lainnya dihapus** (baris menu = link, belum diberi `text-decoration:none`; ikut membereskan daftar Menu).
+- **Pilihan ukuran huruf** di Lainnya → Tampilan & struk: Normal / Besar (115%) / Sangat besar (125%). Pakai CSS `zoom`, disimpan di `localStorage` `ub-ukuran` (per HP, tidak ikut cadangan). Mode besar: tabel dirapatkan + `overflow-x:hidden`. 130% ditolak karena tabel Beranda/Laporan melebar di 360 px.
+- Tes: 17 halaman × 3 ukuran di 360 px tanpa error & tanpa geser samping; gambar struk jalan. `sw.js` VERSI → `ub-2026-12-11a`. Sudah di production.
+- **Tes HP asli pemilik:** mode pesawat lolos. PDF tetap dibuat offline; kirim ke WA menunggu sinyal. Itu normal (WA perlu internet), bukan bug.
+- **Pertanyaan pemilik: fitur AI vs kompetitor** (riset web 11 Des, belum dicek ke situs resmi):
+  - Majoo: "AI Assistant Manager" lewat WA, add-on ±Rp 149–499rb/bulan/outlet + live chat AI.
+  - Teman AI (UMKMall): chat AI + panduan HPP, foto produk, rencana 7/30/90 hari.
+  - Moka, Qasir, Kasir Pintar, BukuWarung: tidak ditemukan fitur AI.
+  - Produk "prompt AI" murah: template kosong.
+  - Posisi kita: prompt terisi otomatis dari data usaha + batas diskon aman, gratis tanpa API key. Belum ada: AI langsung di dalam aplikasi (chat/tanya data, foto produk) → butuh API key/server = biaya per pemakai. Menunggu keputusan pemilik.
+
+#### F11. Banding ulang Cookinian (video 1:07, ditonton ulang 11 Des) + menu gerigi
+- **Fitur Cookinian yang terlihat (semua layar laptop, ada login/akun, "Paket & Billing", PRO):**
+  - AI: **Asisten AI di dalam aplikasi (kuota 200)** + Generator Prompt (label "Pemeliharaan").
+  - Beranda: omzet, order aktif, untung bersih, margin, rata-rata/transaksi, stok rendah, grafik 7/30/90 hari, produk terlaris.
+  - Kasir: kategori menu, tab Peta Meja, tunai/QRIS, tombol uang pas, struk ber-barcode → salin/WA/PDF/cetak/Bluetooth.
+  - Kalkulator HPP 5 langkah (info → bahan → biaya operasional → yield & markup → review), template resep.
+  - Bahan & stok: stok opname, pergerakan, perkiraan, pembelian, konversi satuan.
+  - Keuangan: ringkasan, laba rugi, arus kas, margin & biaya, analisis menu, per cabang, piutang; ekspor Excel; indikator kesehatan.
+  - Lain: Pesanan, Produksi, Varian, Promo, Pelanggan, Supplier, multi-cabang.
+  - Harga: **Rp99rb sekali bayar** (sama dengan rencana kita).
+- **Keunggulan kita:** HP dulu + jalan offline, potongan ojol per tempat jualan, 14 PDF otomatis, bon/utang piutang + surat tagihan, cek promo, kalender promo, modal & BEP (KUR), daftar belanja, katalog WA, prompt AI terisi data asli **tanpa kuota**, ukuran huruf/mode gelap.
+- **Kekurangan kita:** Asisten AI di dalam aplikasi, varian produk, produksi, data supplier, peta meja, multi-cabang, ekspor Excel, stok opname di dalam aplikasi, kategori menu & uang pas di kasir, sinkron antar-HP.
+- **Usulan (menunggu pemilik):** tutup yang murah dan sesuai target warung/ojol: (1) prompt "Konsultan usaha AI" (jawaban untuk Asisten AI mereka, tanpa kuota), (2) kategori menu + tombol uang pas di kasir, (3) ekspor Excel/CSV, (4) varian. Lewati multi-cabang & peta meja. Harga tetap Rp99rb, promo Rp79rb.
+- **Menu gerigi ✅ (11 Des):** tombol ⚙ di header (semua halaman) → `#/atur`: mode layar (Ikut HP/Terang/Gelap), ukuran huruf, jenis huruf (Bawaan / Mudah dibaca = Atkinson Hyperlegible / Huruf HP), warna tema, "Kembalikan ke bawaan". Disimpan di localStorage (`ub-mode`, `ub-ukuran`, `ub-huruf`); warna tetap di `D.set.tema`. Di Lainnya, "Tampilan & struk" jadi "Struk & info usaha". `sw.js` → `ub-2026-12-11b`. Tes 18 halaman mode gelap + besar: tanpa error, tanpa geser samping.
+
+#### F12. Menutup kekurangan vs Cookinian (11 Des) ✅
+Pemilik setuju 4 usulan F11 ("buat aja, lebih bagus dari kompetitor, jangan bikin berat").
+- **Konsultan usaha AI** `#/konsultan` (Lainnya, Beranda, link dari Laporan):
+  - Skor kesehatan 0–100 + daftar cek, dihitung offline dari data bulan ini: untung bersih %, tren omzet/hari vs bulan lalu, harga rugi/tipis, porsi ojol & selisih untung ojol vs langsung, biaya operasional vs laba kotor, ambil pribadi vs untung, piutang lewat tempo, stok menipis, cadangan. Tiap poin ada saran + link.
+  - 8 pertanyaan siap pakai (analisis + rencana 30 hari, kebocoran uang, harga per menu, omzet +20%, ojol vs WA, gaji aman, hemat bahan, tulis sendiri). Prompt berisi data asli (laporan bulan ini & lalu, tiap menu + varian + terjual, per kanal, hasil cek). Tanpa kuota (beda dengan Asisten AI Cookinian kuota 200).
+- **Kasir:** chip kategori (muncul kalau ada kategori), kolom cari (kalau >8 menu), pilih varian lewat dialog. Kunci keranjang `idMenu~idVarian`. Item jual menyimpan `v` + nama "Menu · Varian". Laporan per menu tetap digabung per menu. "Uang pas" ternyata sudah ada.
+- **Menu & HPP:** kolom Kategori (datalist) + kartu "6. Varian": nama, + harga jual, + modal. Data contoh: geprek (Level 5, Jumbo), es teh (Jumbo), kategori Makanan/Minuman/Camilan.
+- **Ekspor Excel** (tombol di Laporan, ikut periode yang dipilih): .xlsx asli buatan sendiri (zip tanpa kompresi + CRC32, tanpa pustaka, offline). 8 sheet: Ringkasan, Penjualan per item, Untung per menu, Per tempat jualan, Buku kas, Menu & HPP (+varian), Stok bahan, Utang piutang. Dicek openpyxl + LibreOffice.
+- Ukuran index.html 190 → 214 KB (±70 KB setelah dikompres). `sw.js` → `ub-2026-12-11c`. Tes: alur kasir varian → bayar → nota PDF, konsultan, Excel, editor varian; semua halaman × 3 ukuran huruf tanpa error.
+
+#### F13. ❓ Pertanyaan pemilik: login di 2 HP / HP + laptop
+- Sekarang: data di 1 perangkat (IndexedDB). Aplikasi **sudah bisa dibuka di laptop** (browser), tapi datanya terpisah dari HP.
+- Scalev / OrderHero hanya menjual & mengirim link/akses. **Mereka tidak menyediakan login atau database untuk aplikasi.** Sinkron butuh server + database milik kita.
+- Pilihan (menunggu keputusan pemilik), lihat jawaban chat 11 Des:
+  - A. Tetap 1 perangkat + cadangan/pulihkan file (sekarang, gratis).
+  - B. Sinkron cloud + login (mis. Supabase/Firebase): bisa HP + laptop sekaligus, link tidak bisa disebar sembarangan. Biaya server bulanan naik sesuai jumlah pembeli; kerja ±beberapa sesi; perlu kebijakan privasi.
+  - C. Sinkron sebagai upgrade berbayar/langganan kecil di atas paket Rp99rb.
+
+#### F14. ✅ Keputusan pemilik: sinkron HP + laptop (11 Des)
+- **Sinkron HP + laptop masuk ke harga Rp99rb sekali bayar** (bukan upgrade). HP untuk kasir, laptop untuk admin warung.
+- **Supabase**, login pakai email pembeli (link/kode ke email, tanpa password). **Maks 2 perangkat per email.**
+- Tetap jalan offline; sinkron otomatis saat ada sinyal + tombol "Sinkron sekarang". Cadangan file tetap ada.
+- Mulai dari Supabase gratis. Ide pemilik "buat akun baru kalau penuh": Claude menyarankan jangan (kemungkinan melanggar aturan Supabase + aplikasi jadi rumit membagi pembeli ke banyak server); kalau penuh, naik ke paket berbayar ±US$25/bln. Pemilik menilai kemungkinan penuh kecil.
+- **Aplikasi ini TIDAK dijual untuk reseller.** Ini produk inti. Paket resell (F5b) ditunda; nanti dibuat produk terpisah khusus reseller, atau dijual kalau penjualan sudah turun.
+- **Rancangan teknis (draft Claude):**
+  - Data tetap 1 blob `D` di IndexedDB. Tiap data (menu, bahan, transaksi, dll.) diberi waktu ubah; data dihapus diberi tanda hapus.
+  - Server menyimpan 1 salinan per akun. Saat sinkron: ambil salinan server → gabung per data (yang terakhir diubah menang; transaksi tidak bentrok) → kirim balik.
+  - Tabel `pembeli` (email yang boleh login) + `perangkat` (maks 2) + `data_usaha` (salinan per akun), dikunci Row Level Security.
+- **Menunggu dari pemilik:** (1) buat akun + project Supabase, kirim Project URL + anon key; (2) cara daftar email pembeli: manual dulu / webhook Scalev-OrderHero; (3) layanan kirim email login (email bawaan Supabase dibatasi beberapa email/jam → perlu SMTP mis. Resend gratis).
+
+#### F15. ✅ Sinkron HP + laptop SUDAH DIBUAT (kode), menunggu Supabase pemilik (12 Des)
+- **File baru:** `paket-umkm/supabase/setup.sql` (tabel + fungsi + kunci akses) dan `paket-umkm/supabase/PANDUAN-SUPABASE.md` (langkah untuk pemilik).
+- **Di aplikasi** (`index.html`, aktif hanya kalau `CONFIG.supabaseUrl` + `supabaseKey` diisi; kalau kosong, aplikasi sama persis seperti sebelumnya):
+  - Lainnya → **Akun & sinkron HP–laptop** (`#/akun`): masuk dengan email → kode 6 angka dari email → selesai. Email harus ada di daftar pembeli.
+  - Maks **2 perangkat**. Perangkat ke-3 diminta mengeluarkan salah satu perangkat lama. Perangkat yang dikeluarkan tetap menyimpan datanya, tapi berhenti sinkron.
+  - Sinkron otomatis 6 detik setelah ada perubahan, tiap 1 menit, saat aplikasi dibuka lagi, dan saat internet kembali. Ada juga tombol "Sinkron sekarang". Status tampil di footer.
+  - Penggabungan per data: perubahan yang terjadi di satu sisi langsung diambil. Kalau dua sisi mengubah data yang sama, perangkat yang sinkron terakhir yang menang. Stok bahan dijumlahkan selisihnya; nomor nota diambil yang terbesar. Data contoh tidak pernah dikirim (perangkat baru yang masih data contoh langsung memakai data server).
+  - **Kelola pembeli** (`#/admin`, hanya email admin): tempel banyak email sekaligus, cari, dan hapus (akses langsung dicabut).
+  - **Kebijakan privasi** (`#/privasi`).
+  - Kalau sudah login dan sinkron, pengingat cadangan file disembunyikan. Tombol "Lihat contoh lagi" juga disembunyikan saat login.
+  - `sw.js` → `ub-2026-12-12a`.
+- **Tes (semua lolos):**
+  - SQL di Postgres 16 lokal dengan auth tiruan: hak akses, batas 2 perangkat, versi/bentrok, admin, dan pencabutan akses.
+  - 12 tes penggabungan data.
+  - 31 cek ujung ke ujung (Playwright, HP + laptop + tablet + admin, server tiruan): login, kode salah, email asing, laptop menerima data HP, transaksi kasir HP muncul di laptop, ubahan laptop sampai di HP, HP offline + laptop sama-sama menambah data lalu digabung, perangkat ke-3, token diperbarui, admin, keluar akun.
+  - Semua halaman tanpa config: 0 error.
+- **Catatan:** dua perangkat yang offline bersamaan bisa membuat nomor nota yang sama (misalnya #00012 di HP dan laptop). Transaksinya tetap terpisah dan tidak hilang.
+- **Belum di-deploy ke production.** Menunggu Project URL + anon key dari pemilik, lalu isi CONFIG → deploy → tes dengan email asli.
+- **Langkah berikutnya:**
+  1. Pemilik mengikuti PANDUAN-SUPABASE.md.
+  2. Claude mengisi CONFIG, deploy, lalu tes login dengan email asli.
+  3. Sebelum iklan: SMTP (Resend + domain).
+
+#### F16. ✅ Supabase tersambung & sudah di production (11 Des)
+- Project Supabase **"Mini APPS"** (org daybloom-afk, Free, Singapore): `https://ihsgaujltgrwyduzikks.supabase.co`. Publishable key sudah dipasang di CONFIG (aman di browser).
+- Pemilik menjalankan setup.sql di SQL Editor. **Admin = radjafarm517@gmail.com** (juga terdaftar sebagai pembeli).
+- Dicek dari sesi: email admin dikenali, email asing ditolak, tabel tidak bisa dibaca dari luar, fungsi data menolak yang belum login. Tes aplikasi ke Supabase asli: email asing ditolak, 0 error.
+- Host `ihsgaujltgrwyduzikks.supabase.co` ditambahkan ke network environment Default (untuk tes).
+- **Production:** paket-umkm.vercel.app = commit 002859f (deployment `dpl_2kZ1yFfxtfPRKQfWSxDvq9sGv8G5`).
+- **Belum dicek:** template email "Magic link" + "Confirm signup" harus berisi `{{ .Token }}`. Kalau belum diubah, email berisi link, bukan kode, dan login di aplikasi tidak bisa.
+- **Langkah berikutnya:**
+  1. Pemilik tes login di HP + laptop dengan radjafarm517@gmail.com.
+  2. Sebelum jualan: SMTP (Resend + domain), karena email bawaan Supabase hanya bisa beberapa email per jam.
+
+#### F17. 💡 Fakta baru: pain dari komentar iklan kompetitor (11 Des)
+Sumber: 9 screenshot komentar dari pemilik. Iklannya "40 aplikasi AI siap jual" (Imron Ads, 636 suka, 52 kali dibagikan) dan sejenisnya. Tes login/SMTP **ditunda** sampai mau jualan.
+
+| # | Pain (contoh komentar asli) | Jawaban Untung Bersih |
+|---|---|---|
+| 1 | **Takut ditipu**: "Beneran dikirim? Saya pernah beli course nggak dikirim", "Udah bayar tapi gak direspon", "Dusta dusta", "Sama aja bo ong" | Akses langsung lewat email + bukti/testimoni. Demo gratis sebelum beli. ❓ Perlu no. WA admin yang aktif membalas. |
+| 2 | **Ditinggal setelah beli**: "Ada mentornya? Mau tanya cara gunakan gak ada respon", "Ada no hp admin?", "Ada WA group edukasi?", "Ada tutorial video?", "Cara pakainya bagaimana" (paling banyak muncul) | ❓ Belum ada: panduan di dalam aplikasi, video tutorial singkat, dan WA dukungan. |
+| 3 | **Isinya tidak jelas**: "Aplikasi apa?", "Tools nya apa aja", "Ini AI buat bikin apa?", "Sebutkan 2 dari 40 aplikasi yang UMKM bisa manfaatkan", "Demo aplikasi donk", "Format aplikasinya apa", "Size filenya berapa" | 1 aplikasi, fokus warung/F&B. Ada demo dengan data contoh. Bentuknya web app, dipasang dari browser (tidak perlu Play Store). |
+| 4 | **Biaya tersembunyi**: "Berbayar lagi nggak?", "Paket bulanan AI-nya gratis?", "AI pakai key siapa, biaya per pemakaian?", "Mana yang jalan tanpa AI?" | Sekali bayar Rp99rb. AI cukup salin prompt ke ChatGPT/Gemini gratis, tanpa API key dan tanpa biaya. Semua fitur lain jalan tanpa AI. |
+| 5 | **Takut aksesnya hilang**: "Beneran lifetime?", "Akses permanen?" (kompetitor menjawab "mengikuti kebijakan google", jawaban yang lemah), "Takutnya sudah dibeli tapi tak bisa digunakan" | Aplikasi tetap jalan offline di HP. Ada cadangan file. ❓ Perlu kalimat jaminan yang jujur. |
+| 6 | **Banyak tapi dangkal**: "40 AI, jangan-jangan kalah sama 1 AI di luar", "Fitur yang cukup untuk membuat pengusaha F&B beralih dari yang gratisan?" | Ini peluang utama: 1 aplikasi yang dalam untuk F&B (kasir, HPP, untung bersih per menu, ojol). |
+| 7 | **Ingin menjual ulang/ganti merek**: "Bisa dijual kembali?", "Lisensinya resmi?", "Cara ganti namanya/brand?", "Bisa jualan hanya dari HP?" | Permintaannya ada. Sesuai F14: **tidak** untuk produk inti, nanti dibuat produk terpisah. |
+| 8 | Harga: "Hrg brp", "Brapa duitan" | Tulis harga jelas di iklan (Rp99rb sekali bayar). |
+
+**Koreksi konteks (dari pemilik):** semua komentar itu berasal dari 1 iklan Imron Ads, "Masih jualan ebook? Siap-siap kalah sama yang jual TOOLS AI". Isinya: 40 aplikasi AI siap jual, ganti nama merek, "Profit Rp2.900.000+", akses selamanya, garansi update tools, dukungan komunitas. Di IG ada 314 suka dan 76 komentar; di FB 636 suka dan 52 kali dibagikan. **Penontonnya calon reseller/pebisnis digital, bukan pemilik warung.** Ada beberapa kejanggalan di iklan itu: "40 aplikasi" tapi "download 29 tools"; janji "akses selamanya" tapi dibalas "mengikuti kebijakan google"; dan klaim penghasilan.
+- Pain 1, 2, 4, dan 5 (kepercayaan, bantuan, biaya, akses) berlaku untuk **semua** produk digital, jadi tetap dipakai untuk Untung Bersih.
+- Pain 3 dan 6 (isi jelas, berguna, bukan sekadar banyak) adalah celah untuk **produk resell yang jujur**: aplikasinya benar-benar berguna, bisa didemokan, tanpa janji penghasilan.
+- Pain 7: permintaan resell besar sekali. Ini bukti untuk produk resell terpisah (F14), bukan untuk mengubah Untung Bersih.
+
+**Kesimpulan:** Pembeli tidak ragu soal ide aplikasinya. Mereka ragu soal **kepercayaan + bantuan setelah beli + kejelasan isi + biaya**. Penjualnya kompetitor tidak menjawab hal-hal ini. Iklan dan halaman jualan kita harus menjawab 8 pain di atas.
+
+**Usulan langkah (menunggu konfirmasi pemilik):**
+- A. Halaman jualan + FAQ yang menjawab pain 1–8 (+ tombol "Coba demo gratis").
+- B. Panduan di dalam aplikasi (langkah pertama + "Cara pakai" per menu) dan tombol WA bantuan.
+- C. Naskah video tutorial pendek (3–5 video) + naskah iklan berdasarkan pain ini.
+- ✅ Keputusan pemilik: **WA dukungan = 085166662517** (WA Bisnis, wa.me/6285166662517), chat pribadi dulu, **belum pakai grup** (diatur nanti).
+- ❓ Masih terbuka: kalimat jaminan (mis. garansi uang kembali 7 hari?).
+
+#### F18. Status keseluruhan & yang masih kurang (11 Des)
+**Sudah jadi ✅:** aplikasi Untung Bersih Kuliner (paket-umkm.vercel.app) dengan 15 fitur, offline/PWA, PDF + Excel, konsultan AI (prompt), tema & ukuran huruf, sinkron HP + laptop (Supabase), kelola pembeli (admin), kebijakan privasi.
+
+**Masih kurang sebelum jualan (urutan usulan):**
+1. Panduan di dalam aplikasi + tombol WA bantuan (B). WA sudah ada.
+2. Halaman jualan + FAQ dari pain F17 (A), dengan tombol demo.
+3. Checkout (Scalev/OrderHero) + cara email pembeli masuk ke daftar Supabase (manual dulu / webhook otomatis). ❓
+4. Login asli: template email Supabase `{{ .Token }}` + tes HP/laptop (pemilik, ditunda sampai mau jualan).
+5. SMTP Resend + domain (untungbersih.com belum dibeli). ❓
+6. Video tutorial + naskah iklan (C), panduan PDF untuk pembeli.
+7. Kalimat jaminan/garansi. ❓
+8. Cek merek "Untung Bersih" (PDKI, Play Store, IG), manual oleh pemilik.
+9. Versi Satuan Rp27rb (F5b): masih dipakai atau dibatalkan? ❓ Paket Resell ditunda (F14).
+
+#### F19. ✅ Keputusan pemilik: produk resell dimajukan (11 Des)
+- Iklan bergaya "peluang usaha" seperti iklan Imron, **tanpa angka penghasilan**. Halaman jualan berisi semua tawaran: aplikasi satuan, Untung Bersih Lengkap (produk utama), dan bundle resell.
+- Pemilik tidak peduli reseller menjual ke siapa. Fokusnya: **produk yang benar-benar berguna dan menjawab pain di komentar** (F17).
+- ❓ Isi paket (aplikasi apa saja, cukup 15 atau tambah niche lain) masih dibahas.
+
+#### F20. Riset jumlah aplikasi paket resell (11 Des)
+Sumber: Meta Ads Library (ID, iklan aktif) + pencarian web.
+| Pemain | Jumlah | Catatan |
+|---|---|---|
+| Imron Ads | "40 aplikasi" (unduhan 29 tools) | ≥10 iklan aktif. Iklan pertama ±6 Nov (±35 hari). Iklan baru 9 Des "Beli 40 Aplikasi Siap Jual" → kemungkinan besar laku. |
+| Nishima Media | "40 Aplikasi AI Siap Pakai & Dijual" | Mulai 10 Des, meniru angka 40. |
+| R-digital | 77 aplikasi, Rp59rb | Dari riset F1. |
+| CreatorSuite ID | 51 app white-label | Bentuknya dashboard. |
+| Ratakan AI Bundle | 10 software white-label | |
+| Paket PLR campuran | 500 sampai "1 juta+" produk, Rp50rb | Ebook/template campur. |
+| Pembanding non-resell | ARIAL "3 Tools UMKM dalam 1 Aplikasi"; Digitera kasir Rp79rb + **garansi uang kembali** | |
+
+**Kesimpulan:** angka patokan pasar sekarang **40**. Angka yang jauh lebih besar (77, 500) dipakai produk asal-asalan. Keluhan di komentar menunjukkan angka besar tidak membuat orang percaya.
+- 💡 Usulan Claude: **40 mini app UMKM**. Jumlahnya sama dengan patokan pasar, tapi menang di isi: semua untuk UMKM, semua bisa dicoba, ada daftar tulisan lengkap, ada support WA.
+- Semua app dibangun dari 1 kerangka bersama supaya cepat dan seragam.
+- ❓ Menunggu keputusan pemilik soal jumlah dan daftar.
+

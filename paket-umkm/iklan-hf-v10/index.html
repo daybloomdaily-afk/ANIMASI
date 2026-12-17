@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#0f3a40; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#0f3a40; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.03" data-width="1080" data-height="1920">
+      <div id="kotak" data-composition-id="kotak" data-composition-src="compositions/kotak.html" data-start="0.000" data-duration="1.750" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="isi" data-composition-id="isi" data-composition-src="compositions/isi.html" data-start="1.750" data-duration="9.550" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="offline" data-composition-id="offline" data-composition-src="compositions/offline.html" data-start="11.300" data-duration="2.500" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="merek" data-composition-id="merek" data-composition-src="compositions/merek.html" data-start="13.800" data-duration="3.960" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="jalur" data-composition-id="jalur" data-composition-src="compositions/jalur.html" data-start="17.760" data-duration="2.830" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="harga" data-composition-id="harga" data-composition-src="compositions/harga.html" data-start="20.590" data-duration="4.440" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0.000" data-duration="25.030" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="23.83" data-volume="1" data-track-index="4"></audio>
+      <audio id="musik" class="clip" src="assets/musik.mp3" data-start="0" data-duration="25.03" data-volume="0.1" data-fade-in="0.3" data-fade-out="1.0" data-track-index="5"></audio>
+      <audio id="sfx0" class="clip" src="assets/sfx-pack/kardus.mp3" data-start="0.630" data-duration="0.5" data-volume="0.6" data-track-index="6"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx-pack/ting.mp3" data-start="6.600" data-duration="1.2" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx-pack/ketik.mp3" data-start="14.070" data-duration="0.78" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx-pack/klik.mp3" data-start="23.350" data-duration="0.34" data-volume="0.7" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

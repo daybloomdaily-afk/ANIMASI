@@ -1,0 +1,23 @@
+# Deploy: dari folder ini, CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=... npx wrangler@4 deploy
+# File dari ../dist disimpan di KV (Workers Sites), karena upload Pages/Assets butuh JWT yang tertimpa proxy sandbox.
+name = "mini-apps"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[site]
+bucket = "../dist"
+
+# Daftar pesanan yang sudah aktivasi (perangkat, app pilihan Satuan).
+# Secret (wrangler secret put): RAHASIA (tanda tangan cookie), ADMIN_KUNCI (reset perangkat), SCALEV_KEY (API key Scalev).
+[[kv_namespaces]]
+binding = "AKTIVASI"
+id = "1949c654b8fe45f79d8fe6645e9cc468"
+
+# Asisten AI di halaman member (Workers AI, kuota gratis harian akun Cloudflare).
+[ai]
+binding = "AI"
+
+# Cek pesanan Scalev tiap 5 menit → email ke pemilik (secret RESEND_KEY + NOTIF_EMAIL).
+[triggers]
+crons = ["*/5 * * * *"]

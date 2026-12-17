@@ -1,0 +1,74 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:'Archivo Black', sans-serif; line-height:.92; letter-spacing:-.01em; }
+  .t9 { font-family:Inter, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
+  .t7 { font-family:Inter, sans-serif; font-weight:700; }
+  .blk { position:absolute; border-radius:10px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  #eb-card { background:#c9ed3a; }
+  #eb-book { position:absolute; left:340px; top:470px; width:400px; height:540px; border-radius:8px 18px 18px 8px;
+     background:#090a08; box-shadow:18px 22px 0 rgba(9,10,8,.28); }
+  #eb-book .spine { position:absolute; left:0; top:0; bottom:0; width:34px; background:#2b2f22; border-radius:8px 0 0 8px; }
+  #eb-book .ttl { position:absolute; left:70px; top:70px; color:#ffffff; font-size:76px; }
+  #eb-book .bar { position:absolute; left:70px; height:16px; border-radius:8px; background:#3a3f2e; }
+  #eb-label { position:absolute; left:0; right:0; top:300px; text-align:center; color:#090a08; font-size:120px; }
+  #eb-stamp { position:absolute; left:190px; top:690px; padding:14px 28px; border:9px solid #ff4d4f; color:#ff4d4f;
+     font-size:74px; border-radius:16px; background:rgba(201,237,58,.85); transform-origin:50% 50%; }
+  #eb-chips { position:absolute; left:130px; top:720px; width:760px; }
+  #eb-besok { position:absolute; left:0; top:0; background:#ffffff; color:#090a08; font-size:36px; padding:8px 18px; }
+  .chip { position:absolute; left:0; background:#090a08; color:#c9ed3a; font-size:44px; padding:12px 24px; white-space:nowrap; }
+  #eb-ulang { position:absolute; left:520px; top:180px; width:150px; height:150px; border-radius:75px; background:#ff4d4f;
+     display:flex; align-items:center; justify-content:center; }
+
+</style>
+<div id="root" data-composition-id="ebook" data-width="1080" data-height="1920" data-duration="9.34">
+
+  <div id="eb-card" class="card lay">
+    <div id="eb-label" class="disp lay">DIBACA 1×</div>
+    <div id="eb-book"><div class="spine"></div><div class="ttl disp">EBOOK</div>
+      <div class="bar" style="top:190px;width:250px"></div><div class="bar" style="top:226px;width:210px"></div>
+      <div class="bar" style="top:262px;width:240px"></div><div class="bar" style="top:298px;width:150px"></div></div>
+    <div id="eb-stamp" class="disp lay">DISIMPAN</div>
+  </div>
+  <div id="eb-chips">
+    <div id="eb-besok" class="blk t9 lay">Besoknya:</div>
+    <div id="eb-c1" class="chip blk t9 lay" style="top:66px">Cari pembeli baru</div>
+    <div id="eb-c2" class="chip blk t9 lay" style="top:158px">Bikin konten lagi</div>
+    <div id="eb-c3" class="chip blk t9 lay" style="top:250px">Mulai dari 0</div>
+    <div id="eb-ulang" class="lay"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.24);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.24-0.24*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(2.2)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:1.9}, {scale:1, duration:0.2, ease:'power4.in'}, t); }
+
+  wipeIn('#eb-card', 0);
+  tl.fromTo('#eb-book', {y:260, rotation:-6}, {y:0, rotation:-3, duration:0.4, ease:'power3.out'}, 0.05);
+  slam('#eb-label', 0.45);
+  tl.to('#eb-book', {rotation:4, y:30, duration:0.5, ease:'power2.inOut'}, 1.68);
+  show('#eb-stamp', 1.98);
+  tl.fromTo('#eb-stamp', {scale:2.2, rotation:-16}, {scale:1, rotation:-9, duration:0.22, ease:'power4.in'}, 1.98);
+  wipeOut('#eb-card', 2.60);
+  tl.fromTo('#eb-besok', {autoAlpha:0, x:-40}, {autoAlpha:1, x:0, duration:0.25, ease:'power3.out'}, 3.31);
+  pop('#eb-c1', 4.50); pop('#eb-c2', 6.46); pop('#eb-c3', 7.76);
+  pop('#eb-ulang', 8.44, 0.2);
+  tl.fromTo('#eb-ulang svg', {rotation:0}, {rotation:-360, duration:0.6, ease:'power2.inOut'}, 8.44);
+  tl.fromTo(['#eb-c1','#eb-c2','#eb-c3'], {x:0}, {x:10, duration:0.05, yoyo:true, repeat:5}, 8.44);
+  hide(['#eb-besok','#eb-c1','#eb-c2','#eb-c3','#eb-ulang'], 8.9, 0.15);
+
+  window.__timelines["ebook"] = root;
+})();
+</script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:visible; }
+  .card { position:absolute; inset:0; }
+  .disp { font-family:Poppins, sans-serif; font-weight:700; line-height:1.0; letter-spacing:-.01em; }
+  .t9 { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:0; }
+  .t7 { font-family:Poppins, sans-serif; font-weight:600; }
+  .blk { position:absolute; border-radius:22px; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+
+
+  .st { position:absolute; left:124px; height:70px; display:flex; align-items:center; gap:14px; }
+  .sn { width:66px; height:66px; border-radius:33px; background:#f6b3c4; color:#3d1834; font-size:40px; display:flex;
+     align-items:center; justify-content:center; flex:none; }
+  .sx { background:#3d1834; color:#fff4ea; font-size:40px; padding:7px 18px; border-radius:22px; white-space:nowrap; }
+  #lk-ok { position:absolute; left:690px; top:918px; width:66px; height:66px; border-radius:33px; background:#f6b3c4;
+     display:flex; align-items:center; justify-content:center; }
+  #lk-sub { position:absolute; left:204px; top:1078px; color:#f6b3c4; font-size:34px; background:rgba(61,24,52,.85); padding:2px 12px; border-radius:16px; }
+
+</style>
+<div id="root" data-composition-id="langkah" data-width="1080" data-height="1920" data-duration="8.75">
+
+  <div id="lk-r0" class="st lay" style="top:840px"><span class="sn disp">1</span><span class="sx t9">Ambil paketnya</span></div><div id="lk-r1" class="st lay" style="top:920px"><span class="sn disp">2</span><span class="sx t9">Ganti nama &amp; logo</span></div><div id="lk-r2" class="st lay" style="top:1000px"><span class="sn disp">3</span><span class="sx t9">Posting di sosmed</span></div>
+  <div id="lk-sub" class="t9 lay">🔗 link di bio</div>
+  <div id="lk-ok" class="lay"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3d1834" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+
+</div>
+<script>
+(function(){
+  var root = gsap.timeline({ paused: true }); var tl = gsap.timeline(); root.add(tl, 0.0);
+  function show(sel, t, d){ tl.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(sel, t, d){ tl.to(sel, {autoAlpha:0, duration:d||0.01}, t); }
+  function wipeIn(sel, t){ var T=t+0.0-0.0*(t===0?1:0); root.fromTo(sel, {autoAlpha:0}, {autoAlpha:1, duration:0.01}, T); root.fromTo(sel, {clipPath:'inset(100% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.24, ease:'power2.out'}, T); }
+  function wipeOut(sel, t){ tl.to(sel, {clipPath:'inset(0% 0% 100% 0%)', duration:0.22, ease:'power3.in'}, t); hide(sel, t+0.22); }
+  function pop(sel, t, s){ show(sel, t); tl.fromTo(sel, {scale:s||0.6}, {scale:1, duration:0.32, ease:'back.out(1.5)'}, t); }
+  function slam(sel, t){ show(sel, t); tl.fromTo(sel, {scale:0.7, y:30}, {scale:1, y:0, duration:0.45, ease:'back.out(1.6)'}, t); }
+
+  ['#lk-r0','#lk-r1','#lk-r2'].forEach(function(s,i){
+    var t=[1.27,2.44,5.59][i];
+    tl.fromTo(s, {autoAlpha:0, x:-70}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.8)'}, t);
+    tl.fromTo(s+' .sn', {scale:0.3}, {scale:1, duration:0.35, ease:'back.out(1.6)'}, t);
+  });
+  pop('#lk-ok', 4.51, 0.2);
+  pop('#lk-sub', 6.49);
+  hide(['#lk-r0','#lk-r1','#lk-r2','#lk-ok','#lk-sub'], 8.6, 0.12);
+
+  window.__timelines["langkah"] = root;
+})();
+</script>
+</template>
