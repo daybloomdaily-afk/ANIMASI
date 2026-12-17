@@ -8,13 +8,15 @@ Baca file ini di awal sesi baru. Branch kerja: **`claude/laundry-beres-rencana`*
 - Pemilik: "kerjakan saja, atur sendiri" → eksekusi Tahap A tanpa review per tugas.
 - Spec: `docs/produk-miniapps/design-paket-laundry.md` · Rencana: `docs/produk-miniapps/rencana-laundry-beres.md`.
 
-## Status: Tahap A (INTI) selesai, BELUM deploy
+## Status: Tahap A (inti) + Tahap B (bonus) selesai, BELUM deploy
 | Bagian | File | Tes |
 |---|---|---|
 | Aplikasi PWA (kasir, anti tertukar + foto, status & WA, tagih/pengingat 3-7-30, karyawan PIN + riwayat + setoran, kas & laporan laba/HPP/titik impas, pelanggan + deposit, cadangan, mode tim) | `paket-umkm/laundry/` | `node --test tes/hitung.test.mjs` 14/14 · `node --test --test-concurrency=1 tes/hp.spec.mjs` 7/7 |
 | Gerbang Worker paket `laundry`, huruf nota per HP (A, B, C…), `/laundry/saya`, `/laundry/sinkron` (D1) | `paket-umkm/mini/cf/worker.js`, `wrangler.toml` | `cd paket-umkm/mini && python3 build.py && node tes-laundry.js` 19/19 (termasuk 2 HP offline→online di browser) · regresi `node tes-worker.js` 50/50 |
 | Build: `laundry/` disalin ke `mini/dist/laundry/` | `paket-umkm/mini/build.py` | — |
-Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png`.
+| **Tahap B** Fitur Pro: langganan berkuota, komplain/cuci ulang (rugi masuk laba), stok otomatis, absensi, daftar hitam, pelanggan tidur (menu Lainnya → Fitur Pro) | `laundry/app.js`, `hitung.js` | hitung 21/21 · hp.spec 9/9 |
+| **Tahap B** Alat bonus (dimuat hanya saat dibuka): kalkulator harga & balik modal, simulasi buka laundry, poster daftar harga, S&K siap tempel, kartu stamp | `laundry/alat/*.html` | termasuk di hp.spec (T10) |
+Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5–7 bonus).
 
 ## Sebelum bisa dipakai pembeli (butuh persetujuan pemilik)
 1. Buat database D1: `npx wrangler@4 d1 create laundry-beres` → isi `database_id` di `wrangler.toml`.
@@ -30,4 +32,5 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png`.
 - Tinjauan akhir: self-review (tanpa reviewer terpisah).
 
 ## Langkah berikutnya
-- Tahap B (bonus: fitur Pro + alat), C (PDF 2 bagian), D (halaman jualan), E (produk Scalev + deploy) — lihat rencana.
+- Tahap C (PDF panduan 2 bagian), D (halaman jualan), E (produk Scalev + deploy) — lihat rencana.
+- Setiap ubah file aplikasi: naikkan `VERSI` di `laundry/sw.js` (sekarang `lb-2026-12-17b`) lalu `python3 build.py`.
