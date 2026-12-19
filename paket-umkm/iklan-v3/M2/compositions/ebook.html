@@ -1,0 +1,77 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .ttl { position:absolute; left:100px; right:100px; text-align:center; color:#fff; }
+  .ttl span { display:inline-block; opacity:0; margin:0 10px; }
+  .y { color:#fde047; }
+  .ic { position:absolute; } .ic svg { width:100%; height:100%; }
+
+  #e-bk { position:absolute; left:360px; top:560px; width:360px; height:480px; perspective:1400px; }
+  #e-pg { position:absolute; inset:0; border-radius:10px 24px 24px 10px; background:#fff;
+     background-image:repeating-linear-gradient(#fff 0 40px, #e5e7eb 40px 44px); box-shadow:0 30px 60px rgba(0,0,0,.35); }
+  #e-cv { position:absolute; inset:0; border-radius:10px 24px 24px 10px; background:linear-gradient(150deg,#f97316,#be123c); transform-origin:0 50%;
+     display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+  #e-cv b { font:700 76px Poppins; } #e-cv i { width:200px; height:12px; background:rgba(255,255,255,.6); border-radius:6px; margin-top:22px; }
+  .dd { position:absolute; border-radius:50%; background:rgba(120,113,108,.75); z-index:3; }
+  #e-wb { position:absolute; left:640px; top:540px; width:120px; height:120px; z-index:3; }
+  .pl2 { position:absolute; left:0; right:0; margin:auto; top:1120px; width:max-content; background:#fff; color:#0f172a; font-size:58px; padding:12px 40px 20px; border-radius:999px; }
+
+</style>
+<div id="root" data-composition-id="ebook" data-width="1080" data-height="1920" data-duration="3.58">
+<div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #ec4899 0%, #9d174d 80%)"></div><div class="ttl f" style="top:200px;font-size:100px"><span id="e-t0">Masih</span><span id="e-t1">jualan</span><br><span id="e-t2" class=y>ebook?</span></div>
+  <div id="e-bk" class="lay"><div id="e-pg"></div><div id="e-cv"><b>EBOOK</b><i></i><i style="width:140px"></i></div></div>
+  <i id="e-d0" class="dd lay" style="left:380px;top:600px;width:10px;height:10px"></i><i id="e-d1" class="dd lay" style="left:433px;top:697px;width:16px;height:16px"></i><i id="e-d2" class="dd lay" style="left:486px;top:794px;width:22px;height:22px"></i><i id="e-d3" class="dd lay" style="left:539px;top:891px;width:10px;height:10px"></i><i id="e-d4" class="dd lay" style="left:592px;top:988px;width:16px;height:16px"></i><i id="e-d5" class="dd lay" style="left:645px;top:645px;width:22px;height:22px"></i><i id="e-d6" class="dd lay" style="left:698px;top:742px;width:10px;height:10px"></i><i id="e-d7" class="dd lay" style="left:421px;top:839px;width:16px;height:16px"></i><i id="e-d8" class="dd lay" style="left:474px;top:936px;width:22px;height:22px"></i><i id="e-d9" class="dd lay" style="left:527px;top:1033px;width:10px;height:10px"></i><i id="e-d10" class="dd lay" style="left:580px;top:690px;width:16px;height:16px"></i><i id="e-d11" class="dd lay" style="left:633px;top:787px;width:22px;height:22px"></i><i id="e-d12" class="dd lay" style="left:686px;top:884px;width:10px;height:10px"></i><i id="e-d13" class="dd lay" style="left:409px;top:981px;width:16px;height:16px"></i><svg id="e-wb" class="lay" viewBox="0 0 24 24"><path d="M24 0L0 24M24 0v24M24 0H0M24 6c-4 1-5 2-6 6M24 12c-6 1-8 3-9 9M18 0c-1 4-2 5-6 6M12 0c-1 6-3 8-9 9" stroke="#e7e5e4" stroke-width="1" fill="none"/></svg>
+  <div id="e-p1" class="pl2 f lay">Dibaca <b style="color:#f97316">1×</b></div>
+  <div id="e-p2" class="pl2 f lay">Lalu <b style="color:#64748b">terlupa</b></div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  function handIn(h, x, y, t){ tl.fromTo(h, {autoAlpha:0, x:x-67+260, y:y-5+300}, {autoAlpha:1, x:x-67, y:y-5, duration:0.45, ease:'power2.out'}, t); }
+  function handTo(h, x, y, t){ tl.to(h, {x:x-67, y:y-5, duration:0.42, ease:'power2.inOut'}, t); }
+  function handOut(h, t){ tl.to(h, {autoAlpha:0, duration:0.2}, t); }
+  function press(h, r, x, y, t){ tl.to(h, {scale:0.86, duration:0.08, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, t);
+     tl.set(r, {left:x, top:y}, t-0.01);
+     tl.fromTo(r, {autoAlpha:1, scale:0.3}, {autoAlpha:0, scale:1.5, duration:0.5, ease:'power2.out'}, t); }
+  function typeIn(pre, n, t, gap){ for (var i=0;i<n;i++) tl.set(pre+i, {opacity:1}, t + i*(gap||0.07)); }
+  function hl(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.25}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function chip(s, t){ tl.fromTo(s, {autoAlpha:0, y:40, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function swap(s, t){ tl.set(s, {autoAlpha:1}, t); }
+  function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.2 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
+  function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
+  tl.fromTo('#e-t0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.10);
+  tl.fromTo('#e-t1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.39);
+  tl.fromTo('#e-t2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.77);
+  pop('#e-bk', 0.87, 0.5);
+  tl.to('#e-cv', {rotationY:-150, duration:0.45, ease:'power2.inOut'}, 1.78);
+  pop('#e-p1', 2.16, 0.6);
+  tl.to('#e-cv', {rotationY:0, duration:0.35, ease:'power2.inOut'}, 2.59);
+  tl.to('#e-p1', {autoAlpha:0, duration:0.1}, 2.94); pop('#e-p2', 2.99, 0.6);
+  tl.to('#e-bk', {filter:'grayscale(1) brightness(.75)', duration:0.4}, 2.94);
+  for (var i=0;i<14;i++) tl.fromTo('#e-d'+i, {autoAlpha:0, y:-60}, {autoAlpha:1, y:0, duration:0.4, ease:'power1.out'}, 3.04 + i*0.03);
+  tl.fromTo('#e-wb', {autoAlpha:0, scale:0.4}, {autoAlpha:1, scale:1, duration:0.35}, 3.24);
+  outAll(3.43);
+
+  window.__timelines["ebook"] = tl;
+})();
+</script>
+</template>

@@ -10,9 +10,11 @@ BIRU, TOSKA, KNG, UNGU, PINK = ("#1e3a8a", "#3b82f6"), ("#115e59", "#14b8a6"), (
 HIJAU, BMUDA, MERAH = ("#14532d", "#22c55e"), ("#0369a1", "#38bdf8"), ("#7f1d1d", "#ef4444")
 KLIP = os.path.join(U, "../iklan/video-19des/klip")
 
-SW, SH = 540, round(540 * 1688 / 780)
+# ukuran & posisi HP: bawaan 540,300; M1/M2 pakai V3_HP=480,270 supaya takarir di atas area tombol Reels
+SW, PY = (int(x) for x in os.environ.get("V3_HP", "540,300").split(","))
+SH = round(SW * 1688 / 780)
 K = SW / 780
-PX, PY = (W - SW) // 2, 300
+PX = (W - SW) // 2
 PHONE_CSS = f"""
   .ph {{ position:absolute; left:{PX - 16}px; top:{PY - 16}px; width:{SW + 32}px; height:{SH + 32}px; border-radius:62px; background:#0b1220;
      box-shadow:0 40px 90px rgba(0,0,0,.45); }}

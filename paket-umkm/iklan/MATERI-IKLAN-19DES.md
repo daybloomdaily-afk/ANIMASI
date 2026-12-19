@@ -77,6 +77,52 @@ Daftar lengkap per jenis usaha ada di link. Garansi berfungsi 7 hari.
 ### Deskripsi
 Pakai Sendiri Rp99.000 · + Hak Jual Ulang Rp149.000. Garansi berfungsi 7 hari.
 
+## M1 & M2 (iklan v3, 19 Des) → https://miniapps.myscalev.com/promo
+Video: `paket-umkm/iklan-v3/M1/out/M1.mp4` (VO pria, "masih buku tulis") dan `M2/out/M2.mp4` (VO wanita, "jual aplikasi, bukan ebook").
+Status: VO Gemini belum jadi (kunci API ditolak, lihat `docs/LAPORAN-SIAP-IKLAN.md`). Yang ada baru draf visual tanpa suara: `out/M1-draf-tanpa-VO.mp4`, `out/M2-draf-tanpa-VO.mp4`.
+Parameter URL iklan (supaya laporan per iklan jalan, `paket-umkm/landing/laporan-utm.py`):
+`utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_content={{ad.id}}&utm_term={{adset.id}}`
+
+### M1, teks utama (inti di 125 karakter pertama)
+**1.** (120 karakter inti)
+
+Warung, laundry, kos dekat rumahmu masih mencatat utang dan stok di buku tulis? 45 aplikasi usaha di HP. Mulai Rp99.000.
+
+Sekali bayar, tanpa biaya bulanan. Pakai untuk usahamu sendiri, atau ambil hak jual ulang lalu jual atas namamu.
+
+**2.** (113 karakter inti)
+
+Ganti buku tulis dengan HP: kasir, stok, catatan utang, buku kas. 45 aplikasi, sekali bayar, tanpa biaya bulanan.
+
+Pakai Sendiri Rp99.000. Ada video cara pakai dan panduan PDF. Garansi berfungsi 7 hari.
+
+### M1, judul (maks. 40 karakter)
+- Masih buku tulis? Pakai 45 aplikasi (35)
+- 45 aplikasi usaha di HP (23)
+
+### M2, teks utama
+**1.** (118 karakter inti)
+
+Masih jualan ebook? Coba jual aplikasi yang dipakai tiap hari: kasir, stok, utang, nota. 45 aplikasi + hak jual ulang.
+
+Rp149.000, sekali bayar. Ganti nama dan logonya jadi merekmu. Harga dan cara jualnya kamu tentukan sendiri; hasil tiap orang berbeda, kami tidak menjanjikan penjualan.
+
+**2.** (113 karakter inti)
+
+45 aplikasi usaha sudah jadi. Ganti nama dan logonya jadi merekmu, posting demonya, taruh link di bio. Rp149.000.
+
+Sudah termasuk alat Ganti Merek, materi promosi, video cara pakai, dan panduan PDF. Garansi berfungsi 7 hari.
+
+### M2, judul (maks. 40 karakter)
+- Jual aplikasi, bukan ebook (26)
+- Hak jual ulang 45 aplikasi (26)
+- Jual aplikasi kasir dan stok atas namamu (40)
+
+### Deskripsi M1/M2
+Pakai Sendiri Rp99.000 · + Hak Jual Ulang Rp149.000. Sekali bayar, garansi berfungsi 7 hari.
+
+Cek: tanpa harga coret, tanpa tenggat, tanpa angka penghasilan, tanpa testimoni; angka di layar diberi label "Angka contoh"; tanpa logo merek sosmed.
+
 ## Cek kebijakan Meta
 | Aturan | Hasil |
 |---|---|
