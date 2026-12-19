@@ -81,6 +81,9 @@ async function tesBrowser() {
     const a1 = await akt('hp1'), a2 = await akt('hp2'), c1 = a1.c, c2 = a2.c;
     cek('aktivasi laundry → /laundry/', a1.s === 200 && a2.s === 200 && a1.d.ke === '/laundry/', JSON.stringify(a1.d));
     cek('laundry buka /laundry/index.html', await get('/laundry/index.html', c1) === 200);
+    cek('PDF panduan 1 & 2 terbuka dengan cookie laundry', await get('/laundry/panduan/laundry-beres-1.pdf', c1) === 200 && await get('/laundry/panduan/laundry-beres-2.pdf', c1) === 200);
+    cek('PDF panduan terkunci tanpa cookie', await get('/laundry/panduan/laundry-beres-1.pdf') === 401);
+    { const r0 = await fetch(BASE + '/laundry/'); const t = await r0.text(); cek('/laundry/ tanpa cookie = halaman aktivasi (ada penanda Laundry Beres)', r0.status === 401 && t.includes("startsWith('/laundry')") && t.includes('Aktifkan Laundry Beres')); }
     cek('laundry TIDAK bisa buka app 45 & member', await get('/kasir.html', c1) === 401 && await get(`/m/${KODE.pakai}/`, c1) === 401);
     const r = await post('/aktivasi', { nomor: 'TESA1', email: 'a@contoh.id', perangkat: 'r1' });
     cek('pembeli 45 apps TIDAK bisa buka laundry', r.s === 200 && await get('/laundry/index.html', r.c) === 401, JSON.stringify(r.d));

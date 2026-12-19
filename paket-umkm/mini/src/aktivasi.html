@@ -51,7 +51,10 @@ textarea{width:100%}
 /*IKON*/
 const APPS=/*APPS*/[],ADMIN=location.search.includes('admin');
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-$('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>Mini Apps UMKM</b><small>Aktivasi pembeli</small></div>`;
+const LB=location.pathname.startsWith('/laundry')||/[?&]app=laundry/.test(location.search);
+$('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>${LB?'Laundry Beres':'Mini Apps UMKM'}</b><small>Aktivasi pembeli</small></div>`;
+if(LB){document.title='Aktivasi Laundry Beres';$('#judul').textContent='Aktifkan Laundry Beres';
+ $('#catatan').innerHTML='Mode tim bisa 2 HP (owner + admin): aktifkan di HP kedua dengan email & nomor WA yang sama. <b>Ganti HP?</b> Kalau 2 slot penuh, kamu bisa melepas HP terlama sendiri (1x tiap 30 hari). <b>Gagal di WiFi?</b> Matikan WiFi, pakai data seluler.'}
 $('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
 if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
  $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#f-wa').hidden=true;$('#wa').required=false;$('#f-nomor').hidden=false;$('#kirim').textContent='Reset perangkat';

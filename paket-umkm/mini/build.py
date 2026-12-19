@@ -143,6 +143,12 @@ akt = akt.replace('/*APPS*/[]', json.dumps([{'slug': a['slug'], 'judul': a['judu
 # Laundry Beres (produk terpisah): ../laundry → dist/laundry, dikunci Worker untuk paket laundry. Folder tes/ tidak ikut.
 LB = DIST / 'laundry'; shutil.rmtree(LB, ignore_errors=True)
 shutil.copytree(ROOT.parent / 'laundry', LB, ignore=shutil.ignore_patterns('tes', '*.md'))
+# 2 PDF panduan (dibuat oleh panduan-pdf/laundry.js) ikut terkunci di dalam aplikasi: menu Lainnya → Panduan PDF
+(LB / 'panduan').mkdir(exist_ok=True)
+for n in (1, 2):
+    f = PDF / f'laundry-beres-{n}.pdf'
+    if f.exists(): shutil.copy(f, LB / 'panduan' / f.name)
+    else: print('  !! PDF Laundry belum ada:', f.name)
 print('member:', ', '.join(f'{k}=/m/{v}/' for k, v in KODE.items()))
 print(f'{len(apps)} aplikasi -> dist/ (versi {versi})')
 for a in apps:

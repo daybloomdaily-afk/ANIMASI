@@ -379,6 +379,7 @@ function vLainnya() {
   kepala('Lainnya'); navigasi('lainnya');
   const m = [['pelanggan', 'Pelanggan & deposit', true], ['laporan', 'Laporan laba', bisa('lihatLaba')], ['setoran', 'Setoran harian', true], ['riwayat', 'Riwayat ubah/hapus', true],
     ['pro', 'Fitur Pro (langganan, komplain, stok, absen)', true], ['alat', 'Alat bonus (kalkulator, poster, S&K, stamp)', true],
+    ['panduan', 'Panduan PDF (buka laundry & jalankan biar untung)', true],
     ['karyawan', 'Karyawan & PIN', bisa('ubahAturan')], ['atur', 'Pengaturan & harga', bisa('ubahAturan')], ['cadangan', 'Cadangan data', true], ['tim', 'Mode tim (2 HP)', true]];
   main().innerHTML = `<div class="card">${m.filter(x => x[2]).map(([r, t]) => `<div class="item" data-go="#/${r}" data-menu="${r}"><div class="isi"><b>${t}</b></div>›</div>`).join('')}
     <div class="item" id="lKeluar"><div class="isi"><b>Ganti pengguna</b><small>Masuk sebagai ${esc(U.nama)}</small></div>›</div></div>
@@ -562,7 +563,7 @@ async function vTim() {
     ${tim ? `<p id="tStatus">${esc(S.status.pesan || 'Belum sinkron')}${S.status.terakhir ? ' · ' + jamID(S.status.terakhir) : ''}</p><button class="btn full" id="tSinkron">Sinkron sekarang</button>`
       : bisa('ubahAturan') ? '<button class="btn full" id="tNyala">Nyalakan mode tim</button>' : '<p class="hint">Hanya owner yang bisa menyalakan mode tim.</p>'}
     <p class="hint" id="tInfo"></p></div>
-    <div class="card"><h2>Cara pakai di HP kedua</h2><p class="hint">1. Buka link aktivasi di HP admin, isi nomor pesanan + email yang sama.<br>2. Di layar awal pilih <b>Gabung tim</b>.<br>3. Kalau gagal di WiFi, pakai data seluler (ada WiFi yang memblokir alamat aplikasi).</p></div>`;
+    <div class="card"><h2>Cara pakai di HP kedua</h2><p class="hint">1. Buka link aktivasi di HP admin, isi email + nomor WhatsApp yang sama seperti saat membeli.<br>2. Di layar awal pilih <b>Gabung tim</b>.<br>3. Kalau gagal di WiFi, pakai data seluler (ada WiFi yang memblokir alamat aplikasi).</p></div>`;
   if ($('#tSinkron')) $('#tSinkron').onclick = async () => { $('#tStatus').textContent = 'Menyinkron…'; await S.jalan(HP); (basi() || vTim()); };
   if ($('#tNyala')) $('#tNyala').onclick = async () => {
     $('#tInfo').textContent = 'Menghubungi server…';
@@ -657,12 +658,18 @@ function vAlat() {
     .map(([f, t]) => `<a class="item" style="color:inherit;text-decoration:none" href="alat/${f}.html" data-alat="${f}"><div class="isi"><b>${t}</b></div>›</a>`).join('')}</div><p class="hint">Butuh internet saat pertama dibuka; setelah itu bisa offline.</p>`;
 }
 
+function vPanduan() {
+  kepala('Panduan PDF', { kembali: '#/lainnya' }); navigasi('lainnya');
+  main().innerHTML = `<div class="card">${[['laundry-beres-1', 'Bagian 1: Buka laundry dari nol', 'Modal & mesin, lokasi, balik modal, NIB, harga awal'], ['laundry-beres-2', 'Bagian 2: Jalankan biar untung', 'SOP, harga per kg, ganti rugi, komplain, karyawan']]
+    .map(([f, t, k]) => `<a class="item" style="color:inherit;text-decoration:none" href="panduan/${f}.pdf" target="_blank" rel="noopener" data-panduan="${f}"><div class="isi"><b>${t}</b><small>${k}</small></div>›</a>`).join('')}</div><p class="hint">Butuh internet untuk membuka. Simpan PDF-nya ke HP supaya bisa dibaca kapan saja.</p>`;
+}
+
 // ---------- rute ----------
 async function rute() {
   if (!A || !HP) return layarMulai();
   if (!U.id) return kunci();
   const h = location.hash.replace(/^#\/?/, '') || 'nota', [r, id] = h.split('/');
-  const V = { nota: vNota, cucian: vCucian, tagih: vTagih, kas: vKas, lainnya: vLainnya, pelanggan: vPelanggan, laporan: vLaporan, setoran: vSetoran, riwayat: vRiwayat, karyawan: vKaryawan, atur: vAtur, cadangan: vCadangan, tim: vTim, pro: vPro, 'pro-langganan': vProLangganan, 'pro-komplain': vProKomplain, 'pro-stok': vProStok, 'pro-absen': vProAbsen, 'pro-tidur': vProTidur, alat: vAlat };
+  const V = { nota: vNota, cucian: vCucian, tagih: vTagih, kas: vKas, lainnya: vLainnya, pelanggan: vPelanggan, laporan: vLaporan, setoran: vSetoran, riwayat: vRiwayat, karyawan: vKaryawan, atur: vAtur, cadangan: vCadangan, tim: vTim, pro: vPro, 'pro-langganan': vProLangganan, 'pro-komplain': vProKomplain, 'pro-stok': vProStok, 'pro-absen': vProAbsen, 'pro-tidur': vProTidur, alat: vAlat, panduan: vPanduan };
   if (r === 'n') return vDetail(id);
   if (r === 'p') return vPelDetail(id);
   scrollTo(0, 0);

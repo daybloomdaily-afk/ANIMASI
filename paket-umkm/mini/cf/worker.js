@@ -413,11 +413,12 @@ function emailPengingat(o, ke) {
   const cara = m === 'qris' ? 'Bayar QRIS di HP: simpan/screenshot kode QR di halaman bayar → buka DANA/OVO/ShopeePay/m-banking → Scan → pilih gambar dari Galeri.'
     : /^va_/.test(m) ? 'Salin nomor Virtual Account di halaman bayar → bayar lewat m-banking/ATM.'
     : 'Buka halaman bayar → ikuti petunjuk → konfirmasi di aplikasi e-wallet kamu.';
-  const subject = ke === 1 ? `Pesananmu belum dibayar · Mini Apps UMKM #${o.order_id}` : `Pengingat terakhir: kode bayar segera hangus · #${o.order_id}`;
+  const lb = adaLaundry(o), produk = lb ? 'Laundry Beres' : 'Mini Apps UMKM';   // tanpa orderlines di daftar → teks lama
+  const subject = ke === 1 ? `Pesananmu belum dibayar · ${produk} #${o.order_id}` : `Pengingat terakhir: kode bayar segera hangus · #${o.order_id}`;
   const html = `<div style="font-family:system-ui,sans-serif;max-width:520px;color:#111">
 <p>Halo ${nama},</p>
-<p>${ke === 1 ? 'Pesanan <b>Mini Apps UMKM</b> kamu sudah kami terima, tinggal dibayar.' : 'Pesanan <b>Mini Apps UMKM</b> kamu masih menunggu pembayaran dan kode bayarnya <b>segera hangus</b>.'}
-Setelah lunas, link akses 45 aplikasi langsung dikirim otomatis ke email ini.</p>
+<p>${ke === 1 ? `Pesanan <b>${produk}</b> kamu sudah kami terima, tinggal dibayar.` : `Pesanan <b>${produk}</b> kamu masih menunggu pembayaran dan kode bayarnya <b>segera hangus</b>.`}
+Setelah lunas, ${lb ? 'link aktivasi aplikasi Laundry Beres' : 'link akses 45 aplikasi'} langsung dikirim otomatis ke email ini.</p>
 <p style="margin:22px 0"><a href="${e(o.payment_url)}" style="background:#16a34a;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700">Bayar Sekarang ${rupiah(o.gross_revenue)}</a></p>
 <p style="color:#374151;font-size:14px">${e(cara)}</p>
 <p style="color:#6b7280;font-size:13px">Pesanan #${e(o.order_id)}. Sudah bayar? Abaikan email ini.</p></div>`;
@@ -491,7 +492,7 @@ const TIPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=u
   webp: 'image/webp', ico: 'image/x-icon', mp4: 'video/mp4', webmanifest: 'application/manifest+json' };
 
 export default {
-  async scheduled(ev, env, ctx) { ctx.waitUntil(cekPesananBaru(env)); },
+  async scheduled(ev, env, ctx) { if (env.LAUNDRY_VARIAN) LAUNDRY_VARIAN = String(env.LAUNDRY_VARIAN).split(',').map(x => x.trim()); ctx.waitUntil(cekPesananBaru(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (env.LAUNDRY_VARIAN) LAUNDRY_VARIAN = String(env.LAUNDRY_VARIAN).split(',').map(x => x.trim());
