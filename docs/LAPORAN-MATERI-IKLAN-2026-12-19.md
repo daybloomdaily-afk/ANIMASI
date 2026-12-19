@@ -70,3 +70,18 @@ Perbaikan (Claude tidak bisa membuat token Meta; `purchase_tracking` di API Scal
   3. Kalau mau memakai template "Follow Up 1–4": buka tiap template → isi pemicu **"jam/hari setelah pesanan"** (usul: FU1 1 jam, FU2 1 hari, FU3 2 hari, FU4 3 hari) + status **Pending/Belum bayar** → simpan.
   4. Uji: buat pesanan dengan nomor WA sendiri, jangan bayar, lalu tunggu pesannya.
 - Sudah jalan tanpa Scalev: **email pengingat bayar** dari Worker (1 jam + 24 jam setelah pesan, lewat Apps Script Gmail; live sejak 15 Des).
+
+## D. Video iklan — SELESAI (tidak diunggah ke Meta)
+- 4 video 1080x1920, durasi ikut VO + 0,6 dtk: **L1 22,1 dtk · L2 23,8 · L3 21,5 · M3 21,4**. Semua VO ada (tidak perlu versi tanpa suara). Tanpa musik.
+- File: `paket-umkm/iklan/video-19des/out/{L1,L2,L3,M3}.mp4`. Teks iklan + cek kebijakan: `paket-umkm/iklan/MATERI-IKLAN-19DES.md`.
+- Layar = rekaman layar asli (CDP screencast Chromium HP 390x844 @2x). Laundry: aplikasi `paket-umkm/laundry/` dengan data contoh 196 nota (Nov + Des). M3: Kasir Simpel, Hitung HPP, Nota Laundry, Nota Servis, Stok Barang, grid 45 tangkapan layar, kasir berganti merek "Rina Apps".
+- VO ditranskrip dengan Whisper untuk mencocokkan waktu teks di layar. Catatan isi VO: L3 menyebut "Rp99.000" (cocok dengan harga perkenalan); M3 sesuai paket baru.
+- Foto cucian di L2 = gambar ilustrasi sederhana (layanan pembuat gambar tidak tersedia di sesi ini).
+- ⚠️ **V3 & V5 lama** (yang diminta dipakai lagi untuk 45 apps) masih berisi "Rp99rb, naik lagi 1 Januari" + harga coret Rp199rb (V5). Ini bertentangan dengan B3 dan harga hak jual ulang Rp149.000. Saran: potong bagian akhirnya atau pakai M3 saja. Belum diubah.
+- Tool Projects tidak tersedia di sesi ini → ringkasan + teks iklan disimpan di repo (file ini + `MATERI-IKLAN-19DES.md`).
+
+## Yang menunggu pemilik
+1. **B:** tambah produk "Mini Apps UMKM - Pakai Sendiri" ke toko "Apps's Store" → Claude jalankan `bash paket-umkm/landing/terbitkan-paket-baru.sh`.
+2. **C1:** buat token Conversions API di Meta Events Manager → tempel di pixel Scalev "Mini Apps UMKM" + kode Test Events → Claude cek Purchase masuk.
+3. **C2:** nyalakan follow up pembayaran di dashboard Scalev (langkah di atas).
+4. **D:** putuskan V3/V5 (potong bagian harga lama atau tidak dipakai).
