@@ -1,7 +1,12 @@
 # Rencana video iklan v3 (L1, L2, L3, M3), 19 Des 2026
 
-Status: L1 draf 1 SUDAH DIBUAT (`paket-umkm/iklan-v3/L1/out/L1.mp4`, 23 dtk), menunggu cek pemilik. L2, L3, M3 belum. Tidak ada yang diunggah ke Meta.
-L1: `paket-umkm/iklan-v3/L1/gen.py` → `npx --yes hyperframes@0.10.39 render -o out/L1.mp4`. Gambar layar = frame dari klip rekaman asli; adegan "nota masuk → kas tercatat" memakai rekaman layar asli (kecepatan normal, potongan 2,6 dtk) di dalam bingkai HP + kursor tangan.
+Status (19 Des): L1, L2, L3, M3 draf 1 SUDAH DIBUAT, menunggu cek pemilik. L1 sudah dinilai "bagus" oleh pemilik. Tidak ada yang diunggah ke Meta.
+- Video: `paket-umkm/iklan-v3/{L1,L2,L3,M3}/out/*.mp4` (L1 23 dtk, L2 25 dtk, L3 23 dtk, M3 23 dtk).
+- Buat ulang: `cd paket-umkm/iklan-v3/<V> && python3 gen.py && npx --yes hyperframes@0.10.39 render -o out/<V>.mp4`.
+- Bagian bersama L2/L3/M3: `paket-umkm/iklan-v3/v3_umum.py` (bingkai HP, kursor tangan, sorotan, ketik, penutup, penulis index.html). L1 berdiri sendiri (`L1/gen.py`).
+- Gambar layar = frame dari klip rekaman asli (`paket-umkm/iklan/video-19des/klip/`, tidak di git). Rekaman layar asli kecepatan normal dipakai di L1 (nota → kas) dan L3 (panduan PDF).
+- Musik latar = musik v10 volume 8% (pemilik belum konfirmasi). Teks bawah masuk area tombol Reels/TikTok (aman untuk feed).
+- Langkah berikut: tunggu masukan pemilik per video → revisi → baru siapkan unggah (JANGAN unggah tanpa izin).
 Branch: `claude/zen-curie-kh0cwk` (lanjutan dari `claude/nifty-newton-us4nsx`).
 
 ## Kenapa v1/v2 ditolak
