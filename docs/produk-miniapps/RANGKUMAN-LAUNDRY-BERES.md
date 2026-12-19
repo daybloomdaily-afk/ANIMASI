@@ -1,5 +1,5 @@
 # Rangkuman Laundry Beres (17 Des 2026)
-Baca file ini di awal sesi baru. Branch kerja: **`claude/laundry-beres-rencana`** (repo `daybloomdaily-afk/ANIMASI`).
+Baca file ini di awal sesi baru. Branch kerja: **`claude/nifty-newton-us4nsx`** (lanjutan dari `claude/laundry-beres-rencana`; Tahap C & D hanya ada di sini) (repo `daybloomdaily-afk/ANIMASI`).
 
 ## Keputusan pemilik
 - Nama final **Laundry Beres**; cek PDKI dilewati (cukup tidak ada kompetitor di Play Store & Meta).
@@ -50,7 +50,7 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 
 ## Cara lanjut di sesi baru
 Ketik di sesi baru:
-> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap E (produk Scalev) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
+> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/nifty-newton-us4nsx` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap E (produk Scalev) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
 
 Semua aset ada di repo (tidak perlu unduh apa pun):
 - Kode aplikasi: `paket-umkm/laundry/` (+ hasil build `paket-umkm/mini/dist/laundry/`)
