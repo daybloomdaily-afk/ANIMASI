@@ -79,7 +79,7 @@ Pakai Sendiri Rp99.000 · + Hak Jual Ulang Rp149.000. Garansi berfungsi 7 hari.
 
 ## M1 & M2 (iklan v3, 19 Des) → https://miniapps.myscalev.com/promo
 Video: `paket-umkm/iklan-v3/M1/out/M1.mp4` (VO pria, "masih buku tulis") dan `M2/out/M2.mp4` (VO wanita, "jual aplikasi, bukan ebook").
-Status: VO Gemini belum jadi (kunci API ditolak, lihat `docs/LAPORAN-SIAP-IKLAN.md`). Yang ada baru draf visual tanpa suara: `out/M1-draf-tanpa-VO.mp4`, `out/M2-draf-tanpa-VO.mp4`.
+Status: ✅ Final dengan VO pemilik (M1 28,1 dtk, M2 25,7 dtk), **disetujui pemilik 19 Des**. Belum diunggah ke Meta.
 Parameter URL iklan (supaya laporan per iklan jalan, `paket-umkm/landing/laporan-utm.py`):
 `utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_content={{ad.id}}&utm_term={{adset.id}}`
 
