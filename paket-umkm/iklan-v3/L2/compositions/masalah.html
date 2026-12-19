@@ -1,0 +1,59 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .kd { position:absolute; left:140px; width:800px; border-radius:36px; background:#fff; color:#0f172a; padding:34px 44px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+  #m-1 { top:420px; font-size:56px; } #m-2 { top:640px; font-size:56px; }
+  #m-3 { top:900px; background:#fde047; text-align:center; } #m-3 .a { font-size:46px; } #m-3 .b { font-size:120px; line-height:1.1; color:#b91c1c; }
+
+</style>
+<div id="root" data-composition-id="masalah" data-width="1080" data-height="1920" data-duration="2.36">
+<div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #ef4444 0%, #7f1d1d 80%)"></div>
+  <div id="m-1" class="kd f lay">😠 Pelanggan komplain</div>
+  <div id="m-2" class="kd f lay">🔎 Baju dicari-cari</div>
+  <div id="m-3" class="kd f lay"><div class="a">Bisa sampai</div><div class="b">Ganti rugi</div></div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  function handIn(h, x, y, t){ tl.fromTo(h, {autoAlpha:0, x:x-67+260, y:y-5+300}, {autoAlpha:1, x:x-67, y:y-5, duration:0.45, ease:'power2.out'}, t); }
+  function handTo(h, x, y, t){ tl.to(h, {x:x-67, y:y-5, duration:0.42, ease:'power2.inOut'}, t); }
+  function handOut(h, t){ tl.to(h, {autoAlpha:0, duration:0.2}, t); }
+  function press(h, r, x, y, t){ tl.to(h, {scale:0.86, duration:0.08, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, t);
+     tl.set(r, {left:x, top:y}, t-0.01);
+     tl.fromTo(r, {autoAlpha:1, scale:0.3}, {autoAlpha:0, scale:1.5, duration:0.5, ease:'power2.out'}, t); }
+  function typeIn(pre, n, t, gap){ for (var i=0;i<n;i++) tl.set(pre+i, {opacity:1}, t + i*(gap||0.07)); }
+  function hl(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.25}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function chip(s, t){ tl.fromTo(s, {autoAlpha:0, y:40, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function swap(s, t){ tl.set(s, {autoAlpha:1}, t); }
+  function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.3 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
+  function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
+
+  tl.fromTo('#m-1', {autoAlpha:0, x:-300}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.5)'}, 0.02);
+  tl.fromTo('#m-2', {autoAlpha:0, x:300}, {autoAlpha:1, x:0, duration:0.3, ease:'back.out(1.5)'}, 0.54);
+  tl.fromTo('#m-3', {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, 1.07);
+  tl.to('#m-3', {x:12, duration:0.05, yoyo:true, repeat:5}, 1.32);
+  outAll(2.21);
+
+  window.__timelines["masalah"] = tl;
+})();
+</script>
+</template>

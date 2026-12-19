@@ -1,0 +1,65 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .ttl { position:absolute; left:100px; right:100px; text-align:center; color:#fff; }
+  .ttl span { display:inline-block; opacity:0; margin:0 10px; }
+  .y { color:#fde047; }
+  .ic { position:absolute; } .ic svg { width:100%; height:100%; }
+
+  #h-m { left:300px; top:640px; width:230px; height:230px; } #h-k { left:560px; top:640px; width:230px; height:230px; }
+  #h-q { position:absolute; left:790px; top:560px; font-size:170px; color:#fde047; }
+
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.84">
+<div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #3b82f6 0%, #1e3a8a 80%)"></div><div class="ttl f" style="top:330px;font-size:108px"><span id="h-a0">Mau</span><span id="h-a1">buka</span><br><span id="h-a2" class=y>laundry,</span></div><div class="ttl f" style="top:1080px;font-size:80px"><span id="h-b0">tapi</span><span id="h-b1">bingung</span><span id="h-b2">modalnya</span><br><span id="h-b3" class=y>balik</span><span id="h-b4" class=y>kapan?</span></div><div id="h-m" class="ic lay"><svg viewBox="0 0 64 64"><rect x="8" y="4" width="48" height="56" rx="8" fill="#fff"/><rect x="8" y="4" width="48" height="12" rx="6" fill="#bfdbfe"/><circle cx="32" cy="38" r="15" fill="#3b82f6"/><circle cx="32" cy="38" r="10" fill="#93c5fd"/><circle cx="16" cy="10" r="2.5" fill="#1e3a8a"/></svg></div><div id="h-k" class="ic lay"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="48" rx="8" fill="#fff"/><rect x="6" y="10" width="52" height="14" rx="7" fill="#ef4444"/><path d="M18 4v12M46 4v12" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><text x="32" y="50" font-size="22" font-family="Poppins" font-weight="700" text-anchor="middle" fill="#0f172a">??</text></svg></div><div id="h-q" class="f lay">?</div>
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  function handIn(h, x, y, t){ tl.fromTo(h, {autoAlpha:0, x:x-67+260, y:y-5+300}, {autoAlpha:1, x:x-67, y:y-5, duration:0.45, ease:'power2.out'}, t); }
+  function handTo(h, x, y, t){ tl.to(h, {x:x-67, y:y-5, duration:0.42, ease:'power2.inOut'}, t); }
+  function handOut(h, t){ tl.to(h, {autoAlpha:0, duration:0.2}, t); }
+  function press(h, r, x, y, t){ tl.to(h, {scale:0.86, duration:0.08, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, t);
+     tl.set(r, {left:x, top:y}, t-0.01);
+     tl.fromTo(r, {autoAlpha:1, scale:0.3}, {autoAlpha:0, scale:1.5, duration:0.5, ease:'power2.out'}, t); }
+  function typeIn(pre, n, t, gap){ for (var i=0;i<n;i++) tl.set(pre+i, {opacity:1}, t + i*(gap||0.07)); }
+  function hl(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.25}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function chip(s, t){ tl.fromTo(s, {autoAlpha:0, y:40, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function swap(s, t){ tl.set(s, {autoAlpha:1}, t); }
+  function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.3 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
+  function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
+  tl.fromTo('#h-a0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.00);
+  tl.fromTo('#h-a1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.25);
+  tl.fromTo('#h-a2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.55);  tl.fromTo('#h-b0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.23);
+  tl.fromTo('#h-b1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.43);
+  tl.fromTo('#h-b2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.95);
+  tl.fromTo('#h-b3', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 2.41);
+  tl.fromTo('#h-b4', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 2.73);
+  pop('#h-m', 0.35, 0.4);
+  tl.to('#h-m', {rotation:4, duration:0.08, yoyo:true, repeat:7}, 0.8);
+  pop('#h-k', 2.41, 0.4); pop('#h-q', 2.78, 0.3);
+  tl.to('#h-q', {rotation:12, duration:0.12, yoyo:true, repeat:3}, 3.08);
+  outAll(3.64);
+
+  window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

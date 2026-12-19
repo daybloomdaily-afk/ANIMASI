@@ -1,0 +1,49 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  #c-logo { position:absolute; left:0; right:0; margin:auto; top:230px; width:220px; height:220px; }
+  #c-nm { position:absolute; left:0; right:0; top:480px; text-align:center; color:#fff; font-size:96px; }
+  #c-sb { position:absolute; left:0; right:0; top:640px; text-align:center; color:#fff; font-size:64px; }
+  #c-hg { position:absolute; left:0; right:0; margin:auto; top:750px; width:max-content; background:#fde047; color:#0f172a; font-size:150px; padding:10px 60px 26px;
+     border-radius:44px; box-shadow:0 26px 60px rgba(0,0,0,.4); }
+  .pl { position:absolute; left:0; right:0; margin:auto; width:max-content; background:#fff; color:#0f172a; font-size:46px; padding:12px 36px 18px; border-radius:999px; }
+  #c-p1 { top:990px; } #c-p2 { top:1090px; font-size:38px; background:rgba(255,255,255,.18); color:#fff; }
+  #c-ck { position:absolute; left:0; right:0; top:1270px; text-align:center; color:#fde047; font-size:84px; }
+  #c-ar { position:absolute; left:0; right:0; margin:auto; top:1390px; width:120px; height:120px; }
+
+</style>
+<div id="root" data-composition-id="tutup" data-width="1080" data-height="1920" data-duration="5.05">
+<div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #8b5cf6 0%, #4c1d95 80%)"></div><img id="c-logo" class="lay" src="assets/logo.svg"><div id="c-nm" class="f lay">Laundry Beres</div><div id="c-sb" class="fm lay">Sekali bayar</div><div id="c-hg" class="f lay">Rp99.000</div><div id="c-p1" class="pl f lay">Aplikasi + panduan PDF</div><div id="c-p2" class="pl fm lay">Harga perkenalan · 100 pembeli pertama</div><div id="c-ck" class="f lay">Cek di link</div><svg id="c-ar" class="lay" viewBox="0 0 24 24"><path d="M12 3v15M5 12l7 7 7-7" stroke="#fde047" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  pop('#c-logo', 0.02, 0.3); up('#c-nm', 0.15, 40);
+  up('#c-sb', 0.10, 30);
+  tl.fromTo('#c-hg', {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.25, ease:'power4.in'}, 1.12);
+  pop('#c-p1', 1.72, 0.6); up('#c-p2', 2.12, 30);
+  pop('#c-ck', 2.42, 0.6); pop('#c-ar', 2.62, 0.5);
+  tl.to('#c-ar', {y:30, duration:0.35, yoyo:true, repeat:2, ease:'sine.inOut'}, 2.97);
+
+  window.__timelines["tutup"] = tl;
+})();
+</script>
+</template>

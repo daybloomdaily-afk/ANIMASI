@@ -1,0 +1,65 @@
+<template>
+<style>
+
+  #root { position:absolute; inset:0; overflow:hidden; }
+  .lay { position:absolute; opacity:0; visibility:hidden; }
+  .f { font-family:Poppins, sans-serif; font-weight:700; letter-spacing:-.01em; line-height:1.05; }
+  .fm { font-family:Poppins, sans-serif; font-weight:600; }
+  .c { left:0; right:0; text-align:center; }
+  .shot { position:absolute; border-radius:44px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); background:#fff; }
+  .shot img { position:absolute; left:0; top:0; width:100%; }
+
+
+  .ttl { position:absolute; left:100px; right:100px; text-align:center; color:#fff; }
+  .ttl span { display:inline-block; opacity:0; margin:0 10px; }
+  .y { color:#fde047; }
+  .ic { position:absolute; } .ic svg { width:100%; height:100%; }
+
+  #h-s1 { left:250px; top:700px; width:240px; height:240px; } #h-s2 { left:590px; top:700px; width:240px; height:240px; }
+  .lbl { position:absolute; top:950px; width:240px; text-align:center; color:#fff; font-size:40px; }
+
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.58">
+<div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #3b82f6 0%, #1e3a8a 80%)"></div><div class="ttl f" style="top:330px;font-size:104px"><span id="h-a0">Cucian</span><span id="h-a1">pelanggan</span><br><span id="h-a2" class=y>ketuker?</span></div><div class="ttl f" style="top:1150px;font-size:84px"><span id="h-b0">Urusannya</span><span id="h-b1" class=y>panjang.</span></div>
+  <div id="h-s1" class="ic lay"><svg viewBox="0 0 64 64"><path d="M22 6 8 14l5 12 7-3v35h24V23l7 3 5-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/></svg></div><div id="h-s2" class="ic lay"><svg viewBox="0 0 64 64"><path d="M22 6 8 14l5 12 7-3v35h24V23l7 3 5-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/></svg></div>
+  <div id="h-l1" class="lbl fm lay" style="left:250px">Bu Ani</div><div id="h-l2" class="lbl fm lay" style="left:590px">Pak Budi</div>
+
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  function show(s, t, d){ tl.fromTo(s, {autoAlpha:0}, {autoAlpha:1, duration:d||0.01}, t); }
+  function hide(s, t, d){ tl.to(s, {autoAlpha:0, duration:d||0.01}, t); }
+  function up(s, t, y){ tl.fromTo(s, {autoAlpha:0, y:y||60}, {autoAlpha:1, y:0, duration:0.3, ease:'power3.out'}, t); }
+  function pop(s, t, sc){ tl.fromTo(s, {autoAlpha:0, scale:sc||0.6}, {autoAlpha:1, scale:1, duration:0.32, ease:'back.out(1.7)'}, t); }
+  function slam(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.5}, {autoAlpha:1, scale:1, duration:0.22, ease:'power4.in'}, t); }
+  function out(s, t){ tl.to(s, {autoAlpha:0, y:-40, duration:0.18, ease:'power2.in'}, t); }
+  function tap(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.6}, {autoAlpha:1, scale:1, duration:0.18, ease:'power2.out'}, t);
+                      tl.to(s, {scale:0.85, duration:0.1, yoyo:true, repeat:1}, t+0.2); tl.to(s, {autoAlpha:0, duration:0.15}, t+0.55); }
+
+  function handIn(h, x, y, t){ tl.fromTo(h, {autoAlpha:0, x:x-67+260, y:y-5+300}, {autoAlpha:1, x:x-67, y:y-5, duration:0.45, ease:'power2.out'}, t); }
+  function handTo(h, x, y, t){ tl.to(h, {x:x-67, y:y-5, duration:0.42, ease:'power2.inOut'}, t); }
+  function handOut(h, t){ tl.to(h, {autoAlpha:0, duration:0.2}, t); }
+  function press(h, r, x, y, t){ tl.to(h, {scale:0.86, duration:0.08, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, t);
+     tl.set(r, {left:x, top:y}, t-0.01);
+     tl.fromTo(r, {autoAlpha:1, scale:0.3}, {autoAlpha:0, scale:1.5, duration:0.5, ease:'power2.out'}, t); }
+  function typeIn(pre, n, t, gap){ for (var i=0;i<n;i++) tl.set(pre+i, {opacity:1}, t + i*(gap||0.07)); }
+  function hl(s, t){ tl.fromTo(s, {autoAlpha:0, scale:1.25}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function chip(s, t){ tl.fromTo(s, {autoAlpha:0, y:40, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.3, ease:'back.out(2)'}, t); }
+  function swap(s, t){ tl.set(s, {autoAlpha:1}, t); }
+  function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.3 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
+  function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
+  tl.fromTo('#h-a0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.00);
+  tl.fromTo('#h-a1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.53);
+  tl.fromTo('#h-a2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.99);  tl.fromTo('#h-b0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.65);
+  tl.fromTo('#h-b1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 2.13);
+  pop('#h-s1', 0.2, 0.4); pop('#h-s2', 0.35, 0.4); up('#h-l1', 0.4, 20); up('#h-l2', 0.5, 20);
+  tl.to('#h-s1', {x:340, duration:0.5, ease:'power2.inOut'}, 1.04);
+  tl.to('#h-s2', {x:-340, duration:0.5, ease:'power2.inOut'}, 1.04);
+  tl.to(['#h-s1','#h-s2'], {rotation:10, duration:0.08, yoyo:true, repeat:5}, 1.59);
+  outAll(3.38);
+
+  window.__timelines["hook"] = tl;
+})();
+</script>
+</template>
