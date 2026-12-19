@@ -31,6 +31,22 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Kirim ke Scalev (Tahap E, butuh izin pemilik): buat produk dulu → `LAUNDRY_VARIAN_UID=variant_xxx python3 build.py` → `LAUNDRY_VARIAN_ID=<angka> python3 kirim.py` (buat halaman) → jalankan lagi `kirim.py <PAGE_ID>` supaya pixel Meta terpasang. `kirim.py` menolak jalan kalau varian masih penanda.
 - Tidak dicantumkan (belum diputuskan pemilik): garansi, layanan bantuan/chat admin, batas waktu harga perkenalan.
 
+## Tahap E: persiapan selesai (19 Des), MENUNGGU IZIN PEMILIK untuk langkah keluar
+**Sudah dikerjakan (lokal, sudah di-push):**
+- Branch digabung dengan `cool-ramanujan` (Worker live 16 Des: `/statistik`, pengaman video, 50 video pulih). Tanpa ini deploy dari branch Laundry akan menghapus fitur live. Landing `/promo` tetap versi bos (`src-bos.html`).
+- 50 video tutorial ditarik dari KV ke `paket-umkm/video-iklan/out/tutorial/` (di-ignore, hanya ada di sesi ini; sesi baru harus tarik lagi, lihat catatan 13 Des di RANGKUMAN.md). `build.py` → pengaman deploy lolos (50 mp4 + 2 PDF).
+- Aktivasi bertuliskan "Laundry Beres" kalau dibuka dari `/laundry/`; menu Lainnya → Panduan PDF (PDF terkunci cookie laundry); petunjuk HP kedua = email + nomor WA; email pengingat bayar menyebut Laundry Beres. VERSI sw `lb-2026-12-19a`.
+- Tes: tes-worker 50/50 (`cf/.dev.vars` harus SCALEV_API port 8788 untuk tes ini, 8789 untuk tes-laundry), tes-laundry 22/22, hp.spec 9/9, hitung 21/21.
+- Skrip produk: `paket-umkm/landing-laundry/buat-produk.py` (tanpa `--kirim` = hanya tampil).
+
+**Urutan langkah keluar (tiap langkah butuh izin):**
+1. Claude: `python3 buat-produk.py --kirim` → catat id produk, id varian (angka) & unique_id.
+2. Pemilik: dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Laundry Beres" (tidak ada API).
+3. Claude: `npx wrangler@4 d1 create laundry-beres` → isi `database_id` di `wrangler.toml`; `wrangler secret put LAUNDRY_VARIAN` = id varian angka.
+4. Claude: deploy Worker (`cd paket-umkm/mini && python3 build.py && cd cf && CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=bd7048aeab1ded4355d47b75596e3488 npx wrangler@4 deploy`). Menyentuh pembeli 45 Mini Apps juga; isinya = live + Laundry. Sesudahnya cek KV: 50 mp4 + PDF masih ada.
+5. Claude: `LAUNDRY_VARIAN_UID=… python3 build.py && LAUNDRY_VARIAN_ID=… python3 kirim.py` (halaman baru `miniapps.myscalev.com/laundry-beres`), lalu `kirim.py <PAGE_ID>` untuk pixel.
+6. Uji: sesi ini tidak bisa membuka *.workers.dev (diblokir proxy) → pemilik yang mencoba di HP. Pesanan uji (nama "Tes…", tidak dikirimi pengingat) dibuat dari halaman jualan; karena QRIS tidak bisa ditandai lunas manual, Claude menulis record KV `o:<nomor>` paket laundry (`tes:true`) seperti 11 Des. HP1 → huruf A, HP2 → B, HP3 → tawaran lepas HP terlama. Hapus record tes sesudahnya.
+
 ## Sebelum bisa dipakai pembeli (butuh persetujuan pemilik)
 1. Buat database D1: `npx wrangler@4 d1 create laundry-beres` → isi `database_id` di `wrangler.toml`.
 2. Buat produk "Laundry Beres" di Scalev (Tahap E) → isi ID varian ke secret `LAUNDRY_VARIAN`. (Nama produk yang mengandung "Laundry Beres" juga dikenali.)
