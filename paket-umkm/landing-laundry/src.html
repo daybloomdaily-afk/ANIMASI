@@ -108,6 +108,8 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
 .wa-link{display:block;margin-top:12px;text-align:center;font-weight:700;color:#15803d;text-decoration:none;padding:10px;border:1.5px solid #22c55e;border-radius:12px;background:#fff}
 .sb-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .sb small{display:block;font-size:.72rem;color:var(--t3)}.sb .pr{font-weight:800;color:var(--t1);font-size:1.15rem}
+.foto{max-width:560px;margin:22px auto 0}.foto img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(15,23,42,.14)}.foto figcaption{font-size:.76rem;color:var(--t3);text-align:center;margin-top:8px}
+.hero .foto{margin:0 auto}
 @media(min-width:760px){.hero .w{grid-template-columns:1.2fr 1fr}.grid{grid-template-columns:1fr 1fr}.fitur{grid-template-columns:1fr 1fr}.mode,.tipe{grid-template-columns:1fr 1fr}.f1{grid-template-columns:130px 1fr}}
 </style>
 </head><body>
@@ -126,14 +128,14 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
   <div class="harga-mini"><b>Rp99.000</b><span>sekali bayar</span><span class="label">Harga perkenalan</span></div>
   <a class="btn btn-b" href="#beli">Beli Laundry Beres<small>Link aktivasi + 2 PDF panduan dikirim ke email</small></a>
  </div>
- <div><div class="hp"><img src="/*IMG:layar-laundry-beres-1-kasir*/" alt="Layar kasir Laundry Beres" width="360" height="740"></div>
-  <p class="kecil" style="text-align:center;margin-top:8px">Tampilan asli aplikasi (data contoh)</p></div>
+ <div><figure class="foto"><img src="/*FOTO:1-hero*/" alt="HP dengan layar kasir Laundry Beres di meja laundry" width="900" height="1125"><figcaption>Ilustrasi. Layar di HP adalah tampilan asli aplikasi (data contoh).</figcaption></figure></div>
 </div></section>
 
 <section class="masalah"><div class="w">
  <span class="eb">Masalah yang sering bikin rugi</span>
  <h2>Laundry rame, <span class="v">tapi uangnya ke mana?</span></h2>
  <p class="lead">Kebanyakan laundry kecil bocor di hal-hal yang sama. Laundry Beres dibuat untuk menutup kebocoran itu satu per satu.</p>
+ <figure class="foto"><img src="/*FOTO:3-malam*/" alt="Meja laundry malam hari, buku catatan penuh coretan dan nota berserakan" width="900" height="675" loading="lazy"><figcaption>Ilustrasi.</figcaption></figure>
  <div class="grid">
   <div class="kartu"><div class="ik">🧺</div><h3>Cucian tertukar atau hilang</h3><p>Pelanggan bilang kemejanya kurang satu. Tidak ada catatan, akhirnya ganti rugi.</p><p class="jawab">→ Jumlah potong, foto, dan cek kondisi saat terima. Hitung ulang saat serah.</p></div>
   <div class="kartu"><div class="ik">⚖️</div><h3>Timbangan jadi bahan debat</h3><p>4,3 kg dicatat 4 kg oleh satu karyawan, 5 kg oleh yang lain.</p><p class="jawab">→ Tarif minimal & pembulatan baku, diatur owner, otomatis di kasir.</p></div>
@@ -142,12 +144,14 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
   <div class="kartu"><div class="ik">💸</div><h3>Uang laci tidak cocok</h3><p>Nota diubah, uang kurang, tidak ada yang tahu siapa.</p><p class="jawab">→ PIN per orang, riwayat ubah/hapus, setoran harian dengan selisih.</p></div>
   <div class="kartu"><div class="ik">📱</div><h3>Aplikasi lain bayar tiap bulan</h3><p>Biaya langganan jalan terus walau laundry sedang sepi.</p><p class="jawab">→ Sekali bayar Rp99.000. Tanpa biaya bulanan.</p></div>
  </div>
+ <figure class="foto"><img src="/*FOTO:2-modal*/" alt="Sabun, pewangi, plastik, dan gas di samping catatan modal yang harganya naik" width="900" height="1125" loading="lazy"><figcaption>Ilustrasi. Modal naik, tarif tetap: untungnya tidak kelihatan kalau tidak dihitung.</figcaption></figure>
 </div></section>
 
 <section class="alt" id="fitur"><div class="w">
  <span class="eb">Isi aplikasi</span>
  <h2>Semua yang dipakai <span class="v">tiap hari di meja kasir</span></h2>
  <p class="lead">Satu aplikasi, menu sederhana: Nota, Cucian, Tagih, Kas, Lainnya.</p>
+ <figure class="foto"><img src="/*FOTO:4-sebelum-sesudah*/" alt="Sebelum: kantong cucian bercampur tanpa label. Sesudah: tiap kantong berlabel kode nota" width="900" height="1000" loading="lazy"><figcaption>Ilustrasi. Layar di HP adalah tampilan asli aplikasi (data contoh).</figcaption></figure>
  <div class="fitur">
   <div class="f1"><img src="/*IMG:layar-laundry-beres-1-kasir*/" alt="Kasir" width="360" height="740" loading="lazy"><div><h3>Kasir</h3><ul><li>Kiloan, satuan, paket, express</li><li>Tarif minimal & pembulatan timbangan</li><li>Diskon, ongkir antar-jemput</li><li>DP / lunas / bayar nanti; tunai, transfer, QRIS</li><li>Nota WA + cetak ke printer thermal</li></ul></div></div>
   <div class="f1"><img src="/*IMG:layar-laundry-beres-2-nota*/" alt="Detail nota" width="360" height="740" loading="lazy"><div><h3>Anti tertukar</h3><ul><li>Kode nota + label kantong</li><li>Jumlah potong per jenis</li><li>Foto & cek kondisi saat terima</li><li>Status "Diambil" baru bisa setelah hitung ulang cocok</li><li>Aturan ganti rugi & 30 hari tercetak di nota</li></ul></div></div>
@@ -175,6 +179,7 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
  <span class="eb">Bonus sesuai kebutuhanmu</span>
  <h2>Termasuk di harga yang sama</h2>
  <p class="lead">Semua bonus ikut di dalam pembelian. Pilih yang paling kamu butuhkan sekarang.</p>
+ <figure class="foto"><img src="/*FOTO:5-isi-paket*/" alt="Isi paket: aplikasi di HP, video tutorial, checklist, dan poster daftar harga" width="900" height="1125" loading="lazy"><figcaption>Ilustrasi. Layar di HP adalah tampilan asli aplikasi (data contoh).</figcaption></figure>
  <div class="dapat"><b>Yang kamu dapat dalam 1 pembelian</b><div class="rak"><div><span class="ubin app"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1565c0"/><rect x="116" y="96" width="280" height="330" rx="40" fill="#fff"/><rect x="116" y="96" width="280" height="62" rx="30" fill="#bbdefb"/><circle cx="160" cy="127" r="12" fill="#1565c0"/><circle cx="200" cy="127" r="12" fill="#1565c0"/><circle cx="256" cy="290" r="98" fill="#1565c0"/><circle cx="256" cy="290" r="72" fill="#64b5f6"/><path d="M218 286l28 28 52-56" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Laundry Beres<br>(aplikasi)</span></div><div><span class="ubin" style="--u1:#0f766e;--u2:#14b8a6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span>Simulasi buka laundry</span></div><div><span class="ubin" style="--u1:#c2410c;--u2:#f59e0b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span>Kalkulator harga</span></div><div><span class="ubin" style="--u1:#be185d;--u2:#f43f5e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><span>Poster daftar harga</span></div><div><span class="ubin" style="--u1:#0369a1;--u2:#06b6d4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12l2 2 4-4"/></svg></span><span>S&amp;K siap tempel</span></div><div><span class="ubin" style="--u1:#047857;--u2:#22c55e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M5 15h14v3H5zM7 21h10"/></svg></span><span>Kartu stamp</span></div><div><span class="ubin" style="--u1:#b45309;--u2:#facc15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span>Fitur Pro</span></div><div><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PDF 1: Buka laundry</span></div><div><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PDF 2: Jalankan biar untung</span></div></div><p>Alat bonus &amp; PDF dibuka dari menu <b>Lainnya</b> di aplikasi.</p></div>
  <div class="tipe">
   <div class="kartu"><h3>Mau buka laundry</h3><p class="sub">Hitung dulu sebelum beli mesin.</p>
@@ -199,6 +204,7 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
 <section id="harga"><div class="w">
  <span class="eb">Harga</span>
  <h2>Sekali bayar, <span class="v">pakai terus</span></h2>
+ <figure class="foto"><img src="/*FOTO:6-rapi*/" alt="Rak laundry rapi, kantong berlabel siap diambil, HP di dudukan" width="900" height="1125" loading="lazy"><figcaption>Ilustrasi. Layar di HP adalah tampilan asli aplikasi (data contoh).</figcaption></figure>
  <div class="pc"><span class="label">Harga perkenalan</span>
   <div class="am">Rp99.000</div>
   <p class="kecil">Sekali bayar · tanpa biaya bulanan</p>

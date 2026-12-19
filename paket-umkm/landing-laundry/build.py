@@ -20,6 +20,12 @@ def gambar(nama, lebar=300, mutu=70):
 html = (ROOT / 'src.html').read_text()
 cache = {}
 html = re.sub(r'/\*IMG:([\w-]+)\*/', lambda m: cache.setdefault(m.group(1), gambar(m.group(1))), html)
+def foto(nama, lebar=640, mutu=70):
+    im = Image.open(ROOT / 'foto' / f'{nama}.jpg').convert('RGB')
+    im = im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=mutu)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+html = re.sub(r'/\*FOTO:([\w-]+)\*/', lambda m: foto(m.group(1)), html)
 html = re.sub(r'/\*V:(\w+)\*/', lambda m: VARIAN[m.group(1)], html)
 (ROOT / 'dist').mkdir(exist_ok=True)
 (ROOT / 'dist/landing.html').write_text(html)

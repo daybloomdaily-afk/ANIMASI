@@ -12,8 +12,15 @@ ROOT = pathlib.Path(__file__).parent
 import sys
 if '--lama' not in sys.argv:
     (ROOT / 'dist').mkdir(exist_ok=True)
-    (ROOT / 'dist/landing.html').write_text((ROOT / 'src-bos.html').read_text())
-    print('dist/landing.html <- src-bos.html'); sys.exit()
+    # 19 Des: foto LP (foto/*.jpg) disisipkan sebagai webp inline di tempat /*FOTO:nama*/
+    def foto(m, lebar=640, mutu=70):
+        im = Image.open(ROOT / 'foto' / f'{m.group(1)}.jpg').convert('RGB')
+        im = im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'WEBP', quality=mutu)
+        return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+    html = re.sub(r'/\*FOTO:([\w-]+)\*/', foto, (ROOT / 'src-bos.html').read_text())
+    (ROOT / 'dist/landing.html').write_text(html)
+    print('dist/landing.html <- src-bos.html', len(html) // 1024, 'KB'); sys.exit()
 MINI = ROOT.parent / 'mini'
 VARIAN = {'satuan': 'variant_rzJ89tRWfQOQW1cBZdGll_Pv', 'pakai': 'variant_j9p4HIkG-YwicWZCHWywA5r4',
           'resell': 'variant_wvTx2Ik_UVChw8snXxut1MY9'}
