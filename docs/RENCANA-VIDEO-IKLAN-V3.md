@@ -1,6 +1,7 @@
 # Rencana video iklan v3 (L1, L2, L3, M3), 19 Des 2026
 
-Status: KONSEP, menunggu konfirmasi pemilik. Belum ada yang dibuat. Tidak ada yang diunggah ke Meta.
+Status: L1 draf 1 SUDAH DIBUAT (`paket-umkm/iklan-v3/L1/out/L1.mp4`, 23 dtk), menunggu cek pemilik. L2, L3, M3 belum. Tidak ada yang diunggah ke Meta.
+L1: `paket-umkm/iklan-v3/L1/gen.py` → `npx --yes hyperframes@0.10.39 render -o out/L1.mp4`. Gambar layar = frame dari klip rekaman asli; adegan "nota masuk → kas tercatat" memakai rekaman layar asli (kecepatan normal, potongan 2,6 dtk) di dalam bingkai HP + kursor tangan.
 Branch: `claude/zen-curie-kh0cwk` (lanjutan dari `claude/nifty-newton-us4nsx`).
 
 ## Kenapa v1/v2 ditolak

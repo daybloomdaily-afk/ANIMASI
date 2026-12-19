@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#0f172a; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#0f172a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.96" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.000" data-duration="4.300" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="nota" data-composition-id="nota" data-composition-src="compositions/nota.html" data-start="4.300" data-duration="4.130" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="nota-ov" data-composition-id="nota-ov" data-composition-src="compositions/nota-ov.html" data-start="5.820" data-duration="2.610" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <div id="biaya" data-composition-id="biaya" data-composition-src="compositions/biaya.html" data-start="8.430" data-duration="3.990" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="laba" data-composition-id="laba" data-composition-src="compositions/laba.html" data-start="12.420" data-duration="2.600" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="impas" data-composition-id="impas" data-composition-src="compositions/impas.html" data-start="15.020" data-duration="3.540" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="tutup" data-composition-id="tutup" data-composition-src="compositions/tutup.html" data-start="18.560" data-duration="4.400" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0.000" data-duration="22.960" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:30"></div>
+      <div id="rek" style="position:absolute;left:270px;top:300px;width:540px;height:1169px;border-radius:46px;overflow:hidden;z-index:15">
+        <video id="v1" class="clip" src="assets/klip/nota-kas.mp4" data-start="5.820" data-duration="2.610" data-media-start="1.94" data-track-index="0" data-has-audio="false" data-volume="0" muted playsinline style="width:540px;height:1169px;display:block"></video>
+      </div>
+      <audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="21.46" data-volume="1" data-track-index="4"></audio>
+      <audio id="musik" class="clip" src="assets/musik.mp3" data-start="0" data-duration="22.96" data-volume="0.08" data-fade-in="0.3" data-fade-out="1.0" data-track-index="5"></audio>
+      <audio id="sfx0" class="clip" src="assets/sfx/pop.mp3" data-start="0.000" data-duration="1.18" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/pop.mp3" data-start="0.180" data-duration="1.18" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/pop.mp3" data-start="0.400" data-duration="1.18" data-volume="0.35" data-track-index="8"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/pop.mp3" data-start="0.620" data-duration="1.18" data-volume="0.35" data-track-index="9"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/pop.mp3" data-start="0.840" data-duration="1.18" data-volume="0.35" data-track-index="10"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/pop.mp3" data-start="1.060" data-duration="1.18" data-volume="0.35" data-track-index="11"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.480" data-duration="1.27" data-volume="0.55" data-track-index="12"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/pop.mp3" data-start="4.090" data-duration="1.18" data-volume="0.5" data-track-index="13"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/whoosh.mp3" data-start="5.220" data-duration="1.27" data-volume="0.35" data-track-index="14"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/klik.mp3" data-start="6.345" data-duration="0.34" data-volume="0.7" data-track-index="15"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/klik.mp3" data-start="7.345" data-duration="0.34" data-volume="0.7" data-track-index="16"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/kasir.mp3" data-start="7.630" data-duration="1.15" data-volume="0.6" data-track-index="17"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/pop.mp3" data-start="8.170" data-duration="1.18" data-volume="0.25" data-track-index="18"></audio>
+      <audio id="sfx13" class="clip" src="assets/sfx/klik.mp3" data-start="8.445" data-duration="0.34" data-volume="0.6" data-track-index="19"></audio>
+      <audio id="sfx14" class="clip" src="assets/sfx/ketik.mp3" data-start="8.490" data-duration="0.78" data-volume="0.45" data-track-index="20"></audio>
+      <audio id="sfx15" class="clip" src="assets/sfx/pop.mp3" data-start="8.910" data-duration="1.18" data-volume="0.25" data-track-index="21"></audio>
+      <audio id="sfx16" class="clip" src="assets/sfx/klik.mp3" data-start="9.185" data-duration="0.34" data-volume="0.6" data-track-index="22"></audio>
+      <audio id="sfx17" class="clip" src="assets/sfx/ketik.mp3" data-start="9.230" data-duration="0.78" data-volume="0.45" data-track-index="23"></audio>
+      <audio id="sfx18" class="clip" src="assets/sfx/pop.mp3" data-start="9.470" data-duration="1.18" data-volume="0.25" data-track-index="24"></audio>
+      <audio id="sfx19" class="clip" src="assets/sfx/klik.mp3" data-start="9.745" data-duration="0.34" data-volume="0.6" data-track-index="25"></audio>
+      <audio id="sfx20" class="clip" src="assets/sfx/ketik.mp3" data-start="9.790" data-duration="0.78" data-volume="0.45" data-track-index="26"></audio>
+      <audio id="sfx21" class="clip" src="assets/sfx/ting.mp3" data-start="10.810" data-duration="1.2" data-volume="0.5" data-track-index="27"></audio>
+      <audio id="sfx22" class="clip" src="assets/sfx/klik.mp3" data-start="12.815" data-duration="0.34" data-volume="0.6" data-track-index="28"></audio>
+      <audio id="sfx23" class="clip" src="assets/sfx/kasir.mp3" data-start="13.560" data-duration="1.15" data-volume="0.55" data-track-index="29"></audio>
+      <audio id="sfx24" class="clip" src="assets/sfx/ting.mp3" data-start="14.510" data-duration="1.2" data-volume="0.35" data-track-index="30"></audio>
+      <audio id="sfx25" class="clip" src="assets/sfx/ting.mp3" data-start="16.030" data-duration="1.2" data-volume="0.5" data-track-index="31"></audio>
+      <audio id="sfx26" class="clip" src="assets/sfx/pop.mp3" data-start="16.910" data-duration="1.18" data-volume="0.3" data-track-index="32"></audio>
+      <audio id="sfx27" class="clip" src="assets/sfx/pop.mp3" data-start="18.290" data-duration="1.18" data-volume="0.4" data-track-index="33"></audio>
+      <audio id="sfx28" class="clip" src="assets/sfx/kasir.mp3" data-start="19.170" data-duration="1.15" data-volume="0.6" data-track-index="34"></audio>
+      <audio id="sfx29" class="clip" src="assets/sfx/pop.mp3" data-start="19.170" data-duration="1.18" data-volume="0.3" data-track-index="35"></audio>
+      <audio id="sfx30" class="clip" src="assets/sfx/ting.mp3" data-start="20.730" data-duration="1.2" data-volume="0.35" data-track-index="36"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
