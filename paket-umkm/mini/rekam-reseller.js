@@ -17,7 +17,7 @@ const simpan=(dir,data)=>{fs.writeFileSync(path.join(dir,'data.json'),JSON.strin
   const logo=path.join(dir,'logo-kasir-juragan.png');
   execFileSync('python3',['-c',`from PIL import Image,ImageDraw;im=Image.new('RGB',(512,512),'#0e7490');d=ImageDraw.Draw(im);d.rounded_rectangle((40,40,472,472),90,fill='#0891b2');d.text((256,262),'KJ',fill='white',font_size=230,anchor='mm');im.save(${JSON.stringify(logo)})`]);
   const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:'light',locale:'id-ID'});
-  await p.goto(`http://localhost:${srv.address().port}/ganti-merek.html`);await p.waitForTimeout(600);
+  await p.goto(`http://localhost:${srv.address().port}/m/${require("./src/member.json").resell}/ganti-merek.html`);await p.waitForTimeout(600);
   const foto=async(langkah,jenis,sel)=>{let kotak=null;if(sel){kotak=await p.evaluate(s=>{const e=document.querySelector(s);e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}},sel)}
     await p.waitForTimeout(400);const f=String(++n).padStart(2,'0')+'.png';await p.screenshot({path:path.join(dir,f)});frames.push({img:f,langkah,kotak,jenis})};
   const label=n=>`label:has([name="${n}"])`;

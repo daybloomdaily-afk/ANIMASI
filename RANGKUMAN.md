@@ -296,3 +296,24 @@
 - Pixel 16 Des 15.00 WIB – 17 Des 11.00 WIB: PageView 25, LihatForm 5, **MulaiIsiForm 0, KlikBayar 2 = Gagal_nama 2** → orang menekan BAYAR SEKARANG tanpa mengisi apa pun lalu pergi. Bukan bug form; kemungkinan mau lihat harga/cara bayar dulu, atau belum yakin.
 - Menunggu keputusan bos: pause V3 & V4 (aturan ≥Rp15rb tanpa IC) atau pause semua iklan dulu.
 - **17 Des: SEMUA IKLAN DI-PAUSE** (bos: "pause semua dulu"). Kampanye 120251216550400069 status PAUSED (dicek; satu-satunya kampanye di akun). Iklan/ad set di dalamnya tidak diubah, tinggal nyalakan kampanye lagi kalau mau lanjut. Langkah berikut: bahas dengan bos apa yang diganti (iklan, tawaran, atau konten organik IG dulu untuk bukti/testimoni) sebelum belanja iklan lagi.
+### Update 15 Des malam (bos: "perbaiki & maksimalkan LP, cek pola kompetitor, pause kalau rugi")
+- **V9 Udah Nggak Laku (120251243744610069) di-PAUSE.** 12–15 Des: Rp40,6rb untuk 1 IC (V3 Rp5,9rb/IC). Aktif sekarang 5: V3, V4, V5, V10, Gambar 8.
+- Performa 12–15 Des: ±Rp188rb, 8 IC Meta, 7 pesanan asli, 1 lunas. Per IC stabil ±Rp18rb sejak 13 Des. Penempatan 13–15 Des: FB Reels terbaik (Rp37,9rb → 4 IC), FB Feed terboros (Rp43,9rb → 1 IC, CPM Rp113rb). Penempatan belum diubah.
+- Pixel 15 Des 07.00–22.00 WITA: LihatForm 13 → MulaiIsiForm 6 → KlikBayar 4 → **GagalValidasi 3** → PesananDibuat 1. Tidak ada pesanan baru setelah 07.58 WITA.
+- Kompetitor (imronads.my.id/jualajadeh-2, iklan lama jalan): halaman ±9.000 px (kita ±20.000), form cuma 3 isian (nama, WA, email, **tanpa ketik ulang email**), cara bayar tampil semua sebagai pilihan berlogo, ada "Rincian Pesanan" (nilai coret → total), order bump +Rp15rb (kelas), popup "X telah membeli" (tidak kita tiru).
+- **LP 418914 terkirim & dicek live (data Scalev asli, 0 error JS):**
+  1. Kolom "Ketik ulang email" DIHAPUS (pengganti: kotak "Link dikirim ke: …" + saran salah ketik domain tetap ada).
+  2. Cara bayar jadi tombol pilihan 2 kolom (DANA terpilih, ShopeePay, OVO, QRIS, VA BCA/BNI/BRI/Danamon/Mandiri), bukan dropdown.
+  3. "Rincian Pesanan" nilai paket Rp695rb, diskon −Rp596rb, total Rp99rb (ikut paket yang dipilih).
+  4. Validasi lebih longgar & jelas: nama ≥2 huruf, WA 628 + 7–12 angka, kolom yang salah diberi garis merah + digulir ke situ.
+- Tes Playwright (Scalev tiruan): isi benar → pesanan DANA ✅, WA salah → ditandai ✅, QRIS + Satuan ✅, saran email ✅.
+- **Belum dikerjakan (usulan):** order bump; versi halaman pendek ala kompetitor (A/B); keputusan FB Feed.
+- Cek berikutnya (16 Des 09.00 WITA, pengingat terjadwal): GagalValidasi turun? ada pesanan baru/lunas?
+
+### Update 16 Des dini hari: LP pendek + popup angka asli + ⚠️ insiden video member
+- Bos: order bump **tidak usah**. LP dipendekkan ikut urutan kompetitor; popup boleh asal angka asli tanpa nama, gabung data kemarin.
+- **LP 418914 live (dicek, 0 error):** tinggi 20.400 → 10.650 px. Urutan: hero → masalah → tampilan asli → 45 aplikasi → harga → form → FAQ. Dibuang: demo cara kerja, produk digital, cocok buat, 6 hal, wajar curiga, bonus (sudah tercakup di harga + Rincian Pesanan), "kalau kamu nutup". Menu atas: Tampilan · Daftar App · Harga · FAQ.
+- **Popup** (kiri bawah, tiap 18 dtk): "👀 N kunjungan ke halaman ini sejak kemarin" (muncul kalau ≥10) & "🛒 N orang checkout sejak kemarin" (≥1). Angka dari Worker `GET /statistik?hit=1` (KV `st:lh:<tgl WIB>` dihitung 1x per HP per hari; `st:co:<tgl>` = pembeli unik kemarin+hari ini dari Scalev, dihitung cron 5 menit, nama "Tes…" dilewati). Isi awal dari PageView Pixel asli: 15 Des = 88, 16 Des = 1. CSP halaman Scalev ditambah `connect_src` Worker lewat `kirim.py` (`csp_policy`).
+- **⚠️ INSIDEN:** deploy Worker (16 Des ±01.50 WIB) menghapus 50 video tutorial + 2 PDF panduan member dari situs live, karena file itu ada di .gitignore dan tidak ada di checkout sesi ini. PDF sudah dipulihkan (dari `panduan-pdf/`). **Video sedang dirender ulang** (rekam-tutorial/reseller/panduan → render-tutorial.mjs → `python3 build.py` → deploy).
+- **16 Des ±04.30 WIB: video PULIH.** 50 video dirender ulang (isi sama, durasi beda beberapa detik), `build.py`, deploy. KV dicek: 50 mp4 + 2 PDF panduan + 3 PDF bonus. `rekam-reseller.js` diperbaiki (halaman Ganti Merek sekarang di `m/<kode resell>/`). Bos sudah cek di HP: video di halaman member bisa diputar ✅ (video memang hanya di halaman member, tombol "Tonton video", bukan di dalam app).
+- Pengaman baru di `wrangler.toml` `[build]`: deploy ditolak kalau `dist` belum punya 50 mp4 + 2 PDF panduan.

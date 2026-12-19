@@ -183,6 +183,13 @@ h2{font-size:clamp(1.75rem,6.6vw,3.2rem);line-height:1.08;text-align:center;max-
 .pil label{display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;border:1.5px solid #2a2d26;background:#0b0c0a;cursor:pointer}
 .pil label:has(input:checked){border-color:var(--f);background:rgba(160,239,70,.08)}
 .pil input{accent-color:#a0ef46;width:18px;height:18px}
+.byr{grid-template-columns:1fr 1fr;gap:7px}.byr label{padding:11px 10px;text-align:left}.f .byr input{width:18px;height:18px;flex:none;padding:0;margin:0}.byr .nm{font-size:.86rem;margin:0}.byr label.lebar{grid-column:1/-1}
+.rinci{border:1px dashed #3a3e33;border-radius:11px;padding:11px 12px;font-size:.8rem;color:var(--t3)}
+.rinci b{display:block;color:#fff;font-size:.78rem;letter-spacing:.06em;margin-bottom:6px}
+.rinci div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.rinci .dsk{color:#f87171}
+.bukti{position:fixed;left:12px;bottom:96px;z-index:60;max-width:290px;display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:#fff;color:#111;font-size:.84rem;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.45);transform:translateY(14px);opacity:0;pointer-events:none;transition:.35s}
+.bukti.on{opacity:1;transform:none}.bukti i{font-style:normal;font-size:1.3rem}.bukti b{color:#111}
+.f.salah input{border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.25)}
 .pil .nm{flex:1;color:#fff;font-size:.92rem;font-weight:600}
 .pil .nm small{display:block;font-weight:400;font-size:.74rem;color:var(--t3)}
 .pil .hr{text-align:right;color:#fff;font-weight:600;font-size:.95rem}
@@ -251,14 +258,14 @@ footer a{color:var(--f)}
 .cek .ck{width:22px;height:22px;font-size:.75rem;margin-top:1px}
 .cek b{display:block;font-size:.98rem;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.emsaran[hidden]{display:none}.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;word-break:break-all}.cekemail b{color:#fff}
+.emsaran[hidden]{display:none}.emsaran{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#ffd84a}.emsaran button{background:#ffd84a;color:#111;border:0;border-radius:6px;padding:3px 10px;font-weight:800;margin-left:6px;cursor:pointer}.cekemail{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4;overflow-wrap:anywhere}.cekemail b{color:#fff}
 .tipbayar{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:#ffd84a}
 </style>
 </head><body>
 
 <nav class="nav"><div class="nav-in">
  <a class="logo" href="#"><i>✓</i>45 Apps Siap Jual</a>
- <ul><li><a href="#demo">Cara Kerja</a></li><li><a href="#masalah">Masalah</a></li><li><a href="#bonus">Bonus</a></li><li><a href="#harga">Harga</a></li></ul>
+ <ul><li><a href="#tampilan">Tampilan</a></li><li><a href="#isi">Daftar App</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">FAQ</a></li></ul>
  <a class="btn btn-v btn-sm" href="#beli">Beli Sekarang</a>
 </div></nav>
 
@@ -276,49 +283,28 @@ footer a{color:var(--f)}
  <div class="cta-w">
   <a class="btn btn-v" href="#beli">Ambil 45 Aplikasinya — Rp99.000 →</a>
   <div class="harga-h">Harga normal <s>Rp199.000</s> · <b>naik lagi 1 Januari</b></div>
-  <a class="btn btn-g" href="#demo">Lihat Cara Kerjanya</a>
+  <a class="btn btn-g" href="#tampilan">Lihat Tampilan Aslinya</a>
  </div>
  <ul class="chips">
   <li><i class="ck">✓</i><span><b>Rp99.000</b> sekali bayar</span></li><li><i class="ck">✓</i>Hak jual ulang</li><li><i class="ck">✓</i>Tanpa coding</li><li><i class="ck">✓</i>Hosting gratis</li><li><i class="ck">✓</i>Materi promosi siap pakai</li>
  </ul>
 </div></header>
 
-<section id="demo"><div class="w">
- <span class="eb">Di Balik Layar</span>
- <h2>Begini Cara 45 Aplikasi Jadi <span class="v">Merek Kamu</span></h2>
- <p class="lead">Nggak perlu ngerti kode. Isi formulir sekali, semua <b>45 aplikasi + halaman depan</b> langsung berganti nama, logo, dan nomor WA kamu.</p>
- <div class="demo" id="dm">
-  <div class="d-bar"><i></i><i></i><i></i><span>ganti-merek · <b id="dmt">Isi Merek</b></span></div>
-  <div class="d-body">
-   <ol class="steps">
-    <li><button data-s="0"><em>1</em><span>Isi Merek</span></button></li>
-    <li><button data-s="1"><em>2</em><span>Unduh ZIP</span></button></li>
-    <li><button data-s="2"><em>3</em><span>Online-kan</span></button></li>
-    <li><button data-s="3"><em>4</em><span>Siap Dijual</span></button></li>
-   </ol>
-   <div class="stage">
-    <div class="pn on"><h4>Isi sekali saja:</h4>
-     <div class="frm"><label>Nama merek<span class="inp" data-ketik="Rina Apps"></span></label><label>Nomor WhatsApp admin<span class="inp" data-ketik="0812-3456-7890"></span></label><label>Logo<span class="inp lg2"><i>R</i> logo-rina.png</span></label></div></div>
-    <div class="pn"><h4>Tekan unduh — jadi 1 file:</h4>
-     <div class="zip"><div class="zi">🗜️</div><div class="zt"><b>rina-apps.zip</b><small>45 aplikasi · halaman depan · jalan offline</small><div class="pt"><i></i></div></div><div class="ok">✓</div></div>
-     <p class="cnt">File ZIP langsung diunggah, tidak perlu diekstrak.</p></div>
-    <div class="pn"><h4>Unggah ke hosting gratis:</h4>
-     <div class="drop"><b>Cloudflare Drop</b><small>Pilih file ZIP → Accept → selesai</small><div class="url">🔗 https://rina-apps.workers.dev</div></div>
-     <p class="cnt">Ada panduan bergambar + video. Tanpa sewa server, tanpa beli domain.</p></div>
-    <div class="pn"><h4>Bagikan link ke calon pembeli:</h4>
-     <div class="chat"><p class="in">Kak, ada aplikasi kasir buat warung?</p><p class="out">Ada kak 🙏 bisa dicoba dulu di sini: rina-apps.workers.dev — 45 aplikasi usaha, jalan tanpa internet.</p><p class="in">Wah lengkap, mau yang kasir + stok ya</p></div>
-     <p class="cnt">*Contoh percakapan, bukan testimoni.</p></div>
-   </div>
-  </div>
+<section class="alt" id="masalah"><div class="w">
+ <span class="eb">Perhatikan Ini</span>
+ <h2>Jam 8 Malam. Badan Capek. <span class="v">Sisa Waktumu 1–2 Jam.</span></h2>
+ <p class="lead">Pengin punya penghasilan tambahan, tapi tiap mau mulai, pertanyaannya selalu sama:</p>
+ <div class="prob">
+  <div class="card"><div class="ic">🤔</div><h3>Mau Jualan Apa?</h3><p>Stok barang butuh modal besar. Jadi affiliate komisinya kecil dan produknya bukan punyamu.</p></div>
+  <div class="card"><div class="ic">💻</div><h3>Bikin Aplikasi Sendiri?</h3><p>Belajar coding berbulan-bulan, atau bayar programmer jutaan rupiah. Belum tentu jadi.</p></div>
+  <div class="card"><div class="ic">📣</div><h3>Promosinya Mulai Dari Mana?</h3><p>Nggak bisa desain, nggak tahu nulis caption, bingung mau posting apa.</p></div>
  </div>
- <div class="aio"><span class="tg">1 PAKET, 3 CARA JUALAN</span>
-  <div class="jalur"><div><b>🛒 Jual Satuan</b><small>1 aplikasi untuk yang butuh 1 saja</small></div><div><b>📦 Jual Bundling</b><small>Gabung beberapa app, transaksi lebih besar</small></div><div><b>🎁 Jadi Bonus</b><small>Tambahan untuk produk/jasamu</small></div></div></div>
- <div class="grid4">
-  <div class="card"><div class="ic">✅</div><h3>45 Aplikasi Sudah Jadi</h3><p>Tanpa belajar coding, tanpa sewa programmer. Sudah dites dan jalan di HP & laptop.</p></div>
-  <div class="card"><div class="ic">🏷️</div><h3>Pakai Merek Sendiri</h3><p>Nama, logo, dan tombol WA kamu. Pembelimu melihat itu produkmu.</p></div>
-  <div class="card"><div class="ic">🏪</div><h3>Pasarnya Jelas: UMKM</h3><p>Warung, olshop, kuliner, laundry, bengkel — semuanya butuh kasir, stok, dan catatan utang.</p></div>
-  <div class="card"><div class="ic">☁️</div><h3>Tanpa Biaya Server</h3><p>Aplikasi jalan di HP pembeli, bisa offline. Online-kan di hosting gratis.</p></div>
+ <div class="sol">Bagaimana kalau produknya <span class="v">sudah jadi</span>, materi promosinya <span class="v">sudah ada</span>, dan kamu tinggal jual?</div>
+ <div class="cmp">
+  <div class="no"><h3>❌ Bikin produk digital sendiri</h3><ul><li>Belajar coding / sewa programmer</li><li>Berminggu-minggu sampai jadi</li><li>Sewa server & domain tiap bulan</li><li>Bikin konten promosi dari nol</li><li>Pembeli nanya cara pakai, kamu bingung</li></ul></div>
+  <div class="ya"><h3>✅ Pakai 45 Aplikasi Siap Jual</h3><ul><li>45 aplikasi sudah jadi & sudah dites</li><li>Online hari ini, ±15 menit</li><li>Hosting gratis, tanpa server</li><li>Caption & gambar promosi siap pakai</li><li>48 video tutorial untuk pembelimu</li></ul></div>
  </div>
+ <div class="rugi" style="border-color:rgba(160,239,70,.45);background:rgba(160,239,70,.05)">Contoh hitungan sederhana: kalau kamu jual 1 aplikasi <b>Rp25.000</b>…<big style="color:var(--v)">4 pembeli = balik modal</big>Selebihnya kamu yang tentukan harga & caranya.<small>Ilustrasi harga, bukan jaminan penjualan atau penghasilan. Hasil tiap orang berbeda.</small></div>
 </div></section>
 
 <section class="alt" id="tampilan" style="padding-bottom:50px"><div class="w">
@@ -340,101 +326,11 @@ footer a{color:var(--f)}
  <div><b>45</b><small>Aplikasi siap jual</small></div><div><b>Rp99K</b><small>Sekali bayar</small></div><div><b>15 mnt</b><small>Sampai online</small></div><div><b>Rp0</b><small>Biaya server</small></div>
 </div>
 
-<section class="alt" id="masalah"><div class="w">
- <span class="eb">Perhatikan Ini</span>
- <h2>Jam 8 Malam. Badan Capek. <span class="v">Sisa Waktumu 1–2 Jam.</span></h2>
- <p class="lead">Pengin punya penghasilan tambahan, tapi tiap mau mulai, pertanyaannya selalu sama:</p>
- <div class="prob">
-  <div class="card"><div class="ic">🤔</div><h3>Mau Jualan Apa?</h3><p>Stok barang butuh modal besar. Jadi affiliate komisinya kecil dan produknya bukan punyamu.</p></div>
-  <div class="card"><div class="ic">💻</div><h3>Bikin Aplikasi Sendiri?</h3><p>Belajar coding berbulan-bulan, atau bayar programmer jutaan rupiah. Belum tentu jadi.</p></div>
-  <div class="card"><div class="ic">📣</div><h3>Promosinya Mulai Dari Mana?</h3><p>Nggak bisa desain, nggak tahu nulis caption, bingung mau posting apa.</p></div>
- </div>
- <div class="sol">Bagaimana kalau produknya <span class="v">sudah jadi</span>, materi promosinya <span class="v">sudah ada</span>, dan kamu tinggal jual?</div>
- <div class="cmp">
-  <div class="no"><h3>❌ Bikin produk digital sendiri</h3><ul><li>Belajar coding / sewa programmer</li><li>Berminggu-minggu sampai jadi</li><li>Sewa server & domain tiap bulan</li><li>Bikin konten promosi dari nol</li><li>Pembeli nanya cara pakai, kamu bingung</li></ul></div>
-  <div class="ya"><h3>✅ Pakai 45 Aplikasi Siap Jual</h3><ul><li>45 aplikasi sudah jadi & sudah dites</li><li>Online hari ini, ±15 menit</li><li>Hosting gratis, tanpa server</li><li>Caption & gambar promosi siap pakai</li><li>48 video tutorial untuk pembelimu</li></ul></div>
- </div>
- <div class="rugi" style="border-color:rgba(160,239,70,.45);background:rgba(160,239,70,.05)">Contoh hitungan sederhana: kalau kamu jual 1 aplikasi <b>Rp25.000</b>…<big style="color:var(--v)">4 pembeli = balik modal</big>Selebihnya kamu yang tentukan harga & caranya.<small>Ilustrasi harga, bukan jaminan penjualan atau penghasilan. Hasil tiap orang berbeda.</small></div>
-</div></section>
-
-<section id="digital"><div class="w">
- <span class="eb">Kenalan Dulu Sama Produknya</span>
- <h2>Ini Produk Digital <span class="v">Berlisensi Jual Ulang</span></h2>
- <p class="lead">Produk digital dijual lewat link. Nggak ada stok, nggak ada kirim paket, nggak ada retur. Satu produk bisa kamu jual ke banyak orang, berkali-kali.</p>
- <p class="lead">Sekarang orang jualan produk digital lewat sosmed: posting konten di TikTok, Instagram, atau Facebook, taruh link di bio, pembeli checkout sendiri. Masalahnya, kebanyakan yang dijual PDF yang sama, dijual ribuan orang.</p>
- <div class="cmp">
-  <div class="no"><h3>📄 Jual PDF / ebook</h3><ul><li>Dibaca sekali, lalu disimpan</li><li>Isinya bisa diringkas AI gratis</li><li>File yang sama dijual ribuan orang</li><li>Susah dibikin konten yang menarik</li><li>Harganya terus turun</li></ul></div>
-  <div class="ya"><h3>📱 Jual aplikasi</h3><ul><li>Dipakai tiap hari untuk usaha</li><li>Gunanya langsung kelihatan</li><li>Pakai nama &amp; logo merekmu sendiri</li><li>Konten gampang: rekam layar saat dipakai</li><li>Nilai jualnya lebih tinggi dari PDF</li></ul></div>
- </div>
- <div class="cek">
-  <div><i class="ck">✓</i><span><b>Boleh dijual lagi</b>Aplikasinya (hasil Ganti Merek) boleh kamu jual dengan harga bebas, ke pembeli tanpa batas jumlah.</span></div>
-  <div><i class="ck">✓</i><span><b>Boleh pakai merekmu</b>Ganti nama, logo, dan nomor WA. Di mata pembelimu, ini produkmu.</span></div>
-  <div><i class="ck">✓</i><span><b>Boleh dijual di mana saja</b>TikTok, Instagram, Facebook, WhatsApp, marketplace, atau halaman jualanmu sendiri.</span></div>
-  <div><i class="ck">✓</i><span><b>Lisensi tertulis</b>Aturan lengkapnya ada di halaman member, jadi kamu jualan dengan tenang.</span></div>
- </div>
- <div class="bukan"><h3>Yang tidak boleh (supaya pasar tetap sehat):</h3><ul>
-  <li>Menjual ulang <b>hak resell</b>-nya, alat Ganti Merek, atau materi khusus reseller.</li>
-  <li>Mengaku sebagai pembuat kode aslinya.</li>
-  <li>Menjanjikan penghasilan ke pembelimu.</li></ul></div>
-</div></section>
-
-<section id="siapa"><div class="w">
- <span class="eb">Cocok Buat Siapa</span>
- <h2>Cocok Buat Kamu Yang <span class="v">Mau Mulai Jualan Digital</span></h2>
- <div class="per">
-  <div class="card"><div class="ic">👷</div><h3>Pekerja</h3><p>Butuh penghasilan tambahan, waktunya cuma malam hari.</p></div>
-  <div class="card"><div class="ic">👩‍👧</div><h3>Ibu Rumah Tangga</h3><p>Mau usaha dari rumah tanpa stok barang.</p></div>
-  <div class="card"><div class="ic">🎓</div><h3>Mahasiswa & Pemula</h3><p>Mau belajar jualan produk digital dengan modal kecil.</p></div>
-  <div class="card"><div class="ic">🧑‍💼</div><h3>Pemilik Jasa / Agen</h3><p>Jasa desain, admin sosmed, konsultan UMKM — jadikan aplikasi ini bonus atau paket tambahan.</p></div>
- </div>
- <div class="tag3"><div><b>Pemula?</b>Bisa. Aplikasinya sudah jadi.</div><div><b>Bingung promosi?</b>Materi promosi tersedia.</div><div><b>Sibuk?</b>Cukup waktu luang.</div></div>
- <div class="bukan"><h3>Jujur aja: ini BUKAN untuk kamu kalau…</h3><ul>
-  <li>Kamu cari cara cepat kaya tanpa usaha. Kamu tetap harus menawarkan dan melayani pembeli.</li>
-  <li>Kamu mau mengaku sebagai pembuat kode aslinya, atau menjual ulang hak resell-nya.</li>
-  <li>Kamu berharap penghasilan pasti. Tidak ada yang bisa menjamin itu.</li></ul></div>
-</div></section>
-
 <section class="alt" id="isi"><div class="w">
  <span class="eb">Isi Lengkapnya</span>
  <h2>45 Aplikasi Yang <span class="v">Bisa Kamu Jual</span></h2>
  <p class="lead">Semua ikut berganti merek. Jual satuan, bundling per jenis usaha, atau semuanya sekaligus.</p>
  <div class="isi" id="daftar"></div>
-</div></section>
-
-<section id="unggul"><div class="w">
- <span class="eb">Sebelum Beli Paket Aplikasi Siap Jual</span>
- <h2>Cek 6 Hal Ini Dulu, <span class="v">Biar Nggak Nyesel</span></h2>
- <p class="lead">Banyak paket "aplikasi siap jual" beredar. Ini yang membedakan mana yang benar-benar bisa kamu jual:</p>
- <div class="cek">
-  <div><i class="ck">✓</i><span><b>Ganti merek tanpa edit kode?</b>Di sini cukup isi formulir — 45 aplikasi berganti nama, logo & WA sekaligus.</span></div>
-  <div><i class="ck">✓</i><span><b>Pembelinya jelas siapa?</b>Aplikasi usaha untuk UMKM — warung, olshop, kuliner, laundry. Pasar yang butuh tiap hari, dan banyak yang bisa kamu jangkau lewat sosmed.</span></div>
-  <div><i class="ck">✓</i><span><b>Jalan tanpa internet & tanpa biaya API?</b>Ya. Nggak ada kuota AI atau server yang bisa habis lalu aplikasinya mati.</span></div>
-  <div><i class="ck">✓</i><span><b>Ada cara online-kan yang gratis?</b>Ada panduan bergambar + video, bisa dari HP.</span></div>
-  <div><i class="ck">✓</i><span><b>Ada materi promosinya?</b>Caption + gambar promosi untuk tiap aplikasi, otomatis pakai merekmu.</span></div>
-  <div><i class="ck">✓</i><span><b>Pembelimu dibantu kalau bingung?</b>48 video tutorial pemakaian yang bisa kamu bagikan.</span></div>
- </div>
-</div></section>
-
-<section id="murah"><div class="w">
- <span class="eb">Kenapa Semurah Ini?</span>
- <h2>Wajar Kalau Kamu <span class="v">Curiga.</span> Ini Alasannya:</h2>
- <div class="murah">
-  <div class="card"><div class="ic">☁️</div><div><h3>Nggak Ada Server Mahal</h3><p>Aplikasinya jalan di HP pengguna. Kami nggak menanggung biaya server, jadi nggak perlu narik biaya bulanan.</p></div></div>
-  <div class="card"><div class="ic">🛠️</div><div><h3>Dibuat Sekali, Dipakai Banyak Reseller</h3><p>Biaya buatnya dibagi ke banyak pembeli. Makin banyak reseller, makin bisa kami jual murah.</p></div></div>
-  <div class="card"><div class="ic">🎉</div><div><h3>Harga Perkenalan Akhir Tahun</h3><p>Rp99.000 ini harga promo. <b>Mulai 1 Januari, harga kembali Rp199.000.</b></p></div></div>
- </div>
-</div></section>
-
-<section class="alt" id="bonus"><div class="w">
- <span class="eb">Bonus Untuk Kamu</span>
- <h2>Order Sebelum 1 Januari, <span class="v">Dapat 4 Bonus Ini !!</span></h2>
- <div class="bon">
-  <div class="bc"><div class="im">📣<small>BONUS #1</small></div><span class="tg">Buat yang nggak bisa bikin konten</span><h3>Materi Promosi Siap Pakai</h3><p>Caption jualan + gambar promosi untuk 45 aplikasi + poster paket, otomatis pakai nama & WA kamu. Halaman depan tokomu juga jadi halaman jualan dengan tombol WA. Tinggal posting.</p><div class="bh"><s>Rp149.000</s><b>GRATIS</b></div></div>
-  <div class="bc"><div class="im">🌐<small>BONUS #2</small></div><span class="tg">Buat yang takut ribet urusan server</span><h3>Panduan Online-kan + Video Reseller</h3><p>Langkah bergambar sampai aplikasimu punya link sendiri di hosting gratis. Bisa dari HP.</p><div class="bh"><s>Rp99.000</s><b>GRATIS</b></div></div>
-  <div class="bc"><div class="im">🎬<small>BONUS #3</small></div><span class="tg">Biar pembelimu nggak bingung</span><h3>48 Video Tutorial Pemakaian</h3><p>Video pendek cara pakai tiap aplikasi. Bagikan ke pembelimu supaya kamu nggak kewalahan menjawab pertanyaan.</p><div class="bh"><s>Rp99.000</s><b>GRATIS</b></div></div>
-  <div class="bc"><div class="im">💬<small>BONUS #4</small></div><span class="tg">Biar nggak ditinggal setelah bayar</span><h3>Panduan PDF + Asisten AI 24 Jam + Garansi Berfungsi</h3><p>Panduan lengkap dari aktivasi sampai cara nawarin ke UMKM. Bingung? Tanya Asisten AI di halaman member, kapan saja. Aplikasi error? Lapor lewat form, kami perbaiki.</p><div class="bh"><s>Rp50.000</s><b>GRATIS</b></div></div>
- </div>
- <div class="btot">Total nilai paket + bonus<strong><s>Rp695.000</s> Rp99.000</strong></div>
 </div></section>
 
 <section id="harga"><div class="w">
@@ -471,9 +367,9 @@ footer a{color:var(--f)}
   <label class="f"><span>Nama lengkap</span><input name="nama" required autocomplete="name"></label>
   <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
   <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link akses dikirim ke sini. Email & nomor WA ini dipakai untuk aktivasi, pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
-  <label class="f"><span>Ketik ulang email</span><input name="email2" type="email" required autocomplete="off" inputmode="email"><em id="emcocok" class="emsaran" hidden></em></label>
-  <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select><small id="tipbayar" class="tipbayar"></small></label>
-  <div class="total"><span>Total</span><b id="tot">-</b></div>
+  <div class="f"><span>Cara bayar</span><div class="pil byr" id="byr"><label><span class="nm">Memuat cara bayar…</span></label></div><input type="hidden" name="bayar" id="bayar"><small id="tipbayar" class="tipbayar"></small></div>
+  <div class="rinci" id="rinci"></div>
+  <div class="total"><span>Total bayar</span><b id="tot">-</b></div>
   <div id="cekemail" class="cekemail" hidden></div>
   <div id="galat" role="alert"></div>
   <button class="btn btn-v btn-b" id="kirim" type="submit">BAYAR SEKARANG<small>Pembayaran aman & dicek otomatis</small></button>
@@ -500,25 +396,13 @@ footer a{color:var(--f)}
  </div>
 </div></section>
 
-<section class="stop"><div class="w">
- <span class="eb" style="color:#f87171">Stop Sebentar.</span>
- <h2>Kalau Kamu Nutup Halaman Ini Sekarang…</h2>
- <div class="tx">
-  <p>…besok malam kamu masih nanya hal yang sama: <b>"mau jualan apa ya?"</b> Masih scroll, masih nunggu "waktu yang pas", masih belum punya produk sendiri.</p>
-  <p>Dan tanggal 1 Januari nanti, harganya sudah balik ke Rp199.000.</p>
-  <p class="q">"Harusnya dari kemarin aku mulai."</p>
-  <div class="fakta"><b>FAKTA:</b> bikin 1 aplikasi sendiri butuh belajar berbulan-bulan atau bayar programmer. Di sini 45 aplikasi + alat ganti merek + materi promosi, cukup Rp99.000 sekali bayar.</div>
-  <p style="font-size:.95rem"><b style="color:var(--v)">P.S.</b> Mulai dari satu aplikasi, tawarkan ke satu orang. Yang penting mulai.</p>
-  <div class="cta-w"><a class="btn btn-v" href="#beli">Ya, Saya Mau Mulai Sekarang — Rp99.000</a></div>
- </div>
-</div></section>
-
 <footer>
  <div>45 Aplikasi Siap Jual · Ada pertanyaan? Cek <a href="#faq">FAQ</a> di atas.</div>
  <div>Hasil tiap orang berbeda. Kami tidak menjamin penjualan, keuntungan, atau penghasilan. Angka dan percakapan di halaman ini adalah contoh tampilan atau ilustrasi.</div>
  <div>Situs ini tidak berafiliasi dengan Meta Platforms, Inc., Facebook, atau Instagram, dan tidak didukung, disponsori, atau dikelola oleh mereka.</div>
 </footer>
 
+<div class="bukti" id="bukti" aria-live="polite"><i></i><span></span></div>
 <div class="sb" id="sb"><div class="sb-in">
  <div><small>Promo akhir tahun</small><div class="pr">Rp99.000<s>Rp199.000</s></div><div class="rb" id="rb">+ Bonus Materi Promosi · GRATIS</div></div>
  <a class="btn btn-v btn-sm" href="#beli">Beli Sekarang</a>
@@ -539,17 +423,6 @@ function cd(){let d=Math.max(0,AKHIR-Date.now())/1000;const h=Math.floor(d/86400
  $('#cd2').textContent=(h?h+' hari ':'')+[d/3600,d%3600/60,d%60].map(p2).join(':')}
 cd();setInterval(cd,1000);
 
-// demo kasir otomatis
-(()=>{const bt=[...$$('.steps button')],pn=[...$$('.pn')],nm=['Isi Merek','Unduh ZIP','Online-kan','Siap Dijual'],it=[...$$('[data-ketik]')];
- let s=-1,tm,tt=[];
- function ke(i){s=i;clearTimeout(tm);tt.forEach(clearTimeout);tt=[];
-  bt.forEach((b,j)=>b.classList.toggle('on',j===i));pn.forEach((p,j)=>p.classList.toggle('on',j===i));$('#dmt').textContent=nm[i];
-  if(i===0){it.forEach(x=>{x.textContent='';x.classList.remove('ty')});let w=300;
-   it.forEach(x=>{const k=x.dataset.ketik;tt.push(setTimeout(()=>x.classList.add('ty'),w));
-    [...k].forEach((c,n)=>tt.push(setTimeout(()=>{x.textContent=k.slice(0,n+1)},w+n*80)));w+=k.length*80+200;tt.push(setTimeout(()=>x.classList.remove('ty'),w))})}
-  tm=setTimeout(()=>ke((s+1)%4),3400)}
- bt.forEach((b,j)=>b.addEventListener('click',()=>ke(j)));
- const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&s<0)ke(0)});io.observe($('#dm'));})();
 
 // daftar 45 app per kategori
 const kat={};APPS.forEach(a=>(kat[a.kategori]=kat[a.kategori]||[]).push(a));
@@ -557,10 +430,14 @@ $('#daftar').innerHTML=Object.entries(kat).map(([k,l],i)=>`<details class="kat"$
 
 // pilihan paket di form
 let pilih='resell';
-function gambarPilihan(){$('#pil').innerHTML=Object.entries(PAKET).map(([k,p])=>`<label><input type="radio" name="paket" value="${k}"${k===pilih?' checked':''}><span class="nm">${p.nama}<small>${p.ket}</small></span><span class="hr"><s>${rp(p.coret)}</s>${rp(HARGA[k])}</span></label>`).join('');
+const RINCI={resell:[['45 aplikasi + hak jual ulang',199000],['Alat Ganti Merek',99000],['Materi Promosi Siap Pakai',149000],['Panduan Online-kan + Video Reseller',99000],['48 Video Tutorial',99000],['Panduan PDF + Asisten AI + Garansi',50000]]};
+function gambarRinci(){const it=RINCI[pilih]||[[PAKET[pilih].nama,PAKET[pilih].coret]],nilai=it.reduce((a,x)=>a+x[1],0);
+ $('#rinci').innerHTML='<b>RINCIAN PESANAN</b>'+it.map(x=>`<div><span>${x[0]}</span><span>${rp(x[1])}</span></div>`).join('')+`<div class="dsk"><span>Diskon promo akhir tahun</span><span>-${rp(nilai-HARGA[pilih])}</span></div>`;
  $('#tot').textContent=rp(HARGA[pilih])}
+function gambarPilihan(){$('#pil').innerHTML=Object.entries(PAKET).map(([k,p])=>`<label><input type="radio" name="paket" value="${k}"${k===pilih?' checked':''}><span class="nm">${p.nama}<small>${p.ket}</small></span><span class="hr"><s>${rp(p.coret)}</s>${rp(HARGA[k])}</span></label>`).join('');
+ gambarRinci()}
 gambarPilihan();
-$('#pil').addEventListener('change',e=>{pilih=e.target.value;$('#tot').textContent=rp(HARGA[pilih])});
+$('#pil').addEventListener('change',e=>{pilih=e.target.value;gambarRinci()});
 
 // bar bawah + bonus bergantian
 const sb=$('#sb');addEventListener('scroll',()=>{const b=$('#beli').getBoundingClientRect();sb.classList.toggle('on',scrollY>600&&!(b.top<innerHeight&&b.bottom>0))},{passive:true});
@@ -578,11 +455,9 @@ function saranEmail(e){const i=e.lastIndexOf('@');if(i<1)return'';const d=e.slic
 function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('#cekemail');
  const upd=()=>{const e=inp.value.trim().toLowerCase().replace(/\s+/g,'');const sg=saranEmail(e);
   if(sg){sr.hidden=false;sr.innerHTML='Maksudnya <b>'+esc(sg)+'</b>? <button type="button">Ya, ganti</button>';sr.querySelector('button').onclick=()=>{inp.value=sg;upd()}}else sr.hidden=true;
-  const e2=f.email2.value.trim().toLowerCase().replace(/\s+/g,''),mc=$('#emcocok');
-  if(e2&&e2!==e){mc.hidden=false;mc.textContent='Email belum sama dengan yang di atas.'}else mc.hidden=true;
   const w=normWa(f.wa.value);
   if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link akses & pembayaran dikirim ke: <b>'+esc(e)+'</b>'+(w?'<br>📲 WhatsApp: <b>'+esc(tampilWa(w))+'</b>':'')+'<br>Pastikan dua-duanya benar sebelum bayar.'}else ck.hidden=true};
- inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.email2.addEventListener('input',upd);f.email2.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
+ inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
 // nomor WA: 08xx / +62 / 62 / 8xx -> 62xxxxxxxxx
 function normWa(x){let d=String(x||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
 const tampilWa=d=>'0'+d.slice(2).replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3');
@@ -593,14 +468,15 @@ function ambilStore(){const S=window.Scalev,d=S&&S.data&&S.data.get&&S.data.get(
 // data toko Scalev kadang belum siap saat halaman baru terbuka: tunggu dulu, jangan langsung menyerah
 function tungguStore(ms){return new Promise(res=>{const t0=Date.now();(function c(){const s=ambilStore();if(s)return res(s);if(Date.now()-t0>ms)return res(null);setTimeout(c,300)})()})}
 let siap=false;
-function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
+function siapkan(store){if(siap)return;siap=true;
  // harga asli dari Scalev (kalau beda dengan halaman, ikut Scalev)
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{for(const k in PAKET)if(PAKET[k].varian===v.uniqueId)HARGA[k]=Number(v.price)}));
  gambarPilihan();
  const EW=['dana','shopeepay','ovo','gopay','linkaja'];
  const urut=v=>EWALLET.test(v)?EW.indexOf(v):v==='qris'?10:20;
  const ops=(store.paymentMethodOptions||[]).slice().sort((a,b)=>urut(a.value)-urut(b.value));
- if(ops.length)sel.innerHTML=ops.map((o,i)=>`<option value="${esc(o.value)}"${i===0?' selected':''}>${esc(o.display)}</option>`).join('');
+ const nm=o=>({dana:'DANA',shopeepay:'ShopeePay',ovo:'OVO',qris:'QRIS'}[o.value]||String(o.display||o.value).replace(/^(.*?)\s*Virtual Account$/i,'VA $1').replace(/^Bank /i,'VA ').replace(/^VA Bank /i,'VA '));
+ if(ops.length){$('#byr').innerHTML=ops.map((o,i)=>`<label${ops.length%2&&i===ops.length-1?' class="lebar"':''}><input type="radio" name="byr" value="${esc(o.value)}"${i===0?' checked':''}><span class="nm">${esc(nm(o))}</span></label>`).join('');$('#bayar').value=ops[0].value}
  tipBayar()}
 const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
 function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
@@ -608,24 +484,23 @@ function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
   :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay/OVO kalau punya.'
   :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
 function mulaiCheckout(){
- const sel=$('#bayar'),fm=$('#form');
- sel.addEventListener('change',tipBayar);
+ const fm=$('#form');
+ $('#byr').addEventListener('change',e=>{if(e.target.name==='byr'){$('#bayar').value=e.target.value;tipBayar()}});
  pasangCekEmail();
- sel.innerHTML='<option value="">DANA / ShopeePay / OVO / QRIS / VA</option>';
+ fm.addEventListener('input',e=>{const l=e.target.closest('.f');l&&l.classList.remove('salah')});
  tungguStore(20000).then(s=>{if(s)siapkan(s)});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sekali('LihatForm');io.disconnect()}});io.observe(fm)}
  fm.addEventListener('focusin',()=>sekali('MulaiIsiForm'));
- const gagal=(alasan,t)=>{lacak('GagalValidasi',{alasan});return galat(t)};
+ const gagal=(alasan,t,kolom)=>{lacak('GagalValidasi',{alasan});if(kolom){const l=kolom.closest('.f');l&&l.classList.add('salah');kolom.scrollIntoView({block:'center'})}return galat(t)};
  fm.addEventListener('submit',async e=>{
   e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
   lacak('KlikBayar',{paket:pilih});
   const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
-  if(nama.length<3)return gagal('nama','Isi nama lengkap dulu.');
+  if(nama.length<2)return gagal('nama','Isi nama kamu dulu.',f.nama);
   const waN=normWa(wa);
-  if(!/^628\d{8,11}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
-  if(!/^\S+@\S+\.\S+$/.test(email))return gagal('email','Email belum benar. Link akses dikirim ke email ini.');
+  if(!/^628\d{7,12}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (diawali 08).',f.wa);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return gagal('email','Email belum benar. Contoh: nama@gmail.com. Link akses dikirim ke email ini.',f.email);
   {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return gagal('email_saran','Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
-  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return gagal('email2','Email yang diketik ulang belum sama. Cek lagi ya, link akses dikirim ke email ini.')}
   b.disabled=true;b.style.opacity=.7;
   const S=window.Scalev;
   if(!siap){galat('Menyiapkan pembayaran, tunggu sebentar…');const s=await tungguStore(10000);
@@ -646,6 +521,16 @@ function mulaiCheckout(){
  });
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mulaiCheckout,{once:true}):mulaiCheckout();
+// popup angka asli (tanpa nama): kunjungan & checkout sejak kemarin, dari Worker
+(()=>{const hr=new Date(Date.now()+7*36e5).toISOString().slice(0,10);let hit='0';
+ try{if(localStorage.getItem('ud_kj')!==hr){localStorage.setItem('ud_kj',hr);hit='1'}}catch(e){}
+ fetch('https://mini-apps.untungbersih.workers.dev/statistik?hit='+hit).then(r=>r.json()).then(d=>{
+  const ps=[];if(d.lihat>=10)ps.push(['👀','<b>'+d.lihat+' kunjungan</b> ke halaman ini sejak kemarin']);
+  if(d.checkout>=1)ps.push(['🛒','<b>'+d.checkout+' orang checkout</b> sejak kemarin']);
+  if(!ps.length)return;const el=$('#bukti');let i=0;
+  const tampil=()=>{const[a,t]=ps[i++%ps.length];el.querySelector('i').textContent=a;el.querySelector('span').innerHTML=t+' · promo s/d 31 Des';
+   el.classList.add('on');setTimeout(()=>el.classList.remove('on'),5500)};
+  setTimeout(()=>{tampil();setInterval(tampil,18000)},6000)}).catch(()=>{})})();
 </script>
 <script>
 // galeri berjalan: gandakan isi tiap baris supaya putarannya mulus, ketuk untuk perbesar

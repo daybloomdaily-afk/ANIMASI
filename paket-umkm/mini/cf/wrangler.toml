@@ -8,6 +8,11 @@ workers_dev = true
 [site]
 bucket = "../dist"
 
+# PENGAMAN: video (*.mp4) & PDF member tidak ada di git. Deploy dari folder tanpa file itu akan MENGHAPUS-nya dari situs live
+# (16 Des: terjadi, 50 video harus dirender ulang). Deploy ditolak kalau jumlahnya kurang.
+[build]
+command = "v=$(ls ../dist/m/v-*/*.mp4 2>/dev/null | wc -l); p=$(ls ../dist/m/*/panduan*.pdf 2>/dev/null | wc -l); if [ $v -lt 50 ] || [ $p -lt 2 ]; then echo \"STOP: video $v/50, PDF $p/2 di dist. Jalankan python3 ../build.py setelah video dirender.\"; exit 1; fi"
+
 # Daftar pesanan yang sudah aktivasi (perangkat, app pilihan Satuan).
 # Secret (wrangler secret put): RAHASIA (tanda tangan cookie), ADMIN_KUNCI (reset perangkat), SCALEV_KEY (API key Scalev).
 [[kv_namespaces]]
