@@ -28,9 +28,9 @@ binding = "AI"
 crons = ["*/5 * * * *"]
 
 # Sinkron Laundry Beres (mode tim, maks 2 HP). Tabel dibuat otomatis oleh worker.js saat pertama dipakai.
-# SEBELUM DEPLOY: buat database sekali → npx wrangler@4 d1 create laundry-beres, lalu ganti database_id di bawah.
+# Database dibuat 19 Des 2026 (npx wrangler@4 d1 create laundry-beres).
 # Secret/var tambahan: LAUNDRY_VARIAN = ID varian produk Scalev "Laundry Beres" (wrangler secret put LAUNDRY_VARIAN).
 [[d1_databases]]
 binding = "LAUNDRY_DB"
 database_name = "laundry-beres"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b6642002-2be9-4ce5-872e-5f115e59ba55"

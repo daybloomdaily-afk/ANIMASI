@@ -42,8 +42,9 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 **Progres 19 Des (pemilik: "jalankan langkah 1-4"):**
 - ✅ Langkah 1: produk Scalev **Laundry Beres** id **533755**, varian id **696615**, unique_id **`variant_zB7_WB_msOWzgvTli2Kegvcr`**, Rp99.000, digital, `self_file_urls` = `https://mini-apps.untungbersih.workers.dev/laundry/`. Belum masuk toko (langkah 2, pemilik).
 - ✅ Secret Worker `LAUNDRY_VARIAN=696615` tersimpan (kode live belum memakainya).
-- ⛔ Langkah 3 tertahan: token Cloudflare di environment **tidak punya izin D1** (Authentication error 10000; Workers & KV bisa). Pemilik perlu menambah izin **Account → D1 → Edit** pada token yang sama (dash.cloudflare.com → My Profile → API Tokens → Edit), nilai token tidak berubah.
-- ⏸ Langkah 4 (deploy) menunggu D1 supaya situs live cukup di-deploy sekali. Worker aman tanpa D1 (sinkron → 503 "Sinkron belum aktif").
+- ✅ Langkah 3: pemilik menambah izin D1 ke token `pages-deploy`. D1 `laundry-beres` id `b6642002-2be9-4ce5-872e-5f115e59ba55` (sudah di `wrangler.toml`).
+- ✅ Langkah 4: **deploy Worker versi `787f40e3`** (rollback: `npx wrangler@4 rollback b48e1a99-9f48-4c17-8fdf-30eee5cb1507` = kode lama + secret). KV dicek: 50 mp4 + 2 PDF panduan + 3 PDF bonus utuh, hanya aktivasi.html lama diganti, + 22 file Laundry. Dari luar: `/aktivasi` 200, `/statistik` 200, `/laundry/` & PDF 401 tanpa cookie (benar).
+- ⏳ Langkah 2 (pemilik): tambah produk ke toko "Apps's Store". Sesudah itu langkah 5 (kirim halaman jualan) & 6 (uji di HP pemilik).
 
 **Urutan langkah keluar (tiap langkah butuh izin):**
 1. Claude: `python3 buat-produk.py --kirim` → catat id produk, id varian (angka) & unique_id.
