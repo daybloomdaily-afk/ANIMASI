@@ -159,7 +159,7 @@ scenes["sosmed"] = (s6, d6, scene("sosmed", d6, PHONE_CSS + f"""
   #s-md img {{ position:absolute; left:0; top:0; width:100%; transform-origin:50% 40%; }}
   #s-pb {{ position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%; background:rgba(15,23,42,.65); }}
   #s-pb:after {{ content:''; position:absolute; left:58px; top:42px; border-left:52px solid #fff; border-top:33px solid transparent; border-bottom:33px solid transparent; }}
-  #s-pr {{ position:absolute; left:0; bottom:0; height:10px; width:100%; background:{ORANYE}; transform-origin:0 50%; transform:scaleX(0); }}
+  #s-pr {{ position:absolute; left:0; bottom:0; height:10px; width:100%; background:{ORANYE}; transform-origin:0 50%; }}
   #s-cp {{ padding:18px 28px; font:500 32px Inter; color:#334155; display:flex; gap:22px; align-items:center; }}
   #s-cp svg {{ width:46px; height:46px; }}
   .hh {{ position:absolute; top:1150px; width:70px; height:70px; z-index:5; }}
@@ -181,7 +181,7 @@ scenes["sosmed"] = (s6, d6, scene("sosmed", d6, PHONE_CSS + f"""
   tl.fromTo('#s-cd', {{autoAlpha:0, y:700, rotation:4}}, {{autoAlpha:1, y:0, rotation:0, duration:0.4, ease:'power3.out'}}, {max(0.02, TP - 0.1):.2f});
   handIn('#s-hn', 540, 680, {TP + 0.2:.2f}); press('#s-hn', '#s-r', 540, 680, {max(TP + 0.6, TDm - 0.05):.2f});
   tl.to('#s-pb', {{autoAlpha:0, scale:1.4, duration:0.2}}, {max(TP + 0.65, TDm):.2f}); handOut('#s-hn', {max(TP + 0.75, TDm + 0.1):.2f});
-  tl.to('#s-im', {{scale:1.15, duration:{max(0.6, TTr - TDm):.2f}, ease:'none'}}, {TDm:.2f}); tl.to('#s-pr', {{scaleX:1, duration:{max(0.6, TTr - TDm):.2f}, ease:'none'}}, {TDm:.2f});
+  tl.to('#s-im', {{scale:1.15, duration:{max(0.6, TTr - TDm):.2f}, ease:'none'}}, {TDm:.2f}); tl.fromTo('#s-pr', {{scaleX:0}}, {{scaleX:1, duration:{max(0.6, TTr - TDm):.2f}, ease:'none'}}, {TDm:.2f});
   for (var i=0;i<5;i++) tl.fromTo('#s-h'+i, {{autoAlpha:0, y:0, scale:0.5}}, {{autoAlpha:1, y:-420 - i*40, scale:1, duration:0.9, ease:'power1.out'}}, {TS - 0.05:.2f} + i*0.12);
   for (var i=0;i<5;i++) tl.to('#s-h'+i, {{autoAlpha:0, duration:0.2}}, {TS + 0.75:.2f} + i*0.12);
   tl.to('#s-cd', {{autoAlpha:0, x:-500, duration:0.3, ease:'power2.in'}}, {TTr - 0.15:.2f});
