@@ -31,3 +31,8 @@ Kedua kampanye PAUSED. Menayangkan = pemilik menyalakan kampanye di Ads Manager.
   `https://raw.githubusercontent.com/daybloomdaily-afk/ANIMASI/claude/zen-curie-kh0cwk/<path>` (repo publik).
 - Setelan materi iklan bersama: page 1477575028774205, IG 17841469931832516, CTA ORDER_NOW, url_tags UTM (lihat MATERI-IKLAN-19DES.md), Advantage+ creative OFF.
 - IDR: anggaran dikirim apa adanya (Rp25.000 = 25000).
+
+## Pembaruan (cek ulang dari Meta, awal sesi berikutnya)
+- Kedua kampanye sekarang **ACTIVE** (dinyalakan di Ads Manager, `updated_time` 2026-12-20 02:19 WITA), masing-masing Rp25.000/hari.
+- Keenam iklan M1, M2, M3, L1, L2, L3 sudah **lolos tinjauan** (effective_status ACTIVE).
+- Saat dicek baru mulai tayang: 45 Apps 4 tayangan / Rp33, Laundry Beres 1 tayangan / Rp7, belum ada klik.
