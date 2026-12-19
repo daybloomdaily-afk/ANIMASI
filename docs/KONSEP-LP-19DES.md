@@ -61,3 +61,30 @@ Isi, urutan bagian, harga, form Scalev, piksel & UTM **tidak diubah**. Yang beru
 ### Cara kerja kalau disetujui
 1. Ubah `paket-umkm/landing/src-bos.html` (CSS-nya saja + sedikit kelas), cek di HP & laptop pakai screenshot.
 2. Kirim preview (gambar + artifact) ke pemilik → setelah disetujui baru dikirim ke Scalev (`kirim.py`).
+
+---
+
+## C. Prompt foto untuk LP 45 Aplikasi (`/promo`), pola sama dengan acuan
+
+Kalimat gaya yang ditempel di akhir SETIAP prompt (lebih terang dan bersih, cocok dengan desain putih-navy-hijau):
+> photorealistic lifestyle photo, bright natural daylight, clean white and light wood interior, small touches of green plants, modern Indonesian home, realistic everyday objects, shallow depth of field, no text, no logo, no watermark
+
+Layar HP/laptop/tablet tetap **polos hijau**, nanti saya tempel layar aplikasi asli.
+
+| # | Pola acuan | Dipasang di bagian | Rasio | Prompt |
+|---|---|---|---|---|
+| 7 | Hero: tangan pegang HP | **Hero** | 4:5 | Close-up of a hand holding a smartphone with a plain green screen toward the camera, at a tidy home work desk by a window. On the light wooden desk: an open laptop with a plain green screen, a cup of coffee, a small notebook and pen, a potted plant. Calm, productive afternoon mood. |
+| 8 | Masalah: malam, capek | **Masalah** ("Jam 8 malam, badan capek") | 4:3 | An Indonesian adult sitting on a sofa at home at night after work, still in work clothes, looking tired and thoughtful at a laptop on the coffee table, a notebook beside it with scribbled ideas crossed out, a cup of tea, warm dim lamp light, a wall clock showing 8 o'clock. Realistic and respectful, not dramatic. |
+| 9 | Sebelum / sesudah (dibelah dua) | **Perbandingan** (bikin sendiri vs siap jual) | 9:10 | Split image, two halves side by side of the same home desk, same camera angle. Left half: stressful, thick programming books, tangled cables, many sticky notes, a laptop with a plain green screen, crumpled paper, an empty coffee cup, evening light. Right half: tidy and calm, a smartphone with a plain green screen on a wooden stand, a laptop with a plain green screen, a small plant, a fresh cup of coffee, bright daylight. Leave a clean empty band at the top of each half for a label. |
+| 10 | Kasus: siapa pembelinya | **Daftar 45 aplikasi** ("dikelompokkan per jenis usaha") | 1:1 | A 2x2 photo collage of Indonesian small business owners each using a smartphone with a plain green screen at work: top-left a warung grocery stall owner at the counter, top-right a laundry shop owner next to folded clothes, bottom-left a motorcycle repair shop mechanic in a clean workshop, bottom-right a home bakery owner beside boxes of cakes. Consistent warm daylight, thin white gaps between photos. |
+| 11 | Isi paket (flat lay) | **Harga / isi paket** | 4:5 | Top-down flat lay on a clean white textured surface: a smartphone with a plain green screen in the center, a laptop corner with a plain green screen, a tablet with a plain green screen styled as a video player, a small stack of printed promotional posters with blank areas, a printed checklist on a clipboard, a small notebook, a pen, a sprig of green leaves. Neat, airy, lots of empty space. |
+| 12 | Hasil: tenang, sudah jalan | **Penutup / sebelum FAQ** | 4:5 | A relaxed Indonesian woman in a simple hijab sitting at a bright tidy home desk, smiling while replying to a chat on a smartphone with a plain green screen, a laptop with a plain green screen open beside her, a cup of tea and a small plant, soft morning light. Calm, confident mood, not flashy. |
+
+---
+
+## D. Cara kirim foto
+
+- Buat dengan prompt di atas. Kirim fotonya **di chat ini**, sebutkan nomornya (1–12), boleh beberapa sekaligus.
+- Kalau satu prompt menghasilkan beberapa versi, kirim yang paling bagus saja (atau 2 untuk dipilih).
+- Saya yang menempel layar aplikasi asli di layar hijau, memberi label SEBELUM/SESUDAH (foto 4 dan 9), mengecilkan ukuran file, lalu memasangnya di halaman.
+- Di bawah setiap foto yang ada HP-nya saya beri keterangan kecil: "Ilustrasi. Tampilan asli aplikasinya ada di bawah."
