@@ -3,7 +3,7 @@
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).parent
 API, H = 'https://api.scalev.com/v3', {'Authorization': 'Bearer proxy-injected', 'Content-Type': 'application/json'}
-STORE, VARIAN = 107725, [682375, 682373]  # Resell + Satuan (Pakai Sendiri ditunda)
+STORE, VARIAN = 107725, [682374, 682375]  # Pakai Sendiri Rp99rb + Pakai Sendiri + Hak Jual Ulang Rp149rb (Satuan tidak dijual lagi, 19 Des)
 PIXEL = 64882  # id Scalev untuk pixel Meta 1486442350310288 "Mini Apps UMKM"
 html = (ROOT / 'dist/landing.html').read_text()
 # izinkan halaman mengambil angka popup (kunjungan/checkout) dari Worker kita
@@ -15,8 +15,8 @@ kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel
 kosong.update({k: {} for k in ('fb_events_onload_parameters', 'tiktok_events_onload_parameters',
                                'kwai_client_events_onload_parameters', 'kwai_server_events_onload_parameters')})
 display = {'render_mode': 'html_mode', 'html_document': html, 'csp_policy': CSP, 'gtm_id': None,
-           'meta': {'lang': 'id', 'title': '45 Aplikasi Siap Jual Atas Namamu · Promo Akhir Tahun',
-                    'description': '45 aplikasi usaha UMKM siap dijual lagi dengan merek kamu. Tanpa coding, hosting gratis, materi promosi siap pakai.'},
+           'meta': {'lang': 'id', 'title': '45 Aplikasi untuk Usahamu · Pakai Sendiri atau Jual Lagi',
+                    'description': '45 aplikasi usaha UMKM. Pakai sendiri Rp99.000 atau + hak jual ulang Rp149.000. Sekali bayar, garansi 7 hari.'},
            **kosong,
            'form_display': {'store_id': STORE, 'variant_ids': VARIAN, 'bundle_price_option_ids': [], 'after_submit_event': 'success_page',
                             'onsubmit_fb_events': [], 'onsubmit_tiktok_events': [], 'onsubmit_kwai_client_events': [], 'onsubmit_kwai_server_events': [],

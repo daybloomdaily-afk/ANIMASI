@@ -21,3 +21,26 @@ Brief: `docs/TUGAS-2026-12-19-MATERI-IKLAN.md`. Branch `claude/nifty-newton-us4n
 - Mesin/modal: [Kontan MomsMoney](https://momsmoney.kontan.co.id/news/rincian-modal-usaha-laundry-tahun-2025-yang-wajib-diketahui-pemula); [Fortune IDN franchise laundry](https://www.fortuneidn.com/business/faesal/franchise-laundry-terbaik); [UKM Indonesia](https://ukmindonesia.id/baca-deskripsi-posts/5-rekomendasi-franchise-laundry-untuk-memulai-bisnis-cuci-pakaian).
 - Sewa ruko: [Brighton Yogyakarta](https://www.brighton.co.id/disewa/ruko/yogyakarta), [Pinhome < Rp100 jt](https://www.pinhome.id/sewa/ruko/dibawah/100-juta), [Rumah123 Medan](https://www.rumah123.com/sewa/medan/medan-kota/tahunan/ruko/), [Rumah123 Palembang](https://www.rumah123.com/properti/palembang-sukarame/ruko-tengah-kota-shr3189087/).
 - Catatan: data per kota tidak seragam (sebagian iklan/blog lama). Karena itu ditulis sebagai rentang + label simulasi.
+
+## B. 45 Mini Apps (/promo) — SIAP, MENUNGGU 1 LANGKAH PEMILIK
+### B1 efek ke gerbang aktivasi Worker (dicek di `mini/cf/worker.js` sebelum mengubah)
+- `VARIAN = {682373: satuan, 682374: pakai, 682375: resell}`. Paket **pakai** sudah ada lengkap: halaman member `/m/p-p2treze33838/` (45 aplikasi, video, PDF, Asisten AI, tanpa Ganti Merek/materi penjual). Jadi:
+  - "Pakai Sendiri" Rp99.000 = varian lama **682374** (produk 526582). Harga diubah 79.000 → **99.000** (sudah, lewat API) + deskripsi "garansi berfungsi 7 hari".
+  - "Pakai Sendiri + Hak Jual Ulang" Rp149.000 = varian lama **682375** (produk Resell 526583). Ganti nama tampil + harga 149.000 **belum dijalankan** (lihat di bawah).
+  - Satuan 682373: dihapus dari halaman jualan saja. Logika satuan di Worker **tidak diubah**, pembeli Satuan lama tetap bisa aktivasi.
+- Kesimpulan: **kode Worker tidak perlu diubah dan tidak dideploy** untuk B1 (dicek dengan membaca kode; varian id dicek lebih dulu daripada nama produk, jadi ganti nama tidak berpengaruh).
+- ⛔ Pengiriman halaman ditolak Scalev: `Products contain items not available in Store Context`. Produk **Pakai Sendiri (526582) belum ada di toko "Apps's Store"** (toko hanya berisi Laundry Beres, Resell, Satuan). Tidak bisa lewat API.
+  - **Pemilik:** dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Mini Apps UMKM - Pakai Sendiri".
+  - **Lalu Claude:** `bash paket-umkm/landing/terbitkan-paket-baru.sh` (tes → ganti nama + harga Resell 149.000 → kirim /promo → cek live). Harga Resell sengaja belum diubah supaya halaman live lama tidak menampilkan Rp149.000 dengan teks lama.
+
+### B2–B8 isi halaman (sudah di `landing/src-bos.html`, tes `node landing/tes.js` 27/27)
+- B2 Judul: "45 aplikasi untuk usahamu. Pakai sendiri atau jual lagi." + 2 kartu harga (Rp99.000 / Rp149.000), tombol tiap kartu memilih paketnya di form.
+- B3 Dihapus: harga coret Rp199.000, "HEMAT 50%", hitung mundur, badge promo, "naik lagi 1 Januari", diskon di rincian pesanan, "promo s/d 31 Des" di popup.
+- B4 Garansi 7 hari (kalimat sama dengan Laundry Beres) + tombol WA 6285166662517 "Chat admin **Usaha Digital**" (harga, FAQ, footer).
+- B5 Tanpa ZIP / Netlify / Cloudflare Drop / hosting di teks jualan. Hak jual ulang dijelaskan dalam 3 poin. "hak resell" → "hak jual ulang".
+- B6 Daftar 45 aplikasi dalam 6 kelompok jenis usaha (Warung & toko 8 · Kuliner 6 · Olshop & promosi 7 · Jasa laundry/bengkel/salon/jahit/percetakan 6 · Konter/sewa/kos/kredit/ternak 5 · Semua jenis usaha 13), 1 baris fungsi per aplikasi.
+- B7 "Asisten AI: tanya-jawab cara pakai di halaman member, memakai AI dari Cloudflare, tanpa biaya tambahan (maks. 20 pertanyaan per hari)." (Workers AI kuota gratis akun Cloudflare.)
+- B8 OVO dihapus (teks + tombol bayar). Baris "Punya laundry? Ada versi lengkapnya: Laundry Beres" + link.
+- `build.py` sekarang menyalin `src-bos.html` (versi lama hanya dengan `--lama`); `kirim.py` varian [682374, 682375], judul meta baru.
+- Pratinjau tangkapan layar: `paket-umkm/landing/preview-promo-19des.jpg`.
+- Catatan: halaman member/FAQ di dalam produk masih memakai istilah "Paket Resell" dan ZIP (itu panduan teknis untuk pembeli, bukan teks jualan) — tidak diubah.

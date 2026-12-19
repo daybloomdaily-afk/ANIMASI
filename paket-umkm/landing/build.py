@@ -7,6 +7,13 @@ import base64, io, json, pathlib, re
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).parent
+# 16 Des: halaman live = versi pemilik (src-bos.html, gambar & daftar app sudah di dalamnya). Build = salin saja.
+# Versi lama (src.html + gambar inline) hanya dengan: python3 build.py --lama
+import sys
+if '--lama' not in sys.argv:
+    (ROOT / 'dist').mkdir(exist_ok=True)
+    (ROOT / 'dist/landing.html').write_text((ROOT / 'src-bos.html').read_text())
+    print('dist/landing.html <- src-bos.html'); sys.exit()
 MINI = ROOT.parent / 'mini'
 VARIAN = {'satuan': 'variant_rzJ89tRWfQOQW1cBZdGll_Pv', 'pakai': 'variant_j9p4HIkG-YwicWZCHWywA5r4',
           'resell': 'variant_wvTx2Ik_UVChw8snXxut1MY9'}
