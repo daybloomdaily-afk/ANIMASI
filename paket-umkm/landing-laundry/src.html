@@ -56,6 +56,16 @@ h3{font-size:1.08rem;color:var(--t1);line-height:1.3;margin-bottom:4px}
 .tipe h3{font-size:1.2rem}.tipe .sub{font-size:.9rem;color:var(--t3);margin-bottom:10px}
 .tipe ul{list-style:none}.tipe li{padding:8px 0;border-top:1px dashed var(--gar);font-size:.95rem}
 .tipe li b{display:block}
+.ubin{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--u1),var(--u2));box-shadow:0 6px 14px -6px var(--u1),inset 0 1px 0 rgba(255,255,255,.25)}
+.ubin svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ubin.app{background:none;box-shadow:0 6px 14px -6px #1565c0}.ubin.app svg{width:44px;height:44px;stroke:none}
+.dapat{background:#fff;border:1px solid var(--gar);border-radius:16px;padding:14px 10px 6px;margin-bottom:16px}
+.dapat>b{display:block;text-align:center;font-size:.95rem;margin-bottom:10px}
+.dapat .rak{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px}
+.dapat .rak div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:.74rem;line-height:1.2;color:var(--t2)}
+.dapat .rak .ubin{width:52px;height:52px;border-radius:15px}.dapat .rak .ubin svg{width:27px;height:27px}.dapat .rak .ubin.app svg{width:52px;height:52px}
+.dapat p{font-size:.78rem;color:var(--t3);text-align:center;margin:10px 0 6px}
+.tipe li{display:flex;gap:12px;align-items:flex-start}.tipe li>div{flex:1}
 .gb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .gb2 img{border-radius:10px;border:1px solid var(--gar)}
 /* harga */
@@ -163,21 +173,22 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
  <span class="eb">Bonus sesuai kebutuhanmu</span>
  <h2>Termasuk di harga yang sama</h2>
  <p class="lead">Semua bonus ikut di dalam pembelian. Pilih yang paling kamu butuhkan sekarang.</p>
+ <div class="dapat"><b>Yang kamu dapat dalam 1 pembelian</b><div class="rak"><div><span class="ubin app"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1565c0"/><rect x="116" y="96" width="280" height="330" rx="40" fill="#fff"/><rect x="116" y="96" width="280" height="62" rx="30" fill="#bbdefb"/><circle cx="160" cy="127" r="12" fill="#1565c0"/><circle cx="200" cy="127" r="12" fill="#1565c0"/><circle cx="256" cy="290" r="98" fill="#1565c0"/><circle cx="256" cy="290" r="72" fill="#64b5f6"/><path d="M218 286l28 28 52-56" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Laundry Beres<br>(aplikasi)</span></div><div><span class="ubin" style="--u1:#0f766e;--u2:#14b8a6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span>Simulasi buka laundry</span></div><div><span class="ubin" style="--u1:#c2410c;--u2:#f59e0b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span>Kalkulator harga</span></div><div><span class="ubin" style="--u1:#be185d;--u2:#f43f5e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><span>Poster daftar harga</span></div><div><span class="ubin" style="--u1:#0369a1;--u2:#06b6d4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12l2 2 4-4"/></svg></span><span>S&amp;K siap tempel</span></div><div><span class="ubin" style="--u1:#047857;--u2:#22c55e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M5 15h14v3H5zM7 21h10"/></svg></span><span>Kartu stamp</span></div><div><span class="ubin" style="--u1:#b45309;--u2:#facc15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span>Fitur Pro</span></div><div><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PDF 1: Buka laundry</span></div><div><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PDF 2: Jalankan biar untung</span></div></div><p>Alat bonus &amp; PDF dibuka dari menu <b>Lainnya</b> di aplikasi.</p></div>
  <div class="tipe">
   <div class="kartu"><h3>Mau buka laundry</h3><p class="sub">Hitung dulu sebelum beli mesin.</p>
    <ul>
-    <li><b>Simulasi buka laundry</b>Pilih ukuran kecil/sedang/besar, lihat perkiraan untung dan kapan modal kembali.</li>
-    <li><b>Kalkulator harga & balik modal</b>Tarif yang disarankan dari biaya bulananmu.</li>
-    <li><b>PDF Bagian 1: Buka laundry dari nol</b>Modal & mesin, lokasi, balik modal, NIB lewat OSS, harga awal, ceklis sebelum buka.</li>
-    <li><b>Poster daftar harga</b>Dibuat dari daftar harga di aplikasi, tinggal cetak.</li>
-    <li><b>S&K siap tempel</b>Aturan ganti rugi, tarif minimal, aturan 30 hari.</li>
+    <li><span class="ubin" style="--u1:#0f766e;--u2:#14b8a6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><b>Simulasi buka laundry</b>Pilih ukuran kecil/sedang/besar, lihat perkiraan untung dan kapan modal kembali.</div></li>
+    <li><span class="ubin" style="--u1:#c2410c;--u2:#f59e0b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><div><b>Kalkulator harga & balik modal</b>Tarif yang disarankan dari biaya bulananmu.</div></li>
+    <li><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b>PDF Bagian 1: Buka laundry dari nol</b>Modal & mesin, lokasi, balik modal, NIB lewat OSS, harga awal, ceklis sebelum buka.</div></li>
+    <li><span class="ubin" style="--u1:#be185d;--u2:#f43f5e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><div><b>Poster daftar harga</b>Dibuat dari daftar harga di aplikasi, tinggal cetak.</div></li>
+    <li><span class="ubin" style="--u1:#0369a1;--u2:#06b6d4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>S&K siap tempel</b>Aturan ganti rugi, tarif minimal, aturan 30 hari.</div></li>
    </ul>
    <div class="gb2"><img src="/*IMG:layar-laundry-beres-6-kalkulator*/" alt="Kalkulator harga" width="360" height="740" loading="lazy"><img src="/*IMG:layar-laundry-beres-7-poster*/" alt="Poster daftar harga" width="360" height="740" loading="lazy"></div></div>
   <div class="kartu b"><h3>Laundry sudah jalan</h3><p class="sub">Rapikan yang sudah ada, tambah pelanggan tetap.</p>
    <ul>
-    <li><b>Fitur Pro di dalam aplikasi</b>Langganan berkuota (sisa kuota & kelebihan otomatis), komplain & cuci ulang (kerugian masuk laporan), stok sabun otomatis, absensi, daftar hitam, pelanggan tidur + WA promo.</li>
-    <li><b>Kartu stamp</b>Cuci 10 kali dapat hadiah. Versi digital dan cetak.</li>
-    <li><b>PDF Bagian 2: Jalankan biar untung</b>SOP terima–serah, harga per kg, ganti rugi, komplain, langganan yang aman, promosi lokal, mengawasi karyawan.</li>
+    <li><span class="ubin" style="--u1:#b45309;--u2:#facc15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><div><b>Fitur Pro di dalam aplikasi</b>Langganan berkuota (sisa kuota & kelebihan otomatis), komplain & cuci ulang (kerugian masuk laporan), stok sabun otomatis, absensi, daftar hitam, pelanggan tidur + WA promo.</div></li>
+    <li><span class="ubin" style="--u1:#047857;--u2:#22c55e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M5 15h14v3H5zM7 21h10"/></svg></span><div><b>Kartu stamp</b>Cuci 10 kali dapat hadiah. Versi digital dan cetak.</div></li>
+    <li><span class="ubin" style="--u1:#4338ca;--u2:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b>PDF Bagian 2: Jalankan biar untung</b>SOP terima–serah, harga per kg, ganti rugi, komplain, langganan yang aman, promosi lokal, mengawasi karyawan.</div></li>
    </ul>
    <div class="gb2"><img src="/*IMG:layar-laundry-beres-5-pro*/" alt="Menu Fitur Pro" width="360" height="740" loading="lazy"><img src="/*IMG:layar-laundry-beres-4-laporan*/" alt="Laporan laba" width="360" height="740" loading="lazy"></div></div>
  </div>

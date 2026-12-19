@@ -49,7 +49,8 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - ✅ Langkah 5: halaman Scalev **id 426419** (`page_7a55189e0a44bad7`) → **https://miniapps.myscalev.com/laundry-beres**, terbit, pixel Meta 64882 (PageView/ViewContent saat buka, InitiateCheckout/AddPaymentInfo saat form). Dicek dari luar: varian asli, harga Rp99.000 dari Scalev, 8 tombol bayar (dana, shopeepay, qris, 5 VA), tanpa scroll samping, tanpa error JS.
 - Toko TIDAK punya OVO → tulisan "OVO" dihapus dari halaman Laundry. Catatan: `/promo` masih menulis "OVO" (belum diubah, menunggu pemilik).
 - Pratinjau artifact (privat): https://claude.ai/artifact/Xor8ZJfuPvzn8MtHQ9Ug6W
-- ⏳ Langkah 6: uji di HP pemilik.
+- ✅ Langkah 6 (19 Des): pemilik membuat pesanan uji **261219FDROWZE** (DANA, BELUM dibayar → Worker benar menolak "belum lunas"). Pemilik tidak punya HP kedua → Claude menguji pakai data pesanan ASLI itu (ditandai lunas hanya di tes) lewat Worker lokal: `node paket-umkm/mini/uji-pesanan-asli.js <order.json>` → **13/13**: aktivasi email+WA di HP1 (A), HP2 (B), HP3 ditawari lepas HP terlama → aktif (C), HP1 terkunci, HP2 tetap jalan, PDF terbuka, 45 Mini Apps tertutup untuk pembeli Laundry, pesanan belum bayar ditolak. Kode Worker live (787f40e3) = kode yang diuji. Catatan: pesanan uji pakai nama asli pemilik → bisa dapat email pengingat bayar (ke email pemilik sendiri).
+- ✅ Halaman jualan: deretan ikon "Yang kamu dapat dalam 1 pembelian" (aplikasi + 5 alat + Fitur Pro + 2 PDF) dan ikon berwarna di tiap baris bonus (permintaan pemilik). Sudah terkirim ke Scalev (pixel tetap 64882) + pratinjau.
 - Kirim ulang halaman sesudah ubah `src.html`: `cd paket-umkm/landing-laundry && LAUNDRY_VARIAN_UID=variant_zB7_WB_msOWzgvTli2Kegvcr python3 build.py && node tes.js && LAUNDRY_VARIAN_ID=696615 python3 kirim.py 426419`.
 
 **Urutan langkah keluar (tiap langkah butuh izin):**
