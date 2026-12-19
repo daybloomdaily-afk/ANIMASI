@@ -79,7 +79,14 @@ Pakai Sendiri Rp99.000 · + Hak Jual Ulang Rp149.000. Garansi berfungsi 7 hari.
 
 ## M1 & M2 (iklan v3, 19 Des) → https://miniapps.myscalev.com/promo
 Video: `paket-umkm/iklan-v3/M1/out/M1.mp4` (VO pria, "masih buku tulis") dan `M2/out/M2.mp4` (VO wanita, "jual aplikasi, bukan ebook").
-Status: ✅ Final dengan VO pemilik (M1 28,1 dtk, M2 25,7 dtk), **disetujui pemilik 19 Des**. Belum diunggah ke Meta.
+Status: ✅ Final dengan VO pemilik (M1 28,1 dtk, M2 25,7 dtk), **disetujui pemilik 19 Des**.
+Meta (19 Des): masuk sebagai **DRAF Ads Manager** (belum terbit, tidak tayang, tanpa biaya) di kampanye "UD - Paket Resell 45 Apps - Sales - Des26" (120251216550400069, sedang dijeda),
+ad set 120251216552310069 (InitiateCheckout). Tombol "Pesan Sekarang" → /promo, parameter UTM di atas terpasang, semua penyempurnaan Advantage+ mati.
+| | Iklan | Materi iklan | Video |
+|---|---|---|---|
+| M1 | 120251320341360069 | 1205847625382573 | 27310957595268156 |
+| M2 | 120251320341440069 | 1511134910976760 | 1204096449233220 |
+Untuk menayangkan: cek di Ads Manager → Terbitkan → nyalakan kampanye. Jangan diterbitkan tanpa izin pemilik.
 Parameter URL iklan (supaya laporan per iklan jalan, `paket-umkm/landing/laporan-utm.py`):
 `utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_content={{ad.id}}&utm_term={{adset.id}}`
 
