@@ -44,3 +44,29 @@ Brief: `docs/TUGAS-2026-12-19-MATERI-IKLAN.md`. Branch `claude/nifty-newton-us4n
 - `build.py` sekarang menyalin `src-bos.html` (versi lama hanya dengan `--lama`); `kirim.py` varian [682374, 682375], judul meta baru.
 - Pratinjau tangkapan layar: `paket-umkm/landing/preview-promo-19des.jpg`.
 - Catatan: halaman member/FAQ di dalam produk masih memakai istilah "Paket Resell" dan ZIP (itu panduan teknis untuk pembeli, bukan teks jualan) — tidak diubah.
+
+## C. Tracking & Scalev
+### C1 Purchase = 0 — PENYEBAB DITEMUKAN, perbaikan butuh 1 token dari pemilik
+Bukti:
+- Meta, dataset 1486442350310288 (12–19 Des): PageView 416, ViewContent 292, InitiateCheckout 9, AddPaymentInfo 7, PesananDibuat 5, LanjutBayar 4, **Purchase 0**. `server_last_fired_time` = 1970 → **belum pernah ada satu pun event server (Conversions API)**.
+- Scalev, pesanan lunas 261213NTFZEKD (QRIS, lunas 13 Des 05.16 UTC): `fb_pixel_ids = [1486442350310288]` tapi `is_purchase_fb = false`, `analytics_purchases = []`.
+- Scalev pixel 64882: `is_conversion_api: false`, `conversion_token: ""`.
+
+Sebab: di Scalev, Purchase dipicu oleh **perubahan status pembayaran** (toko: `non_cod_purchase_triggers` = confirmed/completed). Pembayaran QRIS/e-wallet/VA dikonfirmasi oleh webhook payment gateway di server, bukan di browser pembeli. Tanpa Conversions API, Scalev tidak punya jalur untuk mengirim Purchase ke Meta. Jalur browser hanya terjadi kalau pembeli membuka lagi halaman pesanan sesudah bayar — dan itu tidak terjadi. Halaman `/promo` dan `/laundry-beres` sama-sama terkena, karena Purchase diatur di tingkat toko + pixel, bukan per halaman. Event di halaman (PageView s.d. AddPaymentInfo) sudah benar.
+
+Perbaikan (Claude tidak bisa membuat token Meta; `purchase_tracking` di API Scalev hanya menerima Google Ads):
+1. **Pemilik** — Meta Events Manager → dataset "Mini Apps UMKM" (1486442350310288) → Pengaturan → Conversions API → **Buat token akses** → salin.
+2. **Pemilik** — Scalev → Pengaturan/Integrasi → Pixel Facebook → "Mini Apps UMKM" → nyalakan **Conversion API** → tempel token → simpan. (Jangan tempel token di chat.)
+3. **Pemilik** — Events Manager → **Uji Peristiwa (Test Events)** → salin kode tes (TEST…) → tempel di kolom "Test event code" pixel yang sama di Scalev.
+4. **Claude (sesi berikut)** — cek API: `is_conversion_api: true`, `errors: []`; buat pesanan uji kecil (atau minta pemilik membayar pesanan uji) → lihat Purchase "Server" muncul di Test Events + `server_last_fired_time` berubah. Sesudah lulus, hapus kode tes.
+- Catatan: Purchase lama (13 Des) tidak bisa dikirim ulang lewat Scalev.
+
+### C2 Pengingat bayar otomatis — TIDAK BISA lewat API, langkah manual
+- Template "Welcome" + "Follow Up 1–4" sudah ada di toko, tapi semuanya `trigger: change_status` tanpa status/jam, `is_using_waba: false` → hanya template chat manual (admin menekan kirim). API tidak punya endpoint untuk mengatur jadwalnya.
+- Pengingat WA otomatis toko (`is_whatsapp_payment_d1_fu / d2_fu / last_fu`) masih mati. Percobaan menyalakan lewat API dibatalkan oleh pengaman otomatis sesi ini, karena mengirim WA ke pembeli dan bisa memotong saldo. Akun WABA: belum ada (`waba-accounts` kosong).
+- Langkah manual (pemilik, dashboard Scalev):
+  1. Toko "Apps's Store" → **Pengaturan → Notifikasi / Follow Up**.
+  2. Nyalakan **Follow Up pembayaran H+1, H+2, dan terakhir** (WhatsApp). Kalau diminta, pilih pengirim Scalev atau sambungkan WABA, lalu cek biaya per pesan.
+  3. Kalau mau memakai template "Follow Up 1–4": buka tiap template → isi pemicu **"jam/hari setelah pesanan"** (usul: FU1 1 jam, FU2 1 hari, FU3 2 hari, FU4 3 hari) + status **Pending/Belum bayar** → simpan.
+  4. Uji: buat pesanan dengan nomor WA sendiri, jangan bayar, lalu tunggu pesannya.
+- Sudah jalan tanpa Scalev: **email pengingat bayar** dari Worker (1 jam + 24 jam setelah pesan, lewat Apps Script Gmail; live sejak 15 Des).
