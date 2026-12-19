@@ -2,32 +2,31 @@
 
 Status: **KONSEP, menunggu konfirmasi pemilik.** Belum ada perubahan di halaman live.
 
-Catatan: halaman contoh `day-bloom.orderhero.id/page/paket-dapur-lengkap` tidak bisa dibuka dari sesi cloud
-(alamatnya diblokir jaringan sesi). Prompt di bawah memakai gaya umum halaman jualan produk digital:
-mockup HP/laptop yang rapi, foto suasana usaha yang nyata, dan latar terang.
-Kalau gaya contoh berbeda, kirim screenshot halamannya dan prompt-nya saya sesuaikan.
+Acuan: `day-bloom.orderhero.id/page/paket-dapur-lengkap` (sudah dibaca langsung, 19 Des).
+Polanya: 6 foto realistis bernuansa hangat, cahaya alami, meja kayu, ubin hijau, barang nyata di sekitar HP.
+Di bawah foto HP ada keterangan kecil "Ilustrasi. Tampilan asli aplikasinya ada di bawah."
 
 ---
 
-## A. Prompt foto untuk LP Laundry Beres (`/laundry-beres`)
+## A. Prompt foto untuk LP Laundry Beres (`/laundry-beres`), meniru pola halaman acuan
 
-Pakai di Gemini / ChatGPT / Midjourney. Semua rasio **4:5 (1080×1350)** kecuali yang ditulis lain.
-Layar HP di foto dibuat **polos hijau** (green screen). Nanti screenshot aplikasi asli saya tempel di layarnya,
-supaya tampilan aplikasinya tidak dikarang AI.
+Pakai di Gemini / ChatGPT / Midjourney. Layar HP/tablet di foto dibuat **polos hijau** (green screen),
+lalu saya tempel screenshot asli Laundry Beres. Jadi tampilan aplikasinya asli, bukan karangan AI.
 
-Kalimat gaya yang ditempel di akhir setiap prompt:
-> photorealistic, natural soft daylight, clean bright tones, shallow depth of field, Indonesian small business, no text, no logo, no watermark
+Kalimat gaya yang ditempel di akhir SETIAP prompt (sama seperti foto acuan):
+> photorealistic lifestyle photo, warm natural window light, wooden counter, soft green tiles, cozy and tidy small Indonesian home business, realistic everyday objects, shallow depth of field, no people's faces unless described, no text, no logo, no watermark
 
-| # | Dipasang di bagian | Prompt |
-|---|---|---|
-| 1 | **Hero** (paling atas) | A smiling Indonesian woman in her 30s, wearing a simple hijab and apron, standing behind the counter of a small, tidy neighborhood laundry shop, holding a smartphone toward the camera with a plain green screen. Behind her: neatly folded clothes in clear plastic bags on shelves, a digital weighing scale, two front-load washing machines. Warm, trustworthy mood. |
-| 2 | **Masalah** ("Laundry rame, tapi uangnya ke mana?") | A tired Indonesian laundry owner sitting at a cluttered counter at night, looking confused at a messy handwritten notebook and scattered paper receipts, a calculator, piles of unlabeled laundry bags behind him. Dim warm lamp light, slightly stressed mood, still realistic and respectful. |
-| 3 | **Anti tertukar** | Close-up of hands attaching a small printed label with a code number to a clear plastic laundry bag of folded clothes, a thermal receipt printer and a smartphone with a plain green screen on the counter next to it. Clean bright counter, top-down 45-degree angle. |
-| 4 | **Kabar WA & tagih** | An Indonesian young man picking up his laundry at a small laundry shop counter, looking at his phone and smiling, the shop owner handing him a neatly packed laundry bag. Bright friendly mood, focus on the handover moment. |
-| 5 | **Laporan laba** | A laundry shop owner sitting relaxed at a clean desk in the corner of the shop, holding a tablet with a plain green screen, a cup of tea beside it, washing machines softly blurred in the background. Calm, in-control mood, evening light. |
-| 6 | **Bonus / harga** (rasio 1:1) | Flat lay on a light grey surface: a smartphone and a small tablet both with plain green screens, a thermal receipt roll, a small laundry tag, a folded white towel, a few clothespins. Minimal, neat, lots of empty space. |
+| # | Pola di acuan | Dipasang di bagian | Rasio | Prompt |
+|---|---|---|---|---|
+| 1 | Hero: tangan pegang HP di dapur | **Hero** | 4:5 | Close-up of a hand holding a smartphone with a plain green screen, tilted slightly toward the camera, inside a small neighborhood laundry shop. On the wooden counter: a stack of neatly folded clothes in clear plastic bags, a digital laundry weighing scale, a small thermal receipt printer. Background softly blurred: two front-load washing machines, shelves of packed laundry, green tiled wall, a potted plant. |
+| 2 | Kasus: belanjaan + daftar harga dicoret | **Masalah** ("uangnya ke mana?") | 4:5 | On a wooden counter: a laundry basket filled with a big bottle of detergent, softener refills, a pack of clear plastic laundry bags, a gas canister for the dryer, and an electricity token receipt. Next to it, a handwritten note titled "Modal" listing Sabun, Pewangi, Plastik, Gas, Listrik with old prices crossed out and higher prices written next to them, a blue pen on top. |
+| 3 | Masalah: meja malam berantakan | **Masalah / rasa sakit** | 4:3 | A laundry shop counter at night under a warm lamp: an open notebook full of crossed-out handwritten order notes, scattered small paper laundry tickets, a calculator, a glass of iced tea, a pile of unlabeled laundry bags in the background, a smartphone with a plain green screen lying among the papers. Slightly tired, messy mood. |
+| 4 | Sebelum / sesudah (dibelah dua) | **Anti tertukar** | 9:10 | Split image, two halves side by side of the same small laundry shop counter. Left half: messy, piles of unlabeled plastic laundry bags mixed together, handwritten scraps of paper, clothes spilling out. Right half: tidy, each laundry bag neatly packed with a small printed code label, a smartphone with a plain green screen on a wooden stand, a receipt printer. Same camera angle both sides. Leave a clean empty band at the top of each half for a label. |
+| 5 | Isi paket (flat lay) | **Bonus / isi paket** | 4:5 | Top-down flat lay on a light cream textured surface: a smartphone with a plain green screen in the center, a tablet with a plain green screen showing as a video player, a printed checklist clipped to a small board, a printed price-list poster, a roll of thermal receipt paper, a few laundry code tags, a folded white towel and two wooden clothespins. Neat, airy, lots of empty space. |
+| 6 | Hasil: tempat rapi, pesanan siap | **Penutup / harga** | 4:5 | A bright, tidy small laundry shop in the afternoon: rows of neatly packed laundry bags with printed labels on wooden shelves, marked ready for pickup, a smartphone with a plain green screen on a wooden stand on the counter, a wall calendar 2027, green tiled wall, a potted plant, warm calm mood. |
 
-Setelah fotonya jadi: kirim/unggah ke repo (mis. `paket-umkm/landing-laundry/foto/`), nanti saya tempel layar aplikasi + pasang di halaman.
+Label "SEBELUM" / "SESUDAH" di foto 4 saya tambahkan sendiri saat memasang (jangan minta AI menulis teks, hasilnya sering salah eja).
+Setelah fotonya jadi: unggah ke `paket-umkm/landing-laundry/foto/` (nama 1-hero, 2-modal, 3-malam, 4-sebelum-sesudah, 5-isi-paket, 6-rapi), nanti saya tempel layar aplikasi + pasang di halaman.
 
 ---
 
@@ -56,7 +55,8 @@ Isi, urutan bagian, harga, form Scalev, piksel & UTM **tidak diubah**. Yang beru
 5. **Galeri tampilan aplikasi**: tetap berjalan, bingkai HP putih dengan bayangan.
 6. **Kotak harga**: pita navy, paket "+ Hak Jual Ulang" diberi lencana kuning "Paling Laris" dan garis hijau.
 7. **Form beli & FAQ**: putih bersih, kolom isian abu muda, tombol bayar hijau penuh lebar.
-8. Huruf tetap seperti sekarang (tanpa unduhan font baru) supaya halaman tetap ringan.
+8. Seperti halaman acuan: foto suasana besar dengan sudut membulat, keterangan kecil di bawahnya, judul tebal rata kiri, paragraf lega.
+9. Huruf tetap seperti sekarang (tanpa unduhan font baru) supaya halaman tetap ringan.
 
 ### Cara kerja kalau disetujui
 1. Ubah `paket-umkm/landing/src-bos.html` (CSS-nya saja + sedikit kelas), cek di HP & laptop pakai screenshot.
