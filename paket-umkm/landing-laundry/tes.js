@@ -29,18 +29,22 @@ const TIRUAN = `window.__pesanan=[];window.Scalev={data:{get:()=>({store:{produc
   cek('semua tombol beli menuju form #beli', ke.length >= 3 && ke.every(h => h === '#beli'), ke.join(','));
   await p.click('.hero .btn'); await p.waitForTimeout(1500);
   cek('tombol hero menggulir ke form', await p.evaluate(() => { const r = document.querySelector('#form').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
-  cek('e-wallet DANA jadi pilihan pertama', await p.$eval('#bayar', s => s.value) === 'dana');
+  cek('e-wallet DANA jadi pilihan pertama', await p.$eval('#bayar', s => s.value) === 'dana' && await p.$eval('#byr input:checked', i => i.value) === 'dana');
+  cek('cara bayar berupa 3 tombol', (await p.$$('#byr input[type=radio]')).length === 3);
   // validasi
   await p.fill('[name=nama]', 'Bu Rina'); await p.fill('[name=wa]', '0812'); await p.click('#kirim');
   cek('WA salah ditolak', (await p.textContent('#galat')).includes('WhatsApp'));
-  await p.fill('[name=wa]', '0812-3456-7890'); await p.fill('[name=email]', 'rina@gmial.com'); await p.fill('[name=email2]', 'rina@gmial.com');
+  cek('pesan salah muncul di bawah kolom WA', (await p.textContent('input[name=wa] ~ .pesan')).includes('WhatsApp'));
+  cek('tidak ada kolom ketik ulang email', !(await p.$('[name=email2]')));
+  await p.fill('[name=wa]', '0812-3456-7890'); await p.fill('[name=email]', 'rina@gmial.com');
   await p.click('#kirim');
   cek('salah ketik email disarankan', (await p.textContent('#galat')).includes('gmail.com'));
-  await p.click('#emsaran button'); await p.fill('[name=email2]', 'rina@gmail.co'); await p.click('#kirim');
-  cek('ketik ulang email beda ditolak', (await p.textContent('#galat')).includes('belum sama'));
-  await p.fill('[name=email2]', 'rina@gmail.com'); await p.click('#kirim'); await p.waitForTimeout(400);
+  await p.click('#emsaran button');
+  await p.click('#byr label:has(input[value=qris])'); cek('pilih QRIS mengganti cara bayar', await p.$eval('#bayar', s => s.value) === 'qris' && (await p.textContent('#tipbayar')).includes('QRIS'));
+  await p.click('#byr label:has(input[value=dana])');
+  await p.click('#kirim'); await p.waitForTimeout(400);
   const ps = await p.evaluate(() => window.__pesanan); if (!ps.length) console.log('galat:', await p.textContent('#galat'), await p.$eval('#bayar', s => s.value));
-  cek('pesanan dibuat ke varian Laundry Beres', ps.length === 1 && ps[0].items[0].variantUniqueId === 'variant_BELUM_ADA' && ps[0].customer.email === 'rina@gmail.com' && ps[0].paymentMethod === 'dana', JSON.stringify(ps));
+  cek('pesanan dibuat ke varian Laundry Beres', ps.length === 1 && ps[0].items[0].variantUniqueId === (process.env.LAUNDRY_VARIAN_UID || 'variant_BELUM_ADA') && ps[0].customer.email === 'rina@gmail.com' && ps[0].paymentMethod === 'dana', JSON.stringify(ps));
   cek('diarahkan ke halaman bayar', (await p.evaluate(() => location.hash)) === '#bayar');
   cek('tanpa error JS', !err.length, err.join(' | '));
   // tangkapan layar untuk pemilik

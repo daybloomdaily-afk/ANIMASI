@@ -31,7 +31,7 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Kirim ke Scalev (Tahap E, butuh izin pemilik): buat produk dulu → `LAUNDRY_VARIAN_UID=variant_xxx python3 build.py` → `LAUNDRY_VARIAN_ID=<angka> python3 kirim.py` (buat halaman) → jalankan lagi `kirim.py <PAGE_ID>` supaya pixel Meta terpasang. `kirim.py` menolak jalan kalau varian masih penanda.
 - Tidak dicantumkan (belum diputuskan pemilik): garansi, layanan bantuan/chat admin, batas waktu harga perkenalan.
 
-## Tahap E: persiapan selesai (19 Des), MENUNGGU IZIN PEMILIK untuk langkah keluar
+## Tahap E: langkah 1–5 selesai (19 Des), tinggal langkah 6 (uji di HP pemilik)
 **Sudah dikerjakan (lokal, sudah di-push):**
 - Branch digabung dengan `cool-ramanujan` (Worker live 16 Des: `/statistik`, pengaman video, 50 video pulih). Tanpa ini deploy dari branch Laundry akan menghapus fitur live. Landing `/promo` tetap versi bos (`src-bos.html`).
 - 50 video tutorial ditarik dari KV ke `paket-umkm/video-iklan/out/tutorial/` (di-ignore, hanya ada di sesi ini; sesi baru harus tarik lagi, lihat catatan 13 Des di RANGKUMAN.md). `build.py` → pengaman deploy lolos (50 mp4 + 2 PDF).
@@ -44,7 +44,13 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - ✅ Secret Worker `LAUNDRY_VARIAN=696615` tersimpan (kode live belum memakainya).
 - ✅ Langkah 3: pemilik menambah izin D1 ke token `pages-deploy`. D1 `laundry-beres` id `b6642002-2be9-4ce5-872e-5f115e59ba55` (sudah di `wrangler.toml`).
 - ✅ Langkah 4: **deploy Worker versi `787f40e3`** (rollback: `npx wrangler@4 rollback b48e1a99-9f48-4c17-8fdf-30eee5cb1507` = kode lama + secret). KV dicek: 50 mp4 + 2 PDF panduan + 3 PDF bonus utuh, hanya aktivasi.html lama diganti, + 22 file Laundry. Dari luar: `/aktivasi` 200, `/statistik` 200, `/laundry/` & PDF 401 tanpa cookie (benar).
-- ⏳ Langkah 2 (pemilik): tambah produk ke toko "Apps's Store". Sesudah itu langkah 5 (kirim halaman jualan) & 6 (uji di HP pemilik).
+- ✅ Langkah 2: pemilik menambah produk ke toko "Apps's Store".
+- ✅ Form halaman jualan disamakan dengan `/promo` (pemilik: "samakan form kalau lebih bagus"): tanpa ketik ulang email, cara bayar = tombol radio, pesan salah per kolom, isian tersimpan (`lb:isian`), event `Gagal_*`. Rincian diskon `/promo` TIDAK dibawa (harga coret). Tes landing 23/23.
+- ✅ Langkah 5: halaman Scalev **id 426419** (`page_7a55189e0a44bad7`) → **https://miniapps.myscalev.com/laundry-beres**, terbit, pixel Meta 64882 (PageView/ViewContent saat buka, InitiateCheckout/AddPaymentInfo saat form). Dicek dari luar: varian asli, harga Rp99.000 dari Scalev, 8 tombol bayar (dana, shopeepay, qris, 5 VA), tanpa scroll samping, tanpa error JS.
+- Toko TIDAK punya OVO → tulisan "OVO" dihapus dari halaman Laundry. Catatan: `/promo` masih menulis "OVO" (belum diubah, menunggu pemilik).
+- Pratinjau artifact (privat): https://claude.ai/artifact/Xor8ZJfuPvzn8MtHQ9Ug6W
+- ⏳ Langkah 6: uji di HP pemilik.
+- Kirim ulang halaman sesudah ubah `src.html`: `cd paket-umkm/landing-laundry && LAUNDRY_VARIAN_UID=variant_zB7_WB_msOWzgvTli2Kegvcr python3 build.py && node tes.js && LAUNDRY_VARIAN_ID=696615 python3 kirim.py 426419`.
 
 **Urutan langkah keluar (tiap langkah butuh izin):**
 1. Claude: `python3 buat-produk.py --kirim` → catat id produk, id varian (angka) & unique_id.
@@ -68,7 +74,7 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Tinjauan akhir: self-review (tanpa reviewer terpisah).
 
 ## Langkah berikutnya
-- Tahap E (produk Scalev + kirim halaman jualan + deploy Worker) — lihat rencana. Semua langkah Tahap E keluar ke layanan luar: tanya pemilik dulu. PDF ikut di pesan setelah bayar (Tahap E).
+- Tahap E langkah 6: uji pembelian + aktivasi di HP pemilik (lihat urutan di atas). Sesudah lulus: iklan / promosi (tanya pemilik).
 - Setiap ubah file aplikasi: naikkan `VERSI` di `laundry/sw.js` (sekarang `lb-2026-12-17b`) lalu `python3 build.py`.
 
 ## Cara lanjut di sesi baru

@@ -75,6 +75,9 @@ h3{font-size:1.08rem;color:var(--t1);line-height:1.3;margin-bottom:4px}
 .emsaran{display:block;font-style:normal;font-size:.85rem;color:var(--or);margin-top:4px}.emsaran[hidden]{display:none}
 .emsaran button{font:inherit;font-weight:700;color:var(--h);background:none;border:0;text-decoration:underline;cursor:pointer}
 .tipbayar{color:var(--h)!important}
+.byr{display:grid;grid-template-columns:1fr 1fr;gap:7px}.byr label{display:flex;align-items:center;gap:8px;padding:11px 10px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;cursor:pointer}.byr label:has(input:checked){border-color:var(--h2);background:var(--hl)}.f .byr input{width:18px;height:18px;flex:none;padding:0;margin:0;accent-color:var(--h)}.byr .nm{font-size:.88rem;font-weight:600;color:var(--t1);margin:0}.byr label.lebar{grid-column:1/-1}
+.f.salah input{border-color:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.2)}.f.betul input{border-color:#22c55e}
+.f .pesan{display:block;margin-top:6px;color:#b91c1c;font-size:.84rem;font-style:normal}.f .pesan:empty{display:none}
 .total{display:flex;justify-content:space-between;font-size:1.1rem;padding:10px 0;border-top:1px solid var(--gar);margin:6px 0 10px}.total b{font-size:1.3rem}
 .cekemail{background:var(--hl);border:1px solid #99f6e4;border-radius:10px;padding:10px;font-size:.88rem;margin-bottom:10px}
 #galat{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:10px;font-size:.9rem;margin-bottom:10px}
@@ -194,7 +197,7 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
    <li><b>2 PDF panduan</b>: buka laundry dari nol & jalankan biar untung</li>
   </ul>
   <a class="btn btn-b" href="#beli">Beli Sekarang — Rp99.000<small>Link aktivasi + PDF dikirim ke email</small></a>
-  <p class="tr">🔒 DANA, ShopeePay, OVO, QRIS & virtual account · Dicek otomatis</p>
+  <p class="tr">🔒 DANA, ShopeePay, QRIS & virtual account · Dicek otomatis</p>
  </div>
 </div></section>
 
@@ -206,13 +209,12 @@ footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3)
   <label class="f"><span>Nama lengkap</span><input name="nama" required autocomplete="name"></label>
   <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
   <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link aktivasi & PDF dikirim ke sini. Pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
-  <label class="f"><span>Ketik ulang email</span><input name="email2" type="email" required autocomplete="off" inputmode="email"><em id="emcocok" class="emsaran" hidden></em></label>
-  <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select><small id="tipbayar" class="tipbayar"></small></label>
+  <div class="f"><span>Cara bayar</span><div class="byr" id="byr"><label class="lebar"><span class="nm">Memuat cara bayar…</span></label></div><input type="hidden" name="bayar" id="bayar"><small id="tipbayar" class="tipbayar"></small></div>
   <div class="total"><span>Total</span><b id="tot">Rp99.000</b></div>
   <div id="cekemail" class="cekemail" hidden></div>
   <div id="galat" role="alert"></div>
   <button class="btn btn-b" id="kirim" type="submit">BAYAR SEKARANG<small>Pembayaran aman & dicek otomatis</small></button>
-  <div class="aman">🔒 DANA, ShopeePay, OVO, QRIS & virtual account</div>
+  <div class="aman">🔒 DANA, ShopeePay, QRIS & virtual account</div>
  </form>
 </div></section>
 
@@ -266,48 +268,57 @@ const tampilWa=d=>'0'+d.slice(2).replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3');
 function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('#cekemail');
  const upd=()=>{const e=inp.value.trim().toLowerCase().replace(/\s+/g,'');const sg=saranEmail(e);
   if(sg){sr.hidden=false;sr.innerHTML='Maksudnya <b>'+esc(sg)+'</b>? <button type="button">Ya, ganti</button>';sr.querySelector('button').onclick=()=>{inp.value=sg;upd()}}else sr.hidden=true;
-  const e2=f.email2.value.trim().toLowerCase().replace(/\s+/g,''),mc=$('#emcocok');
-  if(e2&&e2!==e){mc.hidden=false;mc.textContent='Email belum sama dengan yang di atas.'}else mc.hidden=true;
   const w=normWa(f.wa.value);
   if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link aktivasi & pembayaran dikirim ke: <b>'+esc(e)+'</b>'+(w?'<br>📲 WhatsApp: <b>'+esc(tampilWa(w))+'</b>':'')+'<br>Pastikan dua-duanya benar sebelum bayar.'}else ck.hidden=true};
- inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.email2.addEventListener('input',upd);f.email2.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
+ inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
+let fokusOtomatis=0;
+function pesanKolom(l,t){let m=l.querySelector('.pesan');if(!m){m=document.createElement('em');m.className='pesan';l.appendChild(m)}m.textContent=t||''}
+function cekKolom(n,v){v=String(v||'').trim();
+ if(n==='nama')return v.length<2?'Isi nama kamu dulu.':'';
+ if(n==='wa')return /^628\d{7,12}$/.test(normWa(v))?'':'Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (diawali 08).';
+ if(n==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.toLowerCase().replace(/\s+/g,''))?'':'Email belum benar. Contoh: nama@gmail.com';return''}
+function simpanIsian(){try{const f=$('#form');localStorage.setItem('lb:isian',JSON.stringify({nama:f.nama.value,wa:f.wa.value,email:f.email.value}))}catch(e){}}
+function pulihkanIsian(){try{const d=JSON.parse(localStorage.getItem('lb:isian')||'{}'),f=$('#form');for(const k of ['nama','wa','email'])if(d[k]&&!f[k].value)f[k].value=d[k]}catch(e){}}
 const lacak=(n,p)=>{try{window.fbq&&window.fbq('trackCustom',n,Object.assign({produk:'laundry'},p||{}))}catch(e){}};
 const sudah={};const sekali=(n,p)=>{if(!sudah[n]){sudah[n]=1;lacak(n,p)}};
 function ambilStore(){const S=window.Scalev,d=S&&S.data&&S.data.get&&S.data.get();return d&&d.store}
 function tungguStore(ms){return new Promise(res=>{const t0=Date.now();(function c(){const s=ambilStore();if(s)return res(s);if(Date.now()-t0>ms)return res(null);setTimeout(c,300)})()})}
 const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
 let siap=false;
-function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
+function siapkan(store){if(siap)return;siap=true;
  (store.products||[]).forEach(p=>p.variants.forEach(v=>{if(PAKET.varian===v.uniqueId)HARGA=Number(v.price)}));
  tulisHarga();
  const EW=['dana','shopeepay','ovo','gopay','linkaja'];
  const urut=v=>EWALLET.test(v)?EW.indexOf(v):v==='qris'?10:20;
  const ops=(store.paymentMethodOptions||[]).slice().sort((a,b)=>urut(a.value)-urut(b.value));
- if(ops.length)sel.innerHTML=ops.map((o,i)=>`<option value="${esc(o.value)}"${i===0?' selected':''}>${esc(o.display)}</option>`).join('');
+ const nm=o=>({dana:'DANA',shopeepay:'ShopeePay',ovo:'OVO',gopay:'GoPay',linkaja:'LinkAja',qris:'QRIS'}[o.value]||String(o.display||o.value).replace(/^(.*?)\s*Virtual Account$/i,'VA $1').replace(/^Bank /i,'VA ').replace(/^VA Bank /i,'VA '));
+ if(ops.length){$('#byr').innerHTML=ops.map((o,i)=>`<label${ops.length%2&&i===ops.length-1?' class="lebar"':''}><input type="radio" name="byr" value="${esc(o.value)}"${i===0?' checked':''}><span class="nm">${esc(nm(o))}</span></label>`).join('');$('#bayar').value=ops[0].value}
  tipBayar()}
 function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
  t.textContent=EWALLET.test(v)?'Tanpa scan: setelah pesan kamu diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan di atas.'
-  :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay/OVO kalau punya.'
+  :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay kalau punya.'
   :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
 function mulaiCheckout(){
- const sel=$('#bayar'),fm=$('#form');
- sel.addEventListener('change',tipBayar);
+ const fm=$('#form');
+ $('#byr').addEventListener('change',e=>{if(e.target.name==='byr'){$('#bayar').value=e.target.value;tipBayar()}});
  pasangCekEmail();
- sel.innerHTML='<option value="">DANA / ShopeePay / OVO / QRIS / VA</option>';
+ fm.addEventListener('input',e=>{const l=e.target.closest('.f');if(l){l.classList.remove('salah');pesanKolom(l,'')}galat('');simpanIsian()});
+ fm.addEventListener('focusout',e=>{const i=e.target,l=i.closest&&i.closest('.f');if(!l||!i.value||!i.name)return;const m=cekKolom(i.name,i.value);
+  if(m){l.classList.add('salah');l.classList.remove('betul');pesanKolom(l,m)}else{l.classList.remove('salah');l.classList.add('betul');pesanKolom(l,'')}});
+ pulihkanIsian();
  tungguStore(20000).then(s=>{if(s)siapkan(s)});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sekali('LihatForm');io.disconnect()}});io.observe(fm)}
- fm.addEventListener('focusin',()=>sekali('MulaiIsiForm'));
- const gagal=(alasan,t)=>{lacak('GagalValidasi',{alasan});return galat(t)};
+ fm.addEventListener('focusin',e=>{if(!fokusOtomatis&&e.target.matches('input[name=nama],input[name=wa],input[name=email]'))sekali('MulaiIsiForm')});
+ const gagal=(alasan,t,kolom)=>{lacak('GagalValidasi',{alasan});lacak('Gagal_'+alasan);if(kolom){const l=kolom.closest('.f');if(l){l.classList.add('salah');l.classList.remove('betul');pesanKolom(l,t)}kolom.scrollIntoView({block:'center'});setTimeout(()=>{fokusOtomatis=1;kolom.focus({preventScroll:true});fokusOtomatis=0},300)}return galat(t)};
  fm.addEventListener('submit',async e=>{
   e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
   lacak('KlikBayar');
   const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
-  if(nama.length<3)return gagal('nama','Isi nama lengkap dulu.');
+  if(nama.length<2)return gagal('nama','Isi nama kamu dulu.',f.nama);
   const waN=normWa(wa);
-  if(!/^628\d{8,11}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
-  if(!/^\S+@\S+\.\S+$/.test(email))return gagal('email','Email belum benar. Link aktivasi dikirim ke email ini.');
+  if(!/^628\d{7,12}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (diawali 08).',f.wa);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return gagal('email','Email belum benar. Contoh: nama@gmail.com. Link aktivasi dikirim ke email ini.',f.email);
   {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return gagal('email_saran','Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
-  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return gagal('email2','Email yang diketik ulang belum sama. Cek lagi ya, link aktivasi dikirim ke email ini.')}
   b.disabled=true;b.style.opacity=.7;
   const S=window.Scalev;
   if(!siap){galat('Menyiapkan pembayaran, tunggu sebentar…');const s=await tungguStore(10000);
