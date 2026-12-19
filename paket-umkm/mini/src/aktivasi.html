@@ -54,7 +54,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const LB=location.pathname.startsWith('/laundry')||/[?&]app=laundry/.test(location.search);
 $('#top').innerHTML=`${ubin('shield','Keuangan')}<div class="ttl"><b>${LB?'Laundry Beres':'Mini Apps UMKM'}</b><small>Aktivasi pembeli</small></div>`;
 if(LB){document.title='Aktivasi Laundry Beres';$('#judul').textContent='Aktifkan Laundry Beres';
- $('#catatan').innerHTML='Mode tim bisa 2 HP (owner + admin): aktifkan di HP kedua dengan email & nomor WA yang sama. <b>Ganti HP?</b> Kalau 2 slot penuh, kamu bisa melepas HP terlama sendiri (1x tiap 30 hari). <b>Gagal di WiFi?</b> Matikan WiFi, pakai data seluler.'}
+ $('#catatan').innerHTML='Mode tim bisa 2 HP (owner + admin): aktifkan di HP kedua dengan email & nomor WA yang sama. <b>Ganti HP?</b> Kalau 2 slot penuh, kamu bisa melepas HP terlama sendiri (1x tiap 30 hari). <b>Gagal di WiFi?</b> Matikan WiFi, pakai data seluler.<br><a class="btn besar" style="margin-top:10px;background:#16a34a;text-decoration:none;display:block;text-align:center" href="https://wa.me/6285166662517?text=Halo%2C%20saya%20mau%20tanya%20Laundry%20Beres" target="_blank" rel="noopener">💬 Butuh bantuan? Chat admin di WhatsApp</a>';
+ $('#formLapor .hint').textContent='Isi email & nomor WhatsApp di atas dulu, lalu ceritakan masalahnya. Atau langsung chat admin lewat tombol WhatsApp di atas.'}
 $('#app').insertAdjacentHTML('beforeend',APPS.map(a=>`<option value="${esc(a.slug)}">${esc(a.judul)}</option>`).join(''));
 if(ADMIN){$('#judul').textContent='Reset perangkat (admin)';$('#ket').textContent='Kosongkan daftar perangkat sebuah pesanan, supaya pembeli bisa aktivasi lagi di HP baru.';
  $('#f-kunci').hidden=false;$('#f-email').hidden=true;$('#email').required=false;$('#f-wa').hidden=true;$('#wa').required=false;$('#f-nomor').hidden=false;$('#kirim').textContent='Reset perangkat';

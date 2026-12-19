@@ -44,7 +44,7 @@ SOP (cara kerja baku) membuat semua orang mengerjakan hal yang sama dengan cara 
 
 HPP per kg = biaya habis pakai sebulan ÷ total kg sebulan.
 
-| Biaya habis pakai | Contoh/bulan |
+| Biaya habis pakai | Simulasi/bulan |
 |---|---|
 | Listrik | Rp500.000 |
 | Air | Rp150.000 |
@@ -54,6 +54,10 @@ HPP per kg = biaya habis pakai sebulan ÷ total kg sebulan.
 | **Total** | **Rp1.200.000** |
 | Kg masuk sebulan | 600 kg |
 | **HPP per kg** | **Rp2.000** |
+
+Umumnya HPP laundry kiloan ada di **Rp1.500–3.000/kg**, tergantung tarif listrik, air, dan merek sabun.
+
+> **Angka simulasi, sesuaikan dengan kotamu.** Rentang dari riset harga pasar Desember 2026 (sumber di akhir PDF Bagian 1).
 
 Kalau HPP naik (misal sabun naik), tarif perlu ditinjau. Tinjau **3 bulan sekali**.
 
@@ -146,7 +150,7 @@ Biaya cuci ulang dan ganti rugi adalah **kerugian**, dan harus kelihatan di lapo
 
 # 7. Langganan yang aman
 
-Paket langganan (contoh **30 kg/bulan Rp150.000**) membuat pemasukan lebih pasti. Supaya tidak rugi:
+Paket langganan (simulasi **30 kg/bulan Rp150.000**; sesuaikan dengan tarif kiloan di kotamu) membuat pemasukan lebih pasti. Supaya tidak rugi:
 
 - Hitung dulu: Rp150.000 ÷ 30 kg = Rp5.000/kg. Pastikan **di atas HPP + biaya tetap per kg**.
 - Tentukan **masa berlaku** (30 hari) dan **sisa kuota hangus** atau tidak. Tulis jelas.

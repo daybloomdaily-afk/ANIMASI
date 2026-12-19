@@ -18,15 +18,17 @@ Banyak orang membeli mesin dulu, baru menghitung. Akibatnya modal habis sebelum 
 
 **Contoh hitungan kasar:**
 
-| Komponen | Contoh |
+| Komponen | Rentang umum |
 |---|---|
-| Tarif cuci + setrika | Rp7.000/kg |
-| Biaya habis pakai (sabun, pewangi, plastik, listrik, air, gas) | Rp2.000/kg |
-| Untung kotor per kg | Rp5.000/kg |
-| Biaya tetap/bulan (sewa + 1 karyawan) | Rp3.000.000 |
-| **Titik impas** | 3.000.000 ÷ 5.000 = **600 kg/bulan** (±23 kg/hari kalau buka 26 hari) |
+| Tarif cuci + setrika (reguler) | Rp6.000–12.000/kg (kota kecil lebih rendah, kota besar lebih tinggi) |
+| Biaya habis pakai (sabun, pewangi, plastik, listrik, air, gas) | Rp1.500–3.000/kg |
+| Untung kotor per kg | Rp4.000–9.000/kg |
+| Biaya tetap/bulan (sewa + 1 karyawan) | Rp2.000.000–5.000.000 |
+| **Titik impas** | biaya tetap ÷ untung kotor per kg |
 
-Artinya: di bawah ±23 kg per hari kamu masih rugi. Di atas itu, setiap kg menambah untung Rp5.000.
+**Simulasi:** biaya tetap Rp3.000.000 ÷ untung kotor Rp5.000/kg = **600 kg/bulan** (±23 kg/hari kalau buka 26 hari). Di bawah itu kamu masih rugi; di atasnya, setiap kg menambah untung.
+
+> **Angka simulasi, sesuaikan dengan kotamu.** Rentang dari riset harga pasar Desember 2026 (sumber di bagian akhir PDF ini).
 
 > **Di aplikasi:** Menu **Lainnya → Alat bonus → Kalkulator harga & balik modal**. Isi biaya bulanan dan perkiraan kg, aplikasi menghitung modal per kg, tarif yang disarankan, dan lama balik modal. Titik impas dari data nyata ada di **Laporan laba** setelah buka (Bab 4).
 
@@ -44,7 +46,20 @@ Artinya: di bawah ±23 kg per hari kamu masih rugi. Di atas itu, setiap kg menam
 | Sedang | 4 mesin cuci + 2 pengering | ±60 kg/hari | Ruko kecil, 1–2 karyawan |
 | Besar | 6 mesin cuci + 3 pengering | ±100 kg/hari | Dekat kos/kampus, 3+ karyawan |
 
-Angka modal tiap ukuran ada di **Simulasi buka laundry** (lihat kotak di bawah). Ubah angkanya sesuai penawaran toko mesin di kotamu.
+Kisaran harga peralatan dan modal:
+
+| Barang / paket | Rentang harga |
+|---|---|
+| Mesin cuci rumahan 7–8 kg | ±Rp2.500.000–5.000.000 per unit |
+| Mesin pengering 7–8 kg | ±Rp4.500.000–9.000.000 per unit |
+| Setrika uap + boiler | ±Rp3.000.000–7.000.000 |
+| Modal ukuran kecil (rumahan, di luar sewa) | ±Rp15.000.000–45.000.000 |
+| Paket kemitraan/waralaba laundry | mulai ±Rp18.000.000, paket lengkap ±Rp26.000.000–66.000.000 |
+| Sewa ruko kecil, kota kecil–menengah | ±Rp25.000.000–75.000.000 per tahun (pinggiran kota bisa lebih murah) |
+
+> **Angka simulasi, sesuaikan dengan kotamu.** Rentang dari riset harga pasar Desember 2026 (sumber di bagian akhir PDF ini).
+
+Angka modal tiap ukuran juga bisa dicoba di **Simulasi buka laundry** (lihat kotak di bawah). Ubah angkanya sesuai penawaran toko mesin dan pemilik ruko di kotamu.
 
 ## Daftar belanja selain mesin
 
@@ -91,13 +106,15 @@ Laundry kiloan hidup dari pelanggan **yang dekat dan datang berulang**. Lokasi b
 
 **Balik modal** = modal awal ÷ untung bersih per bulan.
 
-**Contoh:**
+**Simulasi** (ukuran kecil, dikerjakan sendiri):
 
-- Modal awal: Rp25.000.000 (ukuran kecil).
+- Modal awal: Rp15.000.000–45.000.000. Simulasi ini pakai Rp25.000.000.
 - Rata-rata masuk: 30 kg/hari × 26 hari = 780 kg/bulan.
-- Untung kotor: 780 × Rp5.000 = Rp3.900.000.
-- Biaya tetap: Rp1.500.000 (dikerjakan sendiri, sewa murah).
-- **Untung bersih: Rp2.400.000/bulan → balik modal ±10–11 bulan.**
+- Untung kotor: 780 × Rp4.000–9.000 = Rp3.120.000–7.020.000. Simulasi pakai Rp5.000/kg = Rp3.900.000.
+- Biaya tetap: Rp1.500.000–3.000.000 (sewa murah). Simulasi pakai Rp1.500.000.
+- **Untung bersih simulasi: Rp2.400.000/bulan → balik modal ±10–11 bulan.** Dengan angka di kotamu hasilnya bisa jauh lebih cepat atau lebih lama.
+
+> **Angka simulasi, sesuaikan dengan kotamu.** Rentang dari riset harga pasar Desember 2026 (sumber di bagian akhir PDF ini).
 
 Yang sering lupa dihitung:
 
@@ -144,17 +161,19 @@ Untuk usaha mikro/kecil, izin dasar yang paling penting adalah **NIB (Nomor Indu
 2. **Harga pasar** = rata-rata tarif 3–5 laundry terdekat.
 3. **Nilai lebih**: lebih cepat, antar-jemput, wangi pilihan, setrika rapi. Ini alasan memasang harga sedikit di atas pasar.
 
-**Contoh:** HPP Rp2.000/kg + biaya tetap Rp3.000.000 ÷ target 900 kg = Rp3.300/kg → batas bawah ±**Rp5.300/kg**. Pasar Rp6.000–8.000/kg → tarif awal **Rp7.000/kg** masuk akal.
+**Simulasi:** HPP Rp2.000/kg + biaya tetap Rp3.000.000 ÷ target 900 kg = Rp3.300/kg → batas bawah ±**Rp5.300/kg**. Kalau pasar di sekitarmu Rp6.000–8.000/kg → tarif awal **Rp7.000/kg** masuk akal. Di kota besar tarif pasar bisa Rp9.000–14.000/kg.
 
 ## Daftar harga yang rapi
 
-| Layanan | Contoh tarif | Lama |
+| Layanan | Rentang tarif | Lama |
 |---|---|---|
-| Cuci + setrika (kiloan) | Rp7.000/kg | 2 hari |
-| Cuci kering lipat | Rp5.000/kg | 2 hari |
-| Setrika saja | Rp4.000/kg | 2 hari |
-| Bedcover | Rp25.000/pcs | 3 hari |
-| Express (selesai cepat) | + Rp5.000 | 1 hari |
+| Cuci + setrika (kiloan) | Rp6.000–12.000/kg | 2 hari |
+| Cuci kering lipat | Rp4.000–10.000/kg | 2 hari |
+| Setrika saja | Rp3.500–7.000/kg | 2 hari |
+| Bedcover | Rp20.000–40.000/pcs | 3 hari |
+| Express (selesai 1 hari) | ±Rp10.000–15.000/kg | 1 hari |
+
+> **Angka simulasi, sesuaikan dengan kotamu.** Rentang dari riset harga pasar Desember 2026 (sumber di bagian akhir PDF ini).
 
 ## Tiga aturan yang dipasang sejak hari pertama
 
@@ -227,3 +246,14 @@ Di kepala aplikasi tertulis **✓ tersinkron** atau **⚠ belum tersinkron**. Ka
 - **Lainnya → Cadangan data → Unduh cadangan** menyimpan 1 file (`laundry-beres-tanggal.json`). Kirim ke Google Drive atau WhatsApp sendiri **seminggu sekali**.
 - Pindah HP: aktivasi di HP baru, lalu **Lainnya → Cadangan data → Pulihkan** dan pilih file cadangan. Semua data di HP itu diganti isi file.
 - Foto cucian tidak ikut cadangan dan tidak ikut sinkron (tetap di HP yang memotret), supaya file tetap kecil.
+
+---
+
+# Sumber angka (riset Desember 2026)
+
+Semua angka di PDF ini adalah **angka simulasi**. Rentang diambil dari sumber terbuka berikut, lalu dibulatkan. Cek ulang ke laundry, toko mesin, dan pemilik ruko di kotamu.
+
+- Tarif kiloan: indeks 586 outlet Laundreein (Nov 2026): median nasional cuci setrika reguler ±Rp7.500/kg, DKI Jakarta ±Rp8.000/kg, express ±Rp10.500/kg (laundreein.com/riset/tarif-laundry-kiloan).
+- Tarif per kota: HaloNiaga (Surabaya Rp9.000–13.000/kg, Bandung Rp9.500–14.000/kg, data ±2 tahun lalu); Kireiwash Makassar (reguler mulai Rp11.000–12.000/kg); Basantara (Yogyakarta & Bandung Rp7.000–12.000/kg, kota kecil Rp5.000–10.000/kg).
+- Mesin & modal: Kontan MomsMoney (mesin cuci 7–8 kg ±Rp2,5 juta, pengering ±Rp4,7 juta); dokumen perhitungan usaha laundry (setrika uap + boiler ±Rp7 juta); situs kemitraan Ion Laundry & Koin Laundry (paket mulai ±Rp17,8 juta, ±Rp26–66 juta).
+- Sewa ruko: iklan Rumah123, Pinhome, Brighton (Palembang ±Rp25 juta/th, Tegal ±Rp35 juta/th, Medan ±Rp40–75 juta/th, Yogyakarta pinggiran ±Rp10–70 juta/th).

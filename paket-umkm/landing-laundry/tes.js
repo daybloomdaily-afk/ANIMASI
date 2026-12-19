@@ -16,6 +16,10 @@ const TIRUAN = `window.__pesanan=[];window.Scalev={data:{get:()=>({store:{produc
   for (const k of ['line-through', '<s>', '<del', 'satu-satunya', 'pasti tidak bisa curang', '100% aman', 'harga normal'])
     cek(`tidak memuat "${k}"`, !teks.includes(k));
   cek('memuat "harga perkenalan"', teks.includes('harga perkenalan'));
+  cek('tanpa "harga bisa berubah"', !teks.includes('harga bisa berubah'));
+  cek('memuat 100 pembeli pertama + Rp149.000', teks.includes('100 pembeli pertama') && teks.includes('rp149.000'));
+  cek('memuat garansi 7 hari', teks.includes('garansi berfungsi 7 hari'));
+  cek('link WA admin >=2 (harga & tanya-jawab)', (SRC.match(/wa\.me\/6285166662517\?text=Halo%2C%20saya%20mau%20tanya%20Laundry%20Beres/g)||[]).length >= 2);
   cek('semua gambar tersisip', !/\/\*(IMG|V):/.test(HTML));
 
   const b = await chromium.launch();
