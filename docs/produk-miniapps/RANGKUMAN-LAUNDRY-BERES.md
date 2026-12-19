@@ -24,6 +24,13 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - KBLI tidak ditulis pasti: OSS memakai KBLI 2025 sejak Juni 2026; pembaca disuruh cari "penatu" di OSS (dulu 96200).
 - Ditemukan: petunjuk HP kedua di aplikasi (`vTim`) bilang "nomor pesanan + email", padahal halaman aktivasi meminta email + nomor WA. Disamakan saat Tahap E (teks aktivasi).
 
+## Tahap D (halaman jualan) selesai, menunggu cek pemilik, BELUM dikirim ke Scalev
+- "Halaman Usaha digital" = landing Scalev toko miniapps (page 418914 `/promo`, dari `paket-umkm/landing/`). Laundry Beres dibuat sebagai **halaman Scalev baru** di toko yang sama (slug rencana `laundry-beres`), memakai ulang form checkout landing lama yang sudah teruji (cek salah ketik email, ketik ulang email, validasi WA, e-wallet pertama, event pixel `produk:laundry`).
+- File: `paket-umkm/landing-laundry/src.html` → `python3 build.py` → `dist/landing.html` (±175 KB, gambar layar webp inline). Tes: `node tes.js` 20/20 (360×740 tanpa scroll samping, tanpa harga coret/klaim terlarang, semua tombol ke form `#beli`, pesanan tiruan ke varian benar).
+- Pratinjau (privat, tombol bayar belum tersambung): https://claude.ai/artifact/Xor8ZJfuPvzn8MtHQ9Ug6W · tangkapan layar `docs/produk-miniapps/jualan-laundry-beres-*.png/jpg`.
+- Kirim ke Scalev (Tahap E, butuh izin pemilik): buat produk dulu → `LAUNDRY_VARIAN_UID=variant_xxx python3 build.py` → `LAUNDRY_VARIAN_ID=<angka> python3 kirim.py` (buat halaman) → jalankan lagi `kirim.py <PAGE_ID>` supaya pixel Meta terpasang. `kirim.py` menolak jalan kalau varian masih penanda.
+- Tidak dicantumkan (belum diputuskan pemilik): garansi, layanan bantuan/chat admin, batas waktu harga perkenalan.
+
 ## Sebelum bisa dipakai pembeli (butuh persetujuan pemilik)
 1. Buat database D1: `npx wrangler@4 d1 create laundry-beres` → isi `database_id` di `wrangler.toml`.
 2. Buat produk "Laundry Beres" di Scalev (Tahap E) → isi ID varian ke secret `LAUNDRY_VARIAN`. (Nama produk yang mengandung "Laundry Beres" juga dikenali.)
@@ -38,12 +45,12 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Tinjauan akhir: self-review (tanpa reviewer terpisah).
 
 ## Langkah berikutnya
-- Tahap D (halaman jualan), E (produk Scalev + deploy) — lihat rencana. PDF ikut di pesan setelah bayar (Tahap E).
+- Tahap E (produk Scalev + kirim halaman jualan + deploy Worker) — lihat rencana. Semua langkah Tahap E keluar ke layanan luar: tanya pemilik dulu. PDF ikut di pesan setelah bayar (Tahap E).
 - Setiap ubah file aplikasi: naikkan `VERSI` di `laundry/sw.js` (sekarang `lb-2026-12-17b`) lalu `python3 build.py`.
 
 ## Cara lanjut di sesi baru
 Ketik di sesi baru:
-> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap D (halaman jualan) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
+> Baca `docs/produk-miniapps/RANGKUMAN-LAUNDRY-BERES.md` di branch `claude/laundry-beres-rencana` (repo daybloomdaily-afk/ANIMASI), lalu lanjut Tahap E (produk Scalev) sesuai `docs/produk-miniapps/rencana-laundry-beres.md`.
 
 Semua aset ada di repo (tidak perlu unduh apa pun):
 - Kode aplikasi: `paket-umkm/laundry/` (+ hasil build `paket-umkm/mini/dist/laundry/`)

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laundry Beres — Aplikasi Kasir Laundry di HP, Sekali Bayar</title>
+<meta name="description" content="Aplikasi kasir laundry di HP: cucian gak ketuker, pelanggan gak kabur, untung kelihatan, karyawan tercatat. Jalan tanpa internet. Rp99.000 sekali bayar, harga perkenalan.">
+<style>
+:root{--h:#0f766e;--h2:#0d9488;--hm:#ccfbf1;--hl:#f0fdfa;--t1:#0f172a;--t2:#334155;--t3:#64748b;--gar:#e2e8f0;--or:#ea580c;--orl:#fff7ed}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--t2);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:72px}
+a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}
+b,strong{color:var(--t1);font-weight:700}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}section[id]{scroll-margin-top:12px}
+.alt{background:var(--hl)}
+.eb{display:block;text-align:center;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--h);font-weight:700;margin-bottom:8px}
+h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;color:var(--t1);letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,5.2vw,2.1rem);line-height:1.2;color:var(--t1);text-align:center;margin-bottom:10px}
+h3{font-size:1.08rem;color:var(--t1);line-height:1.3;margin-bottom:4px}
+.lead{text-align:center;max-width:620px;margin:0 auto 26px;color:var(--t2)}
+.v{color:var(--h)}
+.btn{display:inline-block;background:var(--h);color:#fff;font-weight:700;font-size:1.05rem;padding:15px 22px;border-radius:12px;text-align:center;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(15,118,110,.25)}
+.btn small{display:block;font-weight:400;font-size:.78rem;opacity:.9}
+.btn-b{display:block;width:100%}.btn-sm{padding:10px 16px;font-size:.95rem}
+/* hero */
+.hero{padding:34px 0 46px;background:linear-gradient(180deg,var(--hl),#fff)}
+.hero .w{display:grid;gap:26px;align-items:center}
+.merek{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--h);font-size:1.05rem;margin-bottom:12px}
+.merek i{width:30px;height:30px;border-radius:9px;background:var(--h);display:grid;place-items:center;color:#fff;font-style:normal;font-size:1rem}
+.hero p.sub{font-size:1.08rem;margin:12px 0 18px}
+.cek{list-style:none;margin:0 0 20px}.cek li{padding-left:28px;position:relative;margin:7px 0}
+.cek li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--hm);color:var(--h);font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:2px}
+.harga-mini{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.harga-mini b{font-size:2rem;color:var(--t1)}.harga-mini span{font-size:.85rem;color:var(--t3)}
+.label{display:inline-block;background:var(--orl);color:var(--or);font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid #fed7aa}
+.hp{width:min(260px,72vw);margin:0 auto;border-radius:26px;border:8px solid #0f172a;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.18)}
+.kecil{font-size:.8rem;color:var(--t3)}
+/* kartu */
+.grid{display:grid;gap:14px}
+.kartu{background:#fff;border:1px solid var(--gar);border-radius:14px;padding:16px}
+.alt .kartu{border-color:#c7ede6}
+.ik{font-size:1.5rem;line-height:1;margin-bottom:8px}
+.masalah .kartu{border-left:4px solid var(--or)}
+.jawab{margin-top:8px;font-size:.92rem;color:var(--h);font-weight:600}
+/* fitur dengan gambar */
+.fitur{display:grid;gap:18px}
+.f1{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--gar);border-radius:14px;padding:12px}
+.f1 img{border-radius:10px;border:1px solid var(--gar)}
+.f1 ul{padding-left:18px;font-size:.93rem}.f1 li{margin:2px 0}
+/* mode */
+.mode{display:grid;gap:14px}.mode .kartu h3{color:var(--h)}
+/* bonus per tipe */
+.tipe{display:grid;gap:16px}
+.tipe .kartu{border-top:5px solid var(--h)}.tipe .kartu.b{border-top-color:var(--or)}
+.tipe h3{font-size:1.2rem}.tipe .sub{font-size:.9rem;color:var(--t3);margin-bottom:10px}
+.tipe ul{list-style:none}.tipe li{padding:8px 0;border-top:1px dashed var(--gar);font-size:.95rem}
+.tipe li b{display:block}
+.gb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gb2 img{border-radius:10px;border:1px solid var(--gar)}
+/* harga */
+.pc{max-width:460px;margin:0 auto;background:#fff;border:2px solid var(--h);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 10px 30px rgba(15,118,110,.12)}
+.pc .am{font-size:2.6rem;font-weight:800;color:var(--t1);line-height:1.1;margin:8px 0 2px}
+.pc ul{list-style:none;text-align:left;margin:16px 0}.pc li{padding:6px 0 6px 28px;position:relative;border-top:1px solid var(--gar);font-size:.95rem}
+.pc li::before{content:"✓";position:absolute;left:4px;color:var(--h);font-weight:800}
+.tr{font-size:.82rem;color:var(--t3);margin-top:10px}
+/* form */
+.form{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--gar);border-radius:16px;padding:18px}
+.produk{display:flex;justify-content:space-between;gap:10px;background:var(--hl);border:1px solid #99f6e4;border-radius:12px;padding:12px;margin-bottom:12px}
+.produk small{display:block;color:var(--t3);font-size:.8rem}.produk .hr{font-weight:800;color:var(--t1);white-space:nowrap}
+.f{display:block;margin-bottom:12px}.f span{display:block;font-weight:600;color:var(--t1);font-size:.92rem;margin-bottom:4px}
+.f input,.f select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--t1)}
+.f input:focus,.f select:focus{outline:2px solid var(--h2);border-color:var(--h2)}
+.f small{display:block;color:var(--t3);font-size:.8rem;margin-top:4px}
+.emsaran{display:block;font-style:normal;font-size:.85rem;color:var(--or);margin-top:4px}.emsaran[hidden]{display:none}
+.emsaran button{font:inherit;font-weight:700;color:var(--h);background:none;border:0;text-decoration:underline;cursor:pointer}
+.tipbayar{color:var(--h)!important}
+.total{display:flex;justify-content:space-between;font-size:1.1rem;padding:10px 0;border-top:1px solid var(--gar);margin:6px 0 10px}.total b{font-size:1.3rem}
+.cekemail{background:var(--hl);border:1px solid #99f6e4;border-radius:10px;padding:10px;font-size:.88rem;margin-bottom:10px}
+#galat{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:10px;font-size:.9rem;margin-bottom:10px}
+.aman{text-align:center;font-size:.8rem;color:var(--t3);margin-top:10px}
+/* faq */
+.fq{max-width:720px;margin:0 auto}
+.fq details{border:1px solid var(--gar);border-radius:12px;margin-bottom:10px;background:#fff}
+.fq summary{cursor:pointer;padding:14px 40px 14px 14px;font-weight:700;color:var(--t1);list-style:none;position:relative}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:1.4rem;color:var(--h)}
+.fq details[open] summary::after{content:"–"}
+.fq details p{padding:0 14px 14px;font-size:.95rem}
+footer{padding:26px 18px 30px;text-align:center;font-size:.78rem;color:var(--t3);border-top:1px solid var(--gar)}footer div{margin:6px auto;max-width:720px}
+/* bar bawah */
+.sb{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--gar);box-shadow:0 -6px 18px rgba(15,23,42,.08);transform:translateY(110%);transition:transform .25s;z-index:9}
+.sb.on{transform:none}
+.sb-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sb small{display:block;font-size:.72rem;color:var(--t3)}.sb .pr{font-weight:800;color:var(--t1);font-size:1.15rem}
+@media(min-width:760px){.hero .w{grid-template-columns:1.2fr 1fr}.grid{grid-template-columns:1fr 1fr}.fitur{grid-template-columns:1fr 1fr}.mode,.tipe{grid-template-columns:1fr 1fr}.f1{grid-template-columns:130px 1fr}}
+</style>
+</head><body>
+
+<section class="hero"><div class="w">
+ <div>
+  <div class="merek"><i>✓</i>Laundry Beres</div>
+  <h1>Laundry kecil rapi <span class="v">tanpa langganan bulanan</span></h1>
+  <p class="sub">Aplikasi kasir laundry di HP. Cucian gak ketuker, pelanggan gak kabur, untung kelihatan, karyawan tercatat.</p>
+  <ul class="cek">
+   <li>Jalan <b>tanpa internet</b>, data di HP sendiri</li>
+   <li>Nota & kabar <b>"siap diambil"</b> lewat WhatsApp, satu ketukan</li>
+   <li><b>Laba bersih per bulan</b> dari HPP per kg, bukan cuma omzet</li>
+   <li>Bisa dipakai <b>2 HP</b> (owner + admin), datanya tersambung</li>
+  </ul>
+  <div class="harga-mini"><b>Rp99.000</b><span>sekali bayar</span><span class="label">Harga perkenalan</span></div>
+  <a class="btn btn-b" href="#beli">Beli Laundry Beres<small>Link aktivasi + 2 PDF panduan dikirim ke email</small></a>
+ </div>
+ <div><div class="hp"><img src="/*IMG:layar-laundry-beres-1-kasir*/" alt="Layar kasir Laundry Beres" width="360" height="740"></div>
+  <p class="kecil" style="text-align:center;margin-top:8px">Tampilan asli aplikasi (data contoh)</p></div>
+</div></section>
+
+<section class="masalah"><div class="w">
+ <span class="eb">Masalah yang sering bikin rugi</span>
+ <h2>Laundry rame, <span class="v">tapi uangnya ke mana?</span></h2>
+ <p class="lead">Kebanyakan laundry kecil bocor di hal-hal yang sama. Laundry Beres dibuat untuk menutup kebocoran itu satu per satu.</p>
+ <div class="grid">
+  <div class="kartu"><div class="ik">🧺</div><h3>Cucian tertukar atau hilang</h3><p>Pelanggan bilang kemejanya kurang satu. Tidak ada catatan, akhirnya ganti rugi.</p><p class="jawab">→ Jumlah potong, foto, dan cek kondisi saat terima. Hitung ulang saat serah.</p></div>
+  <div class="kartu"><div class="ik">⚖️</div><h3>Timbangan jadi bahan debat</h3><p>4,3 kg dicatat 4 kg oleh satu karyawan, 5 kg oleh yang lain.</p><p class="jawab">→ Tarif minimal & pembulatan baku, diatur owner, otomatis di kasir.</p></div>
+  <div class="kartu"><div class="ik">⏳</div><h3>Cucian tidak diambil, belum bayar</h3><p>Rak penuh cucian lama. Nagih pun sungkan.</p><p class="jawab">→ Daftar belum lunas & belum diambil + pengingat WA hari ke-3, 7, 30.</p></div>
+  <div class="kartu"><div class="ik">📉</div><h3>Omzet ada, untung tidak kelihatan</h3><p>Listrik, air, sabun naik, tapi tarif tetap. Tidak tahu sebenarnya untung atau rugi.</p><p class="jawab">→ HPP per kg, laba bersih, dan "perlu berapa kg lagi" bulan ini.</p></div>
+  <div class="kartu"><div class="ik">💸</div><h3>Uang laci tidak cocok</h3><p>Nota diubah, uang kurang, tidak ada yang tahu siapa.</p><p class="jawab">→ PIN per orang, riwayat ubah/hapus, setoran harian dengan selisih.</p></div>
+  <div class="kartu"><div class="ik">📱</div><h3>Aplikasi lain bayar tiap bulan</h3><p>Biaya langganan jalan terus walau laundry sedang sepi.</p><p class="jawab">→ Sekali bayar Rp99.000. Tanpa biaya bulanan.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="fitur"><div class="w">
+ <span class="eb">Isi aplikasi</span>
+ <h2>Semua yang dipakai <span class="v">tiap hari di meja kasir</span></h2>
+ <p class="lead">Satu aplikasi, menu sederhana: Nota, Cucian, Tagih, Kas, Lainnya.</p>
+ <div class="fitur">
+  <div class="f1"><img src="/*IMG:layar-laundry-beres-1-kasir*/" alt="Kasir" width="360" height="740" loading="lazy"><div><h3>Kasir</h3><ul><li>Kiloan, satuan, paket, express</li><li>Tarif minimal & pembulatan timbangan</li><li>Diskon, ongkir antar-jemput</li><li>DP / lunas / bayar nanti; tunai, transfer, QRIS</li><li>Nota WA + cetak ke printer thermal</li></ul></div></div>
+  <div class="f1"><img src="/*IMG:layar-laundry-beres-2-nota*/" alt="Detail nota" width="360" height="740" loading="lazy"><div><h3>Anti tertukar</h3><ul><li>Kode nota + label kantong</li><li>Jumlah potong per jenis</li><li>Foto & cek kondisi saat terima</li><li>Status "Diambil" baru bisa setelah hitung ulang cocok</li><li>Aturan ganti rugi & 30 hari tercetak di nota</li></ul></div></div>
+  <div class="f1"><img src="/*IMG:layar-laundry-beres-3-tagih*/" alt="Tagih" width="360" height="740" loading="lazy"><div><h3>Status, kabar WA & tagih</h3><ul><li>Diterima → Dicuci → Disetrika → Siap → Diambil</li><li>Kabari "siap diambil" satu ketukan</li><li>Tanda merah kalau lewat perkiraan selesai</li><li>Pengingat hari ke-3/7/30, pesannya bisa diedit</li></ul></div></div>
+  <div class="f1"><img src="/*IMG:layar-laundry-beres-4-laporan*/" alt="Laporan laba" width="360" height="740" loading="lazy"><div><h3>Keuangan & laporan</h3><ul><li>Buku kas: pemasukan otomatis dari nota</li><li>HPP per kg (listrik, air, sabun, plastik, gas)</li><li>Laba bersih bulanan + titik impas</li><li>Layanan terlaris, pelanggan teratas, unduh ke Excel</li></ul></div></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="kartu"><div class="ik">👥</div><h3>Karyawan</h3><p>PIN per orang, tiap nota tercatat siapa yang input. Admin tidak bisa hapus nota, ubah harga, atau lihat laba. Riwayat ubah/hapus lengkap dengan sebelum–sesudah. Setoran harian: uang menurut aplikasi vs uang di laci.</p></div>
+  <div class="kartu"><div class="ik">💳</div><h3>Pelanggan & deposit</h3><p>Data dan riwayat pelanggan, total belanja, isi saldo deposit yang otomatis terpotong saat bayar nota.</p></div>
+  <div class="kartu"><div class="ik">💾</div><h3>Cadangan data</h3><p>Unduh 1 file berisi semua data, simpan ke Google Drive atau WhatsApp. Pindah HP tinggal pulihkan.</p></div>
+  <div class="kartu"><div class="ik">🪶</div><h3>Ringan</h3><p>Foto dikompres ±100 KB dan bisa dihapus otomatis 30 hari setelah cucian diambil, supaya memori HP tidak penuh.</p></div>
+ </div>
+</div></section>
+
+<section id="mode"><div class="w">
+ <span class="eb">Satu HP atau berdua</span>
+ <h2>Pilih cara pakai <span class="v">sesuai laundry-mu</span></h2>
+ <div class="mode">
+  <div class="kartu"><h3>Mode 1 HP</h3><p><b>Untuk owner yang jaga sendiri.</b> Aktivasi sekali, setelah itu jalan tanpa internet dan tanpa login. Semua data tersimpan di HP itu.</p></div>
+  <div class="kartu"><h3>Mode tim (2 HP)</h3><p><b>Untuk laundry dengan karyawan.</b> HP owner + HP admin, datanya tersambung lewat internet. Nomor nota tiap HP beda awalan (A-0001, B-0001), jadi tidak kembar walau sedang offline.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="bonus"><div class="w">
+ <span class="eb">Bonus sesuai kebutuhanmu</span>
+ <h2>Termasuk di harga yang sama</h2>
+ <p class="lead">Semua bonus ikut di dalam pembelian. Pilih yang paling kamu butuhkan sekarang.</p>
+ <div class="tipe">
+  <div class="kartu"><h3>Mau buka laundry</h3><p class="sub">Hitung dulu sebelum beli mesin.</p>
+   <ul>
+    <li><b>Simulasi buka laundry</b>Pilih ukuran kecil/sedang/besar, lihat perkiraan untung dan kapan modal kembali.</li>
+    <li><b>Kalkulator harga & balik modal</b>Tarif yang disarankan dari biaya bulananmu.</li>
+    <li><b>PDF Bagian 1: Buka laundry dari nol</b>Modal & mesin, lokasi, balik modal, NIB lewat OSS, harga awal, ceklis sebelum buka.</li>
+    <li><b>Poster daftar harga</b>Dibuat dari daftar harga di aplikasi, tinggal cetak.</li>
+    <li><b>S&K siap tempel</b>Aturan ganti rugi, tarif minimal, aturan 30 hari.</li>
+   </ul>
+   <div class="gb2"><img src="/*IMG:layar-laundry-beres-6-kalkulator*/" alt="Kalkulator harga" width="360" height="740" loading="lazy"><img src="/*IMG:layar-laundry-beres-7-poster*/" alt="Poster daftar harga" width="360" height="740" loading="lazy"></div></div>
+  <div class="kartu b"><h3>Laundry sudah jalan</h3><p class="sub">Rapikan yang sudah ada, tambah pelanggan tetap.</p>
+   <ul>
+    <li><b>Fitur Pro di dalam aplikasi</b>Langganan berkuota (sisa kuota & kelebihan otomatis), komplain & cuci ulang (kerugian masuk laporan), stok sabun otomatis, absensi, daftar hitam, pelanggan tidur + WA promo.</li>
+    <li><b>Kartu stamp</b>Cuci 10 kali dapat hadiah. Versi digital dan cetak.</li>
+    <li><b>PDF Bagian 2: Jalankan biar untung</b>SOP terima–serah, harga per kg, ganti rugi, komplain, langganan yang aman, promosi lokal, mengawasi karyawan.</li>
+   </ul>
+   <div class="gb2"><img src="/*IMG:layar-laundry-beres-5-pro*/" alt="Menu Fitur Pro" width="360" height="740" loading="lazy"><img src="/*IMG:layar-laundry-beres-4-laporan*/" alt="Laporan laba" width="360" height="740" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="harga"><div class="w">
+ <span class="eb">Harga</span>
+ <h2>Sekali bayar, <span class="v">pakai terus</span></h2>
+ <div class="pc"><span class="label">Harga perkenalan</span>
+  <div class="am">Rp99.000</div>
+  <p class="kecil">Sekali bayar · tanpa biaya bulanan</p>
+  <ul>
+   <li><b>Aplikasi Laundry Beres</b>: kasir, anti tertukar, status & WA, tagih, karyawan, laporan laba, pelanggan & deposit</li>
+   <li><b>Mode 1 HP</b> atau <b>mode tim 2 HP</b> (owner + admin)</li>
+   <li><b>Fitur Pro</b>: langganan, komplain, stok, absensi, daftar hitam, pelanggan tidur</li>
+   <li><b>5 alat bonus</b>: simulasi, kalkulator, poster harga, S&K, kartu stamp</li>
+   <li><b>2 PDF panduan</b>: buka laundry dari nol & jalankan biar untung</li>
+  </ul>
+  <a class="btn btn-b" href="#beli">Beli Sekarang — Rp99.000<small>Link aktivasi + PDF dikirim ke email</small></a>
+  <p class="tr">🔒 DANA, ShopeePay, OVO, QRIS & virtual account · Dicek otomatis</p>
+ </div>
+</div></section>
+
+<section class="alt" id="beli"><div class="w">
+ <h2>Isi data, <span class="v">langsung bayar</span></h2>
+ <p class="lead">Email & nomor WhatsApp ini dipakai untuk aktivasi aplikasi.</p>
+ <form class="form" id="form" novalidate>
+  <div class="produk"><div><b>Laundry Beres</b><small>Aplikasi + mode tim 2 HP + Fitur Pro + 5 alat + 2 PDF</small></div><div class="hr" id="hrg">Rp99.000</div></div>
+  <label class="f"><span>Nama lengkap</span><input name="nama" required autocomplete="name"></label>
+  <label class="f"><span>Nomor WhatsApp</span><input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+  <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email"><small>Link aktivasi & PDF dikirim ke sini. Pastikan benar.</small><em id="emsaran" class="emsaran" hidden></em></label>
+  <label class="f"><span>Ketik ulang email</span><input name="email2" type="email" required autocomplete="off" inputmode="email"><em id="emcocok" class="emsaran" hidden></em></label>
+  <label class="f"><span>Cara bayar</span><select name="bayar" id="bayar" required></select><small id="tipbayar" class="tipbayar"></small></label>
+  <div class="total"><span>Total</span><b id="tot">Rp99.000</b></div>
+  <div id="cekemail" class="cekemail" hidden></div>
+  <div id="galat" role="alert"></div>
+  <button class="btn btn-b" id="kirim" type="submit">BAYAR SEKARANG<small>Pembayaran aman & dicek otomatis</small></button>
+  <div class="aman">🔒 DANA, ShopeePay, OVO, QRIS & virtual account</div>
+ </form>
+</div></section>
+
+<section id="faq"><div class="w">
+ <span class="eb">Tanya-jawab</span>
+ <h2>Yang sering ditanyakan</h2>
+ <div class="fq">
+  <details><summary>Perlu internet terus?</summary><p>Tidak. Di <b>mode 1 HP</b>, internet hanya dipakai sekali saat aktivasi. Setelah itu aplikasi jalan offline dan tidak menghubungi server sama sekali. Kirim nota WA tentu butuh WhatsApp yang tersambung.</p></details>
+  <details><summary>Bisa dipakai di 2 HP?</summary><p>Bisa, lewat <b>mode tim</b>: maksimal 2 HP (owner + admin) dengan satu pembelian. Data tersambung saat ada internet; kalau sedang offline, kasir tetap bisa dipakai dan data dikirim otomatis begitu internet ada.</p></details>
+  <details><summary>Aktivasi atau sinkron gagal di WiFi?</summary><p>Ada WiFi (kantor, kampus, sebagian provider) yang memblokir alamat aplikasi. <b>Matikan WiFi dan pakai data seluler</b>, lalu coba lagi.</p></details>
+  <details><summary>HP apa yang bisa?</summary><p>Aplikasi dibuka lewat browser HP lalu ditambahkan ke layar utama, jadi tidak perlu unduh dari Play Store. Disarankan HP Android dengan Chrome versi terbaru.</p></details>
+  <details><summary>Bayarnya bulanan?</summary><p>Tidak. Sekali bayar Rp99.000. Tidak ada biaya bulanan.</p></details>
+  <details><summary>Bisa cetak struk ke printer thermal?</summary><p>Bisa lewat menu cetak/bagikan HP ke aplikasi printer thermal. Sambungan Bluetooth langsung dari dalam aplikasi belum ada di versi ini.</p></details>
+  <details><summary>Kalau HP rusak atau ganti HP?</summary><p>Rutin <b>unduh cadangan</b> (1 file) dan simpan ke Google Drive/WA. Di HP baru: aktivasi, lalu pulihkan file cadangan. Di mode tim, HP baru juga bisa mengambil data dari server. Foto cucian tidak ikut cadangan.</p></details>
+  <details><summary>Karyawan bisa curang ubah nota?</summary><p>Setiap ubah dan hapus <b>tercatat di riwayat</b>: siapa, kapan, sebelum dan sesudah. Admin juga tidak bisa menghapus nota, mengubah harga, atau melihat laba. Yang tercatat bisa dicek owner kapan saja.</p></details>
+  <details><summary>Setelah bayar, dapat apa dan dari mana?</summary><p>Link aktivasi dan 2 PDF panduan dikirim ke email kamu. Aktivasi pakai email & nomor WhatsApp yang diisi saat membeli.</p></details>
+  <details><summary>Kenapa disebut harga perkenalan?</summary><p>Laundry Beres baru dirilis. Rp99.000 adalah harga untuk pembeli awal; harga bisa berubah nanti. Yang sudah membeli tidak membayar lagi.</p></details>
+ </div>
+</div></section>
+
+<footer>
+ <div><b>Laundry Beres</b> · Ada pertanyaan? Cek <a href="#faq" style="color:var(--h)">tanya-jawab</a> di atas.</div>
+ <div>Gambar adalah tampilan asli aplikasi dengan data contoh. Hasil usaha tiap laundry berbeda; aplikasi membantu mencatat, tidak menjamin keuntungan.</div>
+ <div>Situs ini tidak berafiliasi dengan Meta Platforms, Inc., Facebook, Instagram, atau WhatsApp.</div>
+</footer>
+
+<div class="sb" id="sb"><div class="sb-in">
+ <div><small>Laundry Beres · harga perkenalan</small><div class="pr">Rp99.000</div></div>
+ <a class="btn btn-sm" href="#beli">Beli Sekarang</a>
+</div></div>
+
+<script>
+const PAKET={nama:'Laundry Beres',varian:'/*V:laundry*/'};
+let HARGA=99000;
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const tulisHarga=()=>{$('#tot').textContent=rp(HARGA);$('#hrg').textContent=rp(HARGA)};
+
+// bar bawah: muncul setelah layar pertama, sembunyi saat form terlihat
+const sb=$('#sb');addEventListener('scroll',()=>{const b=$('#beli').getBoundingClientRect();sb.classList.toggle('on',scrollY>500&&!(b.top<innerHeight&&b.bottom>0))},{passive:true});
+
+// checkout Scalev (diturunkan dari landing 45 Mini Apps yang sudah teruji)
+const galat=t=>{const g=$('#galat');g.style.display=t?'block':'none';g.textContent=t||''};
+const DOM={'gmail.com':['gmial.com','gmai.com','gmail.co','gmail.con','gmail.cm','gmail.om','gmal.com','gmaill.com','gamil.com','gnail.com','gmail.cpm','gmail.comm','gmail.cim','gmail.vom','gmail.xom','gmail.id','gmail.co.id','gemail.com','gmil.com','gimail.com','gmaik.com','gmsil.com'],
+ 'yahoo.com':['yaho.com','yahoo.co','yahoo.con','yahooo.com','yhoo.com','yahoo.cm'],'yahoo.co.id':['yahoo.co.od','yaho.co.id','yahoo.coid'],
+ 'hotmail.com':['hotmai.com','hotmail.co','hotmail.con','hotmial.com','hotmal.com'],'outlook.com':['outlok.com','outlook.co','outlook.con','outloo.com'],'icloud.com':['iclod.com','icloud.co','icloud.con','icoud.com']};
+function saranEmail(e){const i=e.lastIndexOf('@');if(i<1)return'';const d=e.slice(i+1);for(const k in DOM)if(DOM[k].includes(d))return e.slice(0,i+1)+k;
+ if(/\.(con|cmo|cpm|vom|xom|comm|om|cm)$/.test(d))return e.slice(0,i+1)+d.replace(/\.[a-z]+$/,'.com');return''}
+function normWa(x){let d=String(x||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
+const tampilWa=d=>'0'+d.slice(2).replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3');
+function pasangCekEmail(){const f=$('#form'),inp=f.email,sr=$('#emsaran'),ck=$('#cekemail');
+ const upd=()=>{const e=inp.value.trim().toLowerCase().replace(/\s+/g,'');const sg=saranEmail(e);
+  if(sg){sr.hidden=false;sr.innerHTML='Maksudnya <b>'+esc(sg)+'</b>? <button type="button">Ya, ganti</button>';sr.querySelector('button').onclick=()=>{inp.value=sg;upd()}}else sr.hidden=true;
+  const e2=f.email2.value.trim().toLowerCase().replace(/\s+/g,''),mc=$('#emcocok');
+  if(e2&&e2!==e){mc.hidden=false;mc.textContent='Email belum sama dengan yang di atas.'}else mc.hidden=true;
+  const w=normWa(f.wa.value);
+  if(/^\S+@\S+\.\S+$/.test(e)){ck.hidden=false;ck.innerHTML='📩 Link aktivasi & pembayaran dikirim ke: <b>'+esc(e)+'</b>'+(w?'<br>📲 WhatsApp: <b>'+esc(tampilWa(w))+'</b>':'')+'<br>Pastikan dua-duanya benar sebelum bayar.'}else ck.hidden=true};
+ inp.addEventListener('input',upd);inp.addEventListener('blur',upd);f.email2.addEventListener('input',upd);f.email2.addEventListener('blur',upd);f.wa.addEventListener('input',upd)}
+const lacak=(n,p)=>{try{window.fbq&&window.fbq('trackCustom',n,Object.assign({produk:'laundry'},p||{}))}catch(e){}};
+const sudah={};const sekali=(n,p)=>{if(!sudah[n]){sudah[n]=1;lacak(n,p)}};
+function ambilStore(){const S=window.Scalev,d=S&&S.data&&S.data.get&&S.data.get();return d&&d.store}
+function tungguStore(ms){return new Promise(res=>{const t0=Date.now();(function c(){const s=ambilStore();if(s)return res(s);if(Date.now()-t0>ms)return res(null);setTimeout(c,300)})()})}
+const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
+let siap=false;
+function siapkan(store){if(siap)return;siap=true;const sel=$('#bayar');
+ (store.products||[]).forEach(p=>p.variants.forEach(v=>{if(PAKET.varian===v.uniqueId)HARGA=Number(v.price)}));
+ tulisHarga();
+ const EW=['dana','shopeepay','ovo','gopay','linkaja'];
+ const urut=v=>EWALLET.test(v)?EW.indexOf(v):v==='qris'?10:20;
+ const ops=(store.paymentMethodOptions||[]).slice().sort((a,b)=>urut(a.value)-urut(b.value));
+ if(ops.length)sel.innerHTML=ops.map((o,i)=>`<option value="${esc(o.value)}"${i===0?' selected':''}>${esc(o.display)}</option>`).join('');
+ tipBayar()}
+function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
+ t.textContent=EWALLET.test(v)?'Tanpa scan: setelah pesan kamu diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan di atas.'
+  :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay/OVO kalau punya.'
+  :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
+function mulaiCheckout(){
+ const sel=$('#bayar'),fm=$('#form');
+ sel.addEventListener('change',tipBayar);
+ pasangCekEmail();
+ sel.innerHTML='<option value="">DANA / ShopeePay / OVO / QRIS / VA</option>';
+ tungguStore(20000).then(s=>{if(s)siapkan(s)});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sekali('LihatForm');io.disconnect()}});io.observe(fm)}
+ fm.addEventListener('focusin',()=>sekali('MulaiIsiForm'));
+ const gagal=(alasan,t)=>{lacak('GagalValidasi',{alasan});return galat(t)};
+ fm.addEventListener('submit',async e=>{
+  e.preventDefault();galat('');const f=e.currentTarget,b=$('#kirim');
+  lacak('KlikBayar');
+  const nama=f.nama.value.trim(),wa=f.wa.value.replace(/[^\d+]/g,''),email=f.email.value.trim().toLowerCase().replace(/\s+/g,'');
+  if(nama.length<3)return gagal('nama','Isi nama lengkap dulu.');
+  const waN=normWa(wa);
+  if(!/^628\d{8,11}$/.test(waN))return gagal('wa','Nomor WhatsApp belum benar. Contoh: 0812-3456-7890 (10–13 angka, diawali 08).');
+  if(!/^\S+@\S+\.\S+$/.test(email))return gagal('email','Email belum benar. Link aktivasi dikirim ke email ini.');
+  {const sg=saranEmail(email);if(sg&&!f.dataset.emailOk){f.dataset.emailOk='1';$('#emsaran').scrollIntoView({block:'center'});return gagal('email_saran','Cek lagi email kamu: maksudnya '+sg+'? Kalau sudah benar, tekan BAYAR SEKARANG sekali lagi.')}}
+  if(f.email2.value.trim().toLowerCase().replace(/\s+/g,'')!==email){$('#emcocok').hidden=false;f.email2.focus();return gagal('email2','Email yang diketik ulang belum sama. Cek lagi ya, link aktivasi dikirim ke email ini.')}
+  b.disabled=true;b.style.opacity=.7;
+  const S=window.Scalev;
+  if(!siap){galat('Menyiapkan pembayaran, tunggu sebentar…');const s=await tungguStore(10000);
+   if(!s){lacak('ErrorCheckout',{alasan:'toko_belum_siap'});b.disabled=false;b.style.opacity=1;return galat('Halaman pembayaran belum termuat (sinyal lemah?). Muat ulang halaman ini lalu tekan BAYAR SEKARANG lagi. Isianmu perlu diisi ulang.')}
+   siapkan(s);galat('')}
+  if(!$('#bayar').value){b.disabled=false;b.style.opacity=1;return gagal('cara_bayar','Pilih cara bayar.')}
+  try{
+   const order=await S.checkout.createOrder({customer:{name:nama,phone:wa,email},items:[{type:'product',variantUniqueId:PAKET.varian,quantity:1}],paymentMethod:$('#bayar').value});
+   lacak('PesananDibuat');
+   const ke=typeof order.redirectUrl==='string'?order.redirectUrl.trim():'';
+   const link=ke||(typeof order.publicOrderUrl==='string'?order.publicOrderUrl:'');
+   const lanjut=()=>{lacak('LanjutBayar');if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
+   galat('');
+   if(!link){f.innerHTML='<h3>Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>';return}
+   f.innerHTML='<h3>Pesanan dibuat ✅</h3><p>Membuka halaman pembayaran… Link bayar juga dikirim ke email kamu.</p>';
+   lanjut()
+  }catch(err){lacak('ErrorCheckout',{alasan:String((err&&err.message)||'gagal').slice(0,80)});galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
+ });
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mulaiCheckout,{once:true}):mulaiCheckout();
+</script>
+</body></html>

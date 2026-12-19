@@ -193,7 +193,7 @@ Kriteria "lolos di HP" setiap tugas: Playwright dengan viewport 360×740 (`tes/h
 ## TAHAP D — HALAMAN JUALAN
 ### Tugas 12: Halaman jualan
 **File:** di bawah halaman "Usaha digital" yang sudah ada (lokasi dipastikan dulu di branch pensive-clarke). Bagian: masalah → fitur inti → dua kolom bonus per tipe pembeli ("Mau buka laundry" / "Sudah jalan") → harga Rp99rb "harga perkenalan" (tanpa coret) → tanya-jawab (offline, 2 HP, data seluler) → tombol beli.
-- [ ] Tes HP: 360×740 tanpa scroll horizontal; grep halaman tidak memuat `line-through`, "satu-satunya", "pasti tidak bisa curang"; tombol beli menuju checkout Scalev.
+- [x] Tes HP: 360×740 tanpa scroll horizontal; grep halaman tidak memuat `line-through`, "satu-satunya", "pasti tidak bisa curang"; tombol beli menuju checkout Scalev.
 
 ## TAHAP E — PRODUK SCALEV
 ### Tugas 13: Produk & alur setelah bayar

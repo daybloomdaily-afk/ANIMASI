@@ -1,0 +1,55 @@
+// Tes halaman jualan Laundry Beres: node tes.js (sesudah python3 build.py). HP 360x740 + Scalev tiruan.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const HTML = fs.readFileSync(path.join(__dirname, 'dist/landing.html'), 'utf8');
+const SRC = fs.readFileSync(path.join(__dirname, 'src.html'), 'utf8');
+let lulus = 0, gagal = 0;
+const cek = (nama, ok, info = '') => { ok ? lulus++ : gagal++; console.log(`${ok ? '✓' : '✗'} ${nama}${ok ? '' : ' ' + info}`); };
+const URL = 'http://tes.lokal/laundry-beres';
+const buka = async pg => { await pg.route('http://tes.lokal/**', r => r.fulfill({ contentType: 'text/html', body: HTML })); await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForTimeout(600); };
+const TIRUAN = `window.__pesanan=[];window.Scalev={data:{get:()=>({store:{products:[{variants:[{uniqueId:'variant_BELUM_ADA',price:'99000'}]}],
+ paymentMethodOptions:[{value:'qris',display:'QRIS'},{value:'va_bri',display:'VA BRI'},{value:'dana',display:'DANA'}]}})},
+ checkout:{createOrder:async o=>{window.__pesanan.push(o);return{redirectUrl:location.href.split('#')[0]+'#bayar'}}}};`;
+
+(async () => {
+  // teks: tanpa harga coret & klaim terlarang
+  const teks = SRC.toLowerCase();
+  for (const k of ['line-through', '<s>', '<del', 'satu-satunya', 'pasti tidak bisa curang', '100% aman', 'harga normal'])
+    cek(`tidak memuat "${k}"`, !teks.includes(k));
+  cek('memuat "harga perkenalan"', teks.includes('harga perkenalan'));
+  cek('semua gambar tersisip', !/\/\*(IMG|V):/.test(HTML));
+
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1 });
+  const err = []; p.on('pageerror', e => err.push(e.message));
+  await p.addInitScript(TIRUAN);
+  await buka(p);
+  cek('tanpa scroll horizontal', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(await p.evaluate(() => document.documentElement.scrollWidth)));
+  cek('harga & tombol di layar pertama', await p.evaluate(() => { const r = document.querySelector('.hero .btn').getBoundingClientRect(); return r.bottom <= innerHeight * 1.6; }));
+  const ke = await p.$$eval('a.btn', a => a.map(x => x.getAttribute('href')));
+  cek('semua tombol beli menuju form #beli', ke.length >= 3 && ke.every(h => h === '#beli'), ke.join(','));
+  await p.click('.hero .btn'); await p.waitForTimeout(1500);
+  cek('tombol hero menggulir ke form', await p.evaluate(() => { const r = document.querySelector('#form').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
+  cek('e-wallet DANA jadi pilihan pertama', await p.$eval('#bayar', s => s.value) === 'dana');
+  // validasi
+  await p.fill('[name=nama]', 'Bu Rina'); await p.fill('[name=wa]', '0812'); await p.click('#kirim');
+  cek('WA salah ditolak', (await p.textContent('#galat')).includes('WhatsApp'));
+  await p.fill('[name=wa]', '0812-3456-7890'); await p.fill('[name=email]', 'rina@gmial.com'); await p.fill('[name=email2]', 'rina@gmial.com');
+  await p.click('#kirim');
+  cek('salah ketik email disarankan', (await p.textContent('#galat')).includes('gmail.com'));
+  await p.click('#emsaran button'); await p.fill('[name=email2]', 'rina@gmail.co'); await p.click('#kirim');
+  cek('ketik ulang email beda ditolak', (await p.textContent('#galat')).includes('belum sama'));
+  await p.fill('[name=email2]', 'rina@gmail.com'); await p.click('#kirim'); await p.waitForTimeout(400);
+  const ps = await p.evaluate(() => window.__pesanan); if (!ps.length) console.log('galat:', await p.textContent('#galat'), await p.$eval('#bayar', s => s.value));
+  cek('pesanan dibuat ke varian Laundry Beres', ps.length === 1 && ps[0].items[0].variantUniqueId === 'variant_BELUM_ADA' && ps[0].customer.email === 'rina@gmail.com' && ps[0].paymentMethod === 'dana', JSON.stringify(ps));
+  cek('diarahkan ke halaman bayar', (await p.evaluate(() => location.hash)) === '#bayar');
+  cek('tanpa error JS', !err.length, err.join(' | '));
+  // tangkapan layar untuk pemilik
+  const q = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  await q.addInitScript(TIRUAN); await buka(q);
+  const OUT = path.join(__dirname, '../../docs/produk-miniapps');
+  await q.screenshot({ path: path.join(OUT, 'jualan-laundry-beres-1-atas.png') });
+  await q.evaluate(async () => { document.querySelectorAll('img').forEach(i => i.loading = 'eager'); document.getElementById('sb').style.display = 'none'; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
+  await q.screenshot({ path: path.join(OUT, 'jualan-laundry-beres-penuh.jpg'), fullPage: true, type: 'jpeg', quality: 70 });
+  await b.close();
+  console.log(`\n${lulus} lulus, ${gagal} gagal`); process.exit(gagal ? 1 : 0);
+})();
