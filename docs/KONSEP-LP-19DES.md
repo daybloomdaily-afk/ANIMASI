@@ -1,6 +1,12 @@
 # Konsep 19 Des: foto untuk LP Laundry Beres + desain baru LP 45 Aplikasi
 
-Status: **KONSEP, menunggu konfirmasi pemilik.** Belum ada perubahan di halaman live.
+Status: **TAYANG 19 Des** (disetujui pemilik). `/promo` (page 418914) desain terang + foto 7–12, `/laundry-beres` (page 426419) + foto 1–6.
+Dicek live: 6 foto per halaman termuat, tanpa error JS, form ada. Tes lokal 27/27 lulus di kedua halaman.
+- Foto mentah pemilik: `paket-umkm/{landing,landing-laundry}/foto/mentah/`; hasil tempel layar: `foto/*.jpg` (skrip `paket-umkm/landing/tempel-layar.py`).
+- Build menyisipkan foto sebagai webp 640px lewat penanda `/*FOTO:nama*/` (src-bos.html / src.html).
+- Kirim ulang: `cd paket-umkm/landing && python3 build.py && node tes.js && python3 kirim.py 418914`;
+  Laundry: `cd paket-umkm/landing-laundry && LAUNDRY_VARIAN_UID=variant_zB7_WB_msOWzgvTli2Kegvcr python3 build.py && LAUNDRY_VARIAN_UID=variant_zB7_WB_msOWzgvTli2Kegvcr node tes.js && LAUNDRY_VARIAN_ID=696615 python3 kirim.py 426419`.
+- Keputusan lama "tampilan tetap gelap-lime" (`paket-umkm/landing/offer.md`) sudah diganti: tampilan terang.
 
 Acuan: `day-bloom.orderhero.id/page/paket-dapur-lengkap` (sudah dibaca langsung, 19 Des).
 Polanya: 6 foto realistis bernuansa hangat, cahaya alami, meja kayu, ubin hijau, barang nyata di sekitar HP.
