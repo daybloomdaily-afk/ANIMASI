@@ -1,6 +1,7 @@
 # Materi iklan 19 Des 2026 (BELUM diunggah ke Meta)
 
-Video vertikal 1080x1920, 30 fps, VO pemilik, tanpa musik. Layar = rekaman layar ASLI aplikasi (Chromium tampilan HP 390x844 @2x, data contoh). Teks besar di atas = inti kalimat VO. Kartu penutup = nama produk + "Sekali bayar" + "Cek di link".
+Video vertikal 1080x1920, 30 fps, VO pemilik, tanpa musik. Layar = rekaman layar ASLI aplikasi (Chromium tampilan HP 390x844 @2x, data contoh).
+Gaya (versi 2, 19 Des): pola animasi meniru iklan DapurCuan milik pemilik (judul pembuka bertahap, keterangan per frasa di kotak gelap dengan kata kunci kuning, layar HP diperbesar ke bagian penting, label "Angka contoh", kartu masalah muncul satu per satu, grid ikon 45 aplikasi, penutup logo + harga besar + panah). Warna TIDAK meniru referensi: latar tiap adegan berganti warna cerah (Laundry Beres: biru, toska, kuning, ungu, pink; 45 Mini Apps: ungu, biru muda, hijau, kuning tua, merah muda).
 File: `paket-umkm/iklan/video-19des/out/L1.mp4, L2.mp4, L3.mp4, M3.mp4`. Buat ulang (di folder `video-19des`): `node rekam-laundry.js && node rekam-mini.js && node rekam-mini2.js && node susun.js`.
 
 | Video | Durasi | VO | Isi layar |
