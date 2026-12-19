@@ -39,6 +39,12 @@ Tangkapan layar: `docs/produk-miniapps/layar-laundry-beres-*.png` (1–4 inti, 5
 - Tes: tes-worker 50/50 (`cf/.dev.vars` harus SCALEV_API port 8788 untuk tes ini, 8789 untuk tes-laundry), tes-laundry 22/22, hp.spec 9/9, hitung 21/21.
 - Skrip produk: `paket-umkm/landing-laundry/buat-produk.py` (tanpa `--kirim` = hanya tampil).
 
+**Progres 19 Des (pemilik: "jalankan langkah 1-4"):**
+- ✅ Langkah 1: produk Scalev **Laundry Beres** id **533755**, varian id **696615**, unique_id **`variant_zB7_WB_msOWzgvTli2Kegvcr`**, Rp99.000, digital, `self_file_urls` = `https://mini-apps.untungbersih.workers.dev/laundry/`. Belum masuk toko (langkah 2, pemilik).
+- ✅ Secret Worker `LAUNDRY_VARIAN=696615` tersimpan (kode live belum memakainya).
+- ⛔ Langkah 3 tertahan: token Cloudflare di environment **tidak punya izin D1** (Authentication error 10000; Workers & KV bisa). Pemilik perlu menambah izin **Account → D1 → Edit** pada token yang sama (dash.cloudflare.com → My Profile → API Tokens → Edit), nilai token tidak berubah.
+- ⏸ Langkah 4 (deploy) menunggu D1 supaya situs live cukup di-deploy sekali. Worker aman tanpa D1 (sinkron → 503 "Sinkron belum aktif").
+
 **Urutan langkah keluar (tiap langkah butuh izin):**
 1. Claude: `python3 buat-produk.py --kirim` → catat id produk, id varian (angka) & unique_id.
 2. Pemilik: dashboard Scalev → Toko "Apps's Store" → Produk → tambah "Laundry Beres" (tidak ada API).

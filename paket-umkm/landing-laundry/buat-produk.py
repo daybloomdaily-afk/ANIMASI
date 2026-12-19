@@ -6,10 +6,8 @@ Sesudahnya pemilik menambahkan produk ke toko "Apps's Store" lewat dashboard (ti
 """
 import json, subprocess, sys, tempfile
 LINK = 'https://mini-apps.untungbersih.workers.dev/laundry/'
-KET = ('Aplikasi kasir laundry di HP: kasir kiloan/satuan, anti tertukar (jumlah potong, foto, cek kondisi), status & nota WA, '
-       'tagih 3/7/30 hari, karyawan PIN + riwayat + setoran, laporan laba & HPP per kg, pelanggan & deposit. Mode 1 HP offline '
-       'atau mode tim 2 HP. Bonus: Fitur Pro, 5 alat, 2 PDF panduan. Cara akses: buka link produk, isi email + nomor WA saat beli. '
-       'Gagal di WiFi? Pakai data seluler.')
+KET = ('Aplikasi kasir laundry di HP: anti tertukar, nota WA, tagih, karyawan, laporan laba. Mode 1 HP offline atau tim 2 HP. '
+       '+ Fitur Pro, 5 alat, 2 PDF. Akses: buka link produk, isi email + nomor WA saat beli. Gagal di WiFi? Pakai data seluler.')
 isi = {'name': 'Laundry Beres', 'public_name': 'Laundry Beres - Aplikasi Kasir Laundry', 'item_type': 'digital',
        'slug': 'laundry-beres', 'description': KET,
        'variants': [{'price': 99000, 'weight': 0, 'is_checked': True, 'is_file_enabled': True,
