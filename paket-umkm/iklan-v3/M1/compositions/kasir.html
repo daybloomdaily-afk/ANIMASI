@@ -30,7 +30,7 @@
   .head img { width:86px; height:86px; vertical-align:middle; margin-right:18px; }
 
 </style>
-<div id="root" data-composition-id="kasir" data-width="1080" data-height="1920" data-duration="2.55">
+<div id="root" data-composition-id="kasir" data-width="1080" data-height="1920" data-duration="3.48">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #38bdf8 0%, #0369a1 80%)"></div>
   <div id="k-h1" class="head f lay"><div class="ico" style="width:86px;height:86px;border-radius:22px;background:linear-gradient(140deg,#4338ca,#6366f1);display:inline-flex;vertical-align:middle;margin-right:18px"><img src="assets/ikon/kasir.svg" style="width:53px;height:53px"></div><span style="vertical-align:middle">Kasir</span></div>
   <div id="k-h2" class="head f lay"><div class="ico" style="width:86px;height:86px;border-radius:22px;background:linear-gradient(140deg,#6d28d9,#a78bfa);display:inline-flex;vertical-align:middle;margin-right:18px"><img src="assets/ikon/utang.svg" style="width:53px;height:53px"></div><span style="vertical-align:middle">Catatan Utang</span></div>
@@ -67,12 +67,12 @@
 
   up('#k-h1', 0.02, 30); show('#k-tag', 0.3);
   tl.fromTo('#k-ph', {y:1800}, {y:0, duration:0.4, ease:'power3.out'}, 0.02);
-  handIn('#k-h', 204, 650, 0.05); press('#k-h', '#k-r', 204, 650, 0.16);
-  swap('#k-kasir-b', 0.24); hl('#k-ps', 0.28); handOut('#k-h', 0.41);
-  tl.to(['#k-ps','#k-h1'], {autoAlpha:0, duration:0.08}, 0.61);
-  swap('#k-utang', 0.56); up('#k-h2', 0.56, 30); hl('#k-ani', 0.71); chip('#k-c1', 0.71);
-  tl.to('#k-c1', {autoAlpha:0, duration:0.12}, 1.23); chip('#k-c2', 1.35);
-  outAll(2.43);
+  handIn('#k-h', 204, 650, 0.05); press('#k-h', '#k-r', 204, 650, 0.42);
+  swap('#k-kasir-b', 0.50); hl('#k-ps', 0.54); handOut('#k-h', 0.67);
+  tl.to(['#k-ps','#k-h1'], {autoAlpha:0, duration:0.08}, 0.90);
+  swap('#k-utang', 1.02); up('#k-h2', 1.02, 30); hl('#k-ani', 1.17); chip('#k-c1', 1.17);
+  tl.to('#k-c1', {autoAlpha:0, duration:0.12}, 1.88); chip('#k-c2', 2.00);
+  outAll(3.36);
 
   window.__timelines["kasir"] = tl;
 })();

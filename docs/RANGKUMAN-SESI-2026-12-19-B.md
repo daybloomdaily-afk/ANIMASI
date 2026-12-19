@@ -14,7 +14,7 @@ Detail lengkap: `docs/LAPORAN-SIAP-IKLAN.md`. Aturan iklan: `CLAUDE.md` repo + `
 | A2 UTM | ✅ Scalev otomatis menyimpan utm_* dari URL ke `metadata` pesanan (/promo & /laundry-beres). Tidak ada perbaikan. |
 | A3 Laporan | ✅ `python3 paket-umkm/landing/laporan-utm.py [--sejak YYYY-MM-DD]` (pesanan & lunas per utm_content). |
 | B VO | ⏭️ Diganti VO pemilik. (Kunci Gemini di sesi ini ditolak; kalau suatu saat mau pakai `paket-umkm/iklan/vo/buat_vo.py`, network secret harus pakai header `x-goog-api-key`.) |
-| C Video | 🟡 Komposisi HyperFrames M1/M2 selesai, still dicek, lint bersih. Baru ada draf tanpa VO: `paket-umkm/iklan-v3/M{1,2}/out/M{1,2}-draf-tanpa-VO.mp4`. |
+| C Video | ✅ **Final 19 Des (sesi C): `M1/out/M1.mp4` & `M2/out/M2.mp4` dengan VO pemilik.** Sebelumnya: 🟡 Komposisi HyperFrames M1/M2 selesai, still dicek, lint bersih. Baru ada draf tanpa VO: `paket-umkm/iklan-v3/M{1,2}/out/M{1,2}-draf-tanpa-VO.mp4`. |
 | D | ✅ Teks iklan M1/M2 + parameter URL UTM di `paket-umkm/iklan/MATERI-IKLAN-19DES.md`. |
 
 ## Langkah sesi berikutnya

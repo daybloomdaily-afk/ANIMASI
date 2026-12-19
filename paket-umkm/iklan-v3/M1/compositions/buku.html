@@ -39,7 +39,7 @@
   #b-tag { position:absolute; left:660px; top:290px; background:#0f172a; color:#fff; font:600 30px Poppins; padding:6px 18px 9px; border-radius:14px; z-index:6; }
 
 </style>
-<div id="root" data-composition-id="buku" data-width="1080" data-height="1920" data-duration="4.06">
+<div id="root" data-composition-id="buku" data-width="1080" data-height="1920" data-duration="5.6">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #fbbf24 0%, #d97706 80%)"></div>
   <div id="b-bk" class="lay"><div id="b-h" class="hw bl" style="top:60px">Catatan usaha</div><div id="b-1" class="hw bl" style="top:250px">Utang Bu Ani 300rb</div><div id="b-2" class="hw bl" style="top:420px">Stok gas: 5? 3? 2?</div><div id="b-3" class="hw bl" style="top:590px">Kas hari ini 1.250.000?</div><svg class="cr" viewBox="0 0 600 80" preserveAspectRatio="none" id="b-c1" style="left:130px;top:255px;width:520px"><path d="M0 50 Q 40 10 80 45 T 160 45 T 240 45 T 320 45 T 400 45 T 480 45 T 560 45 L600 40" /></svg><svg class="cr" viewBox="0 0 600 80" preserveAspectRatio="none" id="b-c2" style="left:330px;top:425px;width:300px"><path d="M0 50 Q 40 10 80 45 T 160 45 T 240 45 T 320 45 T 400 45 T 480 45 T 560 45 L600 40" /></svg><svg class="cr" viewBox="0 0 600 80" preserveAspectRatio="none" id="b-c3" style="left:440px;top:595px;width:270px"><path d="M0 50 Q 40 10 80 45 T 160 45 T 240 45 T 320 45 T 400 45 T 480 45 T 560 45 L600 40" /></svg><div id="b-q" class="hw lay" style="position:absolute;left:470px;top:700px;color:#dc2626;font-size:120px;transform:rotate(-8deg)">???</div><svg id="b-pen" class="lay" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11zM16 5.5l2.5 2.5 1.8-1.8a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0z" fill="#0f172a"/></svg></div>
   <div id="b-tag" class="lay">Angka contoh</div>
@@ -76,15 +76,15 @@
   function tulis(s, t, d, y, w){ tl.to(s, {clipPath:'inset(0 0% 0 0)', duration:d, ease:'none'}, t);
      tl.fromTo('#b-pen', {autoAlpha:1, x:130, y:y-30}, {x:130+w, duration:d, ease:'none'}, t); }
   function coret(s, t){ tl.to(s+' path', {strokeDashoffset:0, duration:0.35, ease:'power1.in'}, t); }
-  tulis('#b-h', 0.88, 0.5, 60, 420);
-  chip('#b-ch', 1.46);
-  tulis('#b-1', 2.34, 0.4, 250, 520); coret('#b-c1', 2.74);
-  tulis('#b-2', 2.80, 0.4, 420, 500); coret('#b-c2', 3.20);
-  tulis('#b-3', 3.18, 0.45, 590, 580); coret('#b-c3', 3.53);
-  tl.to('#b-pen', {autoAlpha:0, duration:0.15}, 3.63);
-  pop('#b-q', 3.73, 0.4);
-  tl.to('#b-bk', {x:-8, duration:0.06, yoyo:true, repeat:5}, 3.73);
-  outAll(3.94);
+  tulis('#b-h', 1.10, 0.5, 60, 420);
+  chip('#b-ch', 1.78);
+  tulis('#b-1', 2.75, 0.4, 250, 520); coret('#b-c1', 3.15);
+  tulis('#b-2', 3.59, 0.4, 420, 500); coret('#b-c2', 3.99);
+  tulis('#b-3', 4.27, 0.45, 590, 580); coret('#b-c3', 4.54);
+  tl.to('#b-pen', {autoAlpha:0, duration:0.15}, 4.64);
+  pop('#b-q', 4.74, 0.4);
+  tl.to('#b-bk', {x:-8, duration:0.06, yoyo:true, repeat:5}, 4.74);
+  outAll(5.48);
 
   window.__timelines["buku"] = tl;
 })();

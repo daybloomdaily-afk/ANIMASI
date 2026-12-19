@@ -1,282 +1,282 @@
 [
 {
 "text": "Coba",
-"start": 0.15,
-"end": 0.41
+"start": 0.0,
+"end": 0.34
 },
 {
 "text": "perhatikan",
-"start": 0.44,
-"end": 0.87
+"start": 0.34,
+"end": 0.9
 },
 {
 "text": "warung,",
 "start": 0.9,
-"end": 1.16
-},
-{
-"text": "laundry,",
-"start": 1.36,
 "end": 1.62
 },
 {
+"text": "laundry,",
+"start": 1.84,
+"end": 2.14
+},
+{
 "text": "atau",
-"start": 1.82,
-"end": 2.17
+"start": 2.38,
+"end": 2.54
 },
 {
 "text": "kos",
-"start": 2.2,
-"end": 2.37
+"start": 2.54,
+"end": 2.78
 },
 {
 "text": "dekat",
-"start": 2.4,
-"end": 2.66
+"start": 2.78,
+"end": 3.08
 },
 {
 "text": "rumahmu.",
-"start": 2.69,
-"end": 3.04
+"start": 3.08,
+"end": 3.54
 },
 {
 "text": "Banyak",
-"start": 3.42,
-"end": 3.68
+"start": 4.42,
+"end": 5.02
 },
 {
 "text": "yang",
-"start": 3.71,
-"end": 3.88
+"start": 5.02,
+"end": 5.22
 },
 {
 "text": "masih",
-"start": 3.91,
-"end": 4.17
+"start": 5.22,
+"end": 5.42
 },
 {
 "text": "mencatat",
-"start": 4.2,
-"end": 4.55
+"start": 5.42,
+"end": 5.96
 },
 {
 "text": "di",
-"start": 4.58,
-"end": 4.75
+"start": 5.96,
+"end": 6.1
 },
 {
 "text": "buku",
-"start": 4.78,
-"end": 5.04
+"start": 6.1,
+"end": 6.24
 },
 {
 "text": "tulis.",
-"start": 5.07,
-"end": 5.33
+"start": 6.24,
+"end": 6.7
 },
 {
 "text": "Utang,",
-"start": 5.71,
-"end": 5.97
+"start": 7.12,
+"end": 7.68
 },
 {
 "text": "stok,",
-"start": 6.17,
-"end": 6.35
+"start": 7.96,
+"end": 8.34
 },
 {
 "text": "kas",
-"start": 6.55,
-"end": 6.72
+"start": 8.64,
+"end": 8.76
 },
 {
 "text": "harian.",
-"start": 6.75,
-"end": 7.1
+"start": 8.76,
+"end": 9.28
 },
 {
 "text": "Padahal",
-"start": 7.48,
-"end": 7.82
+"start": 10.02,
+"end": 10.56
 },
 {
 "text": "semuanya",
-"start": 7.85,
-"end": 8.28
+"start": 10.56,
+"end": 11.04
 },
 {
 "text": "sudah",
-"start": 8.31,
-"end": 8.57
+"start": 11.04,
+"end": 11.3
 },
 {
 "text": "pegang",
-"start": 8.6,
-"end": 8.86
+"start": 11.3,
+"end": 11.6
 },
 {
 "text": "HP.",
-"start": 8.89,
-"end": 8.98
-},
-{
-"text": "Satu",
-"start": 9.36,
-"end": 9.62
-},
-{
-"text": "paket",
-"start": 9.65,
-"end": 9.91
-},
-{
-"text": "ini",
-"start": 9.94,
-"end": 10.2
-},
-{
-"text": "isinya",
-"start": 10.23,
-"end": 10.58
-},
-{
-"text": "empat",
-"start": 10.61,
-"end": 10.87
-},
-{
-"text": "puluh",
-"start": 10.89,
-"end": 11.15
-},
-{
-"text": "lima",
-"start": 11.18,
-"end": 11.44
-},
-{
-"text": "aplikasi",
-"start": 11.47,
+"start": 11.6,
 "end": 11.9
 },
 {
-"text": "usaha.",
-"start": 11.93,
-"end": 12.28
+"text": "Satu",
+"start": 12.48,
+"end": 12.78
 },
 {
-"text": "Simpel,",
-"start": 12.66,
-"end": 12.92
+"text": "paket",
+"start": 12.78,
+"end": 13.08
 },
 {
-"text": "jalan",
-"start": 13.12,
-"end": 13.38
+"text": "ini",
+"start": 13.08,
+"end": 13.32
 },
 {
-"text": "di",
-"start": 13.41,
-"end": 13.59
+"text": "isinya",
+"start": 13.32,
+"end": 13.78
 },
 {
-"text": "HP,",
-"start": 13.62,
-"end": 13.71
+"text": "empat",
+"start": 13.78,
+"end": 14.26
 },
 {
-"text": "tanpa",
-"start": 13.91,
-"end": 14.17
-},
-{
-"text": "bayar",
-"start": 14.2,
+"text": "puluh",
+"start": 14.26,
 "end": 14.46
 },
 {
-"text": "bulanan.",
-"start": 14.48,
-"end": 14.83
+"text": "lima",
+"start": 14.46,
+"end": 14.68
 },
 {
-"text": "Pakai",
-"start": 15.21,
-"end": 15.55
+"text": "aplikasi",
+"start": 14.68,
+"end": 15.16
 },
 {
-"text": "untuk",
-"start": 15.58,
-"end": 15.84
+"text": "usaha.",
+"start": 15.16,
+"end": 15.52
 },
 {
-"text": "usahamu",
-"start": 15.88,
-"end": 16.3
+"text": "Simpel,",
+"start": 16.0,
+"end": 16.52
 },
 {
-"text": "sendiri,",
-"start": 16.34,
-"end": 16.68
-},
-{
-"text": "atau",
-"start": 16.88,
-"end": 17.23
-},
-{
-"text": "ambil",
-"start": 17.26,
-"end": 17.52
-},
-{
-"text": "hak",
-"start": 17.55,
-"end": 17.72
-},
-{
-"text": "jual",
-"start": 17.75,
-"end": 18.01
-},
-{
-"text": "ulang,",
-"start": 18.04,
-"end": 18.3
-},
-{
-"text": "lalu",
-"start": 18.5,
-"end": 18.76
-},
-{
-"text": "jual",
-"start": 18.79,
-"end": 19.05
-},
-{
-"text": "atas",
-"start": 19.08,
-"end": 19.34
-},
-{
-"text": "namamu.",
-"start": 19.37,
-"end": 19.71
-},
-{
-"text": "Cek",
-"start": 20.09,
-"end": 20.27
+"text": "jalan",
+"start": 16.92,
+"end": 17.14
 },
 {
 "text": "di",
-"start": 20.3,
-"end": 20.47
+"start": 17.14,
+"end": 17.3
+},
+{
+"text": "HP,",
+"start": 17.3,
+"end": 17.58
+},
+{
+"text": "tanpa",
+"start": 17.9,
+"end": 18.2
+},
+{
+"text": "bayar",
+"start": 18.2,
+"end": 18.42
+},
+{
+"text": "bulanan.",
+"start": 18.42,
+"end": 18.76
+},
+{
+"text": "Pakai",
+"start": 19.48,
+"end": 19.9
+},
+{
+"text": "untuk",
+"start": 19.9,
+"end": 20.06
+},
+{
+"text": "usahamu",
+"start": 20.06,
+"end": 20.58
+},
+{
+"text": "sendiri,",
+"start": 20.58,
+"end": 20.86
+},
+{
+"text": "atau",
+"start": 21.2,
+"end": 21.44
+},
+{
+"text": "ambil",
+"start": 21.44,
+"end": 21.84
+},
+{
+"text": "hak",
+"start": 21.84,
+"end": 22.0
+},
+{
+"text": "jual",
+"start": 22.0,
+"end": 22.22
+},
+{
+"text": "ulang,",
+"start": 22.22,
+"end": 22.58
+},
+{
+"text": "lalu",
+"start": 22.78,
+"end": 23.1
+},
+{
+"text": "jual",
+"start": 23.1,
+"end": 23.48
+},
+{
+"text": "atas",
+"start": 23.48,
+"end": 23.76
+},
+{
+"text": "namamu.",
+"start": 23.76,
+"end": 24.24
+},
+{
+"text": "Cek",
+"start": 24.68,
+"end": 24.92
+},
+{
+"text": "di",
+"start": 24.92,
+"end": 25.06
 },
 {
 "text": "link.",
-"start": 20.5,
-"end": 20.68
+"start": 25.06,
+"end": 25.3
 }
 ]

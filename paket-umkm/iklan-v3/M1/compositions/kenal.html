@@ -20,7 +20,7 @@
   #a-p { position:absolute; left:0; right:0; margin:auto; top:1000px; width:max-content; background:#fff; color:#0f172a; font-size:60px; padding:14px 44px 22px; border-radius:999px; }
 
 </style>
-<div id="root" data-composition-id="kenal" data-width="1080" data-height="1920" data-duration="3.32">
+<div id="root" data-composition-id="kenal" data-width="1080" data-height="1920" data-duration="4.32">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #3b82f6 0%, #1e3a8a 80%)"></div><div class="ttl f" style="top:250px;font-size:104px"><span id="a-t0">Coba</span><span id="a-t1" class=y>perhatikan</span></div><div id="a-k0" class="kt lay" style="left:140px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#4338ca,#6366f1);"><img src="assets/ikon/kasir.svg" style="width:105px;height:105px"></div><div class="f">Warung</div></div><div id="a-k1" class="kt lay" style="left:420px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#7e22ce,#c084fc);"><img src="assets/ikon/laundry.svg" style="width:105px;height:105px"></div><div class="f">Laundry</div></div><div id="a-k2" class="kt lay" style="left:700px"><div class="ico" style="width:170px;height:170px;border-radius:44px;background:linear-gradient(140deg,#c2410c,#fb923c);"><img src="assets/ikon/kos.svg" style="width:105px;height:105px"></div><div class="f">Kos</div></div><div id="a-p" class="f lay"><svg viewBox="0 0 24 24" style="width:64px;height:64px;vertical-align:middle;margin-right:14px"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#f97316"/></svg>dekat rumahmu</div>
 </div>
 <script>
@@ -47,13 +47,13 @@
   function swap(s, t){ tl.set(s, {autoAlpha:1}, t); }
   function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.2 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
   function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
-  tl.fromTo('#a-t0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.10);
-  tl.fromTo('#a-t1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.39);
+  tl.fromTo('#a-t0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.00);
+  tl.fromTo('#a-t1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.29);
   pop('#a-k0', 0.85, 0.4);
-  pop('#a-k1', 1.31, 0.4);
-  pop('#a-k2', 2.15, 0.4);
-  pop('#a-p', 2.35, 0.6);
-  outAll(3.17);
+  pop('#a-k1', 1.79, 0.4);
+  pop('#a-k2', 2.49, 0.4);
+  pop('#a-p', 2.73, 0.6);
+  outAll(4.17);
 
   window.__timelines["kenal"] = tl;
 })();

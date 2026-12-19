@@ -8,8 +8,8 @@ Branch: `claude/zen-curie-kh0cwk`. Tidak ada yang diunggah ke Meta.
 | A1 /promo baru | ✅ Live. Rp99.000 & Rp149.000, tanpa harga coret, tanpa hitung mundur, tanpa Satuan. Form memilih varian 682374 (Rp99.000) / 682375 (Rp149.000). |
 | A2 UTM ke pesanan | ✅ Sudah jalan otomatis, tidak perlu diperbaiki (diuji di /promo dan /laundry-beres). |
 | A3 Skrip laporan per utm_content | ✅ `paket-umkm/landing/laporan-utm.py` |
-| B VO M1/M2 (Gemini TTS) | ❌ **Terhambat kunci API.** Perlu tindakan pemilik (lihat B). Skrip, cek Whisper, dan alur sudah siap. |
-| C Video M1/M2 | 🟡 Komposisi HyperFrames selesai dan still sudah dicek. Yang dirender baru **draf visual tanpa VO** (waktu kata perkiraan). Video final tinggal 3 perintah begitu VO ada. |
+| B VO M1/M2 | ✅ Pakai VO pemilik (`paket-umkm/iklan/vo/M1.mp3` 25,5 dtk, `M2.mp3` 23,5 dtk). Whisper: semua kata cocok dengan naskah. Gemini TTS tidak dipakai. |
+| C Video M1/M2 | ✅ Final dengan VO pemilik: `paket-umkm/iklan-v3/M1/out/M1.mp4` (28,1 dtk) & `M2/out/M2.mp4` (25,7 dtk), 1080×1920. Still dicek. M1 sedikit di atas target 27 dtk karena VO 25,5 dtk (VO tidak dipercepat). |
 
 ## A. Halaman & pelacakan
 1. `bash paket-umkm/landing/terbitkan-paket-baru.sh` → 27/27 tes lokal lulus, produk 526583 jadi "Pakai Sendiri + Hak Jual Ulang" Rp149.000, halaman /promo (page 418914) terbit.

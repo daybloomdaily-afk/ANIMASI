@@ -38,7 +38,7 @@
      color:#fff; font:700 38px/88px Poppins; text-align:center; }
 
 </style>
-<div id="root" data-composition-id="merek" data-width="1080" data-height="1920" data-duration="4.88">
+<div id="root" data-composition-id="merek" data-width="1080" data-height="1920" data-duration="5.2">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #3b82f6 0%, #1e3a8a 80%)"></div><div id="bg2" class="bgx lay" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #ec4899 0%, #9d174d 80%)"></div>
   <div id="m-hd" class="head f lay" style="top:100px;font-size:62px">Pakai sendiri<br>untuk usahamu</div>
   <div id="m-lb" class="fm lay">Hak jual ulang: ganti merek</div>
@@ -74,18 +74,18 @@
 
   up('#m-hd', 0.02, 30);
   tl.fromTo('#m-ph', {y:1800}, {y:0, duration:0.4, ease:'power3.out'}, 0.02);
-  hl('#m-hb', 0.47);
-  tl.to(['#m-hd','#m-hb'], {autoAlpha:0, duration:0.15}, 1.62);
-  tl.fromTo('#bg2', {autoAlpha:0}, {autoAlpha:1, duration:0.35}, 1.67);
-  up('#m-lb', 1.77, 20); tl.fromTo('#m-in', {autoAlpha:0, scale:0.85}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(1.7)'}, 1.77);
-  handIn('#m-h', 280, 60, 1.87); press('#m-h', '#m-r', 280, 60, 2.32);
-  tl.to('#m-cur', {opacity:0, duration:0.01, yoyo:true, repeat:9, repeatDelay:0.25}, 1.77);
-  for (var i=0;i<9;i++) tl.set('#m-'+i, {opacity:1}, 2.67 + i*0.08);
-  handOut('#m-h', 2.77);
-  swap('#m-merek-b', 3.81); hl('#m-hb', 3.86);
-  tl.fromTo('#m-ph', {scale:1}, {scale:1.04, duration:0.12, yoyo:true, repeat:1, immediateRender:false}, 3.81);
-  tl.to(['#m-in','#m-lb'], {autoAlpha:0, duration:0.15}, 3.76); chip('#m-c1', 3.91);
-  outAll(4.76);
+  hl('#m-hb', 0.45);
+  tl.to(['#m-hd','#m-hb'], {autoAlpha:0, duration:0.15}, 1.67);
+  tl.fromTo('#bg2', {autoAlpha:0}, {autoAlpha:1, duration:0.35}, 1.72);
+  up('#m-lb', 1.82, 20); tl.fromTo('#m-in', {autoAlpha:0, scale:0.85}, {autoAlpha:1, scale:1, duration:0.3, ease:'back.out(1.7)'}, 1.82);
+  handIn('#m-h', 280, 60, 1.92); press('#m-h', '#m-r', 280, 60, 2.37);
+  tl.to('#m-cur', {opacity:0, duration:0.01, yoyo:true, repeat:9, repeatDelay:0.25}, 1.82);
+  for (var i=0;i<9;i++) tl.set('#m-'+i, {opacity:1}, 2.72 + i*0.08);
+  handOut('#m-h', 2.82);
+  swap('#m-merek-b', 3.93); hl('#m-hb', 3.98);
+  tl.fromTo('#m-ph', {scale:1}, {scale:1.04, duration:0.12, yoyo:true, repeat:1, immediateRender:false}, 3.93);
+  tl.to(['#m-in','#m-lb'], {autoAlpha:0, duration:0.15}, 3.88); chip('#m-c1', 4.03);
+  outAll(5.08);
 
   window.__timelines["merek"] = tl;
 })();

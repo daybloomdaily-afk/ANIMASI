@@ -47,7 +47,7 @@
   #s-lb { position:absolute; inset:-12px; border:8px solid #f97316; border-radius:28px; }
 
 </style>
-<div id="root" data-composition-id="sosmed" data-width="1080" data-height="1920" data-duration="2.67">
+<div id="root" data-composition-id="sosmed" data-width="1080" data-height="1920" data-duration="2.78">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #fbbf24 0%, #d97706 80%)"></div>
   <div id="s-cd" class="lay">
     <div id="s-hd"><div class="av">RA</div>Rina Apps</div>
@@ -87,13 +87,13 @@
   tl.fromTo('#s-cd', {autoAlpha:0, y:700, rotation:4}, {autoAlpha:1, y:0, rotation:0, duration:0.4, ease:'power3.out'}, 0.02);
   handIn('#s-hn', 540, 680, 0.30); press('#s-hn', '#s-r', 540, 680, 0.70);
   tl.to('#s-pb', {autoAlpha:0, scale:1.4, duration:0.2}, 0.75); handOut('#s-hn', 0.85);
-  tl.to('#s-im', {scale:1.15, duration:1.04, ease:'none'}, 0.39); tl.fromTo('#s-pr', {scaleX:0}, {scaleX:1, duration:1.04, ease:'none'}, 0.39);
-  for (var i=0;i<5;i++) tl.fromTo('#s-h'+i, {autoAlpha:0, y:0, scale:0.5}, {autoAlpha:1, y:-420 - i*40, scale:1, duration:0.9, ease:'power1.out'}, 0.92 + i*0.12);
-  for (var i=0;i<5;i++) tl.to('#s-h'+i, {autoAlpha:0, duration:0.2}, 1.72 + i*0.12);
-  tl.to('#s-cd', {autoAlpha:0, x:-500, duration:0.3, ease:'power2.in'}, 1.28);
-  tl.fromTo('#s-pf', {autoAlpha:0, x:500}, {autoAlpha:1, x:0, duration:0.35, ease:'power3.out'}, 1.38);
-  handIn('#s-hn', 540, 860, 1.63); press('#s-hn', '#s-r', 540, 860, 2.03); hl('#s-lb', 2.13);
-  outAll(2.55);
+  tl.to('#s-im', {scale:1.15, duration:1.16, ease:'none'}, 0.52); tl.fromTo('#s-pr', {scaleX:0}, {scaleX:1, duration:1.16, ease:'none'}, 0.52);
+  for (var i=0;i<5;i++) tl.fromTo('#s-h'+i, {autoAlpha:0, y:0, scale:0.5}, {autoAlpha:1, y:-420 - i*40, scale:1, duration:0.9, ease:'power1.out'}, 0.99 + i*0.12);
+  for (var i=0;i<5;i++) tl.to('#s-h'+i, {autoAlpha:0, duration:0.2}, 1.79 + i*0.12);
+  tl.to('#s-cd', {autoAlpha:0, x:-500, duration:0.3, ease:'power2.in'}, 1.53);
+  tl.fromTo('#s-pf', {autoAlpha:0, x:500}, {autoAlpha:1, x:0, duration:0.35, ease:'power3.out'}, 1.63);
+  handIn('#s-hn', 540, 860, 1.88); press('#s-hn', '#s-r', 540, 860, 2.12); hl('#s-lb', 2.22);
+  outAll(2.66);
 
   window.__timelines["sosmed"] = tl;
 })();
