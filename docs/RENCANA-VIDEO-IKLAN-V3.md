@@ -1,7 +1,7 @@
 # Rencana video iklan v3 (L1, L2, L3, M3), 19 Des 2026
 
 Status: KONSEP, menunggu konfirmasi pemilik. Belum ada yang dibuat. Tidak ada yang diunggah ke Meta.
-Branch: `claude/nifty-newton-us4nsx`.
+Branch: `claude/zen-curie-kh0cwk` (lanjutan dari `claude/nifty-newton-us4nsx`).
 
 ## Kenapa v1/v2 ditolak
 - Dibuat dari rekaman layar yang dipercepat lalu ditempel (`paket-umkm/iklan/video-19des/susun.js`). Pemilik selalu memakai **Remotion / HyperFrames**, bukan rekaman layar (aturan sudah dicatat di `CLAUDE.md` repo).
@@ -31,7 +31,11 @@ Warna (BUKAN dari referensi, tidak satu warna): latar berganti per adegan.
 - **HyperFrames**, mengikuti pola `paket-umkm/iklan-hf-v10` (gen.py → compositions/*.html, timeline GSAP, `hf_umum.py`: `Kata.t()` untuk waktu kata VO, `captions()` untuk takarir karaoke, helper `pop/up/tap`). Render: `npx --yes hyperframes@0.10.39 render`.
   Skill `/hyperframes` tidak terpasang di sesi ini; kalau perlu, pemilik jalankan `npx hyperframes skills update hyperframes`.
 - **Layar aplikasi**: screenshot asli per langkah (Playwright, HP 390x844 @2x, data contoh) + posisi kolom target (boundingBox) disimpan ke JSON. Script baru: `paket-umkm/iklan-v3/ambil-layar.js`.
-  Di animasi: layar A (kolom kosong) → kursor ketuk → teks terketik di atas kolom → ganti ke layar B (sudah terisi). Tidak ada video rekaman.
+  Di animasi: layar A (kolom kosong) → kursor ketuk → teks terketik di atas kolom → ganti ke layar B (sudah terisi).
+- **Rekaman layar asli (arahan pemilik 19 Des)**: boleh dipakai untuk adegan yang perlu menjelaskan cara pakai, kecepatan normal,
+  ditaruh di dalam bingkai HP di komposisi HyperFrames/Remotion (tetap ada kursor, sorotan, takarir, SFX). Sumber: `paket-umkm/iklan/video-19des/klip/*.mp4`
+  (19 klip, 780x1688, 2,7–7,2 dtk). Semua digabung untuk dicek: `paket-umkm/iklan/video-19des/out/rekaman-asli-semua.mp4` (1 mnt 47 dtk).
+  Kalau klip lebih panjang dari jatah frasa VO, dipotong ke bagian yang dibahas, BUKAN dipercepat.
 - **Ikon 45 aplikasi**: `paket-umkm/iklan-hf-v10/assets/ikon/ikon.json` + svg (warna gradasi per aplikasi sudah ada).
 - **VO**: `paket-umkm/iklan/vo/L1, L2, L3, M3.mp3` (dipakai apa adanya). Waktu kata sudah ditranskrip (lihat storyboard di bawah).
 - **SFX**: `paket-umkm/iklan-hf-v10/assets/sfx-pack/` (klik, ketik, ting, kasir = koin) + `aset-umum/sfx/` (Pops, Whooshes). Tanpa musik berhak cipta.
