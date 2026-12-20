@@ -15,7 +15,9 @@ const daftar=[o('Q2','qris',2),o('Q25','qris',25),o('Q47','qris',47),o('V21','va
  o('L1','qris',3,{status:'completed'}), o('L2','qris',3,{customer:{name:'Budi',email:'l1@a.com'}})];
 daftar[7].customer.email='l1@a.com';
 kv['ig:Q25']='1'; kv['ig:D5']='1|2026-12-20T00:00:00Z';
+const logs=[], logAsli=console.log; console.log=(...a)=>logs.push(a.join(' '));
 await ingatkanPembeli(env,daftar);
+console.log=logAsli;
 const ke=id=>kirim.filter(x=>x[0]===id.toLowerCase()+'@a.com').map(x=>x[1].slice(0,30));
 let g=0; const cek=(n,ok,info)=>{console.log(ok?'✓':'✗',n,ok?'':JSON.stringify(info));if(!ok)g++};
 cek('QRIS 2 jam -> pengingat 1', ke('Q2').length===1 && kv['ig:Q2'].startsWith('1|'), [ke('Q2'),kv['ig:Q2']]);
@@ -28,4 +30,15 @@ cek('DANA 5 jam, tanda lama "1|…" -> tidak dikirim ulang', !ke('D5').length);
 cek('pembeli yang sudah lunas tidak diingatkan', !ke('L1').length);
 const sal=kirim.filter(x=>x[0]==='bos@a.com');
 cek('salinan ke pemilik = jumlah pengingat', sal.length===kirim.length/2 && sal.every(x=>x[1].startsWith('📨 Salinan pengingat')), kirim);
+const lp=logs.filter(x=>x.includes('"log":"pengingat"')).map(x=>JSON.parse(x));
+cek('log: 1 baris per pengingat, berhasil', lp.length===kirim.length/2 && lp.every(x=>x.hasil==='berhasil' && [1,2].includes(x.tahap) && x.pesanan), logs);
+cek('log tanpa email/nama', !logs.some(x=>/@|Budi/.test(x)), logs);
+// gagal kirim: log "gagal" + alasan tanpa email, perilaku lama tetap (error dilempar, KV tidak ditulis)
+logs.length=0; console.log=(...a)=>logs.push(a.join(' '));
+globalThis.fetch=async(u,i)=>new Response('Invalid email: '+JSON.parse(i.body).to+' / 0812 3456 7890');
+let err=null; try{await ingatkanPembeli(env,[o('G2','qris',2)])}catch(e){err=e}
+console.log=logAsli;
+const lg=logs.map(x=>JSON.parse(x))[0]||{};
+cek('log gagal + alasan, error tetap dilempar, KV tidak ditulis', err && lg.hasil==='gagal' && lg.pesanan==='G2' && lg.tahap===1 && !kv['ig:G2'], [logs,String(err)]);
+cek('alasan gagal tanpa email/nomor WA', !/@|0812/.test(logs.join(' ')+err.message), [logs,err.message]);
 console.log(g?g+' gagal':'semua lulus'); process.exit(g?1:0);
