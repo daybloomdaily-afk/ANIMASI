@@ -59,7 +59,7 @@ Pengingat kedua dengan jadwal baru **belum pernah terjadi sungguhan**. Log rinci
 | 261220WICRSYD (VA BCA) | pembeli | pengingat 2 ±18.05, 21 Des |
 
 Pemilik meminta "jangan kirim email ke pembeli sebelum saya setuju". Sistem ini berjalan otomatis dan sudah jalan sejak 15 Des.
-**Perlu keputusan pemilik:** biarkan jalan, atau dihentikan sementara? Cara menghentikan: menambah variabel `PENGINGAT_MATI=1` di Worker
+**Keputusan pemilik (21 Des): pengingat dibiarkan jalan.** Catatan awal: biarkan jalan, atau dihentikan sementara? Cara menghentikan: menambah variabel `PENGINGAT_MATI=1` di Worker
 plus satu baris pengecekan di kode, lalu deploy. Notifikasi ke pemilik tetap jalan.
 
 ### Usulan paling sederhana untuk bukti ke depan (belum dikerjakan)
