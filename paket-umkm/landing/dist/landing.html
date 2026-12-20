@@ -602,8 +602,10 @@ function siapkan(store){if(siap)return;siap=true;
  if(ops.length){$('#byr').innerHTML=ops.map((o,i)=>`<label${ops.length%2&&i===ops.length-1?' class="lebar"':''}><input type="radio" name="byr" value="${esc(o.value)}"${i===0?' checked':''}><span class="nm">${esc(nm(o))}</span></label>`).join('');$('#bayar').value=ops[0].value}
  tipBayar()}
 const EWALLET=/^(gopay|dana|ovo|shopeepay|linkaja)$/;
+// browser dalam aplikasi FB/IG sering gagal membuka aplikasi e-wallet: dicatat & diberi petunjuk
+const UA=navigator.userAgent||'',BR=/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(UA)?'fb':/Instagram/.test(UA)?'ig':'biasa';
 function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
- t.textContent=EWALLET.test(v)?'Tanpa scan: setelah pesan kamu diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan di atas.'
+ t.textContent=EWALLET.test(v)?(BR!=='biasa'?'Kamu membuka halaman ini dari aplikasi '+(BR==='fb'?'Facebook':'Instagram')+'. Kalau aplikasi e-wallet tidak terbuka setelah pesan, pilih QRIS atau VA, atau buka halaman ini lewat menu ⋯ → "Buka di browser".':'Tanpa scan: setelah pesan kamu diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan di atas.')
   :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay kalau punya.'
   :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
 function mulaiCheckout(){
@@ -635,13 +637,15 @@ function mulaiCheckout(){
   if(!$('#bayar').value){b.disabled=false;b.style.opacity=1;return gagal('cara_bayar','Pilih cara bayar.')}
   try{
    const order=await S.checkout.createOrder({customer:{name:nama,phone:waN,email},items:[{type:'product',variantUniqueId:PAKET[pilih].varian,quantity:1}],paymentMethod:$('#bayar').value});
-   lacak('PesananDibuat',{paket:pilih});
+   lacak('PesananDibuat',{paket:pilih,browser:BR});lacak('PesananDibuat_'+BR);
    const ke=typeof order.redirectUrl==='string'?order.redirectUrl.trim():'';
    const link=ke||(typeof order.publicOrderUrl==='string'?order.publicOrderUrl:'');
-   const lanjut=()=>{lacak('LanjutBayar');if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
+   const lanjut=()=>{lacak('LanjutBayar',{browser:BR});lacak('LanjutBayar_'+BR);if(!ke)return location.assign(link);window.self!==window.top?window.parent.postMessage(ke,'*'):location.assign(ke)};
    galat('');
    if(!link){f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Nomor pesanan: <b>'+esc(order.orderId||'')+'</b>. Instruksi pembayaran dikirim ke email kamu.</p>';return}
-   f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Membuka halaman pembayaran… Link bayar juga dikirim ke email kamu.</p>';
+   f.innerHTML='<h3 style="color:#fff">Pesanan dibuat ✅</h3><p>Membuka halaman pembayaran… Link bayar juga dikirim ke email kamu.</p><p id="cadangan" hidden><a href="'+esc(ke||link)+'" target="_top" style="display:block;text-align:center;background:#16a34a;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none">Buka halaman pembayaran</a></p>';
+   const cd=$('#cadangan');cd.querySelector('a').addEventListener('click',()=>lacak('KlikCadanganBayar_'+BR));
+   setTimeout(()=>{cd.hidden=false;lacak('CadanganBayarMuncul_'+BR)},3000);   // kalau masih di sini, halaman bayar belum terbuka
    lanjut()
   }catch(err){lacak('ErrorCheckout',{alasan:String((err&&err.message)||'gagal').slice(0,80)});galat((err&&err.message)||'Gagal membuat pesanan, coba lagi.');if(err&&err.orderOutcome==='unknown')return;b.disabled=false;b.style.opacity=1}
  });

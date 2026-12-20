@@ -40,6 +40,20 @@ const buka = async pg => { await pg.route('http://tes.lokal/**', r => r.fulfill(
   await q.click('#kirim'); await q.waitForTimeout(500); ps = await q.evaluate(() => window.__pesanan);
   cek('WA diketik 812… dikirim ke Scalev jadi 62812…', ps.length === 1 && ps[0].customer.phone === '6281234567891', JSON.stringify(ps.map(x => x.customer.phone)));
   cek('pesanan ke varian Pakai Sendiri Rp99.000', ps.length === 1 && ps[0].items[0].variantUniqueId === 'variant_j9p4HIkG-YwicWZCHWywA5r4', JSON.stringify(ps));
+  cek('tombol cadangan belum tampil sebelum 3 detik', await q.$eval('#cadangan', e => e.hidden));
+  await q.waitForTimeout(3000);
+  cek('tombol cadangan "Buka halaman pembayaran" tampil sesudah 3 detik, link = halaman bayar', !(await q.$eval('#cadangan', e => e.hidden)) && (await q.$eval('#cadangan a', a => a.href)).endsWith('#bayar'));
+  // browser dalam aplikasi Instagram: petunjuk e-wallet + event per browser
+  const ig = await (await b.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0 Mobile Safari/537.36 Instagram 310.0.0.0 Android', viewport: { width: 360, height: 740 } })).newPage();
+  await ig.addInitScript(TIRUAN); await ig.addInitScript('window.__ev=[];window.fbq=(...a)=>window.__ev.push(a[1]);'); await buka(ig);
+  cek('Instagram + DANA: muncul petunjuk pilih QRIS/VA / buka di browser', (await ig.textContent('#tipbayar')).includes('Instagram') && (await ig.textContent('#tipbayar')).includes('Buka di browser'), await ig.textContent('#tipbayar'));
+  const nb = await b.newPage({ viewport: { width: 360, height: 740 } }); await nb.addInitScript(TIRUAN); await buka(nb);
+  cek('browser biasa: tanpa petunjuk FB/IG', !(await nb.textContent('#tipbayar')).includes('Instagram'));
+  await ig.click('a[data-paket=pakai]'); await ig.waitForTimeout(600);
+  await ig.fill('[name=nama]', 'Tes Ina'); await ig.fill('[name=wa]', '081234567892'); await ig.fill('[name=email]', 'ina@gmail.com');
+  await ig.click('#kirim'); await ig.waitForTimeout(500);
+  const ev = await ig.evaluate(() => window.__ev);
+  cek('event PesananDibuat_ig & LanjutBayar_ig tercatat', ev.includes('PesananDibuat_ig') && ev.includes('LanjutBayar_ig'), JSON.stringify(ev));
   cek('tanpa error JS', !err.length, err.join(' | '));
   const s = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await s.addInitScript(TIRUAN); await buka(s);
   await s.evaluate(() => { document.getElementById('sb').style.display = 'none'; document.querySelectorAll('img').forEach(i => i.loading = 'eager'); });

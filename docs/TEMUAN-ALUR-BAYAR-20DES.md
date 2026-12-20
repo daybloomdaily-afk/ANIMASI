@@ -15,6 +15,30 @@
   `npx wrangler@4 rollback 30006251-2361-4f87-a09a-344f2a4b64fb`.
   Setelah deploy, KV situs masih berisi 50 mp4 + 7 PDF; `/aktivasi` dan `/statistik` merespons 200, `/laundry/` 401 tanpa cookie (benar).
 
+- Usulan 3 (dikerjakan 20 Des malam, kedua halaman sudah tayang):
+  - **a.** Jenis browser `BR` = `fb` / `ig` / `biasa` dibaca dari user agent (FBAN/FBAV/FB_IAB, atau Instagram).
+    Dicatat sebagai **event terpisah per browser** supaya angkanya bisa langsung dibaca di statistik piksel:
+    `PesananDibuat_fb|ig|biasa`, `LanjutBayar_*`, `CadanganBayarMuncul_*`, `KlikCadanganBayar_*`.
+    Event `PesananDibuat` dan `LanjutBayar` yang lama tetap ada, kini dengan parameter `browser`.
+    Jenis browser **tidak bisa** ditulis ke catatan pesanan Scalev dari halaman, karena `createOrder` tidak punya kolom catatan.
+    Kalau tetap diperlukan, harus lewat Worker (halaman mengirim nomor pesanan + jenis browser, lalu Worker menulis tag pesanan lewat API).
+  - **b.** Tombol cadangan **"Buka halaman pembayaran"** (`target=_top`) muncul 3 detik setelah pesanan dibuat,
+    kalau halaman belum pindah.
+  - **c.** Di browser FB/IG, kalau cara bayar yang dipilih e-wallet, teks di bawah pilihan bayar diganti petunjuk:
+    pilih QRIS/VA, atau buka lewat menu ⋯ → "Buka di browser". DANA tetap jadi pilihan pertama (tidak diubah).
+  - Tes: `/promo` 33/33, `/laundry-beres` 32/32 (tombol cadangan, petunjuk Instagram, event `_ig`).
+    Pratinjau: `paket-umkm/landing/preview-usulan3-20des.jpg`.
+  - Belum diubah: `landing/src.html` (versi lama, tidak tayang).
+  - **d. Uji di HP (pemilik):**
+    1. Kirim link `https://miniapps.myscalev.com/promo` ke diri sendiri lewat DM Instagram, lalu buka dari aplikasi Instagram.
+       Ulangi lewat Messenger/Facebook.
+    2. Pastikan muncul teks "Kamu membuka halaman ini dari aplikasi Instagram/Facebook…" di bawah pilihan cara bayar.
+    3. Pesan dengan nama diawali **"Tes"** (agar tidak diingatkan Worker dan tidak dihitung), pilih **DANA**.
+       Catat: apakah aplikasi DANA terbuka, atau tertahan di halaman DOKU?
+    4. Ulangi dengan **QRIS** dan **VA**: apakah halaman QR/nomor VA tampil?
+    5. Kirim hasilnya (screenshot) ke Claude. Pesanan "Tes" bisa dibatalkan di Scalev sesudahnya.
+  - **e.** Masih perlu ditanyakan ke support Scalev: kenapa event `PaymentPageView` di halaman bayar tidak masuk ke piksel.
+
 Bagian di bawah ini adalah laporan awal sebelum perubahan.
 Sumber data: API Scalev (14 pesanan terakhir), KV Worker `mini-apps`, statistik piksel Meta 1486442350310288, dan kode di repo.
 

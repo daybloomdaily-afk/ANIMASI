@@ -51,6 +51,15 @@ const TIRUAN = `window.__pesanan=[];window.Scalev={data:{get:()=>({store:{produc
   cek('pesanan dibuat ke varian Laundry Beres', ps.length === 1 && ps[0].items[0].variantUniqueId === (process.env.LAUNDRY_VARIAN_UID || 'variant_BELUM_ADA') && ps[0].customer.email === 'rina@gmail.com' && ps[0].paymentMethod === 'dana', JSON.stringify(ps));
   cek('WA 0812-3456-7890 dikirim ke Scalev jadi 6281234567890', ps.length === 1 && ps[0].customer.phone === '6281234567890', JSON.stringify(ps.map(x => x.customer.phone)));
   cek('diarahkan ke halaman bayar', (await p.evaluate(() => location.hash)) === '#bayar');
+  cek('tombol cadangan belum tampil sebelum 3 detik', await p.$eval('#cadangan', e => e.hidden));
+  await p.waitForTimeout(3000);
+  cek('tombol cadangan "Buka halaman pembayaran" tampil sesudah 3 detik, link = halaman bayar', !(await p.$eval('#cadangan', e => e.hidden)) && (await p.$eval('#cadangan a', a => a.href)).endsWith('#bayar'));
+  // browser dalam aplikasi Instagram: petunjuk e-wallet + event per browser
+  const ig = await (await b.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0 Mobile Safari/537.36 Instagram 310.0.0.0 Android', viewport: { width: 360, height: 740 } })).newPage();
+  await ig.addInitScript(TIRUAN); await ig.addInitScript('window.__ev=[];window.fbq=(...a)=>window.__ev.push(a[1]);'); await buka(ig);
+  cek('Instagram + DANA: muncul petunjuk pilih QRIS/VA / buka di browser', (await ig.textContent('#tipbayar')).includes('Instagram') && (await ig.textContent('#tipbayar')).includes('Buka di browser'), await ig.textContent('#tipbayar'));
+  const nb = await b.newPage({ viewport: { width: 360, height: 740 } }); await nb.addInitScript(TIRUAN); await buka(nb);
+  cek('browser biasa: tanpa petunjuk FB/IG', !(await nb.textContent('#tipbayar')).includes('Instagram'));
   cek('tanpa error JS', !err.length, err.join(' | '));
   // tangkapan layar untuk pemilik
   const q = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
