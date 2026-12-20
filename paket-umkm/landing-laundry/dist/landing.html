@@ -350,7 +350,7 @@ function mulaiCheckout(){
    siapkan(s);galat('')}
   if(!$('#bayar').value){b.disabled=false;b.style.opacity=1;return gagal('cara_bayar','Pilih cara bayar.')}
   try{
-   const order=await S.checkout.createOrder({customer:{name:nama,phone:wa,email},items:[{type:'product',variantUniqueId:PAKET.varian,quantity:1}],paymentMethod:$('#bayar').value});
+   const order=await S.checkout.createOrder({customer:{name:nama,phone:waN,email},items:[{type:'product',variantUniqueId:PAKET.varian,quantity:1}],paymentMethod:$('#bayar').value});
    lacak('PesananDibuat');
    const ke=typeof order.redirectUrl==='string'?order.redirectUrl.trim():'';
    const link=ke||(typeof order.publicOrderUrl==='string'?order.publicOrderUrl:'');

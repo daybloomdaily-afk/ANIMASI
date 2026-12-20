@@ -435,12 +435,17 @@ async function ingatkanPembeli(env, daftar) {
   }
   for (const [em, o] of Object.entries(terbaru)) {
     if (lunas.has(em)) continue;
-    const umur = now - new Date(o.created_at).getTime(), k = 'ig:' + o.order_id, sudah = Number(await env.AKTIVASI.get(k) || 0);
-    const ke = umur >= 46 * JAM ? 0 : umur >= 24 * JAM ? 2 : umur >= JAM ? 1 : 0;   // QRIS berlaku ±48 jam
+    const umur = now - new Date(o.created_at).getTime(), k = 'ig:' + o.order_id, sudah = parseInt(await env.AKTIVASI.get(k) || '0', 10) || 0;
+    // batas bayar: QRIS 48 jam; VA & e-wallet 24 jam (DANA dibatalkan otomatis). Pengingat kedua dikirim sebelum hangus.
+    const [kedua, stop] = o.payment_method === 'qris' ? [24 * JAM, 46 * JAM] : [20 * JAM, 23.5 * JAM];
+    const ke = umur >= stop ? 0 : umur >= kedua ? 2 : umur >= JAM ? 1 : 0;
     if (!ke || sudah >= ke) continue;
     const m = emailPengingat(o, ke);
     await kirimEmail(env, m.subject, m.html, em);
-    await env.AKTIVASI.put(k, String(ke), { expirationTtl: 7 * 86400 });
+    await env.AKTIVASI.put(k, ke + '|' + new Date().toISOString(), { expirationTtl: 7 * 86400 });   // bukti: tahap + waktu kirim
+    if (env.NOTIF_EMAIL) try {   // salinan ke pemilik sebagai bukti terkirim
+      await kirimEmail(env, `📨 Salinan pengingat ${ke} · #${o.order_id}`, `<p style="font-family:system-ui;color:#6b7280">Pengingat ${ke} terkirim ke ${em} · ${new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB</p>` + m.html);
+    } catch (e) { console.log('salinan pengingat gagal', e.message); }
   }
 }
 

@@ -36,8 +36,9 @@ const buka = async pg => { await pg.route('http://tes.lokal/**', r => r.fulfill(
   cek('pesanan ke varian jual ulang', ps.length === 1 && ps[0].items[0].variantUniqueId === 'variant_wvTx2Ik_UVChw8snXxut1MY9', JSON.stringify(ps));
   const q = await b.newPage({ viewport: { width: 360, height: 740 } }); await q.addInitScript(TIRUAN); await buka(q);
   await q.click('a[data-paket=pakai]'); await q.waitForTimeout(600);
-  await q.fill('[name=nama]', 'Tes Budi'); await q.fill('[name=wa]', '081234567891'); await q.fill('[name=email]', 'budi@gmail.com');
+  await q.fill('[name=nama]', 'Tes Budi'); await q.fill('[name=wa]', '81234567891'); await q.fill('[name=email]', 'budi@gmail.com');
   await q.click('#kirim'); await q.waitForTimeout(500); ps = await q.evaluate(() => window.__pesanan);
+  cek('WA diketik 812… dikirim ke Scalev jadi 62812…', ps.length === 1 && ps[0].customer.phone === '6281234567891', JSON.stringify(ps.map(x => x.customer.phone)));
   cek('pesanan ke varian Pakai Sendiri Rp99.000', ps.length === 1 && ps[0].items[0].variantUniqueId === 'variant_j9p4HIkG-YwicWZCHWywA5r4', JSON.stringify(ps));
   cek('tanpa error JS', !err.length, err.join(' | '));
   const s = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await s.addInitScript(TIRUAN); await buka(s);

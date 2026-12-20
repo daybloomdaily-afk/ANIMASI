@@ -1,6 +1,21 @@
 # Temuan alur bayar /promo & /laundry-beres (20 Des 2026)
 
-Hanya pemeriksaan. **Belum ada yang diubah**, baik di halaman, Worker, maupun Scalev.
+**Status 20 Des (malam): usulan 4 dan 1 sudah dikerjakan (disetujui pemilik). Usulan 2 dan 3 belum.**
+- Usulan 4: `phone:waN` di `landing/src-bos.html`, `landing/src.html`, `landing-laundry/src.html`, ditambah tes nomor WA.
+  Tes 28/28 lulus di kedua halaman, keduanya sudah dikirim ke Scalev, dan di halaman live dicek berisi `phone:waN`.
+  Nomor di pesanan 261220WICRSYD dirapikan lewat API (`PATCH /v3/orders/{id}` `customer_phone`): `888…` menjadi `62888…`, status dan link bayar tidak berubah.
+- Usulan 1: Worker `ingatkanPembeli`. Pengingat kedua untuk QRIS dikirim di jam ke-24 (berhenti di jam ke-46);
+  untuk VA dan e-wallet di jam ke-20 (berhenti di jam ke-23,5). KV `ig:<pesanan>` sekarang berisi `tahap|waktu kirim`
+  (tanda lama yang hanya berisi angka tetap terbaca). Setiap pengingat juga dikirimi **salinan ke email notif pemilik**
+  (sebagai email terpisah, karena Apps Script belum mendukung BCC).
+  Tes baru `paket-umkm/mini/tes/pengingat.mjs`: 9/9 lulus.
+  Tes lama `tes-worker.js` hasilnya 14 lulus / 33 gagal, **sama persis dengan kode sebelum diubah**: Worker lokal tidak bisa
+  menghubungi Scalev tiruan di sandbox ini ("Network connection lost"). Jadi itu masalah lingkungan tes, bukan akibat perubahan ini.
+  Deploy Worker versi `06efe1da-cad5-43a7-9730-131c30208e7b`. Kalau perlu dikembalikan:
+  `npx wrangler@4 rollback 30006251-2361-4f87-a09a-344f2a4b64fb`.
+  Setelah deploy, KV situs masih berisi 50 mp4 + 7 PDF; `/aktivasi` dan `/statistik` merespons 200, `/laundry/` 401 tanpa cookie (benar).
+
+Bagian di bawah ini adalah laporan awal sebelum perubahan.
 Sumber data: API Scalev (14 pesanan terakhir), KV Worker `mini-apps`, statistik piksel Meta 1486442350310288, dan kode di repo.
 
 ---

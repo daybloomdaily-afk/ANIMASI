@@ -49,6 +49,7 @@ const TIRUAN = `window.__pesanan=[];window.Scalev={data:{get:()=>({store:{produc
   await p.click('#kirim'); await p.waitForTimeout(400);
   const ps = await p.evaluate(() => window.__pesanan); if (!ps.length) console.log('galat:', await p.textContent('#galat'), await p.$eval('#bayar', s => s.value));
   cek('pesanan dibuat ke varian Laundry Beres', ps.length === 1 && ps[0].items[0].variantUniqueId === (process.env.LAUNDRY_VARIAN_UID || 'variant_BELUM_ADA') && ps[0].customer.email === 'rina@gmail.com' && ps[0].paymentMethod === 'dana', JSON.stringify(ps));
+  cek('WA 0812-3456-7890 dikirim ke Scalev jadi 6281234567890', ps.length === 1 && ps[0].customer.phone === '6281234567890', JSON.stringify(ps.map(x => x.customer.phone)));
   cek('diarahkan ke halaman bayar', (await p.evaluate(() => location.hash)) === '#bayar');
   cek('tanpa error JS', !err.length, err.join(' | '));
   // tangkapan layar untuk pemilik
