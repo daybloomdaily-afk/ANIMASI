@@ -38,7 +38,7 @@ Dua pesanan dibuat lewat form di `miniapps.myscalev.com/promo` (paket Rp99.000):
 
 Screenshot: `docs/tes-bayar-qris-21des.png`, `docs/tes-bayar-va-21des.png`.
 
-Efek samping kecil: email notif "Order baru" untuk dua pesanan ini sempat masuk ke email notif pemilik (05.30 WITA). Abaikan saja.
+Efek samping kecil: kemungkinan ada email notif "Order baru" untuk dua pesanan ini di email notif pemilik (±05.30 WITA). Abaikan saja.
 
 ## Temuan baru: pesanan uji 261221EXMTOCV tidak akan dapat pengingat
 
