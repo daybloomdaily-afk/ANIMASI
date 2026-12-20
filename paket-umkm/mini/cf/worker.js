@@ -424,6 +424,9 @@ Setelah lunas, ${lb ? 'link aktivasi aplikasi Laundry Beres' : 'link akses 45 ap
 <p style="color:#6b7280;font-size:13px">Pesanan #${e(o.order_id)}. Sudah bayar? Abaikan email ini.</p></div>`;
   return { subject, html };
 }
+// log Cloudflare (observability): 1 baris per pengingat. Tanpa email/nama/nomor WA pembeli.
+const tanpaKontak = t => String(t || '').replace(/[^\s"'<>,;]+@[^\s"'<>,;]+/g, '[email]').replace(/\+?\d[\d\s-]{8,}\d/g, '[nomor]').slice(0, 300);
+function logPengingat(pesanan, tahap, hasil, alasan) { console.log(JSON.stringify({ log: 'pengingat', pesanan, tahap, hasil, ...(alasan ? { alasan } : {}) })); }
 async function ingatkanPembeli(env, daftar) {
   const now = Date.now(), lunas = new Set(), terbaru = {};
   for (const o of daftar) {
@@ -441,11 +444,13 @@ async function ingatkanPembeli(env, daftar) {
     const ke = umur >= stop ? 0 : umur >= kedua ? 2 : umur >= JAM ? 1 : 0;
     if (!ke || sudah >= ke) continue;
     const m = emailPengingat(o, ke);
-    await kirimEmail(env, m.subject, m.html, em);
+    try { await kirimEmail(env, m.subject, m.html, em); }
+    catch (e) { const alasan = tanpaKontak(e.message); logPengingat(o.order_id, ke, 'gagal', alasan); throw new Error(alasan); }
+    logPengingat(o.order_id, ke, 'berhasil');
     await env.AKTIVASI.put(k, ke + '|' + new Date().toISOString(), { expirationTtl: 7 * 86400 });   // bukti: tahap + waktu kirim
     if (env.NOTIF_EMAIL) try {   // salinan ke pemilik sebagai bukti terkirim
       await kirimEmail(env, `📨 Salinan pengingat ${ke} · #${o.order_id}`, `<p style="font-family:system-ui;color:#6b7280">Pengingat ${ke} terkirim ke ${em} · ${new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB</p>` + m.html);
-    } catch (e) { console.log('salinan pengingat gagal', e.message); }
+    } catch (e) { console.log('salinan pengingat gagal', tanpaKontak(e.message)); }
   }
 }
 

@@ -23,6 +23,13 @@ id = "1949c654b8fe45f79d8fe6645e9cc468"
 [ai]
 binding = "AI"
 
+# Log Cloudflare (dashboard → Workers → mini-apps → Observability). Hanya baris console.log kita (1 baris per pengingat,
+# tanpa email/nama/WA). Log otomatis per kunjungan dimatikan (bisa memuat data pengunjung). Aktif sejak 21 Des 2026.
+[observability]
+enabled = true
+[observability.logs]
+invocation_logs = false
+
 # Cek pesanan Scalev tiap 5 menit → email ke pemilik (secret RESEND_KEY + NOTIF_EMAIL).
 [triggers]
 crons = ["*/5 * * * *"]
