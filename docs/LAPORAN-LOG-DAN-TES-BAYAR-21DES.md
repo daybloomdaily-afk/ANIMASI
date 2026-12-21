@@ -1,7 +1,14 @@
 # Laporan: log pengingat + tes QRIS & VA (21 Des 2026)
 
 Lanjutan dari `docs/LAPORAN-PENGINGAT-DAN-PESANAN-UJI-21DES.md`. Semua jam di sini **WITA**.
-Status: bagian 1 dan 2 **selesai** (21 Des ±05.30 WITA). Bagian 3 (cek hasil) dijadwalkan otomatis 23.15 WITA, cek awal 19.15 WITA.
+Status: **semua selesai** (21 Des 23.15 WITA).
+
+## Ringkasan singkat
+- **Jalan:** log pengingat aktif dan terbukti mencatat 4 pengingat sungguhan, semuanya berhasil, tanpa data pembeli.
+  QRIS dan VA bisa dipakai: QR muncul, nomor VA muncul, Payment Reference ID ada di Scalev.
+- **Gagal:** tidak ada.
+- **Catatan:** pesanan uji pemilik 261221EXMTOCV tidak pernah dikirimi pengingat, karena emailnya sudah pernah lunas. Ini aturan yang memang disengaja. Pesanan itu sudah dibatalkan.
+- **Yang perlu pemilik lakukan:** tidak ada.
 
 ## 1. Log pengingat — SELESAI
 
@@ -47,15 +54,19 @@ Laporan sebelumnya memperkirakan pesanan ini mendapat pengingat 1 (±04.05 WITA)
 - Sebabnya: email di pesanan itu sudah punya pesanan **lunas** 261212LFQLUFU. Worker memang sengaja tidak mengingatkan email yang sudah pernah lunas.
 - Karena itu pengingat 2 juga **tidak akan** terkirim. Pada pengecekan 23.15 WITA, yang diharapkan untuk pesanan ini adalah **tidak ada log**. Kondisi itu benar, bukan rusak.
 
-## 3. Cek hasil — DIJADWALKAN
+## 3. Cek hasil (23.15 WITA) — SELESAI
 
 | Pesanan | Perkiraan pengingat 2 | Hasil |
 |---|---|---|
-| 261220KWGWLPA (QRIS) | ±18.38 WITA | ✅ terkirim 18.40 WITA, log `tahap 2, berhasil`, KV `2|…10:40 UTC` |
-| 261220WICRSYD (VA BCA) | ±19.02 WITA | ✅ terkirim 19.05 WITA, log `tahap 2, berhasil`, KV `2|…11:05 UTC` |
-| 261221EXMTOCV (uji pemilik) | tidak ada (lihat temuan di atas) | _cek akhir 23.15 WITA_ (19.15: belum ada catatan, sesuai perkiraan) |
+| 261220KWGWLPA (QRIS) | ±18.38 WITA | ✅ terkirim 18.40 WITA, log `tahap 2, berhasil`, catatan KV terkirim 18.40 |
+| 261220WICRSYD (VA BCA) | ±19.02 WITA | ✅ terkirim 19.05 WITA, log `tahap 2, berhasil`, catatan KV terkirim 19.05 |
+| 261221EXMTOCV (uji pemilik) | tidak ada (lihat temuan di atas) | ✅ sesuai perkiraan: tidak ada log dan tidak ada catatan KV, karena email sudah pernah lunas (261212LFQLUFU) |
 
-Setelah dicek, 261221EXMTOCV dibatalkan lewat API Scalev (`POST /v3/orders/change-status`).
+- **261221EXMTOCV sudah dibatalkan** (23.15 WITA, lewat API Scalev `POST /v3/orders/change-status`). Statusnya sekarang `canceled`.
+- Tambahan: log juga mencatat pengingat 1 untuk 2 pesanan baru dari pembeli. Keduanya berhasil:
+  - 261221QQIDIIF, 06.55 WITA
+  - 261221CNJIVSU, 21.55 WITA
+- Sepanjang hari tidak ada baris log "gagal".
 
 ## 4. Yang perlu pemilik lakukan
 
