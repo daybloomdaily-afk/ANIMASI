@@ -1,0 +1,5 @@
+{
+  "name": "riset-validasi-produk",
+  "version": "0.1.0",
+  "description": "Cari dan validasi ide AI mini app dari produk digital yang sudah laku di Indonesia, pakai Meta Ads Library + Claude in Chrome, sampai verdict per ide."
+}
