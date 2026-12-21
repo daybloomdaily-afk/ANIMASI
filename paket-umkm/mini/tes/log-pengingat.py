@@ -16,6 +16,6 @@ print(f'{len(ev)} baris log dalam {menit} menit terakhir:')
 for e in sorted(ev, key=lambda e: e.get('timestamp', 0)):
     m = e.get('$metadata', {})
     t = time.strftime('%d/%m %H:%M', time.gmtime(e.get('timestamp', 0) / 1000 + 8 * 3600))
-    print(' ', t, 'WITA', m.get('service', ''), m.get('message') or json.dumps(e.get('source'))[:300])
+    print(' ', t, 'WITA', m.get('service', ''), json.dumps(e.get('source') or m.get('message'))[:300])
 for p in pesanan:
     print(f'KV ig:{p} =', curl(f'{API}/storage/kv/namespaces/{KV}/values/ig:{p}'))

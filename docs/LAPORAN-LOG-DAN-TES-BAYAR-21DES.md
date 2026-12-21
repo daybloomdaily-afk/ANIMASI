@@ -18,7 +18,7 @@ Status: bagian 1 dan 2 **selesai** (21 Des ±05.30 WITA). Bagian 3 (cek hasil) d
 - Setelah deploy: halaman `/` dan `/aktivasi.html` tetap terbuka (200). Pemeriksaan otomatis 5 menitan sukses tanpa error sejak 05.30 WITA.
 - Melihat log: dashboard Cloudflare → Workers → mini-apps → Observability. Bisa juga lewat `python3 paket-umkm/mini/tes/log-pengingat.py`.
 
-**Catatan**: sampai laporan ini ditulis, log masih **kosong**. Ini wajar, karena belum ada pengingat yang jatuh tempo sejak deploy. Baris log pertama diperkirakan muncul ±18.38 WITA (261220KWGWLPA).
+**Terbukti jalan (cek 19.15 WITA):** 2 baris log pertama muncul tepat waktu, tanpa email/nama/WA. Isinya cocok dengan catatan KV `ig:` (tahap 2 + jam kirim). Pemeriksaan 5 menitan tetap tanpa error.
 
 ## 2. Tes QRIS dan VA — SELESAI, keduanya jalan
 
@@ -51,9 +51,9 @@ Laporan sebelumnya memperkirakan pesanan ini mendapat pengingat 1 (±04.05 WITA)
 
 | Pesanan | Perkiraan pengingat 2 | Hasil |
 |---|---|---|
-| 261220KWGWLPA (QRIS) | ±18.38 WITA | _menunggu_ |
-| 261220WICRSYD (VA BCA) | ±19.02 WITA | _menunggu_ |
-| 261221EXMTOCV (uji pemilik) | tidak ada (lihat temuan di atas) | _menunggu_ |
+| 261220KWGWLPA (QRIS) | ±18.38 WITA | ✅ terkirim 18.40 WITA, log `tahap 2, berhasil`, KV `2|…10:40 UTC` |
+| 261220WICRSYD (VA BCA) | ±19.02 WITA | ✅ terkirim 19.05 WITA, log `tahap 2, berhasil`, KV `2|…11:05 UTC` |
+| 261221EXMTOCV (uji pemilik) | tidak ada (lihat temuan di atas) | _cek akhir 23.15 WITA_ (19.15: belum ada catatan, sesuai perkiraan) |
 
 Setelah dicek, 261221EXMTOCV dibatalkan lewat API Scalev (`POST /v3/orders/change-status`).
 
