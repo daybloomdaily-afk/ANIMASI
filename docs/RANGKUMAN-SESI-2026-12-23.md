@@ -17,7 +17,12 @@ Branch: `claude/zen-curie-kh0cwk`. Laporan detail: `docs/LAPORAN-PENJUAL-23DES.m
   - Varian 682374 (Pakai Sendiri) tidak dihapus, hanya tidak dipakai halaman.
   - `kirim.py` VARIAN=[682375].
 
-## Belum selesai: video M2 (kalimat akhir harga baru)
+## Selesai 22 Des malam: video M2 harga baru
+- VO ElevenLabs (Arirang) dipasang di `paket-umkm/iklan/vo/M2.mp3`; Whisper: 55 kata cocok semua.
+- `gen.py` diperbaiki: adegan sosmed dulu berakhir di kata "Hak" (naskah lama), kini di "Sembilan", supaya harga muncul saat VO menyebutnya.
+- Hasil: `paket-umkm/iklan-v3/M2/out/M2-99rb.mp4` (25 dtk). Belum diunggah ke Meta.
+
+## (Catatan lama) video M2 (kalimat akhir harga baru)
 - Pemilik akan membuat **VO utuh M2 di ElevenLabs** (suara wanita), lalu mengirim mp3-nya.
 - Naskah VO ada di `paket-umkm/iklan-v3/vo_waktu.py` (NASKAH M2). Teks layar penutup sudah disiapkan di `M2/gen.py`.
 - **Langkah setelah mp3 diterima**

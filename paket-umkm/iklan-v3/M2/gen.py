@@ -146,7 +146,7 @@ scenes["merek"] = (s5, d5, scene("merek", d5, PHONE_CSS + MEREK_CSS, bg(PINK) + 
 sfx += [("klik", s5 + max(0.5, TG), 0.6), ("ketik", s5 + TN - 0.05, 0.5), ("klik", s5 + TLg - 0.05, 0.6), ("pop", s5 + TLg + 0.05, 0.35), ("ting", s5 + TM, 0.5)]
 
 # ===== 6. POSTING DEMO DI SOSMED, LINK DI BIO (kuning) — tanpa logo merek sosmed =====
-s6, e6 = e5, t("Hak") - 0.1
+s6, e6 = e5, t("Sembilan") - 0.1
 d6 = e6 - s6
 TP, TDm, TS, TTr, TB = t("Posting") - s6, t("demonya") - s6, t("sosmed") - s6, t("taruh") - s6, t("bio") - s6
 hati = "".join(f'<div id="s-h{i}" class="hh lay" style="left:{700 + (i % 3) * 50}px">{HATI.format(f="#ef4444", s="#ef4444")}</div>' for i in range(5))
