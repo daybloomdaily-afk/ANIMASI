@@ -134,8 +134,10 @@ const tutupLembar = p => p.click('[data-act=_tutup]');
     await p.addInitScript(`window.__ev=[];window.fbq=(a,n)=>window.__ev.push(n)`);
     await p.route(PROMO, r => r.fulfill({ contentType: 'text/html', body: LP }));
     const keWorker = [], gagalWorker = [];
+    const keStat = [], gagalStat = [];
     await p.route(/workers\.dev/, r => { keWorker.push({ url: r.request().url(), t: Date.now() }) }); // tidak pernah dijawab
-    p.on('requestfailed', q => { if (/workers\.dev/.test(q.url())) gagalWorker.push({ url: q.url(), t: Date.now() }) });
+    await p.route(/usaha-digital-app\.pages\.dev\/statistik/, r => { keStat.push({ url: r.request().url(), t: Date.now() }) }); // statistik digantung
+    p.on('requestfailed', q => { if (/workers\.dev/.test(q.url())) gagalWorker.push({ url: q.url(), t: Date.now() }); if (/pages\.dev\/statistik/.test(q.url())) gagalStat.push({ url: q.url(), t: Date.now() }) });
     await p.route(/scalev\.com\/(?!promo)/, r => r.abort());
     await p.goto(PROMO, { waitUntil: 'load' }); await p.waitForTimeout(500);
     const t = await p.evaluate(() => {
@@ -187,10 +189,10 @@ const tutupLembar = p => p.click('[data-act=_tutup]');
     await p.locator('#harga [data-demo]').click(); await p.click('#demoTutup');
     cek('tombol "Tutup demo" menutup lapisan', await p.evaluate(() => document.querySelector('#demoLapis').hidden));
     cek(`/promo ${lebar}px: tanpa error JS`, !err.length, err.join(' | '));
-    cek('tidak ada request ke workers.dev selain /statistik', keWorker.every(q => /\/statistik\?/.test(q.url)), keWorker.map(q => q.url).join(' '));
+    cek('tidak ada satu pun request ke workers.dev (statistik lewat alamat Pages)', keWorker.length === 0 && keStat.length === 1, keWorker.map(q => q.url).join(' ') + ' | stat ' + keStat.length);
     if (lebar === 360) { // popup statistik: dibatalkan sendiri setelah ±5 detik, diam-diam
-      const st = keWorker.find(q => /statistik/.test(q.url)); await p.waitForTimeout(Math.max(0, st.t + 6000 - Date.now()));
-      const gg = gagalWorker.find(q => /statistik/.test(q.url)), dt = gg && gg.t - st.t;
+      const st = keStat.find(q => /statistik/.test(q.url)); await p.waitForTimeout(Math.max(0, st.t + 6000 - Date.now()));
+      const gg = gagalStat.find(q => /statistik/.test(q.url)), dt = gg && gg.t - st.t;
       cek('/statistik menggantung: dibatalkan sekitar 5 detik, tanpa error', !!gg && dt >= 4500 && dt <= 6500 && !err.length, dt);
     }
     await p.close();

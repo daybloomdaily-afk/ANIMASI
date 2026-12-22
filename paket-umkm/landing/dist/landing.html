@@ -680,7 +680,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mul
 (()=>{const hr=new Date(Date.now()+7*36e5).toISOString().slice(0,10);let hit='0';
  try{if(localStorage.getItem('ud_kj')!==hr){localStorage.setItem('ud_kj',hr);hit='1'}}catch(e){}
  const ac=new AbortController();setTimeout(()=>ac.abort(),5000); // maks 5 detik, gagal diam-diam
- fetch('https://mini-apps.untungbersih.workers.dev/statistik?hit='+hit,{signal:ac.signal}).then(r=>r.json()).then(d=>{
+ fetch('https://usaha-digital-app.pages.dev/statistik?hit='+hit,{signal:ac.signal}).then(r=>r.json()).then(d=>{
   const ps=[];if(d.lihat>=10)ps.push(['👀','<b>'+d.lihat+' kunjungan</b> ke halaman ini sejak kemarin']);
   if(d.checkout>=1)ps.push(['🛒','<b>'+d.checkout+' orang checkout</b> sejak kemarin']);
   if(!ps.length)return;const el=$('#bukti');let i=0;
