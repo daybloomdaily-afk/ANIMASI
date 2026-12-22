@@ -2,13 +2,17 @@
 """Link akses PEMBELI BARU ke alamat Pages (usaha-digital-app.pages.dev). Pembeli lama tetap di alamat lama:
 link di email lunas mereka tidak berubah, dan data di HP mereka terikat ke alamat lama.
 
-Yang diubah per produk digital Scalev: link file varian (self_file_urls) dan deskripsi (+ kalimat bantuan).
+Yang diubah per varian produk digital Scalev: link file (self_file_urls) saja. DIJALANKAN 22 Des 2026 (4 varian).
+Kalimat bantuan TIDAK bisa lewat API: deskripsi produk maks 255 karakter (sudah hampir penuh), dan deskripsi varian
+diabaikan Scalev (tetap kosong). Tambahkan manual di template email / halaman terima kasih Scalev.
 Harga, nama, varian lain, dan alur bayar TIDAK diubah.
 
 Pakai: python3 link-pembeli-baru.py          → hanya tampilkan rencana (default, aman)
        python3 link-pembeli-baru.py --kirim  → kirim ke Scalev (HANYA dengan izin pemilik)
-Catatan: endpoint bulk untuk self_file_urls belum pernah dicoba. Kalau ditolak, ganti manual di dashboard Scalev
-(Produk → varian → File/Link) memakai daftar yang dicetak skrip ini.
+Endpoint (dokumentasi resmi dev.scalev.com): PATCH /v3/variants/{id} hanya dengan self_file_urls
+(varian diubah di tempat: id, unique_id, dan harga tetap). Catatan: GET /products/{id} menampilkan deskripsi PRODUK
+di kolom description tiap varian; deskripsi varian yang sebenarnya ada di GET /variants/{id}.
+Endpoint bulk hanya untuk harga/berat, jangan dipakai.
 """
 import json, subprocess, sys, tempfile
 LAMA, BARU = 'https://mini-apps.untungbersih.workers.dev', 'https://usaha-digital-app.pages.dev'
@@ -32,11 +36,8 @@ for pid in PRODUK:
     for v in p['variants']:
         lama = v.get('self_file_urls') or []
         baru = [u.replace(LAMA, BARU) for u in lama]
-        print(f"{pid} {p['name']} | varian {v['id']} | harga {v['price']} (tetap)\n   link: {lama} -> {baru}")
-        if KIRIM and baru != lama:
-            kirim('PATCH', f'/products/{pid}/variants/bulk', {'field': 'self_file_urls', 'value': baru})
-    desk = p.get('description') or ''
-    desk2 = desk if BANTU in desk else (desk.replace('Gagal di WiFi? Pakai data seluler.', '').rstrip() + ' ' + BANTU).strip()
-    print(f'   deskripsi: ...{desk[-80:]!r}\n           -> ...{desk2[-120:]!r}')
-    if KIRIM and desk2 != desk: kirim('PATCH', f'/products/{pid}', {'description': desk2})
+        ubah = {}
+        if baru != lama: ubah['self_file_urls'] = baru
+        print(f"{pid} {p['name']} | varian {v['id']} {v['unique_id']} | harga {v['price']} (tetap)\n   link: {lama} -> {baru}")
+        if KIRIM and ubah: kirim('PATCH', f'/variants/{v["id"]}', ubah)
 print('\n(rencana saja; belum dikirim)' if not KIRIM else '\nterkirim')

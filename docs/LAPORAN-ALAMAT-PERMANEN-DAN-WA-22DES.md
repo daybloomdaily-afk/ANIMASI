@@ -110,3 +110,29 @@ Uji offline di alamat baru menemukan bug yang **sudah ada sejak 17 Des, di alama
 - `07070c1`: Laundry: perbaikan offline sw.js (tayang)
 - `cfe0fe0`: persiapan link pembeli baru + statistik /promo (belum dikirim)
 - commit terakhir: alamat permanen + uji + laporan ini
+
+## DIKIRIM (22 Des 2026, setelah pemilik setuju)
+**/promo (halaman 418914, tampilan `4533851`)**
+- Sebelum dikirim, halaman live sama persis dengan versi repo terakhir. Bedanya hanya 2 baris yang direncanakan: alamat statistik dan nomor WA di demo tertanam.
+- Sesudah dikirim, dokumen live = `landing/dist/landing.html`, persis. CSP live `connect-src` memuat `https://usaha-digital-app.pages.dev`.
+- Uji di halaman asli (workers.dev diblokir; penanda kunjungan dipasang dulu supaya hitungan tidak bertambah):
+  - statistik 200 dari alamat Pages, tanpa blokir CSP;
+  - demo terbuka (srcdoc), tanpa nomor lama;
+  - 0 request ke workers.dev, dan tidak ada error JS.
+
+**Produk Scalev: link file 4 varian diganti ke alamat baru**
+- Satuan 682373, Pakai Sendiri 682374, Resell 682375, Laundry Beres 696615. Link baru sesuai tabel di atas.
+- Endpoint resmi (dev.scalev.com): `PATCH /v3/variants/{id}`, hanya kolom `self_file_urls`.
+  - Endpoint bulk menolak (hanya untuk harga/berat). Endpoint `/products/{id}/variants/{id}` tidak ada (404). Keduanya tidak mengubah apa pun.
+- Dicek sesudahnya: harga, `unique_id` (dipakai checkout), nama, deskripsi produk, dan semua kolom lain **tidak berubah**. Yang berubah hanya `self_file_urls`.
+
+**Catatan jujur tentang deskripsi:**
+- Skrip sempat mengirim kalimat bantuan ke kolom deskripsi varian. Sebabnya, saya salah membaca keluaran `GET /products/{id}`, yang menampilkan deskripsi produk di kolom varian.
+- Ternyata deskripsi varian kosong sejak awal (`None`), dan Scalev tidak menyimpan kolom itu, jadi **tidak ada teks yang berubah atau hilang** (dicek per varian, sebelum dan sesudah).
+- Akibatnya **kalimat bantuan belum terpasang di Scalev**. Deskripsi produk dibatasi 255 karakter dan sudah terisi 226–253.
+
+## Yang masih perlu pemilik lakukan di dashboard Scalev
+1. Tambahkan kalimat ini di **template email produk digital / halaman terima kasih**, di bawah link akses:
+   "Halaman tidak terbuka? Ganti WiFi ke data seluler atau sebaliknya. Masih gagal? WA 085166662517."
+   Bagian ini tidak bisa diatur lewat API. Atau pemilik boleh menyuruh saya memendekkan deskripsi produk supaya kalimat itu muat.
+2. Periksa **pesan follow-up / WA otomatis**: apakah ada yang masih menulis link workers.dev.
