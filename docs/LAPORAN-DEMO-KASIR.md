@@ -1,6 +1,6 @@
-# Demo Kasir Simpel untuk /promo — Tahap 1 (pratinjau)
+# Demo Kasir Simpel untuk /promo
 
-Status: **dibangun dan dites, BELUM tayang.** Worker belum di-deploy dan `kirim.py` belum dijalankan. Menunggu persetujuan pemilik.
+Status: **TAYANG 22 Des 2026 ±16.25 WITA** (tahap 2 disetujui pemilik). Rincian tahap 2 ada di bagian paling bawah.
 Gambar pratinjau (layar HP 390 px): folder `docs/demo-kasir/`.
 
 ## Yang dibuat
@@ -52,3 +52,30 @@ Catatan: tes Worker memakai Worker tiruan (KV dan manifest dari `dist/`). `tes-w
   Sebelum deploy: hitung jumlah mp4 dan PDF di KV, lalu hitung ulang sesudahnya.
 - **`build.py` tanpa mp4** membuat durasi video di 3 halaman member `dist/m/*/index.html` menjadi 0. File itu sudah dikembalikan dan tidak ikut di-commit.
 - Folder `paket-umkm/mini/tes/logo/` berisi 3 file uji sisa (±3 MB, tidak di-commit). Penghapusannya ditolak pengaman sesi, jadi silakan hapus manual.
+
+## Tahap 2 — TAYANG (22 Des 2026)
+
+**Worker** (versi `9f7cfe3e`, sebelumnya `fc4e4fef`)
+- Deploy hanya mengganti skrip Worker lewat API: 1 baris daftar PUBLIK ditambah `demo-kasir.html`.
+- `demo-kasir.html` diunggah ke KV situs sebagai kunci baru `demo-kasir.de66c8bcdd.html`, lalu ditambahkan ke manifest (234 → 235 entri). File situs lain tidak disentuh.
+- **Isi KV situs sebelum dan sesudah sama: 50 mp4 + 7 PDF.** Satu-satunya tambahan adalah file demo.
+- Binding, jadwal cron 5 menitan, dan log pengingat tetap. Versi baru melayani tanpa error.
+- Cek live:
+  - `/demo-kasir.html` → 200, isinya sama persis dengan `dist`.
+  - `/kasir.html`, `/kasir`, `/nota.html` tanpa login → 401.
+- `worker.js` di branch ini sekarang sama dengan live: perubahan log pengingat (commit 5a2b9e0) diambil ke branch ini.
+
+**/promo** (halaman 418914, tampilan `4533257`)
+- Sebelum dikirim, halaman live dibandingkan dengan repo. Isinya sama, kecuali 6 foto yang di live sudah dipindah editor Scalev ke CDN.
+  - `src-bos.html` disamakan: memakai tag foto CDN yang sama.
+  - Kalau tidak, halaman akan membengkak dari 85 KB ke 454 KB.
+- Dibanding live lama, versi baru hanya **menambah** baris. Tidak ada isi lama yang hilang atau berubah.
+- Scalev otomatis memindahkan gambar struk contoh ke CDN-nya. Repo ikut disamakan, jadi sekarang **`dist/landing.html` = dokumen live, persis**.
+- CSP live: `frame-src` memuat `https://mini-apps.untungbersih.workers.dev`. Pixel Meta tetap 64882.
+- Uji di halaman asli (piksel Meta dan penghitung kunjungan diblokir supaya angka tidak tercemar):
+  - tombol demo → demo dimuat dari Worker → transaksi → struk tampil → tombol beli menutup lapisan dan menggulir ke form;
+  - event DemoBuka, DemoStruk, dan DemoKlikBeli sampai ke halaman induk. DemoLogo dites lokal, tidak di halaman asli;
+  - tanpa error JS atau CSP.
+- Tes ulang dengan dokumen final: `landing/tes.js` 33/33, `tes-demo.js` 63/63, `tes/demo-worker.mjs` 8/8, `tes/pengingat.mjs` lulus.
+
+**Cara deploy Worker ke depan:** pakai cara yang sama (skrip + manifest lewat API, file baru diunggah ke KV dengan kunci baru). Jangan `wrangler deploy` dari checkout tanpa mp4.
