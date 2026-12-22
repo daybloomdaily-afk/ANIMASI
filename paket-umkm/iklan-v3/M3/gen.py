@@ -180,7 +180,7 @@ s7 = e6
 d7 = DUR - s7
 TL = t("Lihat") - s7
 logo = "".join(ico(s, 100, "display:inline-flex;margin:8px") for s in ["kasir", "laundry", "servis", "stok"])
-body = tutup_body(nama="45 Mini Apps", sb="Mulai", p1="Sekali bayar · tanpa langganan", p2="Pakai sendiri atau hak jual ulang", ck="Lihat daftar lengkapnya di link")
+body = tutup_body(nama="45 Mini Apps", sb="Satu paket", p1="Sekali bayar · tanpa langganan", p2="Sudah termasuk hak jual ulang", ck="Lihat daftar lengkapnya di link")
 body = body.replace('<img id="c-logo" class="lay" src="assets/logo.svg">', f'<div id="c-logo" class="lay" style="width:480px;text-align:center">{logo}</div>')
 scenes["tutup"] = (s7, d7, scene("tutup", d7, ICO_CSS + TUTUP_CSS + "#c-logo { width:480px !important; height:auto !important; top:200px !important; } #c-ck { font-size:60px; }",
                                  bg(UNGU) + body, tutup_js(d7, 0.35, 0.6, 1.0, TL, TL + 0.3)))

@@ -43,3 +43,11 @@ Branch: `claude/zen-curie-kh0cwk`. Laporan detail: `docs/LAPORAN-PENJUAL-23DES.m
 ## Catatan
 - Iklan Meta yang aktif dan `iklan/MATERI-IKLAN-19DES.md` masih menyebut Rp149.000. Sengaja tidak diubah.
 - Deploy file aplikasi selalu lewat API, hanya file yang berubah (lihat laporan 22 Des). Jangan `wrangler deploy`, karena 50 mp4 tidak ada di repo.
+
+## Tambahan 22 Des malam (2)
+- **G1 gambar iklan** `paket-umkm/iklan/gambar/G1.html` → `G1.png` 1080×1350 (Chromium/Playwright, tanpa AI gambar).
+  Font Poppins lokal di `gambar/font/`. Tata letak dihitung JS (judul dilebarkan 960 px, panah ke logo KJ).
+  Render ulang: buka HTML di Playwright viewport 1080×1350, tunggu `window.__siap`, screenshot.
+- **M3 penutup**: "Mulai" → "Satu paket", "Pakai sendiri atau hak jual ulang" → "Sudah termasuk hak jual ulang".
+  Hasil `paket-umkm/iklan-v3/M3/out/M3-99rb.mp4` (suara identik dengan M3.mp4). `out/M3.mp4` tidak diubah.
+- Belum diunggah ke Meta.

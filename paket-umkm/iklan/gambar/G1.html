@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>G1 - Jual 45 aplikasi pakai merekmu</title>
+<style>
+  @font-face { font-family: Poppins; src: url('font/poppins-600.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url('font/poppins-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: Poppins; src: url('font/poppins-800.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: Poppins; src: url('font/poppins-900.woff2') format('woff2'); font-weight: 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    position: relative; font-family: Poppins, sans-serif; color: #fff;
+    background: linear-gradient(165deg, #0b1f4d 0%, #0e3a6b 45%, #0f766e 85%, #14b8a6 115%);
+  }
+  /* cahaya lembut di belakang HP */
+  #glow { position: absolute; left: 140px; top: 380px; width: 800px; height: 700px;
+    background: radial-gradient(closest-side, rgba(94,234,212,.55), rgba(56,189,248,.18) 55%, rgba(56,189,248,0) 100%); }
+
+  #judul { position: absolute; left: 60px; top: 52px; width: 960px; text-align: center; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+  #judul div { white-space: nowrap; }
+  #j1 { color: #fff; }
+  #j2 { color: #facc15; margin-top: 6px; }
+
+  .hp { position: absolute; background: #0b0f19; border-radius: 52px; padding: 12px;
+    box-shadow: 0 0 0 3px #334155, 0 30px 60px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.35); }
+  .hp .lyr { border-radius: 40px; overflow: hidden; }
+  .hp img { display: block; width: 100%; height: auto; }
+  #hpT { z-index: 3; }
+  #hpK, #hpN { z-index: 1; }
+  #hpK { transform: rotate(-7deg); }
+  #hpN { transform: rotate(7deg); }
+
+  #label { position: absolute; z-index: 5; background: #facc15; color: #0f172a; font-weight: 800; font-size: 28px; line-height: 1.15;
+    padding: 12px 18px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.35); text-align: center; }
+  #panah { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; z-index: 6; pointer-events: none; overflow: visible; }
+
+  #bawah { position: absolute; left: 60px; width: 960px; bottom: 60px; text-align: center; z-index: 4; }
+  #harga { display: inline-block; background: #facc15; color: #0f172a; font-weight: 900; font-size: 92px; line-height: 1;
+    padding: 12px 44px 8px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+  #sub { font-weight: 700; font-size: 42px; line-height: 1.2; margin-top: 16px; }
+  #kecil { font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 14px; color: rgba(255,255,255,.78); }
+</style>
+</head>
+<body>
+  <div id="glow"></div>
+  <div id="judul"><div id="j1">JUAL 45 APLIKASI INI</div><div id="j2">PAKAI MEREKMU</div></div>
+
+  <div class="hp" id="hpK"><div class="lyr"><img src="../../iklan-hf-v10/assets/app/sesudah-app.png"></div></div>
+  <div class="hp" id="hpN"><div class="lyr"><img src="../../iklan-v3/M3/assets/app/laundry.png"></div></div>
+  <div class="hp" id="hpT"><div class="lyr"><img id="imgT" src="../../iklan-hf-v10/assets/app/sesudah-depan.png"></div></div>
+
+  <div id="label">Ganti jadi<br>nama &amp; logomu</div>
+  <svg id="panah"><path id="garis" d="" stroke="#facc15" stroke-width="8" fill="none" stroke-linecap="round"/><polygon id="mata" points="" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/></svg>
+
+  <div id="bawah">
+    <div id="harga">Rp99.000</div>
+    <div id="sub">Sekali bayar, termasuk hak jual ulang</div>
+    <div id="kecil">Kasir Juragan = contoh merek · Tampilan asli aplikasi, data contoh</div>
+  </div>
+
+<script>
+// Tata letak dihitung setelah font & gambar termuat; semua angka tetap (deterministik).
+const W = 1080, AMAN = 60;
+function pasang() {
+  // 1) Judul: tiap baris dilebarkan sampai 960 px
+  for (const id of ['j1', 'j2']) {
+    const el = document.getElementById(id);
+    el.style.fontSize = '100px';
+    const w = el.scrollWidth;
+    el.style.fontSize = Math.floor(100 * (W - 2 * AMAN) / w) + 'px';
+  }
+  const judulBawah = document.getElementById('judul').getBoundingClientRect().bottom;
+  const atasBawah = document.getElementById('bawah').getBoundingClientRect().top;
+
+  // 2) HP tengah: mulai tepat di bawah judul, berakhir sebelum harga
+  const hpAtas = judulBawah + 22, hpBawahMaks = atasBawah - 26;
+  const tinggiT = hpBawahMaks - hpAtas;
+  const T = document.getElementById('hpT');
+  const lebarT = Math.round((tinggiT - 24) * 564 / 1150) + 24;
+  T.style.width = lebarT + 'px';
+  T.style.left = Math.round((W - lebarT) / 2) + 'px';
+  T.style.top = Math.round(hpAtas) + 'px';
+
+  // 3) HP samping: lebih kecil, lebih rendah, miring 7 derajat, separuh tertutup HP tengah
+  const skala = 0.78;
+  const turun = 165;
+  for (const [id, sisi, rasio] of [['hpK', -1, 564 / 1150], ['hpN', 1, 780 / 1688]]) {
+    const el = document.getElementById(id);
+    const h = tinggiT * skala;
+    const w = Math.round((h - 24) * rasio) + 24;
+    el.style.width = w + 'px';
+    const cx = W / 2 + sisi * 255;
+    el.style.left = Math.round(cx - w / 2) + 'px';
+    el.style.top = Math.round(hpAtas + turun) + 'px';
+  }
+
+  // 4) Label di kiri atas HP tengah (di atas HP kiri), panah ke logo KJ
+  const L = document.getElementById('label');
+  const rT = T.getBoundingClientRect();
+  L.style.left = AMAN + 'px';
+  L.style.top = Math.round(hpAtas + 8) + 'px';
+  const rL = L.getBoundingClientRect();
+  const img = document.getElementById('imgT').getBoundingClientRect();
+  const s = img.width / 564;                      // logo KJ di screenshot: x 22-77, y 19-73
+  const lx = img.left + 49.5 * s, ly = img.top + 46 * s;
+  const x0 = rL.right + 6, y0 = rL.top + rL.height / 2;
+  const tx = img.left + 32 * s, ty = ly;          // ujung panah di dalam logo KJ (sisi kiri)
+  const dx = tx - x0, dy = ty - y0, n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
+  const P = 22, Lb = 13;                          // panjang & setengah lebar kepala panah
+  const bx = tx - ux * P, by = ty - uy * P;
+  document.getElementById('garis').setAttribute('d', `M ${x0} ${y0} L ${bx + ux * 2} ${by + uy * 2}`);
+  document.getElementById('mata').setAttribute('points', `${tx},${ty} ${bx - uy * Lb},${by + ux * Lb} ${bx + uy * Lb},${by - ux * Lb}`);
+  window.__logo = { x: lx, y: ly, kiri: img.left + 22 * s, kanan: img.left + 77 * s, atas: img.top + 19 * s, bawah: img.top + 73 * s };
+  window.__ujung = { x: tx, y: ty };
+  window.__siap = true;
+}
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]).then(pasang);
+</script>
+</body>
+</html>
