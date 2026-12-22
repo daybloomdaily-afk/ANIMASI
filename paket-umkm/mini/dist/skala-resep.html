@@ -548,7 +548,7 @@ const AKSI_INTI={
     <p class="hint" style="margin-top:12px">Gratis: cukup akun ChatGPT / Gemini biasa. Data hanya terkirim kalau kamu sendiri yang menempelkannya.</p></form>`);return false},
   _aiSalin:async()=>{const ok=await salin($('#promptAI').textContent);toast(ok?'Prompt disalin! Tempel di ChatGPT / Gemini.':'Tekan lama teks prompt lalu salin');return false},
   _aiBukaWeb:async el=>{await salin($('#promptAI').textContent);toast('Prompt disalin. Tempel di kolom chat.');window.open(el.dataset.u,'_blank');return false},
-  _tanyaAdmin:()=>{kirimWA(MEREK.wa,`Halo admin ${MEREK.nama}, saya mau tanya soal aplikasi ${APP.judul}: `);return false}
+  _tanyaAdmin:()=>{kirimWA(MEREK.wa,`Halo admin ${MEREK.nama}, saya pengguna aplikasi ${APP.judul}, mau tanya: `);return false}
 };
 const FORM_INTI={
   _aiF:()=>false,

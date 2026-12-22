@@ -20,6 +20,7 @@ const buka = async pg => { await pg.route('http://tes.lokal/**', r => r.fulfill(
   cek('2 harga: Rp99.000 & Rp149.000', teks.includes('rp99.000') && teks.includes('rp149.000'));
   cek('garansi 7 hari', teks.includes('garansi berfungsi 7 hari: kalau aplikasi tidak bisa jalan di hp kamu dan tidak bisa kami bantu, uang kembali'));
   cek('WA admin + nama Usaha Digital', src.includes('wa.me/6285166662517') && teks.includes('usaha digital'));
+  cek('teks WA calon pembeli', (HTML.match(/text=Halo%20Usaha%20Digital%2C%20saya%20mau%20tanya%20sebelum%20beli%2045%20Mini%20Apps/g)||[]).length === 3);
   cek('hak jual ulang 3 poin', (await p.$$('.ex ol li')).length === 3);
   cek('asisten AI dijelaskan', teks.includes('asisten ai: tanya-jawab cara pakai'));
   cek('link Laundry Beres', teks.includes('punya laundry? ada versi lengkapnya: laundry beres') && src.includes('miniapps.myscalev.com/laundry-beres'));
