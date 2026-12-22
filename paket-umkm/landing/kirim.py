@@ -10,6 +10,7 @@ html = (ROOT / 'dist/landing.html').read_text()
 SV = ['*.scalev.id', '*.scalev.com']
 CSP = {k: SV[:] for k in ('connect_src', 'font_src', 'frame_src', 'img_src', 'manifest_src', 'media_src', 'script_src', 'style_src', 'worker_src')}
 CSP['connect_src'].append('https://mini-apps.untungbersih.workers.dev')
+CSP['frame_src'].append('https://mini-apps.untungbersih.workers.dev')  # demo Kasir Simpel (iframe)
 kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel_ids', 'kwai_server_pixel_ids',
                           'onload_fb_events', 'onload_tiktok_events', 'onload_kwai_client_events', 'onload_kwai_server_events')}
 kosong.update({k: {} for k in ('fb_events_onload_parameters', 'tiktok_events_onload_parameters',

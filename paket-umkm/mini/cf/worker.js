@@ -5,7 +5,7 @@ import KODE from '../src/member.json';
 import URUT from '../src/urutan.json';
 import BANTU from '../src/bantuan.json';
 const MANIFEST = JSON.parse(manifestJSON);
-const PUBLIK = ['index.html', 'aktivasi.html', 'sw.js', 'robots.txt'];
+const PUBLIK = ['index.html', 'aktivasi.html', 'sw.js', 'robots.txt', 'demo-kasir.html']; // demo-kasir: demo /promo (iframe), tanpa data tersimpan
 const VARIAN = { 682373: 'satuan', 682374: 'pakai', 682375: 'resell' }; // varian produk Scalev
 const NILAI = { laundry: 0, satuan: 1, pakai: 2, resell: 3 }, MAKS_PERANGKAT = 2, JEDA_RESET = 30 * 864e5;
 const MAKS_KIRIM = 40, MAKS_TARIK = 500, MAKS_BODY = 256 * 1024; // sinkron Laundry Beres (D1 gratis: 50 query per request)
