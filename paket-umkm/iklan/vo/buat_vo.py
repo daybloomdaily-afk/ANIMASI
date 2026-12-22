@@ -17,7 +17,7 @@ NASKAH = {
            "Simpel, jalan di HP, tanpa bayar bulanan. Pakai untuk usahamu sendiri, atau ambil hak jual ulang, lalu jual atas namamu. Cek di link."),
     "M2": ("Aoede", "Masih jualan ebook? Sering dibaca sekali, lalu lupa. Coba jual yang dipakai tiap hari: aplikasi. "
            "Kasir, stok, catatan utang, nota. Ada empat puluh lima, semuanya sudah jadi. Ganti nama dan logonya jadi merekmu. "
-           "Posting demonya di sosmed, taruh link di bio. Hak jual ulang, seratus empat puluh sembilan ribu, sekali bayar. Cek di link."),
+           "Posting demonya di sosmed, taruh link di bio. Sembilan puluh sembilan ribu, sekali bayar, sudah termasuk hak jual ulang. Cek di link."),
 }
 
 v = sys.argv[1]

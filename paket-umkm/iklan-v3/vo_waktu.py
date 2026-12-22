@@ -15,7 +15,7 @@ NASKAH = {
           "Pakai untuk usahamu sendiri, atau ambil hak jual ulang, lalu jual atas namamu. Cek di link.",
     "M2": "Masih jualan ebook? Sering dibaca sekali, lalu lupa. Coba jual yang dipakai tiap hari: aplikasi. Kasir, stok, catatan utang, nota. "
           "Ada empat puluh lima, semuanya sudah jadi. Ganti nama dan logonya jadi merekmu. Posting demonya di sosmed, taruh link di bio. "
-          "Hak jual ulang, seratus empat puluh sembilan ribu, sekali bayar. Cek di link.",
+          "Sembilan puluh sembilan ribu, sekali bayar, sudah termasuk hak jual ulang. Cek di link.",
 }
 kata = NASKAH[V].split()
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
@@ -41,7 +41,7 @@ pcm = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", wav,
 seg, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(pcm, language="id", word_timestamps=True, initial_prompt=NASKAH[V])
 ww = [w for s in seg for w in s.words]
 # angka yang ditulis Whisper sebagai digit -> kata naskah
-ganti = {"45": "empat puluh lima", "149000": "seratus empat puluh sembilan ribu", "149": "seratus empat puluh sembilan"}
+ganti = {"45": "empat puluh lima", "149000": "seratus empat puluh sembilan ribu", "149": "seratus empat puluh sembilan", "99000": "sembilan puluh sembilan ribu", "99": "sembilan puluh sembilan"}
 wt = []
 for w in ww:
     n = norm(w.word)

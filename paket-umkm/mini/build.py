@@ -57,6 +57,86 @@ for slug in urut:
     (DIST / f'{slug}.html').write_text(html)
     apps.append(info)
 
+# ---- demo Kasir Simpel untuk /promo: dist/demo-kasir.html (publik, dibuka dalam iframe) ----
+# Kode fitur versi lengkap DIHAPUS dari file demo (bukan disembunyikan). Tanpa localStorage & service worker,
+# karena satu domain dengan aplikasi member. Tidak masuk sw.js / ZIP reseller (tidak ada di daftar `apps`).
+def hapus_prop(js, nama):
+    """Hapus SEMUA properti metode `[async ]nama(...){...},` (pencocokan kurung kurawal)."""
+    pola = re.compile(r'(?m)^[ \t]*(async )?' + re.escape(nama) + r'\(')
+    m = pola.search(js)
+    assert m, nama
+    while m:
+        lv, j = 0, js.index('{', js.index(')', m.end()))
+        while True:
+            lv += {'{': 1, '}': -1}.get(js[j], 0)
+            if lv == 0: break
+            j += 1
+        j += 1
+        if js[j:j + 1] == ',': j += 1
+        if js[j:j + 1] == '\n': j += 1
+        js = js[:m.start()] + js[j:]
+        m = pola.search(js)
+    return js
+
+def potong(s, awal, akhir, ganti=''):
+    a = s.index(awal); b = s.index(akhir, a)
+    return s[:a] + ganti + s[b:]
+
+def ganti1(s, lama, baru=''):
+    assert s.count(lama) == 1, lama
+    return s.replace(lama, baru)
+
+def demo_kasir():
+    js = (SRC / 'apps/kasir.js').read_text()
+    KUNCI = ['struk', 'lembarStruk', 'cetak', 'gambar', 'formP', 'pdfNota', 'pdfRekap',
+             'batal', 'pdf', 'aturStruk', 'baruP', 'ubahP', 'hapusP', 'produk', 'kirim']
+    for n in KUNCI:
+        js = hapus_prop(js, n)
+    t = inti
+    t = potong(t, "const KUNCI='mini:'", "const WARNA=", 'let D,U;\n')            # penyimpanan → memori (demo-kasir.js)
+    t = potong(t, '// ===== PDF', '// ===== halaman bawaan')                         # penulis PDF
+    t = potong(t, 'function viewAtur(){', 'function dataAI(){')                      # pengaturan, cadangan, logo tersimpan
+    t = potong(t, "  _cadang:", "  _aiBuka:")                                        # cadangan, pulihkan, logo & tema tersimpan
+    t = potong(t, "  _tanyaAdmin:", "};\nconst FORM_INTI", '')
+    t = potong(t, "  _usaha:", "};\n\n// ===== mulai")
+    t = potong(t, "function kirimWA(", "async function kecilkanGambar(")            # WA, bagikan, unduh
+    t = ganti1(t, "_atur:'Pengaturan',")
+    t = ganti1(t, "t==='_atur'?viewAtur():")
+    t = ganti1(t, "+(t!=='_atur'?`<button class=\"ib\" data-act=\"_tab\" data-t=\"_atur\" aria-label=\"Pengaturan\">${ik('sliders')}</button>`:'')")
+    t = ganti1(t, "esc(U.nama?U.nama:MEREK.nama)", "esc(namaUsaha())")
+    t = ganti1(t, "  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});\n")
+    t = ganti1(t, "  muat();\n", "  muat();kartuDemo();\n")
+    glue = (SRC / 'demo-kasir.js').read_text()
+    gaya = ('#demoKartu{max-width:680px;margin:0 auto;padding:12px 14px 0}#demoKartu .card{margin:0;border:2px solid var(--b)}'
+            '.demo-logo{display:flex;gap:10px;align-items:center;margin:4px 0 0}.demo-logo img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line)}'
+            '.demo-logo small{font-size:13px;line-height:1.35}.demo-galat{color:var(--bad,#dc2626);font-weight:600;font-size:14px;margin:8px 0 0}'
+            '.demo-struk{text-align:center;background:var(--bg2,#0001);padding:12px;border-radius:12px}'
+            '.demo-struk img{width:100%;max-width:340px;box-shadow:0 2px 14px #0003;border-radius:3px;background:#fff}')
+    merek_demo = merek.replace('Untung Bersih', 'Usaha Digital')  # demo di /promo memakai merek penjual: Usaha Digital
+    out = f"""<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><meta name="robots" content="noindex">
+<title>Demo Kasir Simpel</title>
+<style>{css}{gaya}</style></head>
+<body><header class="top" id="top"></header><div id="demoKartu"></div><nav class="tabs" id="tabs" hidden></nav><main id="isi"></main><div id="toast" role="status"></div>
+<script>
+{merek_demo}
+MEREK.wa='';MEREK.beranda='';
+{ikon}
+const AI_TUGAS=[];
+{js}
+{t}
+{glue}
+mulai();
+</script></body></html>
+"""
+    for kata in ('localStorage', 'serviceWorker', 'kirimWA', 'buatPDF', 'window.print', 'navigator.share', 'pdfDoc'):
+        assert kata not in out, 'demo masih memuat ' + kata
+    (DIST / 'demo-kasir.html').write_text(out)
+    print('demo-kasir.html', len(out) // 1024, 'KB')
+demo_kasir()
+
 # halaman daftar aplikasi (juga dipakai sebagai halaman demo)
 hub = (SRC / 'hub.html').read_text()
 hub = hub.replace('/*CSS*/', css).replace('/*MEREK*/', merek + '\n' + ikon).replace('/*APPS*/', json.dumps(apps, ensure_ascii=False))

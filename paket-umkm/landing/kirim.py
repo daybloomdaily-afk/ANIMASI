@@ -3,20 +3,22 @@
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).parent
 API, H = 'https://api.scalev.com/v3', {'Authorization': 'Bearer proxy-injected', 'Content-Type': 'application/json'}
-STORE, VARIAN = 107725, [682374, 682375]  # Pakai Sendiri Rp99rb + Pakai Sendiri + Hak Jual Ulang Rp149rb (Satuan tidak dijual lagi, 19 Des)
+STORE, VARIAN = 107725, [682375]  # satu paket: 45 Mini Apps + Hak Jual Ulang Rp99rb (23 Des). 682374 Pakai Sendiri disembunyikan dari halaman, tidak dihapus
 PIXEL = 64882  # id Scalev untuk pixel Meta 1486442350310288 "Mini Apps UMKM"
 html = (ROOT / 'dist/landing.html').read_text()
 # izinkan halaman mengambil angka popup (kunjungan/checkout) dari Worker kita
 SV = ['*.scalev.id', '*.scalev.com']
 CSP = {k: SV[:] for k in ('connect_src', 'font_src', 'frame_src', 'img_src', 'manifest_src', 'media_src', 'script_src', 'style_src', 'worker_src')}
 CSP['connect_src'].append('https://mini-apps.untungbersih.workers.dev')
+CSP['connect_src'].append('https://usaha-digital-app.pages.dev')  # statistik /promo lewat alamat Pages (workers.dev diblokir sebagian WiFi)
+CSP['frame_src'].append('https://mini-apps.untungbersih.workers.dev')  # demo Kasir Simpel (iframe)
 kosong = {k: [] for k in ('fb_pixel_ids', 'tiktok_pixel_ids', 'kwai_client_pixel_ids', 'kwai_server_pixel_ids',
                           'onload_fb_events', 'onload_tiktok_events', 'onload_kwai_client_events', 'onload_kwai_server_events')}
 kosong.update({k: {} for k in ('fb_events_onload_parameters', 'tiktok_events_onload_parameters',
                                'kwai_client_events_onload_parameters', 'kwai_server_events_onload_parameters')})
 display = {'render_mode': 'html_mode', 'html_document': html, 'csp_policy': CSP, 'gtm_id': None,
-           'meta': {'lang': 'id', 'title': '45 Aplikasi untuk Usahamu · Pakai Sendiri atau Jual Lagi',
-                    'description': '45 aplikasi usaha UMKM. Pakai sendiri Rp99.000 atau + hak jual ulang Rp149.000. Sekali bayar, garansi 7 hari.'},
+           'meta': {'lang': 'id', 'title': 'Jual 45 Aplikasi Ini Pakai Merekmu · 45 Mini Apps + Hak Jual Ulang',
+                    'description': '45 aplikasi usaha UMKM. Rp99.000 sudah termasuk hak jual ulang. Sekali bayar, garansi 7 hari.'},
            **kosong,
            'form_display': {'store_id': STORE, 'variant_ids': VARIAN, 'bundle_price_option_ids': [], 'after_submit_event': 'success_page',
                             'onsubmit_fb_events': [], 'onsubmit_tiktok_events': [], 'onsubmit_kwai_client_events': [], 'onsubmit_kwai_server_events': [],

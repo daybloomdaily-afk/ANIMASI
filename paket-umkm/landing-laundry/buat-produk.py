@@ -5,9 +5,10 @@ Pakai: python3 buat-produk.py          → hanya tampilkan isi yang akan dikirim
 Sesudahnya pemilik menambahkan produk ke toko "Apps's Store" lewat dashboard (tidak ada API-nya).
 """
 import json, subprocess, sys, tempfile
-LINK = 'https://mini-apps.untungbersih.workers.dev/laundry/'
+LINK = 'https://usaha-digital-app.pages.dev/laundry/'  # 22 Des: alamat Pages (workers.dev diblokir sebagian WiFi). Pembeli lama tetap di alamat lama.
 KET = ('Aplikasi kasir laundry di HP: anti tertukar, nota WA, tagih, karyawan, laporan laba. Mode 1 HP offline atau tim 2 HP. '
-       '+ Fitur Pro, 5 alat, 2 PDF. Akses: buka link produk, isi email + nomor WA saat beli. Gagal di WiFi? Pakai data seluler.')
+       '+ Fitur Pro, 5 alat, 2 PDF. Akses: buka link produk, isi email + nomor WA saat beli. '
+       'Halaman tidak terbuka? Ganti WiFi ke data seluler atau sebaliknya. Masih gagal? WA 085166662517.')
 isi = {'name': 'Laundry Beres', 'public_name': 'Laundry Beres - Aplikasi Kasir Laundry', 'item_type': 'digital',
        'slug': 'laundry-beres', 'description': KET,
        'variants': [{'price': 99000, 'weight': 0, 'is_checked': True, 'is_file_enabled': True,

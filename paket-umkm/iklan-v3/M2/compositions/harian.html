@@ -40,7 +40,7 @@
   #h-pl { position:absolute; left:0; right:0; margin:auto; top:1050px; width:max-content; background:#fff; color:#15803d; font-size:72px; padding:12px 48px 22px; border-radius:999px; }
 
 </style>
-<div id="root" data-composition-id="harian" data-width="1080" data-height="1920" data-duration="2.78">
+<div id="root" data-composition-id="harian" data-width="1080" data-height="1920" data-duration="3.0">
 <div id="bg" class="bgx" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%, #22c55e 0%, #14532d 80%)"></div><div class="ttl f" style="top:150px;font-size:76px"><span id="h-t0">Jual</span><span id="h-t1">yang</span><span id="h-t2" class=y>dipakai</span><br><span id="h-t3" class=y>tiap</span><span id="h-t4" class=y>hari</span></div><div id="h-d0" class="dy" style="left:142px"><span>Sen</span><i id="h-c0" class="lay">✓</i></div><div id="h-d1" class="dy" style="left:258px"><span>Sel</span><i id="h-c1" class="lay">✓</i></div><div id="h-d2" class="dy" style="left:374px"><span>Rab</span><i id="h-c2" class="lay">✓</i></div><div id="h-d3" class="dy" style="left:490px"><span>Kam</span><i id="h-c3" class="lay">✓</i></div><div id="h-d4" class="dy" style="left:606px"><span>Jum</span><i id="h-c4" class="lay">✓</i></div><div id="h-d5" class="dy" style="left:722px"><span>Sab</span><i id="h-c5" class="lay">✓</i></div><div id="h-d6" class="dy" style="left:838px"><span>Min</span><i id="h-c6" class="lay">✓</i></div><div id="h-ic" class="lay"><div class="ico" style="width:220px;height:220px;border-radius:57px;background:linear-gradient(140deg,#4338ca,#6366f1);"><img src="assets/ikon/kasir.svg" style="width:136px;height:136px"></div></div><div id="h-pl" class="f lay">Aplikasi</div><div id="h-r" class="rip lay"></div><svg viewBox="0 0 24 28" class="hand lay" id="h-h"><path d="M9 2.5a1.8 1.8 0 0 1 3.6 0V12l5.4 1.2c1.6.4 2.5 1.9 2.1 3.5L18.4 24c-.3 1.1-1.3 1.9-2.5 1.9H10c-.8 0-1.6-.4-2.1-1L3 18.6a1.9 1.9 0 0 1 2.7-2.6L9 18.6z" fill="#fff" stroke="#0f172a" stroke-width="1.1"/></svg>
 </div>
 <script>
@@ -68,18 +68,18 @@
   function zoom(z, s, fx, fy, t, d){ tl.to(z, {transformOrigin:'0px 0px', scale:s, x:390.0 - fx*s, y:844.2 - fy*s, duration:d||0.6, ease:'power2.inOut'}, t); }
   function outAll(t){ tl.to('#root > *:not(.bgx)', {autoAlpha:0, duration:0.15}, t); }
   tl.fromTo('#h-t0', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.05);
-  tl.fromTo('#h-t1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.65);
-  tl.fromTo('#h-t2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.79);
-  tl.fromTo('#h-t3', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.17);
-  tl.fromTo('#h-t4', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.39);
+  tl.fromTo('#h-t1', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.71);
+  tl.fromTo('#h-t2', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 0.87);
+  tl.fromTo('#h-t3', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.23);
+  tl.fromTo('#h-t4', {opacity:0, y:50, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.28, ease:'back.out(2)'}, 1.45);
   for (var i=0;i<7;i++) tl.fromTo('#h-d'+i, {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.25}, 0.05 + i*0.03);
   pop('#h-ic', 0.15, 0.5);
-  handIn('#h-h', 540, 840, 0.2); press('#h-h', '#h-r', 540, 840, 0.84);
-  for (var i=0;i<7;i++) { tl.fromTo('#h-c'+i, {autoAlpha:0, scale:0}, {autoAlpha:1, scale:1, duration:0.18, ease:'back.out(3)'}, 1.22 + i*0.09);
-     tl.to('#h-h', {scale:0.88, duration:0.04, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, 1.22 + i*0.09); }
-  handOut('#h-h', 1.97);
-  tl.fromTo('#h-ic', {scale:1}, {scale:1.25, duration:0.18, yoyo:true, repeat:1, immediateRender:false}, 1.84); pop('#h-pl', 1.84, 0.6);
-  outAll(2.66);
+  handIn('#h-h', 540, 840, 0.2); press('#h-h', '#h-r', 540, 840, 0.92);
+  for (var i=0;i<7;i++) { tl.fromTo('#h-c'+i, {autoAlpha:0, scale:0}, {autoAlpha:1, scale:1, duration:0.18, ease:'back.out(3)'}, 1.28 + i*0.09);
+     tl.to('#h-h', {scale:0.88, duration:0.04, yoyo:true, repeat:1, transformOrigin:'45% 5%'}, 1.28 + i*0.09); }
+  handOut('#h-h', 2.03);
+  tl.fromTo('#h-ic', {scale:1}, {scale:1.25, duration:0.18, yoyo:true, repeat:1, immediateRender:false}, 2.00); pop('#h-pl', 2.00, 0.6);
+  outAll(2.88);
 
   window.__timelines["harian"] = tl;
 })();
