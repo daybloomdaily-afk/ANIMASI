@@ -79,3 +79,36 @@ Catatan: tes Worker memakai Worker tiruan (KV dan manifest dari `dist/`). `tes-w
 - Tes ulang dengan dokumen final: `landing/tes.js` 33/33, `tes-demo.js` 63/63, `tes/demo-worker.mjs` 8/8, `tes/pengingat.mjs` lulus.
 
 **Cara deploy Worker ke depan:** pakai cara yang sama (skrip + manifest lewat API, file baru diunggah ke KV dengan kunci baru). Jangan `wrangler deploy` dari checkout tanpa mp4.
+
+## Perbaikan 22 Des malam: demo tidak lagi bergantung pada Worker
+
+**Masalah:** dari jaringan pemilik, `mini-apps.untungbersih.workers.dev` timeout ±21 detik. Akibatnya demo di /promo tampil putih lalu error.
+
+**Perbaikan** (halaman 418914, tampilan `4533490`; Worker tidak di-deploy ulang)
+- Isi `mini/dist/demo-kasir.html` kini ditanam langsung di /promo oleh `landing/build.py`, jadi sumber demo tetap satu.
+  - Disimpan sebagai teks JSON, dan semua `<` diubah jadi `\u003c`. Dengan begitu tidak ada `</script` atau `<!--` mentah di dalam skrip.
+  - Demo dibuka lewat iframe `srcdoc`, dan isinya baru dibuat saat tombol demo diklik.
+  - Halaman naik dari 85 KB ke 150 KB.
+- Pesan antar-halaman: halaman induk hanya menerima pesan dengan `e.origin === location.origin` yang benar-benar datang dari iframe demo (`e.source`).
+  Demo hanya menerima sapaan dari halaman induknya sendiri yang asalnya sama.
+- Merek di demo diganti "Untung Bersih" → "Usaha Digital", di judul dan di tulisan bawah.
+- Popup angka kunjungan (`/statistik`) dibatalkan sendiri setelah 5 detik, tanpa pesan error.
+
+**Tes** (semua request ke workers.dev dibuat menggantung, meniru timeout):
+- `tes-demo.js` **80/80**. Yang dicek di /promo:
+  - demo terbuka lewat srcdoc;
+  - logo terpasang;
+  - struk tampil dengan nama + logo pengunjung;
+  - transaksi 1, 2, 3 dari 3, dan transaksi ke-4 ditolak;
+  - tombol beli menuju form;
+  - 4 event Demo* tercatat;
+  - merek Usaha Digital;
+  - tidak ada request ke workers.dev selain `/statistik`, yang dibatalkan sekitar 5 detik.
+- Tes lain: checkout lama `landing/tes.js` 33/33, `tes.js` 46/46, `tes-merek.js` lulus, `tes/demo-worker.mjs` lulus.
+- **Uji di halaman asli** (workers.dev diblokir total):
+  - demo terbuka dalam 0,15 detik dan transaksi menghasilkan struk;
+  - tombol beli menutup demo dan menggulir ke form;
+  - event DemoBuka, DemoLogo, DemoStruk, DemoKlikBeli tercatat;
+  - tidak ada error JS.
+- CSP live mengizinkan skrip inline serta gambar `data:`/`blob:`. Ini yang dibutuhkan demo di dalam srcdoc.
+- Sesudah dikirim, dokumen live = `dist/landing.html`, persis.
