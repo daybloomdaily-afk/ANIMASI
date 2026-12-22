@@ -159,13 +159,13 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
 <header class="top" id="top"></header>
 <main>
  <div class="card"><h2>Hasil akhirnya</h2>
-  <p class="hint" style="margin:0">Aplikasi kamu punya link sendiri, misalnya <code>toko-kamu.workers.dev</code>. Link itu yang kamu bagikan ke pembeli. Mereka buka di HP, coba, lalu pasang di layar utama. Hosting di bawah ini <b>gratis</b>, tidak perlu beli domain atau sewa server.</p>
+  <p class="hint" style="margin:0">Aplikasi kamu punya link sendiri, misalnya <code>toko-kamu.netlify.app</code>. Link itu yang kamu bagikan ke pembeli. Mereka buka di HP, coba, lalu pasang di layar utama. Hosting di bawah ini <b>gratis</b>, tidak perlu beli domain atau sewa server.</p>
  </div>
  <div class="card toc"><h2>Isi panduan</h2>
   <a href="#siapkan">1. Siapkan file ZIP</a>
   <a href="#pilih">2. Pilih hosting (bandingkan dulu)</a>
-  <a href="#cloudflare">3a. Cara pakai Cloudflare Drop</a>
-  <a href="#netlify">3b. Cara pakai Netlify Drop</a>
+  <a href="#netlify">3a. Cara pakai Netlify Drop</a>
+  <a href="#cloudflare">3b. Cara pakai Cloudflare Drop</a>
   <a href="#sesudah">4. Setelah online</a>
   <a href="#update">5. Ganti merek / pasang versi baru</a>
   <a href="#gagal">6. Kalau gagal</a>
@@ -180,25 +180,26 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
  </div>
 
  <div class="card"><h2 id="pilih">2. Pilih hosting</h2>
-  <p class="hint">Semuanya gratis. Pilih satu. Kalau bingung, pakai <b>Cloudflare Drop</b>.</p>
+  <p class="hint">Semuanya gratis. Pilih satu. Kalau bingung, pakai <b>Netlify Drop</b>.</p>
   <div class="pilih">
-   <div class="opsi utama"><h3>Cloudflare Drop <span class="tag ok">Disarankan</span></h3>
+   <div class="opsi utama"><h3>Netlify Drop <span class="tag ok">Disarankan</span></h3>
+    <ul>
+     <li class="plus">Gratis dan sama mudahnya: pilih atau seret file ZIP.</li>
+     <li class="plus">Link <code>netlify.app</code> terbuka di jaringan yang memblokir <code>workers.dev</code>.</li>
+     <li class="plus">Memperbarui gampang: cukup seret ZIP baru di halaman proyek. <b>Link tetap sama</b>, jadi data pembeli aman.</li>
+     <li class="min"><b>Kuota gratis terbatas</b> (300 kredit/bulan). Kira-kira cukup untuk ±3.000 kunjungan pertama per bulan. Kalau habis, <b>situs berhenti</b> sampai bulan berikutnya.</li>
+     <li class="min">Sebelum diklaim, link dikunci kata sandi. Pembeli belum bisa membuka sebelum kamu klaim (daftar akun gratis, 60 menit).</li>
+     <li class="min">Tampilan berbahasa Inggris.</li>
+    </ul></div>
+   <div class="opsi"><h3>Cloudflare Drop <span class="tag">Cadangan</span></h3>
     <ul>
      <li class="plus">Gratis, <b>pengunjung tidak dibatasi</b>. Cocok kalau pembeli kamu banyak.</li>
      <li class="plus">Bisa dari HP atau laptop. Tinggal pilih file ZIP.</li>
      <li class="plus">Situs sangat cepat di seluruh Indonesia.</li>
      <li class="min">Wajib <b>diklaim dalam 60 menit</b> (daftar akun gratis + cek email). Kalau lewat, situs hilang, tinggal ulangi.</li>
      <li class="min">Tampilan situs Cloudflare berbahasa Inggris.</li>
-     <li class="min">Nama link dibuat otomatis (contoh <code>drop-1d4d2c8e.workers.dev</code>).</li>
-     <li class="min">Pasang versi baru = link baru (lihat bagian 5).</li>
-    </ul></div>
-   <div class="opsi"><h3>Netlify Drop <span class="tag">Cadangan</span></h3>
-    <ul>
-     <li class="plus">Gratis dan sama mudahnya: pilih atau seret file ZIP.</li>
-     <li class="plus">Memperbarui gampang: cukup seret ZIP baru di halaman proyek.</li>
-     <li class="min"><b>Kuota gratis terbatas</b> (300 kredit/bulan). Kira-kira cukup untuk ±3.000 kunjungan pertama per bulan. Kalau habis, <b>situs berhenti</b> sampai bulan berikutnya.</li>
-     <li class="min">Sebelum diklaim, link dikunci kata sandi. Pembeli belum bisa membuka sebelum kamu klaim (daftar akun gratis, 60 menit).</li>
-     <li class="min">Tampilan berbahasa Inggris.</li>
+     <li class="min">Nama link dibuat otomatis (contoh <code>drop-1d4d2c8e.workers.dev</code>). <b>Link <code>workers.dev</code> bisa diblokir sebagian WiFi</b>, jadi sebagian pembeli tidak bisa membukanya.</li>
+     <li class="min">Pasang versi baru = link baru, dan data pembeli tidak ikut pindah (lihat bagian 5).</li>
     </ul></div>
    <div class="opsi"><h3>Tidak disarankan</h3>
     <ul>
@@ -209,7 +210,22 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
   <p class="hint" style="margin:10px 0 0">Aturan gratis tiap hosting bisa berubah sewaktu-waktu. Dicek terakhir: Desember 2026.</p>
  </div>
 
- <div class="card"><h2 id="cloudflare">3a. Cloudflare Drop</h2>
+ <div class="card"><h2 id="netlify">3a. Netlify Drop</h2>
+  <ol class="langkah">
+   <li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener"><b>app.netlify.com/drop</b></a>.
+    <img class="gbr hp" src="panduan/nf-hp-1.jpg" alt="Halaman Netlify Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
+    <img class="gbr" src="panduan/nf-pc-1.jpg" alt="Halaman Netlify Drop di laptop" loading="lazy"><p class="ket">Tampilan di laptop</p></li>
+   <li><b>Di HP:</b> ketuk tulisan <b>file</b> (di kalimat "or choose a file"), pilih file ZIP.<br><b>Di laptop:</b> seret file ZIP ke kotak, atau klik <b>file</b>.</li>
+   <li>Tunggu sampai muncul <b>Voilà, your project is live</b>.
+    <img class="gbr hp" src="panduan/nf-hp-2.jpg" alt="Situs Netlify siap, ada tombol Claim" loading="lazy"></li>
+   <li><b>Langsung ketuk Claim this site</b> (waktunya 60 menit), daftar akun Netlify gratis. Sebelum diklaim, situs dikunci kata sandi <code>My-Drop-Site</code>, jadi pembeli belum bisa membukanya.
+    <div class="catat"><b>Jangan tutup halaman sebelum klik Claim.</b> Kalau halaman tertutup sebelum diklaim, situs bisa hilang dan kamu harus mengunggah ulang.</div></li>
+   <li>Setelah diklaim, link situsmu berbentuk <code>nama-acak.netlify.app</code>. Salin link itu dari halaman proyek.</li>
+  </ol>
+ </div>
+
+ <div class="card"><h2 id="cloudflare">3b. Cloudflare Drop (cadangan)</h2>
+  <div class="catat">Link Cloudflare Drop berakhiran <code>workers.dev</code>. Domain ini <b>bisa diblokir sebagian WiFi</b>, jadi sebagian pembeli tidak bisa membukanya. Pakai Netlify Drop kalau bisa.</div>
   <ol class="langkah">
    <li>Buka <a href="https://www.cloudflare.com/drop/" target="_blank" rel="noopener"><b>cloudflare.com/drop</b></a>.
     <img class="gbr hp" src="panduan/cf-hp-1.jpg" alt="Halaman Cloudflare Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
@@ -222,20 +238,8 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
    <li>Muncul <b>Your site is ready</b>. Link situsmu ada di kotak bawah, bentuknya <code>https://drop-xxxx.workers.dev</code>. Ketuk ikon salin di sebelahnya untuk menyalin link.
     <img class="gbr hp" src="panduan/cf-hp-4.jpg" alt="Situs siap, ada tombol Claim" loading="lazy"></li>
    <li><b>Langsung ketuk Claim.</b> Angka di tombol itu sisa waktunya (60 menit). Daftar akun Cloudflare gratis (email + kata sandi), lalu buka email dan ketuk link verifikasi. Setelah itu situs jadi milikmu selamanya.
+    <div class="catat"><b>Jangan tutup halaman sebelum klik Claim.</b> Kalau halaman tertutup sebelum diklaim, situs bisa hilang dan kamu harus mengunggah ulang.</div>
     <div class="catat">Di HP repot? Ketuk <b>Copy claim link</b>, kirim ke diri sendiri, buka di laptop. <b>Jangan bagikan claim link ke orang lain</b>: siapa pun yang membukanya bisa mengambil situsmu.</div></li>
-  </ol>
- </div>
-
- <div class="card"><h2 id="netlify">3b. Netlify Drop</h2>
-  <ol class="langkah">
-   <li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener"><b>app.netlify.com/drop</b></a>.
-    <img class="gbr hp" src="panduan/nf-hp-1.jpg" alt="Halaman Netlify Drop di HP" loading="lazy"><p class="ket">Tampilan di HP</p>
-    <img class="gbr" src="panduan/nf-pc-1.jpg" alt="Halaman Netlify Drop di laptop" loading="lazy"><p class="ket">Tampilan di laptop</p></li>
-   <li><b>Di HP:</b> ketuk tulisan <b>file</b> (di kalimat "or choose a file"), pilih file ZIP.<br><b>Di laptop:</b> seret file ZIP ke kotak, atau klik <b>file</b>.</li>
-   <li>Tunggu sampai muncul <b>Voilà, your project is live</b>.
-    <img class="gbr hp" src="panduan/nf-hp-2.jpg" alt="Situs Netlify siap, ada tombol Claim" loading="lazy"></li>
-   <li><b>Langsung ketuk Claim this site</b> (waktunya 60 menit), daftar akun Netlify gratis. Sebelum diklaim, situs dikunci kata sandi <code>My-Drop-Site</code>, jadi pembeli belum bisa membukanya.</li>
-   <li>Setelah diklaim, link situsmu berbentuk <code>nama-acak.netlify.app</code>. Salin link itu dari halaman proyek.</li>
   </ol>
  </div>
 
@@ -249,9 +253,10 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
 
  <div class="card"><h2 id="update">5. Ganti merek / pasang versi baru</h2>
   <p class="hint">Kalau mengubah nama, logo, atau WA, atau ada pembaruan aplikasi dari kami: unduh ZIP baru dari <a href="ganti-merek.html">Ganti Merek</a>, lalu unggah ulang.</p>
+  <div class="catat"><b>Data pembeli terikat ke link. Saat update, pakai situs yang sama supaya link tetap.</b> Kalau pembeli pindah ke link baru, aplikasinya terlihat kosong.</div>
   <ul style="margin:0;padding-left:20px">
    <li><b>Netlify:</b> masuk ke akun Netlify → buka proyekmu → bagian <b>Deploys</b> → seret / pilih ZIP baru. Link tetap sama.</li>
-   <li><b>Cloudflare:</b> cara yang pasti berhasil: ulangi langkah 3a dengan ZIP baru lalu klaim lagi. Hasilnya <b>link baru</b>, jadi bagikan link baru itu ke pembeli.</li>
+   <li><b>Cloudflare Drop:</b> unggah ulang selalu menghasilkan <b>link baru</b>, dan data pembeli tidak ikut pindah. Karena itu, untuk update lebih baik pakai Netlify.</li>
   </ul>
  </div>
 

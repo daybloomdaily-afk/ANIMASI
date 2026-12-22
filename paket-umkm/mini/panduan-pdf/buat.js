@@ -24,6 +24,7 @@ const URL0 = () => `http://localhost:${srv.address().port}`;
 
 async function foto(b) {
   const p = await b.newPage({ viewport: { width: 360, height: 720 }, deviceScaleFactor: 2, colorScheme: 'light', locale: 'id-ID' });
+  await p.addInitScript(() => localStorage.setItem('mini:pamer', '1')); // dialog Kartu pamer jangan menutupi tangkapan layar
   const jepret = async (nama, sel) => {
     const o = { path: path.join(GBR, nama + '.jpg'), type: 'jpeg', quality: 72 };
     if (sel) await (await p.$(sel)).screenshot(o); else await p.screenshot(o);
@@ -113,7 +114,7 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0}td,th{bord
   <li>HP Android (Chrome) atau iPhone (Safari), atau laptop. Internet untuk membuka pertama kali.</li>
   <li><b>Email</b> + <b>nomor WhatsApp</b> yang dipakai saat mengisi formulir pembelian. Tidak perlu nomor pesanan.</li>
   <li class="${R}">Logo usahamu (gambar persegi PNG/JPG, opsional) + nomor WA yang akan dipakai pembelimu untuk menghubungimu.</li>
-  <li class="${R}">Email aktif untuk daftar akun hosting gratis (Cloudflare atau Netlify).</li>
+  <li class="${R}">Email aktif untuk daftar akun hosting gratis (Netlify atau Cloudflare).</li>
  </ul>
  <div class="gbr">${img(g('katalog'), 'Halaman daftar aplikasi')}${img(g('kasir'), 'Contoh: Kasir Simpel')}${img(g('member-atas'), 'Halaman member')}</div>
 </section>
@@ -185,25 +186,29 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0}td,th{bord
 </section>
 
 <section class="${R}"><h2>Online-kan aplikasimu (gratis)</h2>
- <p>Tujuannya: aplikasimu punya link sendiri (misalnya <i>drop-xxxx.workers.dev</i>) untuk dibagikan ke pembeli. Tidak perlu beli domain atau sewa server.</p>
- <h3>Cloudflare Drop (disarankan)</h3>
+ <p>Tujuannya: aplikasimu punya link sendiri (misalnya <i>toko-kamu.netlify.app</i>) untuk dibagikan ke pembeli. Tidak perlu beli domain atau sewa server.</p>
+ <h3>Netlify Drop (disarankan)</h3>
+ <ol>
+  <li>Buka <b>app.netlify.com/drop</b>, ketuk tulisan <b>file</b>, pilih ZIP dari Download.</li>
+  <li>Muncul <b>Voilà, your project is live</b> → <b>langsung ketuk Claim this site</b> dalam 60 menit dan daftar akun gratis. Sebelum diklaim, situs dikunci kata sandi.</li>
+  <li>Salin link <b>nama-acak.netlify.app</b> dari halaman proyek. Link ini terbuka juga di WiFi yang memblokir <i>workers.dev</i>.</li>
+  <li>Kuota gratis terbatas (±3.000 kunjungan/bulan).</li>
+ </ol>
+ <div class="gbr">${img(pnd('nf-hp-1'), 'Pilih file ZIP')}${img(pnd('nf-hp-2'), 'Claim this site')}</div>
+ <div class="kotak awas"><b>Jangan tutup halaman sebelum klik Claim.</b> Lupa klaim dalam 60 menit = situs dihapus; tinggal ulangi upload lalu langsung klaim. Jangan bagikan <i>claim link</i> ke siapa pun.</div>
+ <h3>Cloudflare Drop (cadangan)</h3>
  <ol>
   <li>Buka <b>cloudflare.com/drop</b>. Di HP ketuk <b>Browse files</b> (bukan Browse folders), pilih file ZIP dari Download.</li>
   <li>Ketuk <b>Accept</b> di kotak Terms of Service. Tunggu upload (±92 file).</li>
-  <li>Muncul <b>Your site is ready</b> + link situsmu. Salin link-nya.</li>
-  <li><b>Langsung ketuk Claim</b> (waktunya 60 menit), daftar akun Cloudflare gratis, buka email dan ketuk link verifikasi. Setelah itu situs jadi milikmu selamanya.</li>
+  <li>Muncul <b>Your site is ready</b> + link situsmu. Salin link-nya, lalu <b>langsung ketuk Claim</b> (60 menit), daftar akun Cloudflare gratis, dan verifikasi email.</li>
  </ol>
+ <div class="kotak awas">Link Cloudflare Drop berakhiran <i>workers.dev</i>. Domain ini <b>bisa diblokir sebagian WiFi</b>, jadi sebagian pembeli tidak bisa membukanya. Vercel dan Tiiny Host tidak disarankan (aturan gratisnya tidak cocok).</div>
  <div class="gbr">${img(pnd('cf-hp-1'), 'Pilih file ZIP')}${img(pnd('cf-hp-2'), 'Accept')}${img(pnd('cf-hp-3'), 'Site ready')}${img(pnd('cf-hp-4'), 'Claim')}</div>
- <h3>Netlify Drop (cadangan)</h3>
- <ol>
-  <li>Buka <b>app.netlify.com/drop</b>, ketuk tulisan <b>file</b>, pilih ZIP.</li>
-  <li>Muncul <b>Voilà, your project is live</b> → ketuk <b>Claim this site</b> dalam 60 menit dan daftar akun gratis. Sebelum diklaim situs dikunci kata sandi.</li>
-  <li>Kuota gratis terbatas (±3.000 kunjungan/bulan). Kalau pembelimu banyak, pakai Cloudflare.</li>
- </ol>
- <div class="kotak awas">Lupa klaim dalam 60 menit = situs dihapus. Tinggal ulangi upload lalu langsung klaim. Jangan bagikan <i>claim link</i> ke siapa pun. Vercel dan Tiiny Host tidak disarankan (aturan gratisnya tidak cocok).</div>
  <h3>Setelah online & kalau ada update</h3>
  <ul><li>Buka link situsmu di HP, coba 1–2 aplikasi, lalu pasang di layar HP (bab berikut).</li>
- <li>Update/ganti merek: unduh ZIP baru → Netlify: seret ZIP baru di halaman proyek; Cloudflare Drop: upload ulang (jadi link baru, bagikan link barunya).</li></ul>
+ <li>Bagikan link itu ke pembelimu. Kalau mereka bingung, arahkan ke tab <b>Cara pakai</b> (ikon <b>?</b>) di tiap aplikasi.</li>
+ <li>Update/ganti merek: unduh ZIP baru → Netlify: seret ZIP baru di halaman proyek (link tetap). Cloudflare Drop: upload ulang = link baru.</li></ul>
+ <div class="kotak"><b>Data pembeli terikat ke link. Saat update, pakai situs yang sama supaya link tetap.</b> Kalau pembeli pindah ke link baru, aplikasinya terlihat kosong.</div>
 </section>
 
 <section><h2>Pasang di layar HP</h2>
