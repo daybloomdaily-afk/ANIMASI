@@ -136,3 +136,25 @@ Uji offline di alamat baru menemukan bug yang **sudah ada sejak 17 Des, di alama
    "Halaman tidak terbuka? Ganti WiFi ke data seluler atau sebaliknya. Masih gagal? WA 085166662517."
    Bagian ini tidak bisa diatur lewat API. Atau pemilik boleh menyuruh saya memendekkan deskripsi produk supaya kalimat itu muat.
 2. Periksa **pesan follow-up / WA otomatis**: apakah ada yang masih menulis link workers.dev.
+
+## Deskripsi produk dipendekkan + kalimat bantuan terpasang (22 Des 2026, atas permintaan pemilik)
+Skripnya `paket-umkm/landing/deskripsi-pendek.py`. Teks asli tersimpan di dalamnya, dan bisa dikembalikan dengan `--kembalikan`.
+Yang berubah hanya kolom `description` produk. Harga, varian, link, dan nama tetap; sudah dicek sesudahnya.
+
+| Produk | Panjang | Deskripsi baru |
+|---|---|---|
+| Satuan (526581) | 240 → 255 | 1 aplikasi pilihan dari 45 aplikasi UMKM. Jalan di HP & laptop, bisa offline. Akses: buka link produk, isi email + nomor WA saat beli, lalu pilih aplikasinya. + kalimat bantuan |
+| Pakai Sendiri (526582) | 253 → 255 | 45 aplikasi usaha (kasir, nota, stok, HPP, dll), bisa offline, video & PDF, garansi berfungsi 7 hari. Akses: buka link produk, isi email + nomor WA saat beli. + kalimat bantuan |
+| Resell (526583) | 226 → 255 | 45 aplikasi UMKM + hak jual ulang, Ganti Merek, bahan promosi, video & PDF, garansi berfungsi 7 hari. Akses: buka link produk, isi email + nomor WA saat beli. + kalimat bantuan |
+| Laundry Beres (533755) | 237 → 253 | Aplikasi kasir laundry di HP: anti tertukar, nota WA, tagih, laporan laba. Mode 1 HP atau tim 2 HP. Akses: buka link produk, isi email + nomor WA saat beli. + kalimat bantuan |
+
+Kalimat bantuan: "Halaman tidak terbuka? Ganti WiFi ke data seluler atau sebaliknya. Masih gagal? WA 085166662517."
+
+Yang dibuang supaya muat (tidak ada klaim baru):
+- "tanpa biaya bulanan", "Asisten AI", "Garansi Berfungsi" (Satuan);
+- "karyawan", "Fitur Pro, 5 alat, 2 PDF" (Laundry);
+- rincian "(nama, logo, nomor WA kamu)" (Resell).
+
+"Garansi berfungsi 7 hari" sengaja dipertahankan utuh, supaya janjinya tidak terdengar lebih luas.
+
+**Catatan:** belum pasti Scalev menampilkan deskripsi produk di email akses. Periksa email lunas berikutnya. Kalau tidak tampil, kalimat bantuan perlu ditambahkan di template email Scalev (dashboard).
