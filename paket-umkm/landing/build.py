@@ -19,6 +19,12 @@ if '--lama' not in sys.argv:
         b = io.BytesIO(); im.save(b, 'WEBP', quality=mutu)
         return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
     html = re.sub(r'/\*FOTO:([\w-]+)\*/', foto, (ROOT / 'src-bos.html').read_text())
+    # 23 Des: demo Kasir Simpel ditanam (satu sumber: mini/dist/demo-kasir.html). JSON, lalu semua '<' jadi \u003c:
+    # tidak ada '</script' atau '<!--' mentah di dalam <script>.
+    demo = (ROOT.parent / 'mini/dist/demo-kasir.html').read_text()
+    js_demo = json.dumps(demo, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+    assert html.count('/*DEMO_KASIR*/""') == 1
+    html = html.replace('/*DEMO_KASIR*/""', js_demo)
     (ROOT / 'dist/landing.html').write_text(html)
     print('dist/landing.html <- src-bos.html', len(html) // 1024, 'KB'); sys.exit()
 MINI = ROOT.parent / 'mini'

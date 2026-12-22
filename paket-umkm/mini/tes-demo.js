@@ -1,6 +1,7 @@
 // Tes demo Kasir Simpel (dist/demo-kasir.html) + lapisan demo di /promo (../landing/dist/landing.html).
 // Pakai: python3 build.py && (cd ../landing && python3 build.py) && node tes-demo.js
-// Asal asli ditiru lewat route Playwright: /promo di https://miniapps.myscalev.com, demo di Worker workers.dev.
+// Asal asli ditiru lewat route Playwright: /promo di https://miniapps.myscalev.com.
+// Di /promo, demo ditanam (iframe srcdoc): SEMUA request ke workers.dev dibuat menggantung (meniru timeout jaringan pemilik).
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const DEMO = fs.readFileSync(path.join(__dirname, 'dist/demo-kasir.html'), 'utf8');
 const LP = fs.readFileSync(path.join(__dirname, '../landing/dist/landing.html'), 'utf8');
@@ -132,8 +133,10 @@ const tutupLembar = p => p.click('[data-act=_tutup]');
     const err = []; p.on('pageerror', e => err.push(e.message));
     await p.addInitScript(`window.__ev=[];window.fbq=(a,n)=>window.__ev.push(n)`);
     await p.route(PROMO, r => r.fulfill({ contentType: 'text/html', body: LP }));
-    await p.route(WORKER + '/demo-kasir.html', r => r.fulfill({ contentType: 'text/html', body: DEMO }));
-    await p.route(/workers\.dev\/statistik|scalev\.com\/(?!promo)/, r => r.abort());
+    const keWorker = [], gagalWorker = [];
+    await p.route(/workers\.dev/, r => { keWorker.push({ url: r.request().url(), t: Date.now() }) }); // tidak pernah dijawab
+    p.on('requestfailed', q => { if (/workers\.dev/.test(q.url())) gagalWorker.push({ url: q.url(), t: Date.now() }) });
+    await p.route(/scalev\.com\/(?!promo)/, r => r.abort());
     await p.goto(PROMO, { waitUntil: 'load' }); await p.waitForTimeout(500);
     const t = await p.evaluate(() => {
       const d = [...document.querySelectorAll('[data-demo]')], hero = document.querySelector('.hero .btn-v'), dh = document.querySelector('.hero [data-demo]');
@@ -154,15 +157,28 @@ const tutupLembar = p => p.click('[data-act=_tutup]');
     await fr.waitForSelector('#demoKartu h2'); await p.waitForTimeout(300);
     const lp = await p.evaluate(() => { const r = document.querySelector('#demoLapis').getBoundingClientRect(); return { tampil: !document.querySelector('#demoLapis').hidden, w: r.width, h: r.height, tutup: !!document.querySelector('#demoTutup') } });
     cek(`/promo ${lebar}px: demo terbuka layar penuh + tombol tutup`, lp.tampil && lp.w === lebar && lp.h >= 770 && lp.tutup, JSON.stringify(lp));
-    cek('iframe memuat demo dari Worker', fr.url() === WORKER + '/demo-kasir.html', fr.url());
+    cek('demo dibuka lewat srcdoc (bukan dari Worker)', fr.url() === 'about:srcdoc' && await p.evaluate(() => !document.querySelector('#demoLapis iframe').hasAttribute('src')), fr.url());
+    cek('demo bermerek Usaha Digital (judul + tulisan bawah)', await fr.evaluate(() => /Usaha Digital/.test(document.title) && /Usaha Digital/.test(document.querySelector('.foot').textContent) && !/Untung Bersih/.test(document.documentElement.outerHTML)), await fr.evaluate(() => document.title));
     if (lebar === 360) await p.screenshot({ path: path.join(TMP, 'promo-demo-360.png') });
     // pesan palsu dari halaman sendiri (bukan dari iframe) diabaikan
     await p.evaluate(() => window.postMessage({ demo: 'beli' }, '*')); await p.waitForTimeout(200);
     cek('pesan "beli" palsu (bukan dari iframe Worker) diabaikan', await p.evaluate(() => !document.querySelector('#demoLapis').hidden && !window.__ev.includes('DemoKlikBeli')));
     await fr.setInputFiles('#demoKartu input[type=file]', LOGO('transparan.png')); await p.waitForTimeout(400);
-    await fr.locator('.prod button').nth(1).click(); await fr.locator('[data-act=pas]').first().click(); await fr.click('form[data-form=bayar] .btn.main');
-    await fr.waitForSelector('[data-pratinjau] img'); await p.waitForTimeout(300);
-    if (lebar === 360) await p.screenshot({ path: path.join(TMP, 'promo-demo-struk-360.png') });
+    cek('logo terpasang di demo', await fr.evaluate(() => /^data:image/.test(U.logo) && /Logo terpasang/.test(document.querySelector('#demoKartu [data-ket]').textContent)));
+    await fr.fill('#demoKartu input[name=nama]', 'Toko Uji Srcdoc');
+    for (let n = 1; n <= 3; n++) {
+      await fr.evaluate(() => { document.querySelectorAll('[data-act=_tutup]').forEach(x => x.click()) });
+      await fr.locator('.prod button').nth(1).click(); await fr.locator('[data-act=pas]').first().click(); await fr.click('form[data-form=bayar] .btn.main');
+      await fr.waitForSelector('[data-pratinjau] img'); await p.waitForTimeout(300);
+      if (n === 1) {
+        cek('struk tampil dengan nama + logo pengunjung', await fr.evaluate(() => { const i = document.querySelector('[data-pratinjau] img'); return i.naturalWidth > 200 && U.nama === 'Toko Uji Srcdoc' && !!U.logo }));
+        if (lebar === 360) await p.screenshot({ path: path.join(TMP, 'promo-demo-struk-360.png') });
+      }
+      cek(`transaksi demo ${n} dari 3`, await fr.evaluate(n => document.querySelector('.sheet').innerText.includes(`Transaksi demo ${n} dari 3`), n));
+    }
+    await fr.evaluate(() => document.querySelectorAll('[data-act=_tutup]').forEach(x => x.click()));
+    await fr.locator('.prod button').nth(1).click(); await fr.locator('[data-act=pas]').first().click(); await fr.click('form[data-form=bayar] .btn.main'); await p.waitForTimeout(300);
+    cek('transaksi ke-4 ditolak, muncul ajakan beli', await fr.evaluate(() => /Demo sudah 3 transaksi/.test(document.querySelector('.sheet').innerText) && !!document.querySelector('.sheet [data-act=beli]')));
     await fr.click('.sheet [data-act=beli]'); await p.waitForFunction(() => Math.abs(document.querySelector('#beli').getBoundingClientRect().top) < 120, null, { timeout: 5000 }).catch(() => {});
     const ak = await p.evaluate(() => ({ ev: window.__ev, tutup: document.querySelector('#demoLapis').hidden, beli: Math.abs(document.querySelector('#beli').getBoundingClientRect().top) < 120 }));
     cek('event DemoBuka, DemoLogo, DemoStruk, DemoKlikBeli tercatat', ['DemoBuka', 'DemoLogo', 'DemoStruk', 'DemoKlikBeli'].every(n => ak.ev.includes(n)), ak.ev.join(','));
@@ -171,6 +187,12 @@ const tutupLembar = p => p.click('[data-act=_tutup]');
     await p.locator('#harga [data-demo]').click(); await p.click('#demoTutup');
     cek('tombol "Tutup demo" menutup lapisan', await p.evaluate(() => document.querySelector('#demoLapis').hidden));
     cek(`/promo ${lebar}px: tanpa error JS`, !err.length, err.join(' | '));
+    cek('tidak ada request ke workers.dev selain /statistik', keWorker.every(q => /\/statistik\?/.test(q.url)), keWorker.map(q => q.url).join(' '));
+    if (lebar === 360) { // popup statistik: dibatalkan sendiri setelah ±5 detik, diam-diam
+      const st = keWorker.find(q => /statistik/.test(q.url)); await p.waitForTimeout(Math.max(0, st.t + 6000 - Date.now()));
+      const gg = gagalWorker.find(q => /statistik/.test(q.url)), dt = gg && gg.t - st.t;
+      cek('/statistik menggantung: dibatalkan sekitar 5 detik, tanpa error', !!gg && dt >= 4500 && dt <= 6500 && !err.length, dt);
+    }
     await p.close();
   }
 

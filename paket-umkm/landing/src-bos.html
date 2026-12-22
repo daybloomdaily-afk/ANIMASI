@@ -679,7 +679,8 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mul
 // popup angka asli (tanpa nama): kunjungan & checkout sejak kemarin, dari Worker
 (()=>{const hr=new Date(Date.now()+7*36e5).toISOString().slice(0,10);let hit='0';
  try{if(localStorage.getItem('ud_kj')!==hr){localStorage.setItem('ud_kj',hr);hit='1'}}catch(e){}
- fetch('https://mini-apps.untungbersih.workers.dev/statistik?hit='+hit).then(r=>r.json()).then(d=>{
+ const ac=new AbortController();setTimeout(()=>ac.abort(),5000); // maks 5 detik, gagal diam-diam
+ fetch('https://mini-apps.untungbersih.workers.dev/statistik?hit='+hit,{signal:ac.signal}).then(r=>r.json()).then(d=>{
   const ps=[];if(d.lihat>=10)ps.push(['👀','<b>'+d.lihat+' kunjungan</b> ke halaman ini sejak kemarin']);
   if(d.checkout>=1)ps.push(['🛒','<b>'+d.checkout+' orang checkout</b> sejak kemarin']);
   if(!ps.length)return;const el=$('#bukti');let i=0;
@@ -687,12 +688,14 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mul
    el.classList.add('on');setTimeout(()=>el.classList.remove('on'),5500)};
   setTimeout(()=>{tampil();setInterval(tampil,18000)},6000)}).catch(()=>{})})();
 
-// demo Kasir Simpel: lapisan layar penuh berisi iframe dari Worker. Pesan dua arah dicek asalnya.
-(()=>{const ASAL='https://mini-apps.untungbersih.workers.dev',lp=$('#demoLapis');let fr=null;
+// demo Kasir Simpel: isi demo ditanam di halaman ini (disisipkan build.py dari mini/dist/demo-kasir.html),
+// dibuka lewat iframe srcdoc saat tombol diklik, jadi tidak bergantung pada Worker. srcdoc = origin halaman ini.
+const DEMO_KASIR=/*DEMO_KASIR*/"";
+(()=>{const ASAL=location.origin,lp=$('#demoLapis');let fr=null;
  const tutup=()=>{lp.hidden=true;document.documentElement.style.overflow=''};
  const buka=()=>{lacak('DemoBuka');
-  if(!fr){fr=document.createElement('iframe');fr.title='Demo Kasir Simpel';fr.src=ASAL+'/demo-kasir.html';
-   fr.addEventListener('load',()=>fr.contentWindow.postMessage({demo:'halo'},ASAL));lp.append(fr)}
+  if(!fr){fr=document.createElement('iframe');fr.title='Demo Kasir Simpel';
+   fr.addEventListener('load',()=>fr.contentWindow.postMessage({demo:'halo'},ASAL));fr.srcdoc=DEMO_KASIR;lp.append(fr)}
   lp.hidden=false;document.documentElement.style.overflow='hidden'};
  $$('[data-demo]').forEach(b=>b.addEventListener('click',buka));
  $('#demoTutup').addEventListener('click',tutup);

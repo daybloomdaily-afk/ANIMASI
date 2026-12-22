@@ -8,8 +8,9 @@ const DEMO={maks:3,n0:0,induk:null,
   namaContoh:'Kedai Sari Rasa',alamatContoh:'Jl. Contoh No. 1'};
 const LINK_BELI='https://miniapps.myscalev.com/promo#beli';
 // pesan ke halaman induk (/promo). Asal induk diketahui dari pesan "halo" yang asalnya sudah dicek.
+// srcdoc: origin demo = origin halaman induk. Diterima hanya dari induk yang asalnya sama (atau domain Scalev bila dibuka lewat src).
 const ASAL_INDUK=/^https:\/\/([a-z0-9-]+\.)*(myscalev\.com|scalev\.id|scalev\.com)$/;
-addEventListener('message',e=>{if(e.source===window.parent&&e.source!==window&&ASAL_INDUK.test(e.origin)&&e.data&&e.data.demo==='halo')DEMO.induk=e.origin});
+addEventListener('message',e=>{if(e.source===window.parent&&e.source!==window&&(e.origin===location.origin||ASAL_INDUK.test(e.origin))&&e.data&&e.data.demo==='halo')DEMO.induk=e.origin});
 const keInduk=pesan=>{if(DEMO.induk)window.parent.postMessage({demo:pesan},DEMO.induk)};
 const sekaliInduk=(()=>{const s={};return p=>{if(!s[p]){s[p]=1;keInduk(p)}}})();
 

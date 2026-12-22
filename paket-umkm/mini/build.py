@@ -112,6 +112,7 @@ def demo_kasir():
             '.demo-logo small{font-size:13px;line-height:1.35}.demo-galat{color:var(--bad,#dc2626);font-weight:600;font-size:14px;margin:8px 0 0}'
             '.demo-struk{text-align:center;background:var(--bg2,#0001);padding:12px;border-radius:12px}'
             '.demo-struk img{width:100%;max-width:340px;box-shadow:0 2px 14px #0003;border-radius:3px;background:#fff}')
+    merek_demo = merek.replace('Untung Bersih', 'Usaha Digital')  # demo di /promo memakai merek penjual: Usaha Digital
     out = f"""<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -120,7 +121,7 @@ def demo_kasir():
 <style>{css}{gaya}</style></head>
 <body><header class="top" id="top"></header><div id="demoKartu"></div><nav class="tabs" id="tabs" hidden></nav><main id="isi"></main><div id="toast" role="status"></div>
 <script>
-{merek}
+{merek_demo}
 MEREK.wa='';MEREK.beranda='';
 {ikon}
 const AI_TUGAS=[];
