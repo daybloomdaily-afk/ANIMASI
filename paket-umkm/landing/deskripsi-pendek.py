@@ -12,7 +12,7 @@ BANTU = 'Halaman tidak terbuka? Ganti WiFi ke data seluler atau sebaliknya. Masi
 PENDEK = {
     526581: '1 aplikasi pilihan dari 45 aplikasi UMKM. Jalan di HP & laptop, bisa offline. Akses: buka link produk, isi email + nomor WA saat beli, lalu pilih aplikasinya.',
     526582: '45 aplikasi usaha (kasir, nota, stok, HPP, dll), bisa offline, video & PDF, garansi berfungsi 7 hari. Akses: buka link produk, isi email + nomor WA saat beli.',
-    526583: '45 aplikasi UMKM + hak jual ulang, Ganti Merek, bahan promosi, video & PDF, garansi berfungsi 7 hari. Akses: buka link produk, isi email + nomor WA saat beli.',
+    526583: '45 aplikasi + hak jual ulang, Ganti Merek, promosi, video & PDF. Boleh untuk usaha sendiri. Garansi berfungsi 7 hari. Akses: link produk + email & WA.',  # 23 Des: satu paket Rp99rb
     533755: 'Aplikasi kasir laundry di HP: anti tertukar, nota WA, tagih, laporan laba. Mode 1 HP atau tim 2 HP. Akses: buka link produk, isi email + nomor WA saat beli.',
 }
 ASLI = {

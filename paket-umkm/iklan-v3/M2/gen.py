@@ -192,18 +192,18 @@ scenes["sosmed"] = (s6, d6, scene("sosmed", d6, PHONE_CSS + f"""
 sfx += [("whoosh", s6 + max(0.02, TP - 0.1), 0.4), ("klik", s6 + max(TP + 0.6, TDm - 0.05), 0.6), ("pop", s6 + TS, 0.3),
         ("whoosh", s6 + TTr - 0.1, 0.3), ("klik", s6 + TB - 0.1, 0.6), ("ting", s6 + TB, 0.45)]
 
-# ===== 7. PENUTUP (ungu): Rp149.000 + Hak Jual Ulang, sekali bayar =====
+# ===== 7. PENUTUP (ungu): Rp99.000, sekali bayar, sudah termasuk hak jual ulang (23 Des) =====
 s7 = e6
 d7 = DUR - s7
-TH, TR, TSk, TC = t("Hak") - s7, t("seratus") - s7, t("sekali", t("Hak")) - s7, t("Cek") - s7
+TR = t("Sembilan") - s7; TSk = t("sekali", t("Sembilan")) - s7; TSd = t("sudah", t("Sembilan")) - s7; TC = t("Cek") - s7
 logo = "".join(ico(s, 100, "display:inline-flex;margin:8px") for s in ["kasir", "stok", "utang", "nota"])
-body = tutup_body(nama="45 Mini Apps", sb="Pakai sendiri + jual lagi", harga="Rp149.000", p1="+ Hak Jual Ulang", p2="Sekali bayar · tanpa langganan", ck="Cek di link")
+body = tutup_body(nama="45 Mini Apps", sb="Siap dijual pakai merekmu", harga="Rp99.000", p1="Sekali bayar", p2="Sudah termasuk hak jual ulang", ck="Cek di link")
 body = body.replace('<img id="c-logo" class="lay" src="assets/logo.svg">', f'<div id="c-logo" class="lay">{logo}</div>')
-# urutan muncul ikut VO: "Hak jual ulang" -> pil, "seratus empat puluh sembilan ribu" -> harga, "sekali bayar" -> pil 2, "Cek di link"
+# urutan muncul ikut VO: "sembilan puluh sembilan ribu" -> harga, "sekali bayar" -> pil 1, "sudah termasuk hak jual ulang" -> pil 2, "Cek di link"
 scenes["tutup"] = (s7, d7, scene("tutup", d7, ICO_CSS + TUTUP_CSS + "#c-logo { width:480px !important; height:auto !important; top:200px !important; text-align:center; }"
                                  " #c-hg { font-size:136px; } #c-p1 { font-size:54px; background:" + KUNING + "; } #c-p2 { font-size:40px; }",
-                                 bg(UNGU) + body, tutup_js(d7, 0.3, TR, max(0.15, TH), TSk, TC)))
-sfx += [("pop", s7 + 0.02, 0.35), ("pop", s7 + max(0.15, TH), 0.3), ("kasir", s7 + TR, 0.6), ("ting", s7 + TC, 0.3)]
+                                 bg(UNGU) + body, tutup_js(d7, 0.3, TR, TSk, TSd, TC)))
+sfx += [("pop", s7 + 0.02, 0.35), ("kasir", s7 + TR, 0.6), ("pop", s7 + TSk, 0.3), ("pop", s7 + TSd, 0.3), ("ting", s7 + TC, 0.3)]
 
 cw = [w for w in words if w["start"] < s7 - 0.1]
 cap, ng = captions(cw, DUR, hl=KUNING, fg="#ffffff", bg="rgba(15,23,42,.88)", top=CAP_TOP)
