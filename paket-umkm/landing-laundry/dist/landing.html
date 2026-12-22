@@ -322,8 +322,8 @@ function siapkan(store){if(siap)return;siap=true;
  tipBayar()}
 function tipBayar(){const v=$('#bayar').value,t=$('#tipbayar');
  t.textContent=EWALLET.test(v)?(BR!=='biasa'?'Kamu membuka halaman ini dari aplikasi '+(BR==='fb'?'Facebook':'Instagram')+'. Kalau aplikasi e-wallet tidak terbuka setelah pesan, pilih QRIS atau VA, atau buka halaman ini lewat menu ⋯ → "Buka di browser".':'Tanpa scan: setelah pesan kamu diarahkan ke e-wallet, tinggal konfirmasi. Nggak punya? Ganti pilihan di atas.')
-  :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay kalau punya.'
-  :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut.':''}
+  :v==='qris'?'Bayar QRIS di HP ini: screenshot kode QR → buka e-wallet/m-banking → Scan → pilih gambar dari Galeri. Lebih gampang pakai DANA/ShopeePay kalau punya. Nama penerima yang muncul: SCALEV PLATFORM, layanan pembayaran yang dipakai Usaha Digital.'
+  :/^va_/.test(v)?'Salin nomor Virtual Account → bayar lewat m-banking/ATM bank tersebut. Nama penerima memakai kata Scalev (contoh: SingaPay-Scalev), layanan pembayaran yang dipakai Usaha Digital.':''}
 function mulaiCheckout(){
  const fm=$('#form');
  $('#byr').addEventListener('change',e=>{if(e.target.name==='byr'){$('#bayar').value=e.target.value;tipBayar()}});
