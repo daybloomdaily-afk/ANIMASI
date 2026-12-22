@@ -1,7 +1,7 @@
 // Laundry Beres: mode offline.
 // PENTING: setiap kali file aplikasi diubah & di-deploy, naikkan VERSI supaya HP pemakai dapat versi baru.
 // Halaman alat/ (bonus) dan panduan/ (PDF) sengaja TIDAK masuk INTI: dimuat hanya saat dibuka.
-const VERSI = 'lb-2026-12-19a';
+const VERSI = 'lb-2026-12-22a';
 const INTI = ['./', 'index.html', 'app.js', 'db.js', 'hitung.js', 'foto.js', 'sinkron.js', 'manifest.webmanifest',
   'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/ikon.svg', 'ikon/apple-touch-icon.png'];
 
@@ -14,7 +14,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
-  if (u.pathname.includes('/laundry/saya') || u.pathname.includes('/laundry/sinkron')) return; // selalu ke server
+  // selalu ke server. Jalur PERSIS: dulu includes('/laundry/sinkron') ikut menangkap file sinkron.js, jadi aplikasi macet saat offline.
+  if (u.pathname === '/laundry/saya' || u.pathname === '/laundry/sinkron') return;
   // Halaman utama selalu dari simpanan; halaman alat/ lewat jalur biasa di bawah (disimpan setelah dibuka).
   if (r.mode === 'navigate' && !u.pathname.includes('/alat/') && !u.pathname.includes('/panduan/')) { e.respondWith(caches.match('index.html').then(hit => hit || fetch(r))); return; }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
