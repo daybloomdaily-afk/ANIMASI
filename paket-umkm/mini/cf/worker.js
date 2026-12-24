@@ -413,12 +413,15 @@ function emailPengingat(o, ke) {
   const cara = m === 'qris' ? 'Bayar QRIS di HP: simpan/screenshot kode QR di halaman bayar → buka DANA/OVO/ShopeePay/m-banking → Scan → pilih gambar dari Galeri.'
     : /^va_/.test(m) ? 'Salin nomor Virtual Account di halaman bayar → bayar lewat m-banking/ATM.'
     : 'Buka halaman bayar → ikuti petunjuk → konfirmasi di aplikasi e-wallet kamu.';
-  const lb = adaLaundry(o), produk = lb ? 'Laundry Beres' : 'Mini Apps UMKM';   // tanpa orderlines di daftar → teks lama
+  // o harus berisi orderlines (detail pesanan). Produk di luar Laundry Beres & 45 Apps memakai nama produknya sendiri.
+  const pk = paketDari(o), lain = e(((o.orderlines || [])[0] || {}).product_name || 'Usaha Digital');
+  const produk = pk === 'laundry' ? 'Laundry Beres' : pk ? 'Mini Apps UMKM' : lain;
+  const akses = pk === 'laundry' ? 'link akses Laundry Beres' : pk ? 'link akses 45 aplikasi' : 'link akses';
   const subject = ke === 1 ? `Pesananmu belum dibayar · ${produk} #${o.order_id}` : `Pengingat terakhir: kode bayar segera hangus · #${o.order_id}`;
   const html = `<div style="font-family:system-ui,sans-serif;max-width:520px;color:#111">
 <p>Halo ${nama},</p>
 <p>${ke === 1 ? `Pesanan <b>${produk}</b> kamu sudah kami terima, tinggal dibayar.` : `Pesanan <b>${produk}</b> kamu masih menunggu pembayaran dan kode bayarnya <b>segera hangus</b>.`}
-Setelah lunas, ${lb ? 'link aktivasi aplikasi Laundry Beres' : 'link akses 45 aplikasi'} langsung dikirim otomatis ke email ini.</p>
+Setelah lunas, ${akses} langsung dikirim otomatis ke email ini.</p>
 <p style="margin:22px 0"><a href="${e(o.payment_url)}" style="background:#16a34a;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700">Bayar Sekarang ${rupiah(o.gross_revenue)}</a></p>
 <p style="color:#374151;font-size:14px">${e(cara)}</p>
 <p style="color:#6b7280;font-size:13px">Pesanan #${e(o.order_id)}. Sudah bayar? Abaikan email ini.</p></div>`;
@@ -443,7 +446,11 @@ async function ingatkanPembeli(env, daftar) {
     const [kedua, stop] = o.payment_method === 'qris' ? [24 * JAM, 46 * JAM] : [20 * JAM, 23.5 * JAM];
     const ke = umur >= stop ? 0 : umur >= kedua ? 2 : umur >= JAM ? 1 : 0;
     if (!ke || sudah >= ke) continue;
-    const m = emailPengingat(o, ke);
+    // daftar pesanan Scalev tidak memuat orderlines, jadi produk dibaca dari detail pesanan. Gagal → dicoba lagi cron berikutnya.
+    const r = await fetch(`${env.SCALEV_API || 'https://api.scalev.com'}/v3/orders/${o.id}`, { headers: { authorization: `Bearer ${env.SCALEV_KEY}`, 'user-agent': 'mini-apps-aktivasi/1.0' } });
+    const d = r.ok ? await r.json() : {}, lines = (d.data || d).orderlines;
+    if (!lines || !lines.length) { logPengingat(o.order_id, ke, 'ditunda', 'detail pesanan ' + r.status); continue; }
+    const m = emailPengingat({ ...o, orderlines: lines }, ke);
     try { await kirimEmail(env, m.subject, m.html, em); }
     catch (e) { const alasan = tanpaKontak(e.message); logPengingat(o.order_id, ke, 'gagal', alasan); throw new Error(alasan); }
     logPengingat(o.order_id, ke, 'berhasil');
